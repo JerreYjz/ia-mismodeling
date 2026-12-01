@@ -30,7 +30,7 @@ Every figure redraws from its own folder under the note's `plots/`.
 | `analysis/` | the scale-cut pipeline: Part 1 (NLA on a TATT fiducial, Cobaya yamls, Gauss-Newton bias, IR/UV masks) at the top level; `tatt_fit/` (the TATT model in cosmolike conventions, FLAMINGO loaders); `roman_dchi2/` (FLAMINGO fits `v2`, simulation cuts and Roman tests `v3`, strategies `v4`, production covariance `v5`, **halo model `v6`**, the cosmolike driver `cocoa/`, the work-log reports `report/`). See `analysis/README.md` and `analysis/roman_dchi2/v6/README.md` |
 | `flamingo/extraction/` | the FLAMINGO IA power-spectrum extraction (SOAP catalogue to P_hh, P_hE, P_EE, P_BB) and the L1_m8 run scripts |
 | `flamingo/data/` | its outputs used here: `PS/` (the 858 spectrum files), `hinfo/` (galaxy counts and e_rms), `flamingo_pmm/` (matter power), `stitched_all/` |
-| `cosmolike_patches/` | the sim-IA patches for cocoa-cosmolike-core and cocoa_roman_real (IA_code = 3: tabulated simulation IA) |
+| `cosmolike_patches/` | the patches for cocoa-cosmolike-core and cocoa_roman_real: `*-sim-IA.patch` (IA_code = 3: tabulated simulation IA) and, on top of them, `*-ia-binning-evolution.patch` (IA_redshift_evolution = 4: one amplitude per source bin times a shared power law) |
 | `.claude/skills/summary-notes/` | the note and figure style used for every note here (a copy of the personal skill) |
 
 The scripts find each other through relative paths (`../v2/fits.npz`,
@@ -40,8 +40,8 @@ The scripts find each other through relative paths (`../v2/fits.npz`,
 
 Python 3.10+ with `numpy`, `scipy`, `matplotlib`, `camb` and `fast-pt`. On this
 machine the cocoa interpreter has them: `~/cocoa/Cocoa/.local/bin/python`.
-The Roman steps also need a cosmolike build with the two patches applied
-(local branch `sim_ia` of `Cocoa/external_modules/code/cosmolike_core` and of
+The Roman steps also need a cosmolike build with the patches applied, the
+sim-IA ones first (`git am`; local branch `sim_ia` of `Cocoa/external_modules/code/cosmolike_core` and of
 `Cocoa/projects/roman_real`), compiled with
 `-DSIM_KMIN_HMPC=1e-6 -DSIM_KMAX_HMPC=0`, and the compiled library copied to
 `analysis/roman_dchi2/cocoa/lib/` (not committed: it is machine specific).

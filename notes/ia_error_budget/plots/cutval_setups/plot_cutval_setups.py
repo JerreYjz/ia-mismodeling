@@ -2,7 +2,7 @@
 
 Columns: cosmic shear and 3x2pt (xi_+- at K0, gamma_t of sources behind
 lenses at 0.3, w at 0.2), each without and with a CMB prior on n_s,
-Omega_b h^2 and H0; rows: the production and stitched FLAMINGO truths.
+Omega_b h^2 and H0; the stitched FLAMINGO truth.
 In each panel NLA (orange squares) and TATT (blue circles) at xi_+- cuts
 K0 = 0.2 and 0.25: filled the maximum a posteriori (minimizer), open the
 linear Fisher estimate of the posterior-mean shift, both in units of the
@@ -202,8 +202,8 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
 
 def draw(data):
     ns, nt = len(data['setups']), len(data['truths'])
-    fig, axes = plt.subplots(nt, ns, figsize=(2*WIDTH, 3.3), sharex=True, sharey=True,
-                             gridspec_kw={'hspace': 0.1, 'wspace': 0.08})
+    fig, axes = plt.subplots(nt, ns, figsize=(2*WIDTH, 1.1 + 1.1*nt), sharex=True, sharey=True,
+                             gridspec_kw={'hspace': 0.1, 'wspace': 0.08}, squeeze=False)
     cats = [(m, K) for m in data['models'] for K in data['cuts']]
     x = np.arange(len(cats))
     for r, tr in enumerate(data['truths']):
@@ -238,9 +238,23 @@ def draw(data):
     return fig
 
 
+# The production and linear-limit truths are no longer used: drop them.
+STALE = ('prod', 'lin')
+
+
+def drop_stale(data):
+    for key in ('truths', 'rows'):
+        if isinstance(data.get(key), list):
+            data[key] = [t for t in data[key] if (t[-1] if isinstance(t, list) else t) not in STALE]
+    for key in ('lines', 'rows', 'amps', 'powerlaw', 'maps'):
+        if isinstance(data.get(key), dict):
+            data[key] = {k: v for k, v in data[key].items() if k.split('|')[-1] not in STALE}
+    return data
+
+
 def main():
     with open(os.path.join(HERE, 'data.json')) as f:
-        data = json.load(f)
+        data = drop_stale(json.load(f))
     fig = draw(data)
     fig.savefig(os.path.join(HERE, NAME + '.pdf'))
     fig.savefig(os.path.join(HERE, NAME + '.png'), dpi=300)

@@ -1,0 +1,6 @@
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAzp 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAzp 0.4 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAzp 0.6 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTzp 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTzp 0.4 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTzp 0.6 S1

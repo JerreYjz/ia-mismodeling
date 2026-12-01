@@ -1,0 +1,5 @@
+Model	Colour split	IA amplitude vs z	χ²/ν	Best fit	Verdict
+No split: A₁X^η₁	No	Power law in (1+z)	1.5	A₁ = 3.54, η₁ = 0.54	Best fit
+No split: A₁b_g	No	Proportional to galaxy bias	2.0	A₁ = 3.54	Good: follows host-halo bias
+Split, halo-based	Yes	Aligned like host halo; blue scaled by κ_b	2.0	κ_b = 1.09 ± 0.06	Same as A₁b_g (κ_b ≈ 1)
+Split, F21	Yes	Constant red and blue amplitudes	12.5	A_red = 0.56, A_blue = 7.7	Fails; unphysical

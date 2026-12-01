@@ -27,7 +27,9 @@ the A1 ~ 0 basin of II); the lower chi2 is kept and recorded as ref_restart.
 A singular F (parameters the data do not see, no_info) leaves only the
 flat-prior Fisher.
 Models: NLA (A1, eta1 power law), NLAz (NLA with one A1 per source bin,
-IA_redshift_evolution 2), TATT (A1, eta1, A2, eta2, bTA), and the halo-model
+IA_redshift_evolution 2), NLAzp and TATTzp (one amplitude per source bin
+times a power law in z shared by every bin, IA_redshift_evolution 4; see
+IA["NLAzp"]), TATT (A1, eta1, A2, eta2, bTA), and the halo-model
 variants NLAa and TATTa: NLA or TATT with the A1 terms on
 I_1 P_lin + alpha (P_NL - I_1 P_lin) (GI) and P_lin + alpha (P_NL - P_lin)
 (II), alpha free in [-1, 2] (physical range 0 to 1). Their data vector is
@@ -114,6 +116,15 @@ IA = {
                                         **{f"roman_A2_{i}": (-5, 5, 0.05) for i in range(1, 9)},
                                         "roman_BTA": (0, 2, 0.03)}),
 }
+# NLAzp and TATTzp: one amplitude per source bin times a power law in
+# (1+z)/1.62 shared by every bin (IA_REDSHIFT_BINNING_EVOLUTION, evo 4):
+#   a1(z, i) = A1_i ((1+z)/1.62)^eta1,  a2(z, i) = A2_i ((1+z)/1.62)^eta2,
+# eta1 = roman_A1_ETA, eta2 = roman_A2_ETA, b_TA shared as in TATTz. The
+# amplitude evolves inside each bin, so xi_+- and gamma_t read one A(z).
+# Equal A1_i give NLA (TATT), eta = 0 gives NLAz (TATTz).
+IA["NLAzp"] = dict(model=0, evo=4, free={**IA["NLAz"]["free"], "roman_A1_ETA": (-5, 5, 0.02)})
+IA["TATTzp"] = dict(model=1, evo=4, free={**IA["TATTz"]["free"], "roman_A1_ETA": (-5, 5, 0.02),
+                                          "roman_A2_ETA": (-5, 5, 0.1)})
 TIES = {"roman_BTA": [f"roman_BTA_{i}" for i in range(1, 9)]}
 ALPHA = {"hm_alpha": (-1, 2, 0.03)}
 IA["NLAa"] = dict(model=0, evo=3, free={**IA["NLA"]["free"], **ALPHA}, hm=True)
@@ -132,6 +143,9 @@ ALPHA_FLAMINGO = {"TATT": ALPHA_FLAMINGO_TATT, "NLA": ALPHA_FLAMINGO_NLA}
 X0 = 1.62
 IA_START = {"NLA": [3.5, 0.7], "NLAz": [3.0]*8, "TATT": [3.4, 0.7, -1.0, -2.0, 0.5],
             "TATTz": [3.0]*8 + [-0.5]*8 + [0.5],
+            "NLAzp": [3.5]*8 + [0.7],
+            # TATTzp in the order of its free dict: A1_i, A2_i, b_TA, eta1, eta2
+            "TATTzp": [3.4]*8 + [-1.0]*8 + [0.5, 0.7, -2.0],
             "NLAf": [3.5, 0.7], "NLAfT": [3.5, 0.7], "TATTf": [3.4, 0.7, -1.0, -2.0, 0.5],
             "NLAa": [3.5, 0.7, 0.5], "TATTa": [3.4, 0.7, -1.0, -2.0, 0.5, 0.5]}
 # Freer redshift evolution, nested in the power law: both amplitudes take the same g(z),
@@ -428,7 +442,7 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
     ic = [S.names.index("omegam")]
     # reference: IA fitted at the fiducial cosmology
     ref, chi2_ref, _ = solve(S, S.theta(FID, {}, IA_START[mdl]), iia)
-    restart = trend_restart(S, ref, chi2_ref, iia) if mdl in ("NLAz", "TATTz") else None
+    restart = trend_restart(S, ref, chi2_ref, iia) if mdl in ("NLAz", "TATTz", "NLAzp", "TATTzp") else None
     if restart is not None and restart["chi2"] < chi2_ref - 1e-6:
         ref, chi2_ref = np.array(restart.pop("theta")), restart["chi2"]
         restart["used"] = True

@@ -1,0 +1,95 @@
+% The satellite 1-halo intrinsic-alignment power spectra of the halo model
+% (Fortuna et al. 2021, F21; cosmolike halo.c), on one slide-sized page with
+% each term labeled by the physics it carries. Checked against
+% analysis/roman_dchi2/v6/halo_ia.py (gamma_hat_grid, set_hod, S_grid).
+\documentclass[11pt]{article}
+\usepackage[paperwidth=13.33in,paperheight=7.5in,margin=0.35in]{geometry}
+\usepackage{amsmath,amssymb,mathtools,xcolor}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+% Okabe-Ito colours, one per physical ingredient
+\definecolor{amp}{HTML}{D55E00}    % alignment strength
+\definecolor{where}{HTML}{0072B2}  % where the satellites sit
+\definecolor{proj}{HTML}{009E73}   % projection onto the sky / Fourier
+\definecolor{pop}{HTML}{CC79A7}    % halo and galaxy populations
+\definecolor{mat}{HTML}{E69F00}    % matter
+\definecolor{win}{gray}{0.45}      % windows
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\lab}[2]{\text{\color{#1}\footnotesize\begin{tabular}{c}#2\end{tabular}}}
+\newcommand{\ub}[3]{\underbrace{\color{#1}#2}_{\lab{#1}{#3}}}
+\newcommand{\head}[1]{\vspace{3pt}\textbf{#1}\par\vspace{-2pt}}
+\begin{document}
+\pagecolor{white}
+\setlength{\abovedisplayskip}{3pt}
+\setlength{\belowdisplayskip}{3pt}
+
+{\Large\textbf{Satellite 1-halo intrinsic alignments in the halo model}}
+\hfill{\small Fortuna et al.\ 2021; cosmolike \texttt{halo.c}}
+
+\head{1. One satellite: aligned radially, toward its halo's centre}
+\[
+\bar\gamma(r) \;=\; \ub{amp}{a_{1h}}{free amplitude}
+\;\ub{amp}{\left[\frac{\max(r, r_e)}{r_{\rm vir}}\right]^{-2}}{tidal stretching by the halo:\\ strongest near the centre}
+\qquad
+\ub{amp}{r_e = \max\!\Big(0.06\,h^{-1}{\rm Mpc},\; r_{\rm vir}\sqrt{|a_{1h}|/0.3}\Big)}{core: the alignment never exceeds 0.3}
+\]
+
+\head{2. Which galaxies are satellites: the halo occupation (HOD)}
+\[
+\ub{pop}{N_c(M) = \tfrac12\Big[1 + {\rm erf}\Big(\frac{\lg M - \lg M_{\min}}{\sigma}\Big)\Big]}{a central, once the halo is massive enough}
+\qquad
+\ub{pop}{N_s(M) = N_c(M)\left(\frac{M - M_0}{M_1}\right)^{\alpha}}{satellites per halo of mass $M$}
+\qquad
+\ub{pop}{\frac{N_s(M)}{\bar n_g}}{share of the sample that are\\ satellites in halos of mass $M$}
+\]
+
+\head{3. The alignment profile in Fourier space: the shape counterpart of the NFW $u(k|M)$}
+\[
+\hat\gamma(k|M) \;=\; \sum_{\ell = 2,4,6}
+\ub{proj}{P_\ell}{projection of a radial\\ pattern onto the sky;\\ $-\tfrac{15}{8}, -\tfrac{15}{8}, -\tfrac{273}{128}$}
+\;\ub{where}{\frac{1}{m(c)}}{per satellite\\ (NFW normalisation)}
+\int_0^{c}\!\dd x\;
+\ub{amp}{\left[\frac{\max(x, x_e)}{c}\right]^{-2}}{alignment strength\\ at $x = r/r_s$}
+\;\ub{where}{\frac{x}{(1+x)^2}}{where the satellites are:\\ NFW density $\times\, x^2$}
+\;\ub{proj}{j_\ell(k r_s x)}{Fourier transform;\\ spin 2 $\Rightarrow \ell \geq 2$;\\ $j_\ell(0) = 0$: no signal at $k \to 0$}
+\]
+
+\vspace{-2pt}
+\begin{minipage}[t]{0.5\textwidth}
+\head{4. Satellite shape $\times$ matter, same halo (GI)}
+\[
+S_{\delta I}(k) = \!\int\!\dd\ln M\,
+\ub{pop}{\frac{\dd n}{\dd\ln M}}{halos of\\ mass $M$}
+\ub{mat}{\frac{M}{\bar\rho}\,u(k|M)}{its matter,\\ and where}
+\ub{pop}{\frac{N_s}{\bar n_g}}{its\\ satellites}
+\ub{amp}{|\hat\gamma(k|M)|}{their\\ alignment}
+\]
+\end{minipage}%
+\begin{minipage}[t]{0.5\textwidth}
+\head{5. Satellite shape $\times$ satellite shape, same halo (II)}
+\[
+S_{II}(k) = \!\int\!\dd\ln M\,
+\ub{pop}{\frac{\dd n}{\dd\ln M}}{halos of\\ mass $M$}
+\ub{pop}{\left(\frac{N_s}{\bar n_g}\right)^{\!2}}{pairs of satellites\\ in the same halo}
+\ub{amp}{\hat\gamma^2(k|M)}{both point to the\\ same centre}
+\]
+\end{minipage}
+
+\head{6. Total: centrals on large scales (2-halo) plus satellites inside halos (1-halo)}
+\[
+P_{\delta E}(k) = -\Big[\overbrace{A_1\bar C_1\,P_{\rm NL}(k)}^{\text{\footnotesize centrals (NLA)}}
+\ub{win}{e^{-(k/6)^2}}{$f_{2h}$: off above\\ $k \approx 6\,h\,$Mpc$^{-1}$}
++ \;\overbrace{{\color{amp}a_{1h}}\,S_{\delta I}(k)}^{\text{\footnotesize satellites}}
+\ub{win}{\big(1 - e^{-(k/4)^2}\big)}{$f_{1h}$: on above\\ $k \approx 4\,h\,$Mpc$^{-1}$}\Big]
+\qquad
+P_{EE}(k) = \overbrace{A_1^2\bar C_1^2\,P_{\rm NL}(k)}^{\text{\footnotesize centrals}}\,f_{2h}
++ \overbrace{{\color{amp}a_{1h}^2}\,S_{II}(k)}^{\text{\footnotesize satellite pairs}}\,f_{1h}
+\]
+
+{\small $\bar C_1 = 0.01389\,\Omega_m/D(z)$. The windows $f_{1h}, f_{2h}$ are an empirical
+join of the two regimes (F21 App.\ B), not physics. At the fit cut $k = 0.52\,h\,{\rm Mpc}^{-1}$,
+$f_{1h} = 0.017$: the satellite term is switched off there, and FLAMINGO does not constrain $a_{1h}$.}
+\end{document}

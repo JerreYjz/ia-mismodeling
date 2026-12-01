@@ -1,0 +1,111 @@
+--probe 3x2 --cmb --gt 0.15 --fisher-only NLAz 0.2 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only NLAz 0.25 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only NLAz 0.3 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only NLAz 0.35 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only TATTz 0.25 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only TATTz 0.3 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only TATTz 0.35 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.15 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.25 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.3 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.35 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.4 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.5 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLAz 0.6 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTz 0.15 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTz 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTz 0.25 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTz 0.3 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTz 0.35 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTz 0.4 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTz 0.5 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATTz 0.6 S1
+--probe 3x2 --cmb --gt 0.6 --fisher-only NLAz 0.25 S1
+--probe 3x2 --cmb --gt 0.6 --fisher-only NLAz 0.3 S1
+--probe 3x2 --cmb --gt 0.6 --fisher-only TATTz 0.25 S1
+--probe 3x2 --cmb --gt 0.6 --fisher-only TATTz 0.3 S1
+--probe cs --cmb --fisher-only NLAz 0.25 S1
+--probe cs --cmb --fisher-only NLAz 0.3 S1
+--probe cs --cmb --fisher-only NLAz 0.35 S1
+--probe cs --cmb --fisher-only NLAz 0.4 S1
+--probe cs --cmb --fisher-only NLAz 0.5 S1
+--probe cs --cmb --fisher-only NLAz 0.6 S1
+--probe cs --cmb --fisher-only TATTz 0.2 S1
+--probe cs --cmb --fisher-only TATTz 0.25 S1
+--probe cs --cmb --fisher-only TATTz 0.3 S1
+--probe cs --cmb --fisher-only TATTz 0.35 S1
+--probe cs --cmb --fisher-only TATTz 0.4 S1
+--probe cs --cmb --fisher-only TATTz 0.5 S1
+--probe cs --cmb --fisher-only TATTz 0.6 S1
+--probe 2x2 --cmb --fisher-only NLA 0.2 S1
+--probe 2x2 --cmb --fisher-only NLA 0.25 S1
+--probe 2x2 --cmb --fisher-only NLA 0.3 S1
+--probe 2x2 --cmb --fisher-only NLA 0.35 S1
+--probe 2x2 --cmb --fisher-only NLA 0.4 S1
+--probe 2x2 --cmb --fisher-only NLA 0.5 S1
+--probe 2x2 --cmb --fisher-only NLA 0.6 S1
+--probe 2x2 --cmb --fisher-only TATT 0.2 S1
+--probe 2x2 --cmb --fisher-only TATT 0.25 S1
+--probe 2x2 --cmb --fisher-only TATT 0.3 S1
+--probe 2x2 --cmb --fisher-only TATT 0.35 S1
+--probe 2x2 --cmb --fisher-only TATT 0.4 S1
+--probe 2x2 --cmb --fisher-only TATT 0.5 S1
+--probe 2x2 --cmb --fisher-only TATT 0.6 S1
+--probe 3x2 --cmb --fisher-only NLA 0.2 S1
+--probe 3x2 --cmb --fisher-only NLA 0.25 S1
+--probe 3x2 --cmb --fisher-only NLA 0.3 S1
+--probe 3x2 --cmb --fisher-only NLA 0.35 S1
+--probe 3x2 --cmb --fisher-only NLA 0.4 S1
+--probe 3x2 --cmb --fisher-only NLA 0.5 S1
+--probe 3x2 --cmb --fisher-only NLA 0.6 S1
+--probe 3x2 --cmb --fisher-only TATT 0.2 S1
+--probe 3x2 --cmb --fisher-only TATT 0.25 S1
+--probe 3x2 --cmb --fisher-only TATT 0.3 S1
+--probe 3x2 --cmb --fisher-only TATT 0.35 S1
+--probe 3x2 --cmb --fisher-only TATT 0.4 S1
+--probe 3x2 --cmb --fisher-only TATT 0.5 S1
+--probe 3x2 --cmb --fisher-only TATT 0.6 S1
+--probe 3x2 --cmb --gt 0.15 --fisher-only NLA 0.2 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only NLA 0.25 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only NLA 0.3 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only NLA 0.35 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only TATT 0.25 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only TATT 0.3 S1
+--probe 3x2 --cmb --gt 0.4 --fisher-only TATT 0.35 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.15 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.25 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.3 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.35 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.4 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.5 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only NLA 0.6 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATT 0.15 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATT 0.2 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATT 0.25 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATT 0.3 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATT 0.35 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATT 0.4 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATT 0.5 S1
+--probe 3x2 --cmb --gt 0.5 --fisher-only TATT 0.6 S1
+--probe 3x2 --cmb --gt 0.6 --fisher-only NLA 0.25 S1
+--probe 3x2 --cmb --gt 0.6 --fisher-only NLA 0.3 S1
+--probe 3x2 --cmb --gt 0.6 --fisher-only TATT 0.25 S1
+--probe 3x2 --cmb --gt 0.6 --fisher-only TATT 0.3 S1
+--probe cs --cmb --fisher-only NLA 0.25 S1
+--probe cs --cmb --fisher-only NLA 0.3 S1
+--probe cs --cmb --fisher-only NLA 0.4 S1
+--probe cs --cmb --fisher-only NLA 0.5 S1
+--probe cs --cmb --fisher-only NLA 0.6 S1
+--probe cs --cmb --fisher-only TATT 0.2 S1
+--probe cs --cmb --fisher-only TATT 0.25 S1
+--probe cs --cmb --fisher-only TATT 0.3 S1
+--probe cs --cmb --fisher-only TATT 0.35 S1
+--probe cs --cmb --fisher-only TATT 0.4 S1
+--probe cs --cmb --fisher-only TATT 0.5 S1
+--probe cs --cmb --fisher-only TATT 0.6 S1

@@ -1,0 +1,139 @@
+From d5305f9194150b2edcea9dd99af586abedc0120a Mon Sep 17 00:00:00 2001
+From: Yijie Zhu <yijiezhu@Yijies-MacBook-Air.local>
+Date: Mon, 30 Nov 2026 17:14:25 -0700
+Subject: [PATCH] Pass the shared IA slopes of IA_redshift_evolution = 4
+
+With the per-bin power-law mode, set_source_related appends roman_A1_ETA
+and roman_A2_ETA to the amplitude lists, where cosmolike reads the slopes
+from the slot after the last bin. params_source.yaml declares both, fixed
+at 0, so the other modes and existing runs are unchanged; the likelihood
+yamls list mode 4.
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+---
+ likelihood/_cosmolike_prototype_base.py | 16 +++++++++++++---
+ likelihood/combo_2x2pt.yaml             |  1 +
+ likelihood/combo_3x2pt.yaml             |  1 +
+ likelihood/combo_xi_gg.yaml             |  1 +
+ likelihood/combo_xi_ggl.yaml            |  1 +
+ likelihood/cosmic_shear.yaml            |  1 +
+ likelihood/params_source.yaml           |  8 ++++++++
+ 7 files changed, 26 insertions(+), 3 deletions(-)
+
+diff --git a/likelihood/_cosmolike_prototype_base.py b/likelihood/_cosmolike_prototype_base.py
+index 5c877b0..1434313 100644
+--- a/likelihood/_cosmolike_prototype_base.py
++++ b/likelihood/_cosmolike_prototype_base.py
+@@ -889,7 +889,9 @@ class _cosmolike_prototype_base(DataSetLikelihood):
+     roman_M<i> (shear calibration), the photo-z shift roman_DZ_S<i> and the
+     intrinsic-alignment amplitudes roman_A1_<i> (tidal alignment, the NLA
+     amplitude), roman_A2_<i> (tidal torquing) and roman_BTA_<i> (density
+-    weighting of the tidal-alignment term); A2 and BTA enter TATT only. A
++    weighting of the tidal-alignment term); A2 and BTA enter TATT only.
++    With IA_redshift_evolution = 4 the amplitudes of each bin are also
++    multiplied by ((1+z)/1.62)^roman_A1_ETA (A1) and ^roman_A2_ETA (A2). A
+     name missing from params counts as 0. With use_emulator = 1 only the
+     shear calibration is set: the other source parameters are emulator
+     inputs.
+@@ -932,9 +934,17 @@ class _cosmolike_prototype_base(DataSetLikelihood):
+         ci.set_nuisance_shear_photoz(
+           bias=[params.get(p,0) for p in [survey+"_DZ_S"+str(i+1) for i in range(ntomo)]]
+         )
++      A1 = [params.get(p,0) for p in [survey+"_A1_"+str(i+1) for i in range(ntomo)]]
++      A2 = [params.get(p,0) for p in [survey+"_A2_"+str(i+1) for i in range(ntomo)]]
++      if int(self.IA_redshift_evolution) == 4:
++        # IA_REDSHIFT_BINNING_EVOLUTION: one amplitude per bin times a power
++        # law in (1+z)/1.62 shared by every bin; cosmolike reads the slopes
++        # from the slot after the last bin
++        A1.append(params.get(survey+"_A1_ETA",0))
++        A2.append(params.get(survey+"_A2_ETA",0))
+       ci.set_nuisance_ia(
+-        A1=[params.get(p,0) for p in [survey+"_A1_"+str(i+1) for i in range(ntomo)]],
+-        A2=[params.get(p,0) for p in [survey+"_A2_"+str(i+1) for i in range(ntomo)]],
++        A1=A1,
++        A2=A2,
+         B_TA=[params.get(p,0) for p in [survey+"_BTA_"+str(i+1) for i in range(ntomo)]]
+       )
+ 
+diff --git a/likelihood/combo_2x2pt.yaml b/likelihood/combo_2x2pt.yaml
+index 65dc418..0adb15c 100644
+--- a/likelihood/combo_2x2pt.yaml
++++ b/likelihood/combo_2x2pt.yaml
+@@ -32,6 +32,7 @@ debug: False
+ #                        1 = IA_NLA_LF
+ #                        2 = IA_REDSHIFT_BINNING, 
+ #                        3 = IA_REDSHIFT_EVOLUTION
++#                        4 = IA_REDSHIFT_BINNING_EVOLUTION (per bin x power law)
+ IA_redshift_evolution: 3
+ # IA_MODEL: 0 = NLA, 1 = TATT
+ IA_model: 0 
+diff --git a/likelihood/combo_3x2pt.yaml b/likelihood/combo_3x2pt.yaml
+index d5075a3..e53ec22 100644
+--- a/likelihood/combo_3x2pt.yaml
++++ b/likelihood/combo_3x2pt.yaml
+@@ -32,6 +32,7 @@ debug: False
+ #                        1 = IA_NLA_LF
+ #                        2 = IA_REDSHIFT_BINNING, 
+ #                        3 = IA_REDSHIFT_EVOLUTION
++#                        4 = IA_REDSHIFT_BINNING_EVOLUTION (per bin x power law)
+ IA_redshift_evolution: 3
+ # IA_MODEL: 0 = NLA, 1 = TATT
+ IA_model: 0 
+diff --git a/likelihood/combo_xi_gg.yaml b/likelihood/combo_xi_gg.yaml
+index 308005d..c40dbd0 100644
+--- a/likelihood/combo_xi_gg.yaml
++++ b/likelihood/combo_xi_gg.yaml
+@@ -30,6 +30,7 @@ debug: False
+ #                        1 = IA_NLA_LF
+ #                        2 = IA_REDSHIFT_BINNING, 
+ #                        3 = IA_REDSHIFT_EVOLUTION
++#                        4 = IA_REDSHIFT_BINNING_EVOLUTION (per bin x power law)
+ IA_redshift_evolution: 3
+ # IA_MODEL: 0 = NLA, 1 = TATT
+ IA_model: 0
+diff --git a/likelihood/combo_xi_ggl.yaml b/likelihood/combo_xi_ggl.yaml
+index 7695ecd..0dc968e 100644
+--- a/likelihood/combo_xi_ggl.yaml
++++ b/likelihood/combo_xi_ggl.yaml
+@@ -24,6 +24,7 @@ debug: False
+ #                        1 = IA_NLA_LF
+ #                        2 = IA_REDSHIFT_BINNING, 
+ #                        3 = IA_REDSHIFT_EVOLUTION
++#                        4 = IA_REDSHIFT_BINNING_EVOLUTION (per bin x power law)
+ IA_redshift_evolution: 3
+ # IA_MODEL: 0 = NLA, 1 = TATT
+ IA_model: 0 
+diff --git a/likelihood/cosmic_shear.yaml b/likelihood/cosmic_shear.yaml
+index 1207237..61b97ce 100644
+--- a/likelihood/cosmic_shear.yaml
++++ b/likelihood/cosmic_shear.yaml
+@@ -22,6 +22,7 @@ debug: False
+ #                        1 = IA_NLA_LF
+ #                        2 = IA_REDSHIFT_BINNING, 
+ #                        3 = IA_REDSHIFT_EVOLUTION
++#                        4 = IA_REDSHIFT_BINNING_EVOLUTION (per bin x power law)
+ IA_redshift_evolution: 3
+ # IA_MODEL: 0 = NLA, 1 = TATT
+ IA_model: 0
+diff --git a/likelihood/params_source.yaml b/likelihood/params_source.yaml
+index c230377..05458ce 100644
+--- a/likelihood/params_source.yaml
++++ b/likelihood/params_source.yaml
+@@ -175,6 +175,14 @@
+   roman_A2_8:
+     value: 0
+     latex: A_\mathrm{2-IA,Roman}^8
++  # shared slopes of IA_redshift_evolution = 4 (per-bin amplitudes times
++  # ((1+z)/1.62)^eta); unused by the other modes
++  roman_A1_ETA:
++    value: 0
++    latex: \eta_\mathrm{1-IA,Roman}
++  roman_A2_ETA:
++    value: 0
++    latex: \eta_\mathrm{2-IA,Roman}
+   # ------------------------------------------------------------------------
+   # ------------------------------------------------------------------------
+   # ------------------------------------------------------------------------
+-- 
+2.54.0 (Apple Git-157)
+

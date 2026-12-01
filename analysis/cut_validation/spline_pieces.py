@@ -7,7 +7,7 @@ For one run of bias_pieces.json (its linear map pieces_maps/<key>.npz):
                  a = M R_X[s, j] / sigma, M the linear map of bias_pieces.py
                  (every parameter free, CMB prior, flat priors as Gaussians),
                  R_X the response base (v9/ia_base*_<truth>.npz);
-                 X = GI, II (E), IIB (B-mode II, truths with one).
+                 X = GI, II (E), IIB (B-mode II: truths with one, or TATT on a truth without).
     c[X, s, j]   the model error, 1 - P_X^model/P_X^truth at the run's
                  reference point (bias_pieces.py); the base total is
                  sum a c, the linear shift of the run up to the base's
@@ -39,6 +39,15 @@ For one run of bias_pieces.json (its linear map pieces_maps/<key>.npz):
                  = sqrt(sum FoB(piece)^2) over the (X, s, i) pieces (the FoB
                  if every piece had a random sign, the band's assumption),
                  and the same over (X, i); II E+B as one spectrum too.
+    ranges       the pieces of the note's criterion: per spectrum (and II E+B)
+                 and range of bias_pieces.RANGES, sum over snapshots and over
+                 the tents of the range of a c_rest. This is each node split
+                 between the ranges by where its weight B_i(k_j) a c_rest lies
+                 (the B_i add up to 1 on every tent), so it does not depend
+                 on the knots; assigning whole nodes by their centre did (a
+                 node centred at 0.316 h/Mpc, which 2, 4, 6 and 8 knots per
+                 decade place, carried error from 0.18 to 0.56 into the range
+                 above 0.3; make_spline_inject_figures.py).
     blocks       for every run, set 2 included: the direct error
                  E = d - v(ref) through M, split by data block (xi_+, xi_-,
                  gamma_t, w) and by bin pair.
@@ -47,6 +56,7 @@ the step-2 Fisher shift; c_amp shifts ~0; with the hard windows of
 bias_pieces.RANGES the same a and c reproduce bias_pieces' "ranges".
 
     python spline_pieces.py <key> [<key> ...]     (run in the cocoa env)
+    python spline_pieces.py --ranges-from-maps    (ranges of every run, from spline_maps/)
 Writes spline_pieces.json and spline_maps/<key>.npz.
 """
 import fcntl
@@ -85,6 +95,37 @@ def fob(mu, C2n):
     """2D figure of bias of a shift in sigma units; C2n the correlation matrix."""
     mu = np.atleast_2d(mu)
     return np.sqrt(np.einsum("...i,ij,...j->...", mu, np.linalg.inv(C2n), mu))
+
+
+def range_pieces(a, c_rest, fine, XS):
+    """{"X|lo|hi": shift} of c_rest restricted to the tents of each range; II E+B too."""
+    out = {}
+    for x, X in enumerate(XS):
+        for lo, hi in BP.RANGES:
+            sel = (fine >= lo) & (fine < hi)
+            out[f"{X}|{lo:g}|{hi:g}"] = np.einsum("sjp,sj->p", a[x][:, sel], c_rest[x][:, sel])
+    if "IIB" in XS:
+        for lo, hi in BP.RANGES:
+            out[f"II E+B|{lo:g}|{hi:g}"] = out[f"II|{lo:g}|{hi:g}"] + out[f"IIB|{lo:g}|{hi:g}"]
+    return out
+
+
+def ranges_entry(a, c_rest, fine, XS, C2n, contrib):
+    """out["ranges"]: the knot-free range pieces, their FoB, and the check that
+    splitting every node by tent reproduces them."""
+    rp = range_pieces(a, c_rest, fine, XS)
+    Bk = bspline_basis(fine)[0]
+    chk = 0.0
+    for x, X in enumerate(XS):
+        for lo, hi in BP.RANGES:
+            sel = (fine >= lo) & (fine < hi)
+            v = np.einsum("ij,sjp,sj->p", Bk[:, sel], a[x][:, sel], c_rest[x][:, sel])
+            chk = max(chk, float(np.max(np.abs(v - rp[f"{X}|{lo:g}|{hi:g}"]))))
+    tot = sum(rp[f"{X}|{lo:g}|{hi:g}"] for X in XS for lo, hi in BP.RANGES)
+    chk = max(chk, float(np.max(np.abs(tot - contrib.sum((0, 1, 2))))))
+    return dict(definition="sum over the tents of each range of a c_rest (knot-free)",
+                mu={q: v.tolist() for q, v in rp.items()},
+                fob={q: float(fob(v, C2n)[0]) for q, v in rp.items()}, check=chk)
 
 
 def blocks(key, row, m, E, mu_of):
@@ -139,7 +180,8 @@ def run(key):
     probe, truth = row["probe"], row["truth"]
     b = np.load(os.path.join(RD, "v9", f"{'ia_base' if probe == 'cs' else 'ia_base_3x2'}_{truth}.npz"))
     XS = [str(x) for x in m["spectra"]]
-    colname = {"GI": "R_GI", "II": "R_II_E" if "IIB" in XS else "R_II", "IIB": "R_II_B"}
+    withb = "R_II_B" in b.files                      # truth with B modes (CP); else TATT's own B modes
+    colname = {"GI": "R_GI", "II": "R_II_E" if withb else "R_II", "IIB": "R_II_B"}
     c, zs, fine = m["c"].transpose(1, 0, 2), m["zs"], m["fine"]   # (X, s, j)
     if probe == "cs":
         cov = np.load(os.path.join(RD, "cocoa", "analysis", "cov_example1_xi.npy"))
@@ -150,7 +192,7 @@ def run(key):
     a = np.zeros((nX, nz, nf, 2))
     W = np.zeros((nX, nz, nf))
     for x, X in enumerate(XS):
-        R = b[colname[X]][:, :, mask]                              # (nz, nf, nmask)
+        R = (b[colname[X]] if (X != "IIB" or withb) else BP.flip_b_cols(b["R_II"]))[:, :, mask]  # (nz, nf, nmask)
         a[x] = np.einsum("pn,sjn->sjp", M, R)/sig
         W[x] = np.sum(np.einsum("mn,sjn->sjm", Lw, R)**2, axis=-1)
     tot = np.einsum("xsjp,xsj->p", a, c)
@@ -168,10 +210,12 @@ def run(key):
         Rt = np.array([[np.interp(np.log(fine), np.log(st["k"]), st[f"R_{truth}"][s, i]) for i in (0, 1)]
                        for s in range(nz)])
         cc = [1 - Rm[:, 0]/Rt[:, 0], 1 - Rm[:, 1]/Rt[:, 1]]
-        if "IIB" in XS:
+        if "IIB" in XS and withb:
             RtB = np.array([np.interp(np.log(fine), np.log(st["k"]), st[f"R_{truth}_B"][s, 1])
                             for s in range(nz)])
             cc.append(1 - BP.model_b_ratio(row["model"], p, zs, fine)/RtB)
+        elif "IIB" in XS:
+            cc.append(-BP.model_b_ratio(row["model"], p, zs, fine)/Rt[:, 1])
         return np.array(cc)
     c0 = cmodel(dict(ref))
     assert np.allclose(c0, c, atol=1e-8), "the model ratios do not reproduce the stored error"
@@ -235,6 +279,8 @@ def run(key):
         ii = by_xi[XS.index("II")] + by_xi[XS.index("IIB")]
         out["nodes"]["by_spectrum_node"].update({f"II E+B|{i}": ii[i].tolist() for i in range(nb)})
         out["nodes"]["by_spectrum"]["II E+B"] = ii.sum(0).tolist()
+    out["ranges"] = ranges_entry(a, c_rest, fine, XS, C2n, contrib)
+    out["checks"]["ranges_sum"] = out["ranges"]["check"]
     os.makedirs(os.path.join(HERE, "spline_maps"), exist_ok=True)
     np.savez(os.path.join(HERE, "spline_maps", key.replace("|", "_").replace("+", "p") + ".npz"),
              a=a, W=W, c=c, c_amp=c_amp, contrib=contrib, contrib_full=contrib_full, resp=resp,
@@ -259,7 +305,31 @@ def save(key, out):
         json.dump(allr, open(OUT, "w"), indent=1)
 
 
+def ranges_from_maps():
+    """Add out["ranges"] to every run of spline_pieces.json from its saved map."""
+    with open(OUT + ".lock", "w") as lk:
+        fcntl.flock(lk, fcntl.LOCK_EX)
+        allr = json.load(open(OUT))
+        n = 0
+        for key, out in allr["runs"].items():
+            f = os.path.join(HERE, "spline_maps", key.replace("|", "_").replace("+", "p") + ".npz")
+            if "nodes" not in out or not os.path.exists(f):
+                continue
+            m = np.load(f)
+            XS = [str(x) for x in m["spectra"]]
+            out["ranges"] = ranges_entry(m["a"], m["c"] - m["c_amp"], m["fine"], XS, m["C2n"], m["contrib"])
+            out["checks"]["ranges_sum"] = out["ranges"]["check"]
+            n += 1
+        allr["about"] = __doc__
+        json.dump(allr, open(OUT, "w"), indent=1)
+    print(f"ranges added to {n} runs; worst check "
+          f"{max(r['checks'].get('ranges_sum', 0) for r in allr['runs'].values()):.1e}")
+
+
 def main():
+    if sys.argv[1:] == ["--ranges-from-maps"]:
+        ranges_from_maps()
+        return
     for key in sys.argv[1:]:
         run(key)
 

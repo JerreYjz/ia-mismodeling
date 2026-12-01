@@ -109,6 +109,14 @@ def model_ratios(mdl, p, zs, fine, hmt):
     return out
 
 
+def flip_b_cols(R):
+    """B-mode response columns from E-mode ones: xi_+ kept, xi_- negated, gamma_t and w zero."""
+    out = np.array(R, copy=True)
+    out[..., BT.NXI//2:BT.NXI] *= -1
+    out[..., BT.NXI:] = 0.0
+    return out
+
+
 def model_b_ratio(mdl, p, zs, fine):
     """(13, nfine): P_BB^model/P_NL; native TATT has B modes, NLA none."""
     if FM.IA[mdl]["model"] != 1:
@@ -189,6 +197,14 @@ def run(key):
         cB = 1 - model_b_ratio(mdl, p, zs, fine)/RtB
         c = np.concatenate([c, cB[:, None]], axis=1)  # (13, 3, nfine): GI, II (E), IIB
         col = {"GI": b["R_GI"], "II": b["R_II_E"], "IIB": b["R_II_B"]}
+    elif FM.IA[mdl]["model"] == 1:
+        # truth without B modes, TATT with them: the model's B-mode II is an
+        # error of its own. Its response is the II response flipped to B
+        # (xi_+ kept, xi_- negated), per unit of the truth's II on the tent,
+        # so the error coefficient is -P_BB^model/P_II^truth.
+        cB = -model_b_ratio(mdl, p, zs, fine)/Rt[:, 1]
+        c = np.concatenate([c, cB[:, None]], axis=1)
+        col = {"GI": b["R_GI"], "II": b["R_II"], "IIB": flip_b_cols(b["R_II"])}
     else:
         col = {"GI": b["R_GI"], "II": b["R_II"]}      # (13, nfine, n)
     XS = list(col)

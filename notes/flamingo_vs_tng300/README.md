@@ -57,7 +57,7 @@ amplitude turned out to be unphysical. The written record is the addendum of
 | `hmc_equations/` | the HMc equations on one slide-sized page (`.tex`, `.pdf`, `.png`) |
 | `fits/hmc_rb_fit.py` | the joint fits with and without a colour split over the core snapshots; results in `fits/hmc_rb_fits.json`, log `fits/hmc_rb_fit_log.txt` (tables from `analysis/roman_dchi2/v6/halo_redblue.py`) |
 | `plots/ia_redblue/` | the effective amplitude against z, per snapshot and from joint fits with and without the split, with the red and blue fractions |
-| `plots/ia_redblue_fit/` | the joint fits with and without the split against the FLAMINGO spectra at z = 0.3, 1 and 2 |
+| `plots/ia_redblue_fit/` | the joint fits with and without the split against the FLAMINGO spectra at z = 1 and 2 |
 | `fits/hmc_rb_kappa_profile.py` | the joint chi2 against a fixed blue misalignment factor kappa_b; `fits/hmc_rb_kappa_profile.json` |
 | `plots/ia_rb_models/` | every joint model, split and no split, ranked by chi2/nu, with its physical-check status |
 | `plots/ia_rb_profile/` | the joint chi2 against a fixed blue misalignment factor kappa_b |

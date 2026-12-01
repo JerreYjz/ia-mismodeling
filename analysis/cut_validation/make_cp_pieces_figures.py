@@ -9,8 +9,9 @@ plots/cp_cancel_scan, plots/cp_cancel_signed (the layout of the note's
 cancel_scan and cancel_signed): the total is the step-2 Fisher shift; the
 pieces are those of spline_pieces.py. "z|amplitude" is the part of the model
 error along the directions of A1 and eta1 (projected first); the rest is
-split by B-spline nodes in ln k (3 per decade), each node assigned to the
-range of bias_pieces.RANGES that holds its centre, and II is E + B. The
+split by the ranges of bias_pieces.RANGES, each B-spline node shared between
+the ranges by where its weight lies (spline_pieces.json "ranges", independent
+of the knots), and II is E + B. The
 pieces add up to the tent base's total, which differs from the direct total
 by the base's snapshot interpolation (stored as "remainder").
 
@@ -72,12 +73,10 @@ def main():
                 amp = r["amplitude"]["mu"]
                 L["pieces"]["z|amplitude"]["mu"].append(amp)
                 L["pieces"]["z|amplitude"]["fob"].append(fob(amp, C2n))
-                kn = np.array(r["nodes"]["k_node"])
                 for X in ("GI", "II"):
                     src = "II E+B" if (X == "II" and "IIB" in r["nodes"]["spectra"]) else X
                     for lo, hi in RANGES:
-                        sel = [i for i in range(len(kn)) if lo <= kn[i] < hi]
-                        mu = np.sum([r["nodes"]["by_spectrum_node"][f"{src}|{i}"] for i in sel], axis=0)
+                        mu = np.array(r["ranges"]["mu"][f"{src}|{lo:g}|{hi:g}"])
                         L["pieces"][f"{X}|{lo:g}|{hi:g}"]["mu"].append(mu.tolist())
                         L["pieces"][f"{X}|{lo:g}|{hi:g}"]["fob"].append(fob(mu, C2n))
             lines[f"{probe}|{m}|CP"] = L

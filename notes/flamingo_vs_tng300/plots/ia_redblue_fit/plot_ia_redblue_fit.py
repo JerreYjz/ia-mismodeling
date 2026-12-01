@@ -4,8 +4,8 @@ The joint halo-model fits with and without red and blue galaxies against the
 FLAMINGO spectra. Every model is fitted to 0.05 <= k <= 0.52 h/Mpc at the
 nine core snapshots at once (dotted vertical lines: the fit range). Top row:
 -P_dE = -P_hE/b(k) (left) and P_EE (right) at z = 1, FLAMINGO black points
-with errors. Lower rows: the model over FLAMINGO minus one, at z = 0.3, 1 and
-2; gray: the FLAMINGO error. Models, with chi2/nu of the joint fit: one population with a power law in (1 + z) (blue, circles) and with A1
+with errors. Lower rows: the model over FLAMINGO minus one, at z = 1 and 2;
+gray: the FLAMINGO error. Models, with chi2/nu of the joint fit: one population with a power law in (1 + z) (blue, circles) and with A1
 proportional to the galaxy bias (green, squares), no colour split; the
 halo-based colour split, every galaxy aligned like its host halo with blue
 galaxies scaled by kappa_b (pink, diamonds; at kappa_b = 1 it is the green
@@ -216,12 +216,14 @@ STYLE = {
     'rbF21': {'color': '#D55E00', 'lw': 1.2, 'ls': (0, (8, 2.5)), 'marker': 'v', 'label': 'split, F21 (constant amplitudes)'},
 }
 YLIM = 0.4
+SHOW_ZS = (1.0, 2.0)
 
 
 def draw(data):
     zs = list(data['zs'])
-    fig, axes = plt.subplots(4, 2, figsize=(7.0, 1.55*4 + 1.0), sharex=True,
-                             gridspec_kw={'hspace': 0.08, 'wspace': 0.12, 'height_ratios': [1.5, 1, 1, 1]})
+    nrow = 1 + len(SHOW_ZS)
+    fig, axes = plt.subplots(nrow, 2, figsize=(7.0, 1.55*nrow + 1.0), sharex=True,
+                             gridspec_kw={'hspace': 0.08, 'wspace': 0.12, 'height_ratios': [1.5] + [1]*len(SHOW_ZS)})
     i1 = zs.index(1.0)
     for c, (key, name) in enumerate((('dE', r'$-P_{\delta E}$'), ('EE', r'$P_{EE}$'))):
         ax = axes[0, c]
@@ -236,7 +238,7 @@ def draw(data):
         ax.set_xscale('log')
         ax.set_yscale('log')
         ax.text(0.95, 0.88, name + r', $z = 1$', transform=ax.transAxes, ha='right', fontsize=9)
-        for r, zz in enumerate(data['show_zs']):
+        for r, zz in enumerate(SHOW_ZS):
             ax = axes[r + 1, c]
             i = zs.index(zz)
             k = as_array(data['k'][i])
@@ -260,7 +262,6 @@ def draw(data):
         ax.grid(False)
     axes[0, 1].set_yticklabels([])
     axes[0, 0].set_ylabel(r'$P(k)$ [$({\rm Mpc}/h)^3$]', fontsize=9)
-    axes[2, 0].set_ylabel('model / FLAMINGO $- 1$', fontsize=9)
     axes[0, 0].set_ylim(1e-1, 1e3)
     axes[0, 1].set_ylim(1e-1, 1e3)
     axes[-1, 0].set_xlim(0.018, 4.5)
@@ -274,6 +275,7 @@ def draw(data):
     leg = axes[0, 0].legend(handles, labels, loc='lower left', bbox_to_anchor=(0.0, 1.04), ncol=3,
                             frameon=False, borderaxespad=0.0, fontsize=7.0, columnspacing=1.2)
     check_clear(fig, [axes[0, 0]], [leg])
+    shared_ylabel(fig, axes[1:, 0], 'model / FLAMINGO $- 1$', fontsize=9)
     return fig
 
 
