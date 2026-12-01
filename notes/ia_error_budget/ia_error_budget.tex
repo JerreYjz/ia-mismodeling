@@ -226,6 +226,17 @@
 % ---------------------------------------------------------------------
 % Part 2: inputs.
 \newcommand{\Tol}{0.3}
+% linear growth factor of flat LCDM at Omega_m = 0.306, D(0) = 1
+% (growth_factor.py; pyccl's growth_factor agrees to 1e-3)
+\newcommand{\GDqrt}{0.877}   % z = 0.25
+\newcommand{\GDhalf}{0.771}  % z = 0.5
+\newcommand{\GDone}{0.610}   % z = 1
+\newcommand{\GDonehalf}{0.498} % z = 1.5
+\newcommand{\GDtwo}{0.420}   % z = 2
+\newcommand{\GDthree}{0.317} % z = 3
+\newcommand{\GDearly}{1.28}  % D/a deep in matter domination
+\newcommand{\GDinvTwo}{2.38} % 1/D(2)
+\newcommand{\GDinvTwoSq}{5.68} % 1/D(2)^2
 
 \begin{document}
 
@@ -340,6 +351,8 @@ and NLAz (8 amplitudes $A_1$) and TATTz (8 $A_1$, 8 $A_2$, one $b_{\rm TA}$),
 one amplitude per source bin, constant across the bin. NLAzp and TATTzp
 multiply each bin's amplitude by one power law shared by all bins,
 $A_{i,n}[(1+z)/1.62]^{\eta_i}$ for source bin $n$ (Section~\ref{sec:perbin}).
+The amplitudes multiply the factors $1/D(z)$ and $1/D^2(z)$ of
+Appendix~\ref{app:growth}.
 
 \paragraph{Parameters and priors.}
 Every parameter of the Roman chains is free: $A_s$, $n_s$, $H_0$, $\Omega_b$
@@ -759,6 +772,102 @@ up to 60\% low. The Fisher errors reproduce the test chains' ($\sigma(S_8) =
 \CVsigSEight$ against 0.013, $\sigma(\Om) = \CVsigOm$ against 0.028 to 0.033
 in cosmic shear).
 
+\section{The growth factor in the IA amplitudes}
+\label{app:growth}
+
+cosmolike writes the TATT coefficients (Blazek et al., arXiv:1708.09247) as
+\begin{gather}
+  C_1(z) = -A_1\,\frac{\bar C_1\,\rho_{\rm crit}\,\Om}{D(z)}
+    \left(\frac{1+z}{1+z_0}\right)^{\eta_1}, \notag \\
+  C_2(z) = 5A_2\,\frac{\bar C_1\,\rho_{\rm crit}\,\Om}{D^2(z)}
+    \left(\frac{1+z}{1+z_0}\right)^{\eta_2}, \qquad
+  C_{1\delta} = b_{\rm TA}\,C_1 ,
+  \label{eq:tattc}
+\end{gather}
+with $\bar C_1 = 5\times10^{-14}\,h^{-2}M_\odot^{-1}{\rm Mpc}^3$, calibrated
+on SuperCOSMOS at low redshift (Brown et al., astro-ph/0009499), $\bar
+C_1\rho_{\rm crit} = 0.01389$, and $1 + z_0 = 1.62$. NLA is the $C_1$ term
+alone.
+
+\paragraph{Where $1/D$ comes from.}
+The linear alignment model (Catelan, Kamionkowski and Blandford,
+astro-ph/0005470; Hirata and Seljak, astro-ph/0406275) sets a galaxy's
+intrinsic shear by the tidal field when it forms, and keeps it afterwards:
+\begin{equation}
+  \gamma^I_{ij} = -\frac{C_1}{4\pi G}\left(\partial_i\partial_j
+    - \tfrac13\delta_{ij}\nabla^2\right)\phi_p ,
+\end{equation}
+with $\phi_p$ the potential at formation. In comoving coordinates
+\begin{equation}
+  \nabla^2\phi = 4\pi G\,\bar\rho_m a^2\delta
+    = \tfrac32 H_0^2\,\Om\,\frac{\delta(z)}{a} ,
+\end{equation}
+and in linear growth during matter domination $\delta \propto a$, so $\phi$
+is constant: the alignment is frozen while the density keeps growing.
+Written with the matter field at the galaxy's redshift, $\delta(z) =
+D(z)\,\delta(0)$, the frozen potential is $\nabla^2\phi_p \propto
+\bar\rho_m\,\delta(z)/D(z)$ with $\bar\rho_m = \rho_{\rm crit}\Om$
+(comoving), which gives the $\Om/D(z)$ of $C_1$. Relative to the density
+at the observed redshift, the alignment is smaller at low redshift by
+$1/D$.
+
+The other two terms follow by counting tidal fields. Tidal torquing is
+quadratic in the tidal tensor, $\gamma^I_{ij} \propto s_{ik}s_{kj}$, and
+each $s$ carries one $1/D$, so $C_2 \propto 1/D^2$. Density weighting is
+$\gamma^I_{ij} \propto \delta\,s_{ij}$; the $\delta$ is the galaxy density
+where the galaxies are observed, not a frozen potential, so only $s$
+carries a $1/D$ and $C_{1\delta} = b_{\rm TA}C_1$.
+
+\paragraph{The growth factor of $\Lambda$CDM.}
+$D$ is the linear growth factor, $\delta_{\rm lin}(\bvec k, z) =
+D(z)\,\delta_{\rm lin}(\bvec k, 0)$, normalized to $D(0) = 1$ (cosmolike's
+\texttt{growfac}, \texttt{cosmo3D.c}). In flat $\Lambda$CDM, radiation
+neglected, it solves
+\begin{equation}
+  D'' + \left(\frac3a + \frac{E'}{E}\right)D'
+    - \frac32\,\frac{\Om}{a^5E^2(a)}\,D = 0, \qquad
+  E(a) \equiv \frac{H}{H_0} = \sqrt{\Om a^{-3} + 1 - \Om} ,
+\end{equation}
+with primes $d/da$. For a cosmological constant the growing mode has a
+closed form (Heath 1977),
+\begin{equation}
+  D(a) \propto E(a)\int_0^a\frac{da'}{[a'E(a')]^3}
+    \propto a\;{}_2F_1\!\left(\tfrac13, 1; \tfrac{11}{6};
+    -\frac{1-\Om}{\Om}\,a^3\right),
+  \label{eq:heath}
+\end{equation}
+and the growth rate is close to $f \equiv d\ln D/d\ln a \simeq
+\Om(a)^{0.55}$, with $\Om(a) = \Om a^{-3}/E^2(a)$. cosmolike integrates the
+differential equation, which also covers $w_0w_a$; for $\Lambda$CDM it is
+Eq.~\eqref{eq:heath}.
+
+\begin{table}[h]
+  \centering
+  \begin{tabular}{lccccccc}
+    $z$ & 0 & 0.25 & 0.5 & 1 & 1.5 & 2 & 3 \\ \hline
+    $D(z)$ & 1 & \GDqrt & \GDhalf & \GDone & \GDonehalf & \GDtwo & \GDthree \\
+  \end{tabular}
+  \caption{The growth factor at $\Om = 0.306$ (D3A), from
+    Eq.~\eqref{eq:heath}.}
+  \label{tab:growth}
+\end{table}
+
+At D3A (Table~\ref{tab:growth}), $D \to \GDearly\,a$ deep in matter
+domination, and $\Lambda$ has slowed today's growth by 22\%. From $z = 0$
+to 2, $1/D$ grows by a factor \GDinvTwo{} and $1/D^2$ by \GDinvTwoSq: before
+any $(1+z)^\eta$, the alignment term relative to the matter field is
+\GDinvTwo{} times larger at $z = 2$ and the torquing term \GDinvTwoSq{}
+times.
+
+\paragraph{The assumption.}
+The $1/D$ is a model assumption, not a measurement. The frozen alignment
+holds for linear tidal fields; NLA puts in the nonlinear $P_{\rm NL}(k)$ by
+hand, and galaxies keep being torqued and merging after they form. The
+power law $[(1+z)/(1+z_0)]^{\eta}$ takes up any departure from $1/D$, and
+FLAMINGO's departure is curved in $\ln(1+z)$, which one power law misses
+(Section~\ref{sec:perbin}); in cosmic shear TATT's $A_2$ and $\eta_2$ absorb
+part of it (Section~\ref{sec:total}).
+
 \section{Numerical checks}
 \label{app:checks}
 
@@ -826,6 +935,7 @@ Paths relative to \texttt{analysis/} of the repository.
     linear maps, model errors & \texttt{cut\_validation/bias\_pieces.py} $\rightarrow$ \texttt{bias\_pieces.json}, \texttt{pieces\_maps/} \\
     pieces, data blocks & \texttt{cut\_validation/spline\_pieces.py} $\rightarrow$ \texttt{spline\_pieces.json} \\
     galaxy-bias data and cuts & \texttt{cut\_validation/galaxy\_bias/} (\texttt{gbias\_*.py}) \\
+    growth factor (Table~\ref{tab:growth}) & \texttt{notes/ia\_error\_budget/growth\_factor.py} \\
     figure data & \texttt{notes/ia\_error\_budget/plots/make\_figure\_data.py} \\
     & \texttt{roman\_dchi2/v3/truth\_lowk\_data.py} \\
     & \texttt{cut\_validation/make\_fisher\_figures.py} \\
