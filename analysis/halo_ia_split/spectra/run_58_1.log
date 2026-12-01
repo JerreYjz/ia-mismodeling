@@ -1,0 +1,35 @@
+snapshot 58 nfold 1
+FFT by 8 threads ...
+FFT and normalization done.
+  field h [5 s]
+FFT by 8 threads ...
+FFT and normalization done.
+  field e1c [4 s]
+FFT by 8 threads ...
+FFT and normalization done.
+  field e2c [4 s]
+FFT by 8 threads ...
+FFT and normalization done.
+  field e1s [4 s]
+FFT by 8 threads ...
+FFT and normalization done.
+  field e2s [4 s]
+snapshot 58 nfold 1 done [34 s]  N_c 3836358 N_s 1821255 f_s 0.322
+       33.81 real        43.42 user         7.59 sys
+          5102682112  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+             1582875  page reclaims
+               90470  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               11214  voluntary context switches
+              180447  involuntary context switches
+        432736749835  instructions retired
+        180805923007  cycles elapsed
+          4985606536  peak memory footprint
