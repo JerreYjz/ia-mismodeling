@@ -310,3 +310,110 @@ Model consequence: F21 radial and the HMcs coherent terms both vanish as k -> 0
 (S_dI, Psm ~ k^2), so the halo model has no satellite 2-halo term; it needs one
 (satellites x host shape bias, weight N_s kappa_s), which A1s absorbs in the fits.
 Plot: `plots/sat_origin/`.
+
+## 2026-12-01, F21 fitted term by term to measured 1-halo and 2-halo spectra
+
+Request (Yijie): separate the FLAMINGO spectra into 2-halo and 1-halo terms, fit
+the F21 2-halo term (on the 2-halo matter power P_mm^2h only, not P_NL) to the
+2-halo part and the F21 satellite 1-halo term to the 1-halo part.
+
+Step 1, halo shuffling (`spectra/measure_split_spectra.py` with SHUFFLE_SEED = 1 to 4;
+every host halo with its galaxies moved by its own random offset; logs
+`spectra/run_shuf_{A,B}.log`; 4 shuffles x 5 snapshots x 2 folds, two processes in
+parallel, about 35 min). `spectra/make_halo_split_data.py` (log
+`make_halo_split_data_log.txt`, output `halo_split_data.npz`): P^1h = mean of the
+shuffles, P^2h = measured - P^1h, for centrals, satellites, cross, full and P_hh.
+Checks: shuffle-to-shuffle scatter / quoted 1h error = 0.83 to 1.06 (errors right);
+1h share of the full P_hE at k = 0.5 / 1 / 3: 5 / 30 / 86 percent (z = 0.2) down to
+0.3 / 3 / 34 percent (z = 2); of P_EE at k = 0.5: 42 to 53 percent (the white close-pair term).
+The 1-halo GI comes from satellites: central-shape share of the 1h P_hE at k = 1 is
+0 to 4 percent at z <= 1.5, 30 percent at z = 2.
+
+Step 2, model tables (`model/f21_galaxy_tables.py`, 31 s, `f21_galaxy_tables.npz`): v6
+halo_ia.py unchanged; P_mm^2h = I1m^2 P_lin; F21 1-halo GI against the galaxy density
+S_gI = S_gI^cs (central x satellite) + S_gI^ss (satellite pairs, u(k)); S_II as F21.
+Checks: S_dI reproduces the stored v6 table to 6e-4; HOD f_sat equals the table;
+HOD b_g 1.228 to 2.248 against measured b1 = sqrt(P_hh^2h/P_mm^2h) 1.203 to 2.234 (2 percent).
+
+Step 3, fits (`fits/fit_f21_halo.py`, under a minute, `fits/f21_halo_log.txt`,
+`fits/f21_halo_fits.json`); diagonal errors, k >= 0.05, no windows.
+2-halo, P_hE^2h = -b1 A1 F P_mm^2h, P_EE^2h = (A1 F)^2 P_mm^2h, P_BB^2h = 0, b1 measured:
+- FAILURE: valid only to k_max = 0.12 to 0.16 (GOF cut at every snapshot); summed
+  chi2/nu 1.7 at 0.16, 3.8 at 0.22, 11 at 0.29, 79 at 0.52. A1 rises with k_max
+  (z = 0.2: 3.05, 3.15, 3.22, 3.85 at k_max 0.12, 0.16, 0.22, 0.52).
+- Why: the measured 2-halo spectra are nonlinear. P_hh^2h / (b1^2 I1^2 P_lin) = 1.00
+  at k < 0.15, 1.2 to 1.6 at k = 0.5, 1.2 to 2.0 at k ~ 1 (then halo exclusion). Even
+  against the measured P_hh^2h the IA amplitude rises beyond k ~ 0.3. Variants: on
+  P_NL valid to 0.16 to 0.29 (A1 then drifts down: P_NL holds 1-halo matter power);
+  on P_hh^2h / b1^2 valid to 0.22 at every z. The truth lies between I1^2 P_lin and
+  P_NL, as the alpha of HMc+alpha (0.3 to 0.8) said.
+- A1 (k_max 0.16): full 3.15, 3.69, 4.15, 4.89, 5.85; centrals 3.38, 3.96, 4.42, 5.22,
+  6.24; satellites 2.78, 3.24, 3.56, 4.01, 4.56 (sat/cen 0.82, 0.82, 0.80, 0.77, 0.73):
+  the full 2h is the f-weighted average of two similar spectra, as Yijie expected.
+  Cross-checks: Part 1 all-galaxy A1 2.97 to 5.60 (k <= 0.2, P_mm SWIFT), within 6 percent.
+1-halo, P_hE^1h = -a1h S_gI(a1h), P_EE^1h = a1h^2 S_II + W, P_BB^1h = W:
+- PASS to k_max = 0.70 at z <= 0.5, 1.26 at z = 1.5, 1.69 at z = 2 (z = 1: chi2/nu 1.1 to
+  1.4 to k_max 0.94; two noisy low-k bins trip the cut rule). Summed chi2/nu 0.97 at 0.52,
+  1.06 at 0.70, 1.92 at 0.94, 6.8 at 1.69.
+- a1h (k_max 0.70) = 0.016, 0.019, 0.028, 0.045, 0.10, growing with z; drifts down with
+  k_max (z = 0.2: 0.0163 at 0.52 to 0.0125 at 1.69); never at a bound beyond k_max 0.39.
+- W (white E = B close pairs, not in F21) = 0.10, 0.12, 0.15, 0.20, 0.29: the measured
+  1h P_EE is flat; F21's a1h^2 S_II overshoots it above k ~ 1.
+- Satellites-only 1h fit: same a1h within 10 to 30 percent, slightly earlier failure.
+- Centrals' 1h spectra are consistent with zero to k ~ 1 (chi2 4 to 21 for 10 bins);
+  at k_max 3 their hE departs (chi2 21 to 255 for 14 bins, largest at z = 2).
+Sum 2h + 1h against the full sample: fails with the 2h term (summed chi2/N 3.7 at
+k_max 0.22, 81 at 0.52); HMc+alpha direct fit 0.50 and 0.69.
+Plot: `plots/f21_halo/` (2h fitted to k_max 0.16, 1h to 0.70).
+
+## 2026-12-01, earlier halo models against the measured 2h and 1h parts (`fits/fit_alt.py`)
+
+Request (Yijie): test the alternative halo models made before. Run: `fit_alt.py`
+(26 s, `fits/fit_alt_log.txt`, `fits/fit_alt.json`), on `spectra/halo_split_data.npz`
+(4 shuffles). Tables reused unchanged: v6 (halo_central_tables: I1m, Plin, Pc_g;
+halo_satcoh_tables: Pcs, Pss), analysis/halo_nlbias/nlbias_tables.npz (beta_NL from
+Dark Emulator, Mead & Verde 2021: b_g(k), I^beta_gc, I^beta_cc, I^beta_gg).
+
+No-free-parameter check: the beta_NL halo model predicts the measured 2-halo galaxy
+clustering, P_hh^2h / P_lin[b_g^2 + I^beta_gg] = 0.93 to 1.01 (z = 0.2), 0.82 to 1.03
+(z = 1), 0.96 to 1.06 (z = 2) at k = 0.05 to 1, against 0.95 to 2.0 for linear theory
+b1^2 I1^2 P_lin. Nonlinear halo bias is what the 2-halo clustering needs.
+
+2-halo fits (full / cen / sat), GOF cuts and summed chi2/nu (full) at k_max 0.29 / 0.52 / 0.94:
+- F21 on P_mm^2h and HMc (identical, I1 ~ 1): cuts 0.12 to 0.22; 11 / 79 / 402.
+- HMc + alpha (NLA form): cuts 0.16 to 0.52 (centrals at z = 0.2 to 3.04); 1.6 / 2.3 / 4.9.
+  FAILURE (physical): alpha = 0.37 to 1.1 at z <= 1 but 1.2 to 1.9 at z = 1.5 and at the
+  upper bound 2 at z = 2 (more than P_NL); alpha drifts down with k_max.
+- beta_NL (no extra parameter): cuts 0.29 to 0.39 (z <= 1.5), 0.16 at z = 2;
+  1.6 / 6.1 / 55. A1 rises with k_max (z = 0.2: 3.15, 3.40, 3.76 at 0.16, 0.52, 0.94;
+  z = 2: 5.79, 6.36, 7.10). Centrals and satellites agree at k_max >= 0.52 (A1s/A1c 1.0)
+  but not at 0.16 (0.73 to 0.82).
+- TATT on P_NL: cuts 0.39 to 0.70 (z <= 1), 0.7 to 3.04 (z >= 1.5); 0.61 / 1.9 / 11.
+  FAILURE (physical): A2 changes sign with k_max (z = 0.2: -0.25 at 0.16 to +1.04 at 0.94),
+  b_TA < 0 at z <= 0.5 (-0.3 to -0.5), A1 drifts down (3.06 to 2.72).
+- Measured P_hh^2h in place of P_mm^2h: cut 0.22 at every z; 2.6 / 19 / 150.
+Conclusion: the 2-halo IA carries more small-scale power than any 2-halo density
+term, even the measured one; only P_NL-based forms (alpha, TATT) follow it, with
+unphysical parameters. Open: what this extra 2-halo power is (candidate: neighbouring
+halos within a few Mpc/h, e.g. infalling or splashback pairs split by the halo finder).
+
+1-halo fits (full sample), cuts and summed chi2/nu at k_max 0.52 / 0.94 / 1.69:
+- F21 radial + white W: cuts 0.70, 0.70, -, 1.26, 1.69; 0.97 / 1.92 / 6.8.
+- F21 radial + coherent HMcs/HMc terms (a_c Pc_g, a_c a_s Pcs, a_s^2 Pss; no W): cuts 0.70,
+  1.26, -, 1.69, 0.09 (z = 2 fails at low k); 1.00 / 1.34 / 5.0. a_s = 0.030 to 0.048
+  (stable with k_max at z <= 0.5; the satellite Sc fits gave 0.037 to 0.058); a_c at its
+  bound 1 at z >= 1 (k_max 0.94).
+- coherent + W: W returns (0.03 to 0.06 at z <= 1, 0.18 to 0.28 at z >= 1.5) and a_c -> 0:
+  the coherent E = B terms replace the white term at low z but are not compact enough at high z.
+Sums (2h + 1h fitted separately, against the full sample, summed chi2/N at 0.29 / 0.52 / 0.94):
+alpha + coh 1.59 / 2.28 / 5.6; betaNL + coh 1.72 / 6.3 / 59; F21 (mm2h) + F21W 11 / 81 / 432;
+REF (HMc+alpha fitted directly, 7 parameters) 0.56 / 0.69 / 0.97.
+Plot: `plots/alt_models/`.
+Plot (Yijie asked for the f21_halo layout): `plots/alt_halo/`, every 2-halo model fitted to
+k_max 0.52, 1-halo models to 0.70; ratio rows = full data / (2h model + coherent 1h).
+Seen there: at k_max 0.52 alpha and TATT stay within 10 percent of the full P_hE to
+k ~ 0.7 (z <= 1) and ~ 2 (z = 2), beta_NL and F21-on-P_mm^2h run 20 to 100 percent low at
+k = 0.5 to 2 (beta_NL turns over: halo exclusion in the Dark Emulator table, which also
+zigzags above k ~ 1.5); F21 on P_mm^2h fitted to 0.52 is 20 to 30 percent high at low k.
+P_EE: all within 10 to 20 percent to k ~ 2; the 1-halo II models rise above the flat
+measured 1h P_EE above k ~ 1.

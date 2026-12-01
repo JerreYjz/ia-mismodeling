@@ -1,0 +1,340 @@
+snapshot 74 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [13 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 74 nfold 1 done [52 s]  N_c 3413022 N_s 2119410 f_s 0.383
+snapshot 74 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [9 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 74 nfold 4 done [108 s]  N_c 3413022 N_s 2119410 f_s 0.383
+snapshot 68 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 68 nfold 1 done [43 s]  N_c 3792515 N_s 2141078 f_s 0.361
+snapshot 68 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 68 nfold 4 done [100 s]  N_c 3792515 N_s 2141078 f_s 0.361
+snapshot 58 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 58 nfold 1 done [41 s]  N_c 3836358 N_s 1821255 f_s 0.322
+snapshot 58 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 58 nfold 4 done [99 s]  N_c 3836358 N_s 1821255 f_s 0.322
+snapshot 48 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 48 nfold 1 done [44 s]  N_c 3460645 N_s 1347735 f_s 0.280
+snapshot 48 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 48 nfold 4 done [101 s]  N_c 3460645 N_s 1347735 f_s 0.280
+snapshot 38 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 38 nfold 1 done [41 s]  N_c 2795076 N_s 866047 f_s 0.237
+snapshot 38 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 38 nfold 4 done [102 s]  N_c 2795076 N_s 866047 f_s 0.237
+snapshot 74 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 74 nfold 1 done [42 s]  N_c 3413022 N_s 2119410 f_s 0.383
+snapshot 74 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 74 nfold 4 done [104 s]  N_c 3413022 N_s 2119410 f_s 0.383
+snapshot 68 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [8 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 68 nfold 1 done [43 s]  N_c 3792515 N_s 2141078 f_s 0.361
+snapshot 68 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [5 s]
+snapshot 68 nfold 4 done [102 s]  N_c 3792515 N_s 2141078 f_s 0.361
+snapshot 58 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 58 nfold 1 done [41 s]  N_c 3836358 N_s 1821255 f_s 0.322
+snapshot 58 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 58 nfold 4 done [104 s]  N_c 3836358 N_s 1821255 f_s 0.322
+snapshot 48 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [8 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 48 nfold 1 done [43 s]  N_c 3460645 N_s 1347735 f_s 0.280
+snapshot 48 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 48 nfold 4 done [105 s]  N_c 3460645 N_s 1347735 f_s 0.280
+snapshot 38 nfold 1
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [7 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [5 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 38 nfold 1 done [44 s]  N_c 2795076 N_s 866047 f_s 0.237
+snapshot 38 nfold 4
+FFT by 4 threads ...
+FFT and normalization done.
+  field h [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1c [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2c [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e1s [6 s]
+FFT by 4 threads ...
+FFT and normalization done.
+  field e2s [6 s]
+snapshot 38 nfold 4 done [108 s]  N_c 2795076 N_s 866047 f_s 0.237

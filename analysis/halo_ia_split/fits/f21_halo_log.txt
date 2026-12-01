@@ -1,0 +1,174 @@
+
+=== z = 0.2: b1 (P_hh^2h/P_mm^2h) 1.203, HOD b_g 1.228, b1 on P_NL 1.210
+  k_max 0.29  2h on P_mm^2h: full A1 3.39+-0.03 chi2 137.2/17  cen A1 3.51+-0.03 chi2 51.0/17  sat A1 3.23+-0.04 chi2 129.4/17
+                2h on P_hh^2h/b1^2 (full): A1 3.29 chi2 49.7/17
+                2h on P_NL (full): A1 2.84 chi2 51.6/17; per probe P_mm^2h [114.5  18.8   3.9] P_NL [33.1 14.6  3.9]
+                1h full: a1h 0.0120+-0.0064 W 0.1170 chi2 8.1/16 per probe [1.8 3.7 2.6]
+                1h sat: a1h 0.0167+-0.0042 W 0.5059 chi2 7.2/16 per probe [1.7 2.  3.5]
+                centrals' 1h against zero: chi2 hE 8.4 EE 3.4 BB 2.2 (N_k 6);  SUM vs full: chi2 143.0/18 per probe [118.1  19.8   5.1];  REF 8.8/11
+  k_max 0.52  2h on P_mm^2h: full A1 3.85+-0.02 chi2 1184.9/23  cen A1 3.90+-0.03 chi2 487.0/23  sat A1 3.85+-0.03 chi2 811.8/23
+                2h on P_hh^2h/b1^2 (full): A1 3.61 chi2 506.5/23
+                2h on P_NL (full): A1 2.46 chi2 623.6/23; per probe P_mm^2h [1013.3  161.1   10.5] P_NL [478.1 135.   10.5]
+                1h full: a1h 0.0163+-0.0009 W 0.1104 chi2 14.8/22 per probe [2.6 4.2 8. ]
+                1h sat: a1h 0.0163+-0.0005 W 0.4822 chi2 17.5/22 per probe [4.1 5.2 8.2]
+                centrals' 1h against zero: chi2 hE 9.4 EE 4.1 BB 3.8 (N_k 8);  SUM vs full: chi2 1289.9/24 per probe [1100.2  174.1   15.5];  REF 16.6/17
+  k_max 0.94  2h on P_mm^2h: full A1 4.47+-0.02 chi2 6697.3/29  cen A1 4.54+-0.02 chi2 3973.8/29  sat A1 4.52+-0.03 chi2 2907.0/29
+                2h on P_hh^2h/b1^2 (full): A1 4.14 chi2 4337.9/29
+                2h on P_NL (full): A1 1.94 chi2 3154.8/29; per probe P_mm^2h [5928.3  752.1   16.8] P_NL [2604.6  533.4   16.8]
+                1h full: a1h 0.0138+-0.0001 W 0.1026 chi2 117.2/28 per probe [49.1 31.  37. ]
+                1h sat: a1h 0.0132+-0.0001 W 0.4383 chi2 392.5/28 per probe [132.  136.5 124. ]
+                centrals' 1h against zero: chi2 hE 9.4 EE 5.7 BB 3.9 (N_k 10);  SUM vs full: chi2 7661.1/30 per probe [6833.   796.9   31.1];  REF 30.1/23
+  k_max 1.69  2h on P_mm^2h: full A1 4.48+-0.02 chi2 6984.9/35  cen A1 4.55+-0.02 chi2 4238.1/35  sat A1 4.52+-0.03 chi2 2958.3/35
+                2h on P_hh^2h/b1^2 (full): A1 4.15 chi2 4661.9/35
+                2h on P_NL (full): A1 1.92 chi2 3384.8/35; per probe P_mm^2h [6185.1  780.    19.8] P_NL [2806.8  558.1   19.8]
+                1h full: a1h 0.0125+-0.0001 W 0.1010 chi2 595.0/34 per probe [329.1 197.   68.9]
+                1h sat: a1h 0.0118+-0.0001 W 0.4286 chi2 2049.0/34 per probe [977.8 789.3 282. ]
+                centrals' 1h against zero: chi2 hE 13.4 EE 8.6 BB 3.9 (N_k 12);  SUM vs full: chi2 8553.3/36 per probe [7680.   828.4   44.9];  REF 58.5/29
+  k_max 3.04  2h on P_mm^2h: full A1 4.49+-0.02 chi2 7324.0/41  cen A1 4.57+-0.02 chi2 4767.6/41  sat A1 4.53+-0.03 chi2 2969.1/41
+                2h on P_hh^2h/b1^2 (full): A1 4.15 chi2 5287.0/41
+                2h on P_NL (full): A1 1.86 chi2 4538.6/41; per probe P_mm^2h [6503.2  796.3   24.6] P_NL [3897.7  616.4   24.6]
+                1h full: a1h 0.0070+-0.0000 W 0.0888 chi2 7922.8/40 per probe [5133.1 2119.6  670.1]
+                1h sat: a1h 0.0064+-0.0000 W 0.3503 chi2 26095.5/40 per probe [14339.9  8474.9  3280.8]
+                centrals' 1h against zero: chi2 hE 21.0 EE 9.5 BB 7.8 (N_k 14);  SUM vs full: chi2 14075.5/42 per probe [12653.   1256.7   165.8];  REF 541.2/35
+
+=== z = 0.5: b1 (P_hh^2h/P_mm^2h) 1.312, HOD b_g 1.332, b1 on P_NL 1.317
+  k_max 0.29  2h on P_mm^2h: full A1 3.95+-0.03 chi2 144.6/17  cen A1 4.17+-0.03 chi2 73.3/17  sat A1 3.63+-0.05 chi2 106.7/17
+                2h on P_hh^2h/b1^2 (full): A1 3.78 chi2 41.4/17
+                2h on P_NL (full): A1 3.45 chi2 39.1/17; per probe P_mm^2h [116.1  23.7   4.8] P_NL [17.3 16.9  4.8]
+                1h full: a1h 0.0387+-0.0163 W 0.1308 chi2 11.7/16 per probe [2.  4.  5.7]
+                1h sat: a1h 0.0289+-0.0087 W 0.5642 chi2 10.6/16 per probe [2.7 5.2 2.7]
+                centrals' 1h against zero: chi2 hE 3.4 EE 4.2 BB 5.4 (N_k 6);  SUM vs full: chi2 155.4/18 per probe [119.2  27.1   9.1];  REF 9.1/11
+  k_max 0.52  2h on P_mm^2h: full A1 4.48+-0.02 chi2 1509.0/23  cen A1 4.62+-0.03 chi2 702.2/23  sat A1 4.37+-0.04 chi2 933.6/23
+                2h on P_hh^2h/b1^2 (full): A1 4.11 chi2 512.5/23
+                2h on P_NL (full): A1 3.14 chi2 377.1/23; per probe P_mm^2h [1294.   208.5    6.5] P_NL [267.2 103.3   6.5]
+                1h full: a1h 0.0222+-0.0018 W 0.1301 chi2 15.7/22 per probe [3.3 4.8 7.6]
+                1h sat: a1h 0.0203+-0.0010 W 0.5529 chi2 14.9/22 per probe [4.1 5.8 5.1]
+                centrals' 1h against zero: chi2 hE 4.0 EE 4.6 BB 9.1 (N_k 8);  SUM vs full: chi2 1636.3/24 per probe [1383.9  242.1   10.3];  REF 13.5/17
+  k_max 0.94  2h on P_mm^2h: full A1 5.20+-0.02 chi2 8527.5/29  cen A1 5.33+-0.02 chi2 4850.2/29  sat A1 5.22+-0.03 chi2 3907.4/29
+                2h on P_hh^2h/b1^2 (full): A1 4.68 chi2 4625.3/29
+                2h on P_NL (full): A1 2.60 chi2 2726.0/29; per probe P_mm^2h [7466.5 1051.2    9.8] P_NL [2223.6  492.6    9.8]
+                1h full: a1h 0.0177+-0.0002 W 0.1241 chi2 63.2/28 per probe [14.2 16.3 32.7]
+                1h sat: a1h 0.0167+-0.0001 W 0.5108 chi2 223.6/28 per probe [42.1 88.1 93.4]
+                centrals' 1h against zero: chi2 hE 8.3 EE 4.6 BB 10.3 (N_k 10);  SUM vs full: chi2 9603.2/30 per probe [8417.4 1166.6   19.2];  REF 25.7/23
+  k_max 1.69  2h on P_mm^2h: full A1 5.21+-0.02 chi2 8971.3/35  cen A1 5.35+-0.02 chi2 5254.8/35  sat A1 5.23+-0.03 chi2 3987.7/35
+                2h on P_hh^2h/b1^2 (full): A1 4.69 chi2 5067.4/35
+                2h on P_NL (full): A1 2.58 chi2 2902.6/35; per probe P_mm^2h [7884.7 1074.7   11.9] P_NL [2379.5  511.2   11.9]
+                1h full: a1h 0.0155+-0.0002 W 0.1230 chi2 384.1/34 per probe [262.2  53.4  68.4]
+                1h sat: a1h 0.0146+-0.0001 W 0.5029 chi2 1162.4/34 per probe [655.3 291.3 215.7]
+                centrals' 1h against zero: chi2 hE 8.4 EE 4.8 BB 10.5 (N_k 12);  SUM vs full: chi2 10590.5/36 per probe [9368.1 1200.6   21.8];  REF 49.0/29
+  k_max 3.04  2h on P_mm^2h: full A1 5.22+-0.02 chi2 9674.9/41  cen A1 5.37+-0.02 chi2 6073.7/41  sat A1 5.24+-0.03 chi2 4041.1/41
+                2h on P_hh^2h/b1^2 (full): A1 4.69 chi2 6184.5/41
+                2h on P_NL (full): A1 2.52 chi2 3878.9/41; per probe P_mm^2h [8548.3 1109.6   17. ] P_NL [3289.8  572.2   17. ]
+                1h full: a1h 0.0089+-0.0000 W 0.1123 chi2 3683.0/40 per probe [2167.4  975.   540.7]
+                1h sat: a1h 0.0081+-0.0000 W 0.4279 chi2 12833.2/40 per probe [6145.3 4295.7 2392.1]
+                centrals' 1h against zero: chi2 hE 29.7 EE 5.0 BB 10.6 (N_k 14);  SUM vs full: chi2 14530.1/42 per probe [13021.9  1360.3   147.9];  REF 316.1/35
+
+=== z = 1.0: b1 (P_hh^2h/P_mm^2h) 1.555, HOD b_g 1.568, b1 on P_NL 1.557
+  k_max 0.29  2h on P_mm^2h: full A1 4.49+-0.03 chi2 167.5/17  cen A1 4.73+-0.04 chi2 94.4/17  sat A1 4.04+-0.05 chi2 109.6/17
+                2h on P_hh^2h/b1^2 (full): A1 4.23 chi2 37.3/17
+                2h on P_NL (full): A1 4.10 chi2 21.0/17; per probe P_mm^2h [138.   22.6   6.8] P_NL [6.7 7.4 6.8]
+                1h full: a1h 0.0040+-0.0315 W 0.1541 chi2 27.1/16 per probe [18.   6.1  2.9]
+                1h sat: a1h 0.0451+-0.0265 W 0.6603 chi2 19.7/16 per probe [12.4  6.   1.3]
+                centrals' 1h against zero: chi2 hE 11.0 EE 1.4 BB 9.2 (N_k 6);  SUM vs full: chi2 172.5/18 per probe [142.8  23.4   6.2];  REF 13.2/11
+  k_max 0.52  2h on P_mm^2h: full A1 5.15+-0.02 chi2 1786.5/23  cen A1 5.32+-0.03 chi2 941.6/23  sat A1 4.94+-0.04 chi2 1020.4/23
+                2h on P_hh^2h/b1^2 (full): A1 4.58 chi2 434.5/23
+                2h on P_NL (full): A1 4.05 chi2 46.0/23; per probe P_mm^2h [1549.8  229.3    7.4] P_NL [14.4 24.2  7.4]
+                1h full: a1h 0.0257+-0.0053 W 0.1513 chi2 31.2/22 per probe [21.   7.4  2.9]
+                1h sat: a1h 0.0235+-0.0029 W 0.6493 chi2 21.8/22 per probe [13.8  6.4  1.6]
+                centrals' 1h against zero: chi2 hE 13.1 EE 4.3 BB 10.2 (N_k 8);  SUM vs full: chi2 1896.3/24 per probe [1646.6  242.2    7.4];  REF 16.8/17
+  k_max 0.94  2h on P_mm^2h: full A1 6.12+-0.02 chi2 11476.9/29  cen A1 6.22+-0.02 chi2 6513.0/29  sat A1 6.19+-0.03 chi2 5506.0/29
+                2h on P_hh^2h/b1^2 (full): A1 5.25 chi2 4619.8/29
+                2h on P_NL (full): A1 3.79 chi2 579.6/29; per probe P_mm^2h [10120.6  1345.9    10.4] P_NL [420.9 148.3  10.4]
+                1h full: a1h 0.0252+-0.0007 W 0.1499 chi2 37.0/28 per probe [23.7  9.2  4.1]
+                1h sat: a1h 0.0224+-0.0004 W 0.6254 chi2 50.4/28 per probe [21.1 18.  11.3]
+                centrals' 1h against zero: chi2 hE 20.5 EE 4.4 BB 10.6 (N_k 10);  SUM vs full: chi2 12735.6/30 per probe [1.12531e+04 1.47190e+03 1.06000e+01];  REF 18.5/23
+  k_max 1.69  2h on P_mm^2h: full A1 6.14+-0.02 chi2 12110.5/35  cen A1 6.25+-0.02 chi2 6959.6/35  sat A1 6.21+-0.03 chi2 5716.2/35
+                2h on P_hh^2h/b1^2 (full): A1 5.27 chi2 5144.8/35
+                2h on P_NL (full): A1 3.78 chi2 648.4/35; per probe P_mm^2h [10715.7  1380.3    14.5] P_NL [478.5 155.5  14.5]
+                1h full: a1h 0.0226+-0.0005 W 0.1494 chi2 84.8/34 per probe [60.5 14.4 10. ]
+                1h sat: a1h 0.0201+-0.0003 W 0.6195 chi2 229.5/34 per probe [124.8  69.7  35.1]
+                centrals' 1h against zero: chi2 hE 23.7 EE 4.6 BB 11.2 (N_k 12);  SUM vs full: chi2 13661.9/36 per probe [12136.2  1509.8    16. ];  REF 26.4/29
+  k_max 3.04  2h on P_mm^2h: full A1 6.15+-0.02 chi2 12956.8/41  cen A1 6.26+-0.02 chi2 7769.8/41  sat A1 6.22+-0.03 chi2 5846.4/41
+                2h on P_hh^2h/b1^2 (full): A1 5.28 chi2 6355.9/41
+                2h on P_NL (full): A1 3.72 chi2 1399.1/41; per probe P_mm^2h [11510.   1416.8    30. ] P_NL [1180.   189.1   30. ]
+                1h full: a1h 0.0132+-0.0001 W 0.1418 chi2 941.2/40 per probe [495.  245.3 200.8]
+                1h sat: a1h 0.0115+-0.0001 W 0.5598 chi2 3229.1/40 per probe [1365.6 1008.6  854.9]
+                centrals' 1h against zero: chi2 hE 85.0 EE 5.4 BB 12.5 (N_k 14);  SUM vs full: chi2 16122.8/42 per probe [14457.7  1572.9    92.1];  REF 100.5/35
+
+=== z = 1.5: b1 (P_hh^2h/P_mm^2h) 1.878, HOD b_g 1.887, b1 on P_NL 1.878
+  k_max 0.29  2h on P_mm^2h: full A1 5.30+-0.03 chi2 187.4/17  cen A1 5.61+-0.04 chi2 122.6/17  sat A1 4.54+-0.07 chi2 92.6/17
+                2h on P_hh^2h/b1^2 (full): A1 4.92 chi2 38.5/17
+                2h on P_NL (full): A1 4.96 chi2 43.7/17; per probe P_mm^2h [154.5  27.    5.9] P_NL [25.4 12.3  5.9]
+                1h full: a1h 0.0000+-nan[B] W 0.1954 chi2 15.4/16 per probe [10.6  2.2  2.6]
+                1h sat: a1h 0.0000+-nan[B] W 0.8995 chi2 12.9/16 per probe [6.9 1.5 4.5]
+                centrals' 1h against zero: chi2 hE 9.4 EE 1.4 BB 2.8 (N_k 6);  SUM vs full: chi2 195.8/18 per probe [152.2  34.    9.5];  REF 12.8/11
+  k_max 0.52  2h on P_mm^2h: full A1 6.09+-0.03 chi2 1971.1/23  cen A1 6.34+-0.03 chi2 1240.2/23  sat A1 5.60+-0.05 chi2 874.8/23
+                2h on P_hh^2h/b1^2 (full): A1 5.26 chi2 358.0/23
+                2h on P_NL (full): A1 5.16 chi2 150.4/23; per probe P_mm^2h [1698.3  255.6   17.1] P_NL [102.2  31.1  17.1]
+                1h full: a1h 0.0436+-0.0157 W 0.1991 chi2 19.1/22 per probe [13.2  3.   3. ]
+                1h sat: a1h 0.0381+-0.0081 W 0.8913 chi2 17.0/22 per probe [10.3  1.8  4.9]
+                centrals' 1h against zero: chi2 hE 10.0 EE 1.5 BB 3.1 (N_k 8);  SUM vs full: chi2 2112.1/24 per probe [1788.7  299.7   23.7];  REF 19.1/17
+  k_max 0.94  2h on P_mm^2h: full A1 7.32+-0.02 chi2 13887.0/29  cen A1 7.55+-0.03 chi2 9219.0/29  sat A1 7.16+-0.04 chi2 5280.8/29
+                2h on P_hh^2h/b1^2 (full): A1 6.03 chi2 4150.2/29
+                2h on P_NL (full): A1 5.32 chi2 269.7/29; per probe P_mm^2h [12311.6  1556.5    19. ] P_NL [191.5  59.2  19. ]
+                1h full: a1h 0.0340+-0.0019 W 0.1979 chi2 23.9/28 per probe [17.4  2.9  3.6]
+                1h sat: a1h 0.0316+-0.0010 W 0.8782 chi2 28.5/28 per probe [14.5  7.   7. ]
+                centrals' 1h against zero: chi2 hE 11.7 EE 4.0 BB 3.5 (N_k 10);  SUM vs full: chi2 15358.8/30 per probe [13552.1  1779.8    26.9];  REF 27.0/23
+  k_max 1.69  2h on P_mm^2h: full A1 7.35+-0.02 chi2 14665.3/35  cen A1 7.58+-0.03 chi2 9811.8/35  sat A1 7.19+-0.04 chi2 5498.6/35
+                2h on P_hh^2h/b1^2 (full): A1 6.05 chi2 4691.4/35
+                2h on P_NL (full): A1 5.32 chi2 273.1/35; per probe P_mm^2h [13041.   1604.     20.3] P_NL [192.9  59.9  20.3]
+                1h full: a1h 0.0308+-0.0014 W 0.1970 chi2 51.5/34 per probe [32.9  5.4 13.2]
+                1h sat: a1h 0.0281+-0.0007 W 0.8727 chi2 98.7/34 per probe [61.1 18.6 19.1]
+                centrals' 1h against zero: chi2 hE 14.3 EE 5.8 BB 6.2 (N_k 12);  SUM vs full: chi2 16370.1/36 per probe [14506.1  1830.8    33.2];  REF 31.2/29
+  k_max 3.04  2h on P_mm^2h: full A1 7.37+-0.02 chi2 16170.8/41  cen A1 7.61+-0.03 chi2 11237.9/41  sat A1 7.20+-0.04 chi2 5717.4/41
+                2h on P_hh^2h/b1^2 (full): A1 6.06 chi2 6580.5/41
+                2h on P_NL (full): A1 5.29 chi2 424.7/41; per probe P_mm^2h [14491.6  1647.9    31.3] P_NL [331.9  61.5  31.3]
+                1h full: a1h 0.0196+-0.0003 W 0.1907 chi2 315.6/40 per probe [138.8  97.1  79.8]
+                1h sat: a1h 0.0161+-0.0002 W 0.8139 chi2 1175.1/40 per probe [439.6 419.7 315.8]
+                centrals' 1h against zero: chi2 hE 130.5 EE 6.2 BB 8.0 (N_k 14);  SUM vs full: chi2 18906.2/42 per probe [16938.1  1887.9    80.2];  REF 81.3/35
+
+=== z = 2.0: b1 (P_hh^2h/P_mm^2h) 2.234, HOD b_g 2.248, b1 on P_NL 2.232
+  k_max 0.29  2h on P_mm^2h: full A1 6.50+-0.04 chi2 312.5/17  cen A1 6.89+-0.05 chi2 250.5/17  sat A1 5.30+-0.09 chi2 89.8/17
+                2h on P_hh^2h/b1^2 (full): A1 5.76 chi2 51.3/17
+                2h on P_NL (full): A1 6.20 chi2 138.9/17; per probe P_mm^2h [249.4  58.8   4.4] P_NL [101.7  32.8   4.4]
+                1h full: a1h 0.0000+-nan[B] W 0.2886 chi2 23.8/16 per probe [10.1  9.9  3.8]
+                1h sat: a1h 0.0323+-0.1453 W 1.3701 chi2 17.3/16 per probe [5.9 7.4 4.1]
+                centrals' 1h against zero: chi2 hE 6.4 EE 7.3 BB 4.4 (N_k 6);  SUM vs full: chi2 325.2/18 per probe [251.4  69.5   4.3];  REF 6.5/11
+  k_max 0.52  2h on P_mm^2h: full A1 7.59+-0.03 chi2 2686.9/23  cen A1 8.01+-0.04 chi2 2162.5/23  sat A1 6.50+-0.07 chi2 698.9/23
+                2h on P_hh^2h/b1^2 (full): A1 6.17 chi2 353.6/23
+                2h on P_NL (full): A1 6.79 chi2 695.6/23; per probe P_mm^2h [2302.   372.4   12.5] P_NL [573.3 109.8  12.5]
+                1h full: a1h 0.0693+-0.0551 W 0.2941 chi2 25.8/22 per probe [10.3 10.3  5.2]
+                1h sat: a1h 0.0802+-0.0262 W 1.3847 chi2 21.1/22 per probe [8.6 7.4 5.2]
+                centrals' 1h against zero: chi2 hE 7.1 EE 7.3 BB 5.1 (N_k 8);  SUM vs full: chi2 2841.0/24 per probe [2407.4  420.1   13.5];  REF 16.7/17
+  k_max 0.94  2h on P_mm^2h: full A1 9.21+-0.03 chi2 17636.8/29  cen A1 9.64+-0.03 chi2 13555.4/29  sat A1 8.53+-0.06 chi2 4880.9/29
+                2h on P_hh^2h/b1^2 (full): A1 7.06 chi2 3947.4/29
+                2h on P_NL (full): A1 7.55 chi2 2453.8/29; per probe P_mm^2h [1.54948e+04 2.12690e+03 1.51000e+01] P_NL [2012.   426.7   15.1]
+                1h full: a1h 0.0804+-0.0075 W 0.2928 chi2 27.4/28 per probe [11.5 10.6  5.2]
+                1h sat: a1h 0.0511+-0.0028 W 1.3664 chi2 31.6/28 per probe [15.1  8.4  8.1]
+                centrals' 1h against zero: chi2 hE 20.8 EE 7.9 BB 5.3 (N_k 10);  SUM vs full: chi2 19378.8/30 per probe [16971.6  2390.     17.2];  REF 44.7/23
+  k_max 1.69  2h on P_mm^2h: full A1 9.25+-0.03 chi2 18699.6/35  cen A1 9.68+-0.03 chi2 14428.4/35  sat A1 8.57+-0.06 chi2 5124.4/35
+                2h on P_hh^2h/b1^2 (full): A1 7.09 chi2 4558.4/35
+                2h on P_NL (full): A1 7.57 chi2 2541.2/35; per probe P_mm^2h [16496.8  2184.2    18.7] P_NL [2082.8  439.8   18.7]
+                1h full: a1h 0.0765+-0.0055 W 0.2919 chi2 40.0/34 per probe [13.5 11.1 15.4]
+                1h sat: a1h 0.0481+-0.0020 W 1.3586 chi2 56.7/34 per probe [21.4 14.2 21.1]
+                centrals' 1h against zero: chi2 hE 31.2 EE 9.4 BB 6.7 (N_k 12);  SUM vs full: chi2 20658.5/36 per probe [18182.6  2454.2    21.8];  REF 64.8/29
+  k_max 3.04  2h on P_mm^2h: full A1 9.28+-0.03 chi2 20830.0/41  cen A1 9.72+-0.03 chi2 16428.4/41  sat A1 8.60+-0.06 chi2 5407.5/41
+                2h on P_hh^2h/b1^2 (full): A1 7.11 chi2 6906.3/41
+                2h on P_NL (full): A1 7.59 chi2 2611.1/41; per probe P_mm^2h [18541.6  2249.6    38.8] P_NL [2123.2  449.1   38.8]
+                1h full: a1h 0.0455+-0.0010 W 0.2808 chi2 300.9/40 per probe [ 57.6 122.8 120.4]
+                1h sat: a1h 0.0287+-0.0004 W 1.2761 chi2 666.1/40 per probe [158.9 276.4 230.8]
+                centrals' 1h against zero: chi2 hE 255.4 EE 9.6 BB 8.9 (N_k 14);  SUM vs full: chi2 23821.6/42 per probe [21196.5  2529.3    95.8];  REF 119.9/35
+
+Summed over the five snapshots, chi2/N of 2h+1h vs full | REF (HMc+alpha direct):
+  k_max  0.12: sum   0.85  REF   0.31   [2h fit chi2/nu P_mm^2h   0.86, P_NL   0.85, P_hh^2h   0.72; 1h fit chi2/nu   1.30]
+  k_max  0.16: sum   1.59  REF   0.42   [2h fit chi2/nu P_mm^2h   1.69, P_NL   0.97, P_hh^2h   0.85; 1h fit chi2/nu   1.29]
+  k_max  0.22: sum   3.67  REF   0.50   [2h fit chi2/nu P_mm^2h   3.78, P_NL   1.79, P_hh^2h   1.17; 1h fit chi2/nu   1.21]
+  k_max  0.29: sum  11.02  REF   0.56   [2h fit chi2/nu P_mm^2h  11.17, P_NL   3.46, P_hh^2h   2.57; 1h fit chi2/nu   1.08]
+  k_max  0.39: sum  29.43  REF   0.59   [2h fit chi2/nu P_mm^2h  29.27, P_NL   7.32, P_hh^2h   6.09; 1h fit chi2/nu   1.03]
+  k_max  0.52: sum  81.46  REF   0.69   [2h fit chi2/nu P_mm^2h  79.46, P_NL  16.46, P_hh^2h  18.83; 1h fit chi2/nu   0.97]
+  k_max  0.70: sum 201.61  REF   0.84   [2h fit chi2/nu P_mm^2h 192.31, P_NL  33.95, P_hh^2h  55.44; 1h fit chi2/nu   1.06]
+  k_max  0.94: sum 431.58  REF   0.97   [2h fit chi2/nu P_mm^2h 401.56, P_NL  63.34, P_hh^2h 149.52; 1h fit chi2/nu   1.92]
+  k_max  1.26: sum 400.58  REF   1.02   [2h fit chi2/nu P_mm^2h 370.85, P_NL  58.45, P_hh^2h 139.60; 1h fit chi2/nu   2.20]
+  k_max  1.69: sum 387.97  REF   1.28   [2h fit chi2/nu P_mm^2h 351.04, P_NL  55.71, P_hh^2h 137.85; 1h fit chi2/nu   6.80]
+  k_max  2.27: sum 397.98  REF   2.28   [2h fit chi2/nu P_mm^2h 338.50, P_NL  56.28, P_hh^2h 143.97; 1h fit chi2/nu  25.16]
+  k_max  3.04: sum 416.46  REF   5.52   [2h fit chi2/nu P_mm^2h 326.62, P_NL  62.69, P_hh^2h 152.75; 1h fit chi2/nu  65.82]

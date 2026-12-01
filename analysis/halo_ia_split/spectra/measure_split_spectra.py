@@ -46,7 +46,13 @@ from binned import BinnedData  # noqa: E402
 CAT = os.path.expanduser("~/ia_power_flamingo/run_L1_m8_particles/results/Galaxies")
 SCRATCH = os.environ.get("SPLIT_SCRATCH", "/private/tmp/claude-501/-Users-yijiezhu-cocoa/"
                          "02d7be1c-81cb-4e88-9ebc-5e21bd9cb90b/scratchpad/grids")
-OUT = os.path.join(HERE, "PS")
+# SHUFFLE_SEED set: every host halo (with all its galaxies and their shapes) is
+# moved by its own random offset in the box (periodic). Pairs inside a halo are
+# kept, pairs between halos are randomised, so the spectra are the 1-halo term
+# (plus the noise of the random placement); outputs go to PS_shuf<seed>/.
+SEED = os.environ.get("SHUFFLE_SEED")
+HALOS = os.path.expanduser("~/ia_power_flamingo/run_L1_m8_particles/results/SOAP_halos")
+OUT = os.path.join(HERE, "PS" if SEED is None else f"PS_shuf{SEED}")
 NG = 1024
 KMIN, KMAX, NBIN = 0.003, 20.0, 30
 KLOOP = {1: 1.3, 4: 9.5, 16: 20.0}
@@ -69,6 +75,12 @@ def build(sn, nfold):
         cen = f["IsCentral"][:] == 1
         e1, e2 = f["e1z"][:], f["e2z"][:]
     ok = np.isfinite(e1) & np.isfinite(e2)
+    if SEED is not None:
+        with h5py.File(os.path.join(HALOS, f"halos_{sn}.hdf5"), "r") as hf:
+            hr = hf["galaxies/host_row"][:]
+        hosts, inv = np.unique(hr, return_inverse=True)
+        off = np.random.default_rng(int(SEED)*1000 + sn).uniform(0.0, box, (hosts.size, 3))
+        pos = (pos + off[inv]) % box
     pos, cen, e1, e2 = pos[ok], cen[ok], e1[ok], e2[ok]
     boxlen = box/nfold
     cell = G.periodic_index(pos*(NG/boxlen) + 1e-10, NG)
@@ -99,7 +111,7 @@ def build(sn, nfold):
         if sub1:
             real -= np.float32(1.0)
         cg = G.fft_r2c_inplace(grid)
-        p = os.path.join(SCRATCH, f"{name}_sn{sn}_nf{nfold}.bin")
+        p = os.path.join(SCRATCH, f"{name}_sn{sn}_nf{nfold}_s{SEED}.bin")
         cg.tofile(p)
         paths[name] = p
         del grid, cg, real, flatg

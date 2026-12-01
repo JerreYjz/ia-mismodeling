@@ -152,7 +152,137 @@ def sat_origin():
         json.dump(out, fh, indent=1)
 
 
-FIGS = {"sat_origin": sat_origin, "a1_mass": a1_mass, "split_spectra": split_spectra, "split_fits": split_fits, "split_stitch": split_stitch}
+def f21_halo(k2=0.161479, k1=0.701321):
+    import numpy as np
+    D = np.load(os.path.join(TOP, "spectra", "halo_split_data.npz"))
+    T = np.load(os.path.join(TOP, "model", "f21_galaxy_tables.npz"))
+    R = json.load(open(os.path.join(TOP, "fits", "f21_halo_fits.json")))
+    kg = np.array(R["kgrid"])
+    j2 = int(np.argmin(np.abs(kg - k2)))
+    j1 = int(np.argmin(np.abs(kg - k1)))
+    la = np.log(np.maximum(T["a_grid"], 1e-6))
+
+    def ia(tab, a):
+        x = np.log(max(a, 1e-6))
+        jj = int(np.clip(np.searchsorted(la, x), 1, la.size - 1))
+        w = np.clip((x - la[jj - 1])/(la[jj] - la[jj - 1]), 0, 1)
+        return tab[jj - 1]*(1 - w) + tab[jj]*w
+    out = dict(about=("FLAMINGO L1_m8 full-sample IA spectra split into measured 2-halo and 1-halo parts (halo "
+                      f"shuffling, {int(D['nshuf'])} shuffles), with the F21 terms fitted to each part, the 2h term at "
+                      f"k_max = {kg[j2]:.2f} and the 1h term at k_max = {kg[j1]:.2f} h/Mpc: 2h = NLA on P_mm^2h = I1^2 P_lin (P_hE^2h = -b1 A1 F P_mm^2h, "
+                      "P_EE^2h = (A1 F)^2 P_mm^2h), 1h = F21 radial satellites against the galaxy density "
+                      "(-a1h S_gI; a1h^2 S_II + W). Shear units, k_perp convention. Producer: "
+                      "analysis/halo_ia_split/fits/fit_f21_halo.py via plots/make_figure_data.py."),
+               kmax2=float(kg[j2]), kmax1=float(kg[j1]), snapshots=[])
+    for i, rec in enumerate(R["snaps"]):
+        k = D["k"][i]
+        f2, f1 = rec["fit2h"]["full"][j2], rec["fit1h"]["full"][j1]
+        p2 = T["Pmm2h"][i]
+        m2 = np.array([-rec["b1"]*f2["A1"]*rec["Fz"]*p2, (f2["A1"]*rec["Fz"])**2*p2])
+        m1 = np.array([-f1["a1h"]*ia(T["SgI_cs"][i] + T["SgI_ss"][i], f1["a1h"]),
+                       f1["a1h"]**2*ia(T["SII"][i], f1["a1h"]) + f1["W"]])
+        out["snapshots"].append(dict(z=rec["z"], k=k.tolist(), A1=f2["A1"], a1h=f1["a1h"], W=f1["W"],
+                                     full=D["full"][i][:2].tolist(), full_err=D["full_err"][i][:2].tolist(),
+                                     d2h=D["full_2h"][i][:2].tolist(), e2h=D["full_2h_err"][i][:2].tolist(),
+                                     d1h=D["full_1h"][i][:2].tolist(), e1h=D["full_1h_err"][i][:2].tolist(),
+                                     m2h=m2.tolist(), m1h=m1.tolist()))
+    os.makedirs(os.path.join(HERE, "f21_halo"), exist_ok=True)
+    with open(os.path.join(HERE, "f21_halo", "data.json"), "w") as fh:
+        json.dump(out, fh)
+
+
+def alt_models():
+    R = json.load(open(os.path.join(TOP, "fits", "fit_alt.json")))
+    kg = R["kgrid"][1:]
+    m2 = ("mm2h", "alpha", "betaNL", "TATT", "hh2h")
+    m1 = ("F21W", "coh")
+
+    def summed(get, models):
+        return {m: [sum(get(r, m, j)["chi2"] for r in R["snaps"])/sum(get(r, m, j)["nu"] for r in R["snaps"])
+                    for j in range(1, len(R["kgrid"]))] for m in models}
+    out = dict(about=("Earlier halo models tested term by term on the FLAMINGO L1_m8 measured 2-halo and 1-halo IA spectra "
+                      "(halo shuffling). hh_check: measured P_hh^2h divided by the beta_NL halo-model prediction "
+                      "P_lin [b_g(k)^2 + I^beta_gg] (no free parameter) and by b1^2 I1^2 P_lin. gof2: chi2/nu of the 2-halo "
+                      "fits (full sample: P_hE, P_EE, P_BB) summed over z = 0.2 to 2 against k_max; models mm2h (F21 on "
+                      "P_mm^2h; HMc identical), alpha (HMc+alpha), betaNL (nonlinear halo bias), TATT (on P_NL), hh2h "
+                      "(measured P_hh^2h). gof1: the same for the 1-halo fits, F21W (F21 radial + white) and coh (F21 radial "
+                      "+ coherent central/satellite terms of HMcs/HMc). Producer: analysis/halo_ia_split/fits/fit_alt.py "
+                      "via plots/make_figure_data.py."),
+               kmax=kg, gof2=summed(lambda r, m, j: r["fit2"][m]["full"][j], m2),
+               gof1=summed(lambda r, m, j: r["fit1"][m][j], m1),
+               hh_check=[dict(z=r["z"], **r["hh_check"]) for r in R["snaps"]])
+    os.makedirs(os.path.join(HERE, "alt_models"), exist_ok=True)
+    with open(os.path.join(HERE, "alt_models", "data.json"), "w") as fh:
+        json.dump(out, fh, indent=1)
+
+
+def alt_halo(k2=0.522928, k1=0.701321):
+    """Model curves of the earlier halo models (fits/fit_alt.json) on the measured 2h and 1h parts."""
+    import numpy as np
+    sys.path.insert(0, os.path.expanduser("~/cocoa/ia_mismodeling/analysis/tatt_fit"))
+    import fit_tatt_flamingo as F
+    clone = os.path.expanduser("~/cocoa/.claude/worktrees/online-env-code-dev-16edd0/ia_mismodeling/analysis")
+    D = np.load(os.path.join(TOP, "spectra", "halo_split_data.npz"))
+    T = np.load(os.path.join(TOP, "model", "f21_galaxy_tables.npz"))
+    NL = np.load(os.path.join(clone, "halo_nlbias", "nlbias_tables.npz"))
+    CT = np.load(os.path.join(clone, "roman_dchi2", "v6", "halo_central_tables.npz"))
+    SC = np.load(os.path.join(clone, "roman_dchi2", "v6", "halo_satcoh_tables.npz"))
+    R = json.load(open(os.path.join(TOP, "fits", "fit_alt.json")))
+    kg = np.array(R["kgrid"])
+    j2, j1 = int(np.argmin(np.abs(kg - k2))), int(np.argmin(np.abs(kg - k1)))
+    model = F.TATTModel(halofit="takahashi")
+    la = np.log(np.maximum(T["a_grid"], 1e-6))
+
+    def ia(tab, a):
+        x = np.log(max(a, 1e-6))
+        jj = int(np.clip(np.searchsorted(la, x), 1, la.size - 1))
+        w = np.clip((x - la[jj - 1])/(la[jj] - la[jj - 1]), 0, 1)
+        return tab[jj - 1]*(1 - w) + tab[jj]*w
+    out = dict(about=("FLAMINGO L1_m8 full-sample IA spectra split into measured 2-halo and 1-halo parts (halo shuffling), "
+                      "with the earlier halo models fitted to each part: 2-halo models fitted to k_max = "
+                      f"{kg[j2]:.2f}, 1-halo models to k_max = {kg[j1]:.2f} h/Mpc (fits/fit_alt.py). 2h: mm2h = F21 on "
+                      "P_mm^2h (= HMc here), alpha = HMc+alpha (NLA form), betaNL = nonlinear halo bias (Dark Emulator), "
+                      "TATT = TATT on P_NL. 1h: F21W = F21 radial + white, coh = F21 radial + coherent HMcs/HMc terms. "
+                      "Ratios: full data / (2h model + coh). Shear units, k_perp convention. Producer: "
+                      "analysis/halo_ia_split/plots/make_figure_data.py."),
+               kmax2=float(kg[j2]), kmax1=float(kg[j1]), snapshots=[])
+    for i, rec in enumerate(R["snaps"]):
+        z = rec["z"]
+        k = D["k"][i]
+        Fz = model.cosmo["Om"]*F.C1RHOCRIT/model.D(z)
+        b1, plin, I1, pnl = rec["b1"], T["Plin"][i], T["I1m"][i], D["PNL"][i]
+        jn = int(np.argmin(np.abs(NL["zs"] - z)))
+        idn = np.searchsorted(NL["k"], k)
+        pl = NL["Plin"][jn][idn]
+        gib, iib = pl*(NL["bg_k"][jn][idn] + NL["Ib_gc"][jn][idn]), pl*(1 + NL["Ib_cc"][jn][idn])
+        t6 = int(np.argmin(np.abs(CT["zs"] - z)))
+        id6 = np.searchsorted(CT["k_all"], k)
+        pcg, pcs, pss = CT["Pc_g"][t6][id6], SC["Pcs"][t6][id6], SC["Pss"][t6][id6]
+        kern = model.kernels(z, k)
+        x = {m: rec["fit2"][m]["full"][j2]["x"] for m in ("mm2h", "alpha", "betaNL", "TATT")}
+        m2 = {"mm2h": [-b1*x["mm2h"][0]*Fz*I1**2*plin, (x["mm2h"][0]*Fz)**2*I1**2*plin],
+              "alpha": [-b1*x["alpha"][0]*Fz*(I1*plin + x["alpha"][1]*(pnl - I1*plin)),
+                        (x["alpha"][0]*Fz)**2*(plin + x["alpha"][1]*(pnl - plin))],
+              "betaNL": [-x["betaNL"][0]*Fz*gib, (x["betaNL"][0]*Fz)**2*iib]}
+        pr = model.predict(z, k, *x["TATT"], 1.0, K=kern, PNL=pnl, Ns=0.0)
+        m2["TATT"] = [b1*pr["dE"], pr["EE"]]
+        Sg, Si = T["SgI_cs"][i] + T["SgI_ss"][i], T["SII"][i]
+        xw, xc = rec["fit1"]["F21W"][j1]["x"], rec["fit1"]["coh"][j1]["x"]
+        m1 = {"F21W": [-xw[0]*ia(Sg, xw[0]), xw[0]**2*ia(Si, xw[0]) + xw[1]],
+              "coh": [-xc[0]*ia(Sg, xc[0]) - xc[1]*pcg, xc[0]**2*ia(Si, xc[0]) + xc[1]*xc[2]*pcs + xc[2]**2*pss]}
+        out["snapshots"].append(dict(
+            z=z, k=k.tolist(),
+            full=D["full"][i][:2].tolist(), full_err=D["full_err"][i][:2].tolist(),
+            d2h=D["full_2h"][i][:2].tolist(), e2h=D["full_2h_err"][i][:2].tolist(),
+            d1h=D["full_1h"][i][:2].tolist(), e1h=D["full_1h_err"][i][:2].tolist(),
+            m2h={m: np.array(v).tolist() for m, v in m2.items()}, m1h={m: np.array(v).tolist() for m, v in m1.items()},
+            par2={m: list(v) for m, v in x.items()}, par1={"F21W": xw, "coh": xc}))
+    os.makedirs(os.path.join(HERE, "alt_halo"), exist_ok=True)
+    with open(os.path.join(HERE, "alt_halo", "data.json"), "w") as fh:
+        json.dump(out, fh)
+
+
+FIGS = {"alt_halo": alt_halo, "alt_models": alt_models, "f21_halo": f21_halo, "sat_origin": sat_origin, "a1_mass": a1_mass, "split_spectra": split_spectra, "split_fits": split_fits, "split_stitch": split_stitch}
 
 if __name__ == "__main__":
     for n in (sys.argv[1:] or FIGS):
