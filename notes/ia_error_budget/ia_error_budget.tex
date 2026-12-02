@@ -375,7 +375,8 @@ Addison and Bennett, arXiv:1908.01626),
   \label{eq:shift}
 \end{equation}
 with $J$ the Jacobian, $F = J\T C^{-1} J$, and $P$ the Gaussian priors plus
-the flat priors as Gaussians of variance width$^2/12$. The bias is the figure
+the flat priors as Gaussians of variance width$^2/12$, all centred at the
+reference point (Appendix~\ref{app:cmb} has the general form). The bias is the figure
 of bias $\sqrt{\Delta\bvec p\T C_p^{-1} \Delta\bvec p}$ of $\bvec p = (\Om,
 S_8)$, with $C_p$ their marginalized covariance from the same matrix; a cut
 passes when it is below \Tol.
@@ -760,6 +761,36 @@ the bias is not defined well enough to set a cut. With the CMB prior the two
 agree to 0.01 in cosmic shear and in 3x2pt. A TATT chain on cosmic shear
 without the prior stalled at $R - 1 \simeq 0.3$, one of its four chains
 wandering to $S_8 = 0.787$ and $H_0 = 74$, along the same direction.
+
+\paragraph{The prior in the shift.}
+A Gaussian prior of precision $P$ centred at $\bvec\theta_p$ adds
+$(\bvec\theta - \bvec\theta_p)\T P\,(\bvec\theta - \bvec\theta_p)$ to
+$\chi^2$. Linearizing the model about $\bvec\theta_{\rm ref}$ and setting the
+gradient to zero gives
+\begin{equation}
+  \Delta\bvec\theta = (F + P)^{-1}\left[J\T C^{-1} \bvec E
+    + P\,(\bvec\theta_p - \bvec\theta_{\rm ref})\right].
+  \label{eq:shiftprior}
+\end{equation}
+The prior enters twice: in the inverse, where it tightens the errors and
+breaks degeneracies, and in a second term proportional to the distance of
+its centre from the reference point. A prior on a function $f(\bvec\theta)$,
+here $\Omega_b h^2$, is the same with $P = \nabla f\,\nabla f\T/\sigma^2$
+and the second term $\nabla f\,[c - f(\bvec\theta_{\rm ref})]/\sigma^2$.
+Every prior of the note is centred at the reference point: the CMB prior at
+D3A, which is the cosmology of the truth and of $\bvec\theta_{\rm ref}$, and
+the photo-$z$ shifts and calibrations at zero. The second term is therefore
+zero, and Eq.~\eqref{eq:shiftprior} reduces to Eq.~\eqref{eq:shift}. In
+\texttt{fisher\_minimize.py} each prior is a row of the whitened residual,
+$-(f(\bvec\theta) - c)/\sigma$, differentiated with the whitened data rows:
+the Jacobian $J_w$ of the stacked rows gives $J_w\T J_w = F + P$, and the
+prior rows are zero at $\bvec\theta_{\rm ref}$, so they add nothing to
+$J_w\T \bvec r$. The flat priors as Gaussians are left out for
+$n_s$, $H_0$ and $\Omega_b$ when the CMB prior is on, so no constraint is
+counted twice. A prior centred away from the truth (for example at the
+Planck best fit, $n_s = 0.965$ and $H_0 = 67.4$, with D3A data) adds the
+second term, a shift from the prior's tension with the data and not from
+the IA model; it adds linearly to the IA shift.
 
 With the prior, the Fisher-only shift of Eq.~\eqref{eq:shift} replaces the
 minimizer. On the 42 stitched-truth runs of NLA and TATT that have both
