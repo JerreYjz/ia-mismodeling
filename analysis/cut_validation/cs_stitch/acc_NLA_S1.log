@@ -1,0 +1,91 @@
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-04 14:09:52.775] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-04 14:09:52.775] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-04 14:09:52.775] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+NLA K0 0.2: sum o_i -0.0566 vs stored mu_Om -0.0566; sum s_i +0.0562 vs stored mu_S8 +0.0562; sum c_i 0.4200 vs stored chi2_ref 0.4200
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-04 14:10:00.010] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-04 14:10:00.010] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-04 14:10:00.010] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+NLA K0 0.25: sum o_i -0.2077 vs stored mu_Om -0.2077; sum s_i +0.0025 vs stored mu_S8 +0.0025; sum c_i 1.1141 vs stored chi2_ref 1.1141
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-04 14:10:06.335] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-04 14:10:06.335] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-04 14:10:06.335] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+NLA K0 0.3: sum o_i -0.2151 vs stored mu_Om -0.2151; sum s_i -0.0393 vs stored mu_S8 -0.0393; sum c_i 1.8002 vs stored chi2_ref 1.8002
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-04 14:10:12.363] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-04 14:10:12.365] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-04 14:10:12.365] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+NLA K0 0.35: sum o_i -0.2350 vs stored mu_Om -0.2350; sum s_i +0.0031 vs stored mu_S8 +0.0031; sum c_i 2.2095 vs stored chi2_ref 2.2095
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-04 14:10:17.914] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-04 14:10:17.914] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-04 14:10:17.914] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+NLA K0 0.4: sum o_i -0.2141 vs stored mu_Om -0.2141; sum s_i -0.0033 vs stored mu_S8 -0.0033; sum c_i 2.9366 vs stored chi2_ref 2.9366
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-04 14:10:23.538] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-04 14:10:23.538] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-04 14:10:23.538] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+NLA K0 0.5: sum o_i -0.2200 vs stored mu_Om -0.2200; sum s_i +0.0357 vs stored mu_S8 +0.0357; sum c_i 3.5812 vs stored chi2_ref 3.5812
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-04 14:10:29.421] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-04 14:10:29.421] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-04 14:10:29.421] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+NLA K0 0.6: sum o_i -0.2192 vs stored mu_Om -0.2192; sum s_i +0.0191 vs stored mu_S8 +0.0191; sum c_i 4.4985 vs stored chi2_ref 4.4985

@@ -1,0 +1,334 @@
+{
+ "about": "data.json of plots/fob_dchi2_xisplit from ../../results.json (fisher_minimize.py --xi, cs_xisplit/jobs.txt) and\n../../../cs_s1d/results.json (xi_+ and xi_- together).\n\nPer IA model (NLA, TATT) and xi_+- cut K0: the Fisher-only figure of bias in (Omega_m, S8) and Delta chi2 of cosmic\nshear with a CMB prior on truth S1D, fitting xi_+ and xi_- together, xi_+ alone, or xi_- alone (each a separate fit\nwith its own nuisance and IA parameters).",
+ "K0": [
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.5,
+  0.6
+ ],
+ "threshold": 0.3,
+ "models": [
+  "NLA",
+  "TATT"
+ ],
+ "variants": [
+  "both",
+  "plus",
+  "minus"
+ ],
+ "lines": {
+  "NLA|both": {
+   "fob": [
+    0.10306719053271485,
+    0.2357074263195282,
+    0.2402298255025179,
+    0.26324101859199917,
+    0.24310641413528955,
+    0.2535071145431648,
+    0.24607466573088888
+   ],
+   "dchi2": [
+    0.4179397267987886,
+    1.1124416095352239,
+    1.804307277206852,
+    2.199428503421765,
+    2.926819126394534,
+    3.564134415876464,
+    4.497076300401023
+   ],
+   "npts": [
+    192,
+    244,
+    281,
+    317,
+    336,
+    385,
+    417
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "cs+cmb|NLA|0.2|S1D|fisher",
+    "cs+cmb|NLA|0.25|S1D|fisher",
+    "cs+cmb|NLA|0.3|S1D|fisher",
+    "cs+cmb|NLA|0.35|S1D|fisher",
+    "cs+cmb|NLA|0.4|S1D|fisher",
+    "cs+cmb|NLA|0.5|S1D|fisher",
+    "cs+cmb|NLA|0.6|S1D|fisher"
+   ]
+  },
+  "NLA|plus": {
+   "fob": [
+    0.05833344314132947,
+    0.1986079780551207,
+    0.2658737718681338,
+    0.26634708467125756,
+    0.37988737949264373,
+    0.354165190267458,
+    0.4389902291586811
+   ],
+   "dchi2": [
+    0.3206679875746028,
+    0.904810976229964,
+    1.2741375589133193,
+    1.537828277607593,
+    1.8086025834462354,
+    2.187536975321322,
+    2.6003036757531355
+   ],
+   "npts": [
+    172,
+    208,
+    229,
+    254,
+    263,
+    293,
+    310
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "cs+cmb|NLA|0.2|S1D|xip|fisher",
+    "cs+cmb|NLA|0.25|S1D|xip|fisher",
+    "cs+cmb|NLA|0.3|S1D|xip|fisher",
+    "cs+cmb|NLA|0.35|S1D|xip|fisher",
+    "cs+cmb|NLA|0.4|S1D|xip|fisher",
+    "cs+cmb|NLA|0.5|S1D|xip|fisher",
+    "cs+cmb|NLA|0.6|S1D|xip|fisher"
+   ]
+  },
+  "NLA|minus": {
+   "fob": [
+    0.05590514719802561,
+    0.0679526529084426,
+    0.11027845544641024,
+    0.09317340449601516,
+    0.10341267221535268,
+    0.08757393715474675,
+    0.1386236521397237
+   ],
+   "dchi2": [
+    0.059024481821654165,
+    0.17913788931228064,
+    0.5262955694720706,
+    0.6170050071510991,
+    1.1071733113441216,
+    1.3434485298396612,
+    1.7843275882971135
+   ],
+   "npts": [
+    20,
+    36,
+    52,
+    63,
+    73,
+    92,
+    107
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "cs+cmb|NLA|0.2|S1D|xim|fisher",
+    "cs+cmb|NLA|0.25|S1D|xim|fisher",
+    "cs+cmb|NLA|0.3|S1D|xim|fisher",
+    "cs+cmb|NLA|0.35|S1D|xim|fisher",
+    "cs+cmb|NLA|0.4|S1D|xim|fisher",
+    "cs+cmb|NLA|0.5|S1D|xim|fisher",
+    "cs+cmb|NLA|0.6|S1D|xim|fisher"
+   ]
+  },
+  "TATT|both": {
+   "fob": [
+    0.06974267665381961,
+    0.17711383694885352,
+    0.20236460406507464,
+    0.21435827897193568,
+    0.24169054796343267,
+    0.2521205155794096,
+    0.44452934105920316
+   ],
+   "dchi2": [
+    0.27602995822139464,
+    0.9366104569566807,
+    1.7382475098478025,
+    2.1267435298961024,
+    2.7968635042414745,
+    3.4362431926772548,
+    4.075857880266177
+   ],
+   "npts": [
+    192,
+    244,
+    281,
+    317,
+    336,
+    385,
+    417
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "roman_A2_2",
+     "roman_BTA_1"
+    ]
+   ],
+   "keys": [
+    "cs+cmb|TATT|0.2|S1D|fisher",
+    "cs+cmb|TATT|0.25|S1D|fisher",
+    "cs+cmb|TATT|0.3|S1D|fisher",
+    "cs+cmb|TATT|0.35|S1D|fisher",
+    "cs+cmb|TATT|0.4|S1D|fisher",
+    "cs+cmb|TATT|0.5|S1D|fisher",
+    "cs+cmb|TATT|0.6|S1D|fisher"
+   ]
+  },
+  "TATT|plus": {
+   "fob": [
+    0.02253850719005672,
+    0.07908416089133422,
+    0.09561585716489894,
+    0.10637368466590726,
+    0.15847218936079288,
+    0.3112311106980219,
+    0.3723385122219438
+   ],
+   "dchi2": [
+    0.18176736400854965,
+    0.5734021878418294,
+    0.8858132720164904,
+    1.3095514628840559,
+    1.4397440716121341,
+    1.807179012821065,
+    2.290729793743123
+   ],
+   "npts": [
+    172,
+    208,
+    229,
+    254,
+    263,
+    293,
+    310
+   ],
+   "at_bound": [
+    [],
+    [
+     "roman_BTA_1"
+    ],
+    [
+     "roman_BTA_1"
+    ],
+    [
+     "roman_BTA_1"
+    ],
+    [
+     "roman_BTA_1"
+    ],
+    [
+     "roman_BTA_1"
+    ],
+    [
+     "roman_BTA_1"
+    ]
+   ],
+   "keys": [
+    "cs+cmb|TATT|0.2|S1D|xip|fisher",
+    "cs+cmb|TATT|0.25|S1D|xip|fisher",
+    "cs+cmb|TATT|0.3|S1D|xip|fisher",
+    "cs+cmb|TATT|0.35|S1D|xip|fisher",
+    "cs+cmb|TATT|0.4|S1D|xip|fisher",
+    "cs+cmb|TATT|0.5|S1D|xip|fisher",
+    "cs+cmb|TATT|0.6|S1D|xip|fisher"
+   ]
+  },
+  "TATT|minus": {
+   "fob": [
+    0.03357614253295644,
+    0.03392872987235035,
+    0.05993988345031981,
+    0.05068084102392596,
+    0.09928214323472201,
+    0.18152668847294526,
+    0.14542874361523975
+   ],
+   "dchi2": [
+    0.0170344042119926,
+    0.06474020444305836,
+    0.19451224760157737,
+    0.22426411764035373,
+    0.398842237663797,
+    0.6291825074536431,
+    1.1775249498643927
+   ],
+   "npts": [
+    20,
+    36,
+    52,
+    63,
+    73,
+    92,
+    107
+   ],
+   "at_bound": [
+    [
+     "roman_A2_1",
+     "roman_BTA_1"
+    ],
+    [
+     "roman_A2_1",
+     "roman_BTA_1"
+    ],
+    [
+     "roman_BTA_1"
+    ],
+    [
+     "roman_BTA_1"
+    ],
+    [
+     "roman_A2_2",
+     "roman_BTA_1"
+    ],
+    [],
+    []
+   ],
+   "keys": [
+    "cs+cmb|TATT|0.2|S1D|xim|fisher",
+    "cs+cmb|TATT|0.25|S1D|xim|fisher",
+    "cs+cmb|TATT|0.3|S1D|xim|fisher",
+    "cs+cmb|TATT|0.35|S1D|xim|fisher",
+    "cs+cmb|TATT|0.4|S1D|xim|fisher",
+    "cs+cmb|TATT|0.5|S1D|xim|fisher",
+    "cs+cmb|TATT|0.6|S1D|xim|fisher"
+   ]
+  }
+ }
+}

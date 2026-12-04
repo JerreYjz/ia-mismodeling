@@ -1,0 +1,12 @@
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only NLA 0.05 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only NLA 0.1 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only TATT 0.05 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only TATT 0.1 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only NLAz 0.05 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only NLAz 0.1 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only TATTz 0.05 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only TATTz 0.1 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only NLAzp 0.05 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only NLAzp 0.1 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only TATTzp 0.05 S1D
+--out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/cs_s1d/results.json --cmb --fisher-only TATTzp 0.1 S1D

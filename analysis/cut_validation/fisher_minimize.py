@@ -65,10 +65,29 @@ Probes:
 Run from ~/cocoa/Cocoa after start_cocoa.sh:
     python <this> [--probe cs|3x2|2x2] [--cmb] [--gt K] [--w K] [--gbias NAME] <model> <K0> <truth> [...]
 --gt sets the gamma_t cut (default 0.3; K0 sets the xi_+- cut), --w the w cut
-(default 0.2; key suffix |w<K>), --gbias NAME adds the nonlinear-bias vector
+(default 0.2; key suffix |w<K>), --w8 K cuts w of the eighth lens bin at K
+instead (key suffix |w8:<K>), --gbias NAME adds the nonlinear-bias vector
 galaxy_bias/gbias_dv_NAME.npz to the 3x2pt data (key suffix |gbNAME).
+--oneloop fits gamma_t and w with cosmolike's one-loop galaxy bias (3x2 and
+2x2 only, key suffix |ol): b2 free per lens bin in [-5, 5], b_s2 = -4/7 (b1 - 1)
+and b3 = b1 - 1 (bias_model [0, 0, 1, 1, 0, 0], the coevolution relations of
+1405.1447). The reference fit frees b2 together with the IA parameters, from
+b2(b1) of Lazeyras et al. (1511.01096) at B1_FID. The data keep linear bias
+(b2 = 0, where cosmolike's one-loop terms are off) times the --gbias ratio.
+--xi plus|minus keeps only the xi_+ or the xi_- points of the cosmic-shear cut (key suffix |xip or |xim).
 Each run appends to fisher_minimize.json, key <probe>[+cmb]|<model>|<K0>|<truth>[|gt<K>]
 (the first cosmic-shear runs, without prior, are under <model>|<K0>|<truth>).
+--yaml FILE takes the whole cobaya model (likelihood options, parameters,
+priors) from FILE instead of patching NLA_on_flam_k0p2.yaml; its IA model,
+galaxy bias and priors are checked against <model> and --oneloop. --out FILE
+writes the results there. --bpca N (3x2 and 2x2) adds baryonic feedback to the
+model only: theory + sum_j Q_j PC_j with the first N principal components of
+baryon_pca/pcs.npz (build_pcs.py: 394 Antilles scenarios, whitened by the 3x2pt
+covariance, held at D3A), Q_j free in the symmetric flat box of
+baryon_pca/prior.json; the data have no feedback (Q = 0), the reference keeps
+Q = 0 (key suffix |bpca<N>). --extra-starts (TATT only, key suffix |xs) fits the
+reference from three more starts (TATT_STARTS, the basins seen in the earlier
+runs), keeps the lowest chi2 and records every start as ref_restart.
 """
 import fcntl
 import json
@@ -87,6 +106,14 @@ LIKS = {"cs": "roman_real.cosmic_shear", "3x2": "roman_real.combo_3x2pt"}
 NXI, NDV = 1080, 2115
 B1_FID = [1.24, 1.36, 1.55, 1.71, 1.90, 2.15, 2.52, 2.44]
 BB = [f"roman_B1_{i}" for i in range(1, 9)]
+B2 = [f"roman_B2_{i}" for i in range(1, 9)]
+QQ = [f"baryon_Q{j}" for j in range(1, 9)]          # baryon PC amplitudes (--bpca)
+BPCA_DIR = os.path.join(HERE, "baryon_pca")
+
+
+def lazeyras(b1):
+    """b2(b1) of Lazeyras et al. 2016 (1511.01096), the natural size of b2."""
+    return 0.412 - 2.143*b1 + 0.929*b1**2 + 0.008*b1**3
 OBH2_FID = 0.0486*0.681**2
 # CMB prior rows: (name, function of the parameter dict, centre, sigma)
 CMB = [("ns", lambda p: p["ns"], 0.967, 0.0042),
@@ -104,6 +131,8 @@ PRIOR = {**{p: 0.002 for p in DZ}, **{p: 0.005 for p in MM}}
 STEP = dict(As_1e9=0.02, ns=0.004, H0=0.4, omegab=0.001, omegam=0.002,
             **{p: 0.0004 for p in DZ}, **{p: 0.001 for p in MM}, **{p: 0.02 for p in BB})
 BOUNDS.update({p: (0.4, 4.0) for p in BB})
+BOUNDS.update({p: (-5.0, 5.0) for p in B2})
+STEP.update({p: 0.02 for p in B2})
 IA = {
     "NLA":  dict(model=0, evo=3, free={"roman_A1_1": (-5, 5, 0.03), "roman_A1_2": (-5, 5, 0.02)}),
     "NLAz": dict(model=0, evo=2, free={f"roman_A1_{i}": (-5, 10, 0.03) for i in range(1, 9)}),
@@ -148,6 +177,9 @@ IA_START = {"NLA": [3.5, 0.7], "NLAz": [3.0]*8, "TATT": [3.4, 0.7, -1.0, -2.0, 0
             "TATTzp": [3.4]*8 + [-1.0]*8 + [0.5, 0.7, -2.0],
             "NLAf": [3.5, 0.7], "NLAfT": [3.5, 0.7], "TATTf": [3.4, 0.7, -1.0, -2.0, 0.5],
             "NLAa": [3.5, 0.7, 0.5], "TATTa": [3.4, 0.7, -1.0, -2.0, 0.5, 0.5]}
+# more starts of the TATT reference (A1, eta1, A2, eta2, b_TA): eta2 at its lower
+# bound, A2 near 0 with eta2 > 0, and b_TA at its upper bound
+TATT_STARTS = [[3.4, 0.8, 0.4, -4.5, 0.1], [3.4, 0.8, -0.1, 3.5, 0.1], [3.4, 0.8, -2.4, 0.2, 1.8]]
 # Freer redshift evolution, nested in the power law: both amplitudes take the same g(z),
 #   a1(z) = A1 ((1+z)/1.62)^eta1 g(z),   a2(z) = A2 ((1+z)/1.62)^eta2 g(z),   b_TA unchanged,
 # added to the native model through the per-term snapshot templates of tatt_templates.py
@@ -190,35 +222,22 @@ ALL_IA = ([f"roman_A1_{i}" for i in range(1, 9)] + [f"roman_A2_{i}" for i in ran
 class Setup:
     """The cobaya model of one IA model, the data, mask and whitening."""
 
-    def __init__(self, mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None):
+    def __init__(self, mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, oneloop=False, w8=None,
+                 yaml=None, bpca=0, xi=None):
         self.two = probe == "2x2"           # the 3x2 setup with xi_+- masked out
         if self.two:
             probe, gt = "3x2", K0
-        info = yaml_load_file(os.path.join(HERE, "NLA_on_flam_k0p2.yaml"))
-        for k in ("sampler", "output"):
-            info.pop(k, None)
+        assert not oneloop or probe == "3x2"
+        self.oneloop = oneloop
         LIK = LIKS[probe]
         self.probe, self.LIK = probe, LIK
-        L = info["likelihood"].pop(LIKS["cs"])
-        info["likelihood"][LIK] = L
-        # cutval_3x2_ones: all points, the Gaussian 3x2pt covariance (the shipped
-        # example1_cov is not positive definite and cosmolike refuses it)
-        L["data_file"] = "ones.dataset" if probe == "cs" else "cutval_3x2_ones.dataset"
-        if probe == "3x2":
-            L.update(lmax=100000, ggl_exclude=[[6, 0], [7, 0], [7, 1]], adopt_limber_gs=1, adopt_limber_gg=1)
-        L["IA_model"], L["IA_redshift_evolution"] = IA[mdl]["model"], IA[mdl]["evo"]
-        pr = info["params"]
-        for p in ALL_IA:
-            pr[p] = {"value": 0.0}
-        for p, (lo, hi, _) in IA[mdl]["free"].items():
-            if p in ALPHA or p in ZEVO:
-                continue
-            for q in TIES.get(p, [p]):
-                pr[q] = {"prior": {"min": lo, "max": hi}, "ref": 1.0, "proposal": 0.1}
-        if probe == "3x2":
-            for p in BB:
-                pr[p] = {"prior": {"min": 0.4, "max": 4.0}, "ref": 1.5, "proposal": 0.03}
+        info = yaml_load_file(yaml) if yaml else self.patched_info(mdl, probe, oneloop)
+        for k in ("sampler", "output"):
+            info.pop(k, None)
+        if yaml:
+            self.check_yaml(info, mdl, probe, oneloop)
         self.model = get_model(info)
+        self.sampled = set(self.model.parameterization.sampled_params())
         self.lik = self.model.likelihood[LIK]
         orig = self.lik.get_datavector
         self.last = None
@@ -232,7 +251,17 @@ class Setup:
         # keep); the vector of a repeated point comes from this cache instead
         self.vcache = {}
         self.lik.get_datavector = keep
-        self.names = COSMO + DZ + MM + (BB if probe == "3x2" else []) + list(IA[mdl]["free"])
+        # baryon PCs (model only): amplitudes between the bias and the IA parameters
+        self.qq = QQ[:bpca]
+        if bpca:
+            assert probe == "3x2", "--bpca needs the 3x2pt vector"
+            self.pc = np.load(os.path.join(BPCA_DIR, "pcs.npz"))["PC"][:, :bpca]
+            assert self.pc.shape[0] == NDV
+            box = json.load(open(os.path.join(BPCA_DIR, "prior.json")))["half_width"]
+            BOUNDS.update({q: (-box[j], box[j]) for j, q in enumerate(self.qq)})
+            STEP.update({q: 0.05 for q in self.qq})
+        self.names = (COSMO + DZ + MM + (BB if probe == "3x2" else []) + (B2 if oneloop else []) + self.qq
+                      + list(IA[mdl]["free"]))
         self.lo = np.array([BOUNDS[p][0] if p in BOUNDS else IA[mdl]["free"][p][0] if p in IA[mdl]["free"]
                             else -np.inf for p in self.names])
         self.hi = np.array([BOUNDS[p][1] if p in BOUNDS else IA[mdl]["free"][p][1] if p in IA[mdl]["free"]
@@ -240,15 +269,24 @@ class Setup:
         self.h = np.array([STEP.get(p, IA[mdl]["free"].get(p, (0, 0, 0))[2]) for p in self.names])
         if probe == "cs":
             m = np.load(os.path.join(RD, "cocoa", "run", "cosmolike_xi_ia.npz"))
+            if K0 < m["K_n1"].min() - 1e-9:
+                # below the stored cuts: the same IR/UV recipe at K0 0.05 and 0.1 (cs_s1d/make_masks_lowk.py)
+                m = np.load(os.path.join(HERE, "cs_s1d", "data", "masks_lowk.npz"))
+                m = dict(K_n1=m["K"], masks_n1=m["masks"])
             iK = int(np.argmin(np.abs(m["K_n1"] - K0)))
             assert abs(m["K_n1"][iK] - K0) < 1e-6
             self.mask = m["masks_n1"][iK].astype(bool)
+            # xi_+ or xi_- alone: drop the other block (points 0-539 are xi_+, 540-1079 xi_-)
+            if xi == "plus":
+                self.mask[NXI//2:] = False
+            elif xi == "minus":
+                self.mask[:NXI//2] = False
             cov = np.load(os.path.join(RD, "cocoa", "analysis", "cov_example1_xi.npy"))
             self.n = NXI
         else:
             c = np.load(os.path.join(RD, "v9", "ia_base_3x2_common.npz"))
             xi = np.zeros(NXI, bool) if self.two else c[f"xi|{K0:g}"]
-            self.mask = np.concatenate([xi, c[f"gt|{gt:g}"] & c["behind"], w_mask(c, wc)]).astype(bool)
+            self.mask = np.concatenate([xi, gt_mask(c, gt) & c["behind"], w_mask(c, wc, w8)]).astype(bool)
             assert self.mask.size == NDV
             cov = c["cov"]
             self.n = NDV
@@ -273,7 +311,8 @@ class Setup:
             pairs = np.load(os.path.join(RD, "v9", "ia_base_3x2_common.npz"))["pairs"]
             self.gt_lens = np.repeat(pairs[:, 0], 15)
             assert self.gt_lens.size == 915
-        gg, _ = self.vector(self.theta(FID, {}, IA_START[mdl], zero_ia=True))
+        # the data's galaxy part is linear bias (b2 = 0 turns the one-loop terms off)
+        gg, _ = self.vector(self.theta(FID, {p: 0.0 for p in B2}, IA_START[mdl], zero_ia=True))
         base = "ia_base" if probe == "cs" else "ia_base_3x2"
         xi_ia = np.load(os.path.join(RD, "v9", f"{base}_{truth}.npz"))["xi_ia"]
         assert xi_ia.size == self.n
@@ -283,20 +322,70 @@ class Setup:
             assert dD.size == NDV and probe == "3x2"
             self.d = self.d + dD
 
+    @staticmethod
+    def patched_info(mdl, probe, oneloop):
+        """The cobaya info of NLA_on_flam_k0p2.yaml changed to one IA model and probe."""
+        info = yaml_load_file(os.path.join(HERE, "NLA_on_flam_k0p2.yaml"))
+        LIK = LIKS[probe]
+        L = info["likelihood"].pop(LIKS["cs"])
+        info["likelihood"][LIK] = L
+        # cutval_3x2_ones: all points, the Gaussian 3x2pt covariance (the shipped
+        # example1_cov is not positive definite and cosmolike refuses it)
+        L["data_file"] = "ones.dataset" if probe == "cs" else "cutval_3x2_ones.dataset"
+        if probe == "3x2":
+            L.update(lmax=100000, ggl_exclude=[[6, 0], [7, 0], [7, 1]], adopt_limber_gs=1, adopt_limber_gg=1)
+        L["IA_model"], L["IA_redshift_evolution"] = IA[mdl]["model"], IA[mdl]["evo"]
+        pr = info["params"]
+        for p in ALL_IA:
+            pr[p] = {"value": 0.0}
+        for p, (lo, hi, _) in IA[mdl]["free"].items():
+            if p in ALPHA or p in ZEVO:
+                continue
+            for q in TIES.get(p, [p]):
+                pr[q] = {"prior": {"min": lo, "max": hi}, "ref": 1.0, "proposal": 0.1}
+        if probe == "3x2":
+            for p in BB:
+                pr[p] = {"prior": {"min": 0.4, "max": 4.0}, "ref": 1.5, "proposal": 0.03}
+        if oneloop:              # b_s2 and b3 from b1 (coevolution); b2 free
+            L["bias_model"] = [0, 0, 1, 1, 0, 0]
+            for p in B2:
+                pr[p] = {"prior": {"min": -5.0, "max": 5.0}, "ref": 0.0, "proposal": 0.03}
+        return info
+
+    @staticmethod
+    def check_yaml(info, mdl, probe, oneloop):
+        """The likelihood options and priors of a --yaml file against the command line."""
+        L = info["likelihood"][LIKS[probe]]
+        assert (L["IA_model"], L["IA_redshift_evolution"]) == (IA[mdl]["model"], IA[mdl]["evo"]), "IA model"
+        if probe == "3x2":
+            assert L["bias_model"] == ([0, 0, 1, 1, 0, 0] if oneloop else [0, 0, 0, 1, 0, 0]), "bias model"
+        want = {p: BOUNDS[p] for p in COSMO + (BB if probe == "3x2" else []) + (B2 if oneloop else [])}
+        want.update({TIES.get(p, [p])[0]: v[:2] for p, v in IA[mdl]["free"].items() if p not in ALPHA and p not in ZEVO})
+        have = {p: v["prior"] for p, v in info["params"].items() if isinstance(v, dict) and "prior" in v}
+        flat = {p: (v["min"], v["max"]) for p, v in have.items() if "min" in v}
+        gauss = {p: v["scale"] for p, v in have.items() if v.get("dist") == "norm"}
+        assert {p: tuple(map(float, v)) for p, v in flat.items()} == {p: tuple(map(float, v)) for p, v in want.items()}, \
+            f"flat priors differ: {sorted(set(flat.items()) ^ set(want.items()))}"
+        assert gauss == PRIOR, "Gaussian priors differ"
+
     def theta(self, cosmo, nuis, ia, zero_ia=False):
         t = [cosmo[p] for p in COSMO] + [nuis.get(p, 0.0) for p in DZ + MM]
         if self.probe == "3x2":
             t += [nuis.get(p, b) for p, b in zip(BB, B1_FID)]
+        if self.oneloop:
+            t += [nuis.get(p, lazeyras(b)) for p, b in zip(B2, B1_FID)]
+        t += [nuis.get(q, 0.0) for q in self.qq]
         return np.array(t + [0.0 if zero_ia else v for v in ia])
 
     def vector(self, th):
         p = dict(zip(self.names, th))
         alpha = p.pop("hm_alpha", None)
         zp = {q: p.pop(q) for q in list(p) if q in ZEVO}
+        qv = np.array([p.pop(q) for q in self.qq])
         for q, targets in TIES.items():
             if q in p:
                 v = p.pop(q)
-                p.update({t: v for t in targets})
+                p.update({t: v for t in targets if t in self.sampled})
         self.called = False
         r = self.model.logposterior(p, as_dict=True)
         self.neval += 1
@@ -315,6 +404,8 @@ class Setup:
             v += (1 if self.hm.get("fixed") else 1 - alpha)*self.template(p, self.hm["U_GI"], self.hm["U_II"])
         if self.zevo is not None:
             v += self.zevo_correction(p, zp)
+        if self.qq:
+            v += self.pc @ qv
         return v, r["derived"]["S8"]
 
     def tatt_parts(self, p, T_GI, T_II):
@@ -377,16 +468,34 @@ class Setup:
         return J, g
 
 
-def w_mask(c, wc):
+def gt_mask(c, k):
+    """gamma_t rows kept at the cut k: the IR/UV rows of ia_base_3x2_common.npz,
+    joined with those of every smaller cut (as w_mask, and gt_mask of
+    galaxy_bias/gbias_scan.py). The IR/UV fraction of gamma_t is not monotonic
+    in K0: the rows of one cut alone lose 1 to 8 of the rows of the cut below.
+    Runs stored before 2026-12-02 used the rows of one cut alone."""
+    ks = sorted(float(q[3:]) for q in c.files if q.startswith("gt|") and q != "gt|none")
+    assert any(abs(q - k) < 1e-9 for q in ks), f"no gamma_t mask at {k}"
+    m = np.zeros(c["gt|none"].size, bool)
+    for q in ks:
+        if q <= k + 1e-9:
+            m |= c[f"gt|{q:g}"]
+    return m
+
+
+def w_mask(c, wc, w8=None):
     """w rows kept at the cut wc: the IR/UV rows of ia_base_3x2_common.npz, joined
     with those of every smaller cut. The IR/UV fraction of w is not monotonic in
     K0 at a few angles (bins 3, 4 and 7 lose a row from 0.3 to 0.35), so a row
-    kept at a smaller K0 stays kept; at K0 <= 0.3 nothing changes."""
+    kept at a smaller K0 stays kept; at K0 <= 0.3 nothing changes. w8 is the cut
+    of the eighth lens bin (rows 105 to 119), wc the cut of the other seven."""
     ks = sorted(float(k[2:]) for k in c.files if k.startswith("w|") and k != "w|none")
     m = np.zeros(c["w|none"].size, bool)
     for k in ks:
         if k <= wc + 1e-9:
             m |= c[f"w|{k:g}"]
+    if w8 is not None:
+        m[105:] = w_mask(c, w8)[105:]
     return m
 
 
@@ -408,7 +517,7 @@ def solve(S, th0, free):
     return th, float(r.fun @ r.fun), r
 
 
-def trend_restart(S, ref, chi2_ref, iia, tol=2.0):
+def trend_restart(S, ref, chi2_ref, ifit, tol=2.0):
     """A second start for the per-bin fits. II goes as A1^2, so the chi2 of
     one A1_i has a second basin near A1_i = 0 where the data barely constrain
     it (cs NLAz at K0 0.35 on CP: A1_8 = 0.01, chi2 0.92, against A1_8 = 7.4,
@@ -426,28 +535,41 @@ def trend_restart(S, ref, chi2_ref, iia, tol=2.0):
         return None
     st = ref.copy()
     st[a1[j]] = np.clip(trend[j] + tol*np.sign(trend[j] - v[j]), S.lo[a1[j]] + 0.05, S.hi[a1[j]] - 0.05)
-    alt, c2, _ = solve(S, st, iia)
+    alt, c2, _ = solve(S, st, ifit)
     return dict(param=S.names[a1[j]], first=float(v[j]), start=float(st[a1[j]]), value=float(alt[a1[j]]),
                 chi2_first=chi2_ref, chi2=c2, used=False, theta=alt.tolist())
 
 
-def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_only=False, hscale=1.0):
+def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_only=False, hscale=1.0,
+        oneloop=False, w8=None, yaml=None, extra=False, bpca=0, xi=None):
+    assert xi in (None, "plus", "minus") and (xi is None or probe == "cs"), "--xi needs --probe cs"
     t0 = time.time()
     if probe == "2x2":
         gt = K0
-    S = Setup(mdl, K0, truth, probe, cmb, gt, wc, gb)
+    S = Setup(mdl, K0, truth, probe, cmb, gt, wc, gb, oneloop, w8, yaml, bpca, xi)
     S.h = S.h*hscale
     n = len(S.names)
     iia = np.arange(n - len(IA[mdl]["free"]), n)
+    # the reference frees the IA parameters, and with one-loop bias the b2
+    ifit = np.concatenate([[S.names.index(p) for p in B2], iia]).astype(int) if oneloop else iia
     ic = [S.names.index("omegam")]
-    # reference: IA fitted at the fiducial cosmology
-    ref, chi2_ref, _ = solve(S, S.theta(FID, {}, IA_START[mdl]), iia)
-    restart = trend_restart(S, ref, chi2_ref, iia) if mdl in ("NLAz", "TATTz", "NLAzp", "TATTzp") else None
+    # reference: IA (and b2) fitted at the fiducial cosmology
+    ref, chi2_ref, _ = solve(S, S.theta(FID, {}, IA_START[mdl]), ifit)
+    restart = trend_restart(S, ref, chi2_ref, ifit) if mdl in ("NLAz", "TATTz", "NLAzp", "TATTzp") else None
     if restart is not None and restart["chi2"] < chi2_ref - 1e-6:
         ref, chi2_ref = np.array(restart.pop("theta")), restart["chi2"]
         restart["used"] = True
     elif restart is not None:
         restart.pop("theta")
+    if extra:
+        assert mdl == "TATT", "--extra-starts is for TATT"
+        tried = [dict(start=IA_START[mdl], chi2=chi2_ref, ia=ref[iia].tolist())]
+        for st in TATT_STARTS:
+            alt, c2, _ = solve(S, S.theta(FID, {}, st), ifit)
+            tried.append(dict(start=st, chi2=c2, ia=alt[iia].tolist()))
+            if c2 < chi2_ref - 1e-6:
+                ref, chi2_ref = alt, c2
+        restart = dict(starts=tried, chi2=chi2_ref)
     # the flat priors as Gaussians only where no Gaussian prior already acts
     J, g = S.jac(ref)
     F = J.T @ J
@@ -483,7 +605,9 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
     C2P = G @ Fflat_inv @ G.T
     sigP = np.sqrt(np.diag(C2P))
     key = f"{probe}{'+cmb' if cmb else ''}|{mdl}|{K0:g}|{truth}" + (f"|gt{gt:g}" if gt != 0.3 and probe != "2x2" else "")
-    key += (f"|w{wc:g}" if abs(wc - 0.2) > 1e-9 else "") + (f"|gb{gb}" if gb else "")
+    key += (f"|w{wc:g}" if abs(wc - 0.2) > 1e-9 else "") + (f"|w8:{w8:g}" if w8 is not None else "") + (f"|gb{gb}" if gb else "") + ("|ol" if oneloop else "") + ("|xs" if extra else "")
+    key += f"|bpca{bpca}" if bpca else ""
+    key += {"plus": "|xip", "minus": "|xim"}.get(xi, "")
     if fisher_only:
         # Fisher only (Kable, Addison & Bennett 2019, arXiv:1908.01626, Eq. 6):
         # the linearized maximum-likelihood shift from theta_ref, no minimizer
@@ -493,8 +617,8 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
                   if np.isfinite(lo) and ((v - lo) < 0.02*(hi - lo) or (hi - v) < 0.02*(hi - lo))]
         _, s8_ref = S.vector(S.theta(FID, {}, [0.0]*len(iia)))
         fobP = float(np.sqrt(dlinP @ np.linalg.solve(C2P, dlinP)))
-        row = dict(method="fisher", hscale=hscale, model=mdl, K0=K0, gt=gt, wc=wc, gb=gb, truth=truth,
-                   probe=probe, cmb=cmb, npts=int(S.mask.sum()), names=names,
+        row = dict(method="fisher", hscale=hscale, model=mdl, K0=K0, gt=gt, wc=wc, w8=w8, gb=gb, oneloop=oneloop, bpca=bpca, truth=truth,
+                   probe=probe, cmb=cmb, yaml=yaml and os.path.basename(yaml), npts=int(S.mask.sum()), names=names,
                    ref=dict(zip(names, ref.tolist())), chi2_ref=chi2_ref, S8_truth=s8_ref,
                    sigma=None if Finv is None else sig.tolist(),
                    corr=None if Finv is None else float(C2[0, 1]/np.prod(sig)),
@@ -514,13 +638,17 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
             out["runs"][key] = row
             json.dump(out, open(OUT, "w"), indent=1)
         iav = ", ".join(f"{p.replace('roman_', '')} {ref[names.index(p)]:+.2f}" for p in IA[mdl]["free"])
+        if oneloop:
+            iav += "; b2 " + " ".join(f"{ref[names.index(p)]:+.2f}" for p in B2)
         print(f"{key}: {S.mask.sum()} pts, chi2 ref {chi2_ref:.3f}; flat-prior sigma ({sigP[0]:.4f}, {sigP[1]:.4f}); "
               f"Fisher mu ({dlinP[0]/sigP[0]:+.3f}, {dlinP[1]/sigP[1]:+.3f}) FoB {fobP:.3f}; ref {iav}"
               + (f"  REF AT BOUND {at_ref}" if at_ref else "") + (f"  NO INFO {no_info}" if no_info else "")
               + (" (F singular)" if Finv is None else "")
               + (f"  RESTART {restart['param']} {restart['first']:+.2f} -> {restart['value']:+.2f}, chi2 "
                  f"{restart['chi2_first']:.3f} -> {restart['chi2']:.3f}{' used' if restart['used'] else ''}"
-                 if restart else "") + f"  [{time.time() - t0:.0f}s, {S.neval} evals]",
+                 if restart and "param" in restart else "")
+              + ("  STARTS " + " ".join(f"{q['chi2']:.3f}" for q in restart["starts"]) if restart and "starts" in restart else "")
+              + f"  [{time.time() - t0:.0f}s, {S.neval} evals]",
               flush=True)
         return
     # minimizer: ref and 2 starts drawn from F^-1, inside the bounds
@@ -546,7 +674,7 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
     names = S.names
     at_bound = [p for p, v, lo, hi in zip(names, th, S.lo, S.hi)
                 if np.isfinite(lo) and ((v - lo) < 0.02*(hi - lo) or (hi - v) < 0.02*(hi - lo))]
-    row = dict(model=mdl, K0=K0, gt=gt, wc=wc, gb=gb, truth=truth, probe=probe, cmb=cmb, npts=int(S.mask.sum()), names=names,
+    row = dict(model=mdl, K0=K0, gt=gt, wc=wc, w8=w8, gb=gb, truth=truth, probe=probe, cmb=cmb, npts=int(S.mask.sum()), names=names,
                ref=dict(zip(names, ref.tolist())), chi2_ref=chi2_ref,
                best=dict(zip(names, th.tolist())), chi2_min=c2, starts=runs,
                S8_truth=s8_ref, S8_min=s8, shift=dp.tolist(), sigma=sig.tolist(),
@@ -640,6 +768,10 @@ def main():
     if "--w" in a:
         wc = float(a.pop(a.index("--w") + 1))
         a.remove("--w")
+    w8 = None
+    if "--w8" in a:
+        w8 = float(a.pop(a.index("--w8") + 1))
+        a.remove("--w8")
     gb = None
     if "--gbias" in a:
         gb = a.pop(a.index("--gbias") + 1)
@@ -647,12 +779,35 @@ def main():
     fisher_only = "--fisher-only" in a
     if fisher_only:
         a.remove("--fisher-only")
+    oneloop = "--oneloop" in a
+    if oneloop:
+        a.remove("--oneloop")
+    yaml = None
+    if "--yaml" in a:
+        yaml = a.pop(a.index("--yaml") + 1)
+        a.remove("--yaml")
+    if "--out" in a:
+        global OUT
+        OUT = a.pop(a.index("--out") + 1)
+        a.remove("--out")
+    extra = "--extra-starts" in a
+    if extra:
+        a.remove("--extra-starts")
     hscale = 1.0
     if "--hscale" in a:
         hscale = float(a.pop(a.index("--hscale") + 1))
         a.remove("--hscale")
+    bpca = 0
+    if "--bpca" in a:
+        bpca = int(a.pop(a.index("--bpca") + 1))
+        a.remove("--bpca")
+    xi = None
+    if "--xi" in a:
+        xi = a.pop(a.index("--xi") + 1)
+        a.remove("--xi")
     for i in range(0, len(a), 3):
-        run(a[i], float(a[i + 1]), a[i + 2], probe, cmb, gt, wc, gb, fisher_only, hscale)
+        run(a[i], float(a[i + 1]), a[i + 2], probe, cmb, gt, wc, gb, fisher_only, hscale, oneloop, w8, yaml, extra,
+            bpca, xi)
 
 
 if __name__ == "__main__":

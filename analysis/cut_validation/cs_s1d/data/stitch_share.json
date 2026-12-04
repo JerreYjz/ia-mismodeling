@@ -1,0 +1,76 @@
+{
+ "about": "Where in k the cosmic-shear IA signal inside each xi_+- cut comes from (truth S1D, no cobaya needed).\n\nThe truth is P_X = (1 - w) P_NLA + w P_sim with w a logistic in ln k centered on k_t(z) (KT of\nfit_stitched_kmax.py, width 0.30), so it differs from NLA only where w > 0. The IA vector is linear in the\nspectra, xi_ia = sum_{s,j} R_GI[s,j] + R_II[s,j] over the redshift nodes s and fine k bins j of\nv9/ia_base_S1D.npz. Inside each cut this splits the IA signal into k < k_t(z) and k > k_t(z) and gives the\nsignal-to-noise squared chi2 = x^T C^-1 x of the whole IA term, of its part above k_t, of its part above\nk = 1 h/Mpc, and of w times the IA signal (the share that leans on the simulation). Output: data/stitch_share.json.\n\n    python stitch_share.py\n",
+ "kt": {
+  "0.0": 0.155,
+  "0.1": 0.159,
+  "0.2": 0.162,
+  "0.3": 0.167,
+  "0.4": 0.172,
+  "0.5": 0.181,
+  "0.6": 0.19,
+  "0.75": 0.2,
+  "1.0": 0.21,
+  "1.5": 0.23,
+  "2.0": 0.269,
+  "3.0": 0.345,
+  "4.0": 0.447
+ },
+ "rows": [
+  {
+   "K0": 0.2,
+   "npts": 192,
+   "chi2_ia": 621.2721491415313,
+   "chi2_above_kt": 25.90341954704359,
+   "chi2_above_k1": 0.1295755518165199,
+   "chi2_w": 2.0488765334092163
+  },
+  {
+   "K0": 0.25,
+   "npts": 244,
+   "chi2_ia": 1235.7906744784907,
+   "chi2_above_kt": 51.56656927380117,
+   "chi2_above_k1": 0.6032247192347129,
+   "chi2_w": 6.96879326653043
+  },
+  {
+   "K0": 0.3,
+   "npts": 281,
+   "chi2_ia": 1675.7627649348617,
+   "chi2_above_kt": 71.99661582007994,
+   "chi2_above_k1": 1.2330421156948432,
+   "chi2_w": 11.479174777356077
+  },
+  {
+   "K0": 0.35,
+   "npts": 317,
+   "chi2_ia": 2058.910498168869,
+   "chi2_above_kt": 110.15219164026689,
+   "chi2_above_k1": 1.8895447879955507,
+   "chi2_w": 21.366804757979853
+  },
+  {
+   "K0": 0.4,
+   "npts": 336,
+   "chi2_ia": 2411.677020140486,
+   "chi2_above_kt": 121.34701274789035,
+   "chi2_above_k1": 2.099978461182613,
+   "chi2_w": 28.15415236410631
+  },
+  {
+   "K0": 0.5,
+   "npts": 385,
+   "chi2_ia": 3011.265595557794,
+   "chi2_above_kt": 198.49450347671774,
+   "chi2_above_k1": 4.858595846504205,
+   "chi2_w": 52.13516288964176
+  },
+  {
+   "K0": 0.6,
+   "npts": 417,
+   "chi2_ia": 3588.0494065308594,
+   "chi2_above_kt": 274.7706270309081,
+   "chi2_above_k1": 11.531601955724128,
+   "chi2_w": 83.86168410383283
+  }
+ ]
+}

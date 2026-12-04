@@ -1,0 +1,7 @@
+NLAzp K0 0.2: sum o_i -0.0375 vs stored mu_Om -0.0375; sum s_i -0.0418 vs stored mu_S8 -0.0418; sum c_i 0.0335 vs stored chi2_ref 0.0335
+NLAzp K0 0.25: sum o_i -0.1157 vs stored mu_Om -0.1157; sum s_i -0.0648 vs stored mu_S8 -0.0648; sum c_i 0.1744 vs stored chi2_ref 0.1744
+NLAzp K0 0.3: sum o_i -0.1855 vs stored mu_Om -0.1855; sum s_i -0.0687 vs stored mu_S8 -0.0687; sum c_i 0.3614 vs stored chi2_ref 0.3614
+NLAzp K0 0.35: sum o_i -0.2143 vs stored mu_Om -0.2143; sum s_i -0.0841 vs stored mu_S8 -0.0841; sum c_i 0.5403 vs stored chi2_ref 0.5403
+NLAzp K0 0.4: sum o_i -0.2546 vs stored mu_Om -0.2546; sum s_i -0.1057 vs stored mu_S8 -0.1057; sum c_i 0.8755 vs stored chi2_ref 0.8755
+NLAzp K0 0.5: sum o_i -0.2531 vs stored mu_Om -0.2531; sum s_i -0.0528 vs stored mu_S8 -0.0528; sum c_i 1.1304 vs stored chi2_ref 1.1304
+NLAzp K0 0.6: sum o_i -0.2741 vs stored mu_Om -0.2741; sum s_i -0.0330 vs stored mu_S8 -0.0330; sum c_i 1.6824 vs stored chi2_ref 1.6824

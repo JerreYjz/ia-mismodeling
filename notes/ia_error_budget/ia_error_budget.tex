@@ -52,6 +52,9 @@
 %   - 3x2pt with gamma_t at 0.3: 0.35 for both; 2x2pt: 0.5 for both;
 %   - (0.2, 0.5) and (0.35, 0.3) give the same sigma(S8);
 %   - NLAz and TATTz are biased in 3x2pt at every cut, from gamma_t;
+%   - cosmic shear on the unstitched truth prod: NLA and TATT pass to K0 = 0.3
+%     and fail from 0.35; the S1 -> prod shift exceeds FLAMINGO's noise from
+%     K0 = 0.3 on (Section sec:csflat);
 %   - NLAzp (an amplitude per source bin times one power law) stays below
 %     0.3 in 3x2pt with gamma_t at 0.5 at the three cuts run (0.2, 0.4,
 %     0.6); TATTzp's A2 terms are unconstrained (bounds, drift).
@@ -111,9 +114,10 @@
 \newcommand{\ZgtTATT}{\refresh{$-0.01$}}
 \newcommand{\ZgtTATTz}{\refresh{$-0.27$}}
 % per-bin constants fitted to each probe alone at K0 = 0.2 (reference fits,
-% cs+cmb|NLAz|0.2|S1|fisher and 2x2+cmb|NLAz|0.2|S1|fisher: roman_A1_1, _8)
-\newcommand{\ZcsOne}{\refresh{2.71}}
-\newcommand{\ZtwoOne}{\refresh{3.00}}
+% cs+cmb|NLAz|0.2|S1|fisher and 2x2+cmb|NLAz|0.2|S1|fisher: roman_A1_7, _8;
+% roman_A1_1 of 2x2 is the start value of the fit, its no_info flag is set)
+\newcommand{\ZcsSeven}{\refresh{5.52}}
+\newcommand{\ZtwoSeven}{\refresh{5.00}}
 \newcommand{\ZcsEight}{\refresh{7.47}}
 \newcommand{\ZtwoEight}{\refresh{6.02}}
 % second start of the cosmic-shear per-bin fits (ref_restart of the 14
@@ -223,6 +227,173 @@
 \newcommand{\GBolBtot}{\refresh{0.15 to 0.27}} % one-loop, configurations B and C, IA + galaxy bias
 \newcommand{\GBolSig}{\refresh{0.0061 to 0.0063}}
 \newcommand{\GBolBEight}{\refresh{3.7}}      % fitted b2 of lens bin 8 at A
+% Part 1i: cosmic shear alone (Section sec:csflat), runs of 4 December 2026,
+% analysis/cut_validation/: cs_s1d/ (truth S1D, six models; results.json,
+% data/stitch_share.json, plots/acc_cs_pm), cs_xisplit/ (xi_+ and xi_- fitted
+% apart), cs_stitch/ (truths S1 and prod; data/noise_<model>.json). CMB
+% prior, Fisher-only shift. Values printed by a script from those files; each
+% comment names the quantity.
+\newcommand{\CDnTwo}{\refresh{192}}  % points kept at K0 0.2, cs_s1d/results.json npts
+\newcommand{\CDnQuarter}{\refresh{244}}  % at 0.25
+\newcommand{\CDnSix}{\refresh{417}}  % at 0.6
+\newcommand{\CDfobNLALo}{\refresh{0.24}}  % NLA FoB, K0 0.25 to 0.6, min
+\newcommand{\CDfobNLAHi}{\refresh{0.26}}  % max
+\newcommand{\CDfobTATTLo}{\refresh{0.18}}  % TATT FoB, K0 0.25 to 0.5, min
+\newcommand{\CDfobTATTHi}{\refresh{0.25}}  % max
+\newcommand{\CDfobTATTSix}{\refresh{0.44}}  % TATT FoB at 0.6
+\newcommand{\CDchiNLASix}{\refresh{4.50}}  % Delta chi2 at 0.6, NLA
+\newcommand{\CDfobNLASixB}{\refresh{0.25}}  % FoB at 0.6, NLA
+\newcommand{\CDchiTATTSix}{\refresh{4.08}}  % Delta chi2 at 0.6, TATT
+\newcommand{\CDfobTATTSixB}{\refresh{0.44}}  % FoB at 0.6, TATT
+\newcommand{\CDchiNLAzSix}{\refresh{1.87}}  % Delta chi2 at 0.6, NLAz
+\newcommand{\CDfobNLAzSixB}{\refresh{0.14}}  % FoB at 0.6, NLAz
+\newcommand{\CDchiTATTzSix}{\refresh{1.57}}  % Delta chi2 at 0.6, TATTz
+\newcommand{\CDfobTATTzSixB}{\refresh{0.20}}  % FoB at 0.6, TATTz
+\newcommand{\CDchiNLAzpSix}{\refresh{1.68}}  % Delta chi2 at 0.6, NLAzp
+\newcommand{\CDfobNLAzpSixB}{\refresh{0.28}}  % FoB at 0.6, NLAzp
+\newcommand{\CDchiTATTzpSix}{\refresh{1.43}}  % Delta chi2 at 0.6, TATTzp
+\newcommand{\CDfobTATTzpSixB}{\refresh{0.30}}  % FoB at 0.6, TATTzp
+\newcommand{\CDchiTwoLo}{\refresh{0.03}}  % Delta chi2 at 0.2, smallest model
+\newcommand{\CDchiTwoHi}{\refresh{0.42}}  % largest (NLA)
+\newcommand{\CDratMed}{\refresh{2.5}}  % FoB^2/Delta chi2 in percent, median of the 42 fits with Delta chi2 > 0.01
+\newcommand{\CDratMax}{\refresh{10}}  % max
+\newcommand{\CDsigLowLo}{\refresh{0.47}}  % sigma(S8) at K0 0.05, 0.1, all models, min
+\newcommand{\CDsigLowHi}{\refresh{0.69}}  % max
+\newcommand{\CDsigSix}{\refresh{0.0052}}  % sigma(S8), NLA at 0.6
+\newcommand{\CDvsSfob}{\refresh{0.05}}  % max |FoB(S1D) - FoB(S1)|, NLA and TATT, K0 0.2 to 0.6
+\newcommand{\CDvsSchi}{\refresh{0.07}}  % max |Delta chi2(S1D) - Delta chi2(S1)|
+\newcommand{\CDthetaSplit}{\refresh{46}}  % angle bin centre [arcmin] where xi_- starts to be kept at K0 0.6 (acc_cs_pm)
+\newcommand{\CDaccNLASplus}{\refresh{$-0.38$}}  % NLA K0 0.6: xi_+ part of mu_S
+\newcommand{\CDaccNLASminus}{\refresh{$+0.38$}}  % xi_- part
+\newcommand{\CDaccNLAStot}{\refresh{$0.00$}}  % total
+\newcommand{\CDaccNLASlarge}{\refresh{$+0.35$}}  % angles >= split
+\newcommand{\CDaccNLASsmall}{\refresh{$-0.35$}}  % angles below split
+\newcommand{\CDaccNLAOplus}{\refresh{$-0.33$}}  % NLA K0 0.6: xi_+ part of mu_O
+\newcommand{\CDaccNLAOminus}{\refresh{$+0.09$}}  % xi_- part
+\newcommand{\CDaccNLAOtot}{\refresh{$-0.24$}}  % total
+\newcommand{\CDaccNLAOlarge}{\refresh{$+0.02$}}  % angles >= split
+\newcommand{\CDaccNLAOsmall}{\refresh{$-0.26$}}  % angles below split
+\newcommand{\CDaccNLACplus}{\refresh{2.0}}  % xi_+ part of Delta chi2
+\newcommand{\CDaccNLACminus}{\refresh{2.5}}  % xi_- part
+\newcommand{\CDaccTATTSplus}{\refresh{$-0.33$}}  % TATT K0 0.6: xi_+ part of mu_S
+\newcommand{\CDaccTATTSminus}{\refresh{$+0.17$}}  % xi_- part
+\newcommand{\CDaccTATTStot}{\refresh{$-0.16$}}  % total
+\newcommand{\CDaccTATTSlarge}{\refresh{$+0.14$}}  % angles >= split
+\newcommand{\CDaccTATTSsmall}{\refresh{$-0.30$}}  % angles below split
+\newcommand{\CDaccTATTOplus}{\refresh{$-0.26$}}  % TATT K0 0.6: xi_+ part of mu_O
+\newcommand{\CDaccTATTOminus}{\refresh{$-0.18$}}  % xi_- part
+\newcommand{\CDaccTATTOtot}{\refresh{$-0.44$}}  % total
+\newcommand{\CDaccTATTOlarge}{\refresh{$-0.27$}}  % angles >= split
+\newcommand{\CDaccTATTOsmall}{\refresh{$-0.17$}}  % angles below split
+\newcommand{\CDaccTATTCplus}{\refresh{2.5}}  % xi_+ part of Delta chi2
+\newcommand{\CDaccTATTCminus}{\refresh{1.6}}  % xi_- part
+\newcommand{\CXNLAPfob}{\refresh{0.44}}  % NLA P alone, FoB at 0.6 (cs_xisplit/results.json)
+\newcommand{\CXNLAPom}{\refresh{$-0.41$}}  % mu_Om
+\newcommand{\CXNLAPs}{\refresh{$-0.26$}}  % mu_S8
+\newcommand{\CXNLAPchi}{\refresh{2.60}}  % Delta chi2
+\newcommand{\CXNLAMfob}{\refresh{0.14}}  % NLA M alone, FoB at 0.6 (cs_xisplit/results.json)
+\newcommand{\CXNLAMom}{\refresh{$-0.02$}}  % mu_Om
+\newcommand{\CXNLAMs}{\refresh{$+0.12$}}  % mu_S8
+\newcommand{\CXNLAMchi}{\refresh{1.78}}  % Delta chi2
+\newcommand{\CXNLAMmax}{\refresh{0.14}}  % NLA xi_- alone, largest FoB over K0
+\newcommand{\CXNLASigLo}{\refresh{1.8}}  % sigma(S8) xi_- alone over joint, min
+\newcommand{\CXNLASigHi}{\refresh{3.0}}  % max
+\newcommand{\CXTATTPfob}{\refresh{0.37}}  % TATT P alone, FoB at 0.6 (cs_xisplit/results.json)
+\newcommand{\CXTATTPom}{\refresh{$-0.19$}}  % mu_Om
+\newcommand{\CXTATTPs}{\refresh{$-0.35$}}  % mu_S8
+\newcommand{\CXTATTPchi}{\refresh{2.29}}  % Delta chi2
+\newcommand{\CXTATTMfob}{\refresh{0.15}}  % TATT M alone, FoB at 0.6 (cs_xisplit/results.json)
+\newcommand{\CXTATTMom}{\refresh{$0.00$}}  % mu_Om
+\newcommand{\CXTATTMs}{\refresh{$-0.13$}}  % mu_S8
+\newcommand{\CXTATTMchi}{\refresh{1.18}}  % Delta chi2
+\newcommand{\CXTATTMmax}{\refresh{0.18}}  % TATT xi_- alone, largest FoB over K0
+\newcommand{\CXTATTSigLo}{\refresh{2.0}}  % sigma(S8) xi_- alone over joint, min
+\newcommand{\CXTATTSigHi}{\refresh{3.0}}  % max
+\newcommand{\CXnMlo}{\refresh{20}}  % xi_- points kept at 0.2
+\newcommand{\CXnMhi}{\refresh{107}}  % at 0.6
+\newcommand{\CXetaTwo}{\refresh{$-4.89$}}  % TATT xi_- alone, K0 0.4: eta2 (roman_A2_2), bound -5
+\newcommand{\CSSiaTwo}{\refresh{621}}  % chi2 of the whole IA signal at 0.2 (cs_s1d/data/stitch_share.json)
+\newcommand{\CSSwTwo}{\refresh{2.0}}  % chi2 of w times IA (the simulation side)
+\newcommand{\CSSktTwo}{\refresh{26}}  % chi2 of the IA part from k > k_t
+\newcommand{\CSSfrTwo}{\refresh{0.3}}  % chi2_w / chi2_ia in percent
+\newcommand{\CSSiaSix}{\refresh{3588}}  % chi2 of the whole IA signal at 0.6 (cs_s1d/data/stitch_share.json)
+\newcommand{\CSSwSix}{\refresh{83.9}}  % chi2 of w times IA (the simulation side)
+\newcommand{\CSSktSix}{\refresh{275}}  % chi2 of the IA part from k > k_t
+\newcommand{\CSSfrSix}{\refresh{2.3}}  % chi2_w / chi2_ia in percent
+\newcommand{\CTNLASonefob}{\refresh{0.23}}  % NLA on S1, K0 0.6, FoB (cs_stitch/results.json)
+\newcommand{\CTNLASoneom}{\refresh{$-0.22$}}  % mu_Om
+\newcommand{\CTNLASones}{\refresh{$+0.02$}}  % mu_S8
+\newcommand{\CTNLASonechi}{\refresh{4.50}}  % Delta chi2
+\newcommand{\CTNLASonefobTwo}{\refresh{0.10}}  % FoB at 0.2
+\newcommand{\CTNLAProdfob}{\refresh{0.70}}  % NLA on prod, K0 0.6, FoB (cs_stitch/results.json)
+\newcommand{\CTNLAProdom}{\refresh{$+0.53$}}  % mu_Om
+\newcommand{\CTNLAProds}{\refresh{$+0.58$}}  % mu_S8
+\newcommand{\CTNLAProdchi}{\refresh{5.36}}  % Delta chi2
+\newcommand{\CTNLAProdfobTwo}{\refresh{0.14}}  % FoB at 0.2
+\newcommand{\CTNLAProdQuarter}{\refresh{0.15}}  % FoB on prod at 0.25
+\newcommand{\CTNLAProdThree}{\refresh{0.23}}  % FoB on prod at 0.3
+\newcommand{\CTNLAProdThreeFive}{\refresh{0.32}}  % FoB on prod at 0.35
+\newcommand{\CANLAprodSminus}{\refresh{$+0.68$}}  % NLA prod K0 0.6: xi_- part of mu_S8 (acc_stitch_pm)
+\newcommand{\CANLAprodSplus}{\refresh{$-0.09$}}  % xi_+ part
+\newcommand{\CANLASoneSminus}{\refresh{$+0.42$}}  % the same on S1, xi_-
+\newcommand{\CANLASoneSplus}{\refresh{$-0.40$}}  % on S1, xi_+
+\newcommand{\CANLAprodSlarge}{\refresh{$+0.76$}}  % prod, angles >= split
+\newcommand{\CANLASoneSlarge}{\refresh{$+0.40$}}  % S1, angles >= split
+\newcommand{\CTTATTSonefob}{\refresh{0.40}}  % TATT on S1, K0 0.6, FoB (cs_stitch/results.json)
+\newcommand{\CTTATTSoneom}{\refresh{$-0.40$}}  % mu_Om
+\newcommand{\CTTATTSones}{\refresh{$-0.13$}}  % mu_S8
+\newcommand{\CTTATTSonechi}{\refresh{4.14}}  % Delta chi2
+\newcommand{\CTTATTSonefobTwo}{\refresh{0.07}}  % FoB at 0.2
+\newcommand{\CTTATTProdfob}{\refresh{0.41}}  % TATT on prod, K0 0.6, FoB (cs_stitch/results.json)
+\newcommand{\CTTATTProdom}{\refresh{$+0.18$}}  % mu_Om
+\newcommand{\CTTATTProds}{\refresh{$+0.41$}}  % mu_S8
+\newcommand{\CTTATTProdchi}{\refresh{4.05}}  % Delta chi2
+\newcommand{\CTTATTProdfobTwo}{\refresh{0.15}}  % FoB at 0.2
+\newcommand{\CTTATTProdQuarter}{\refresh{0.19}}  % FoB on prod at 0.25
+\newcommand{\CTTATTProdThree}{\refresh{0.25}}  % FoB on prod at 0.3
+\newcommand{\CTTATTProdThreeFive}{\refresh{0.31}}  % FoB on prod at 0.35
+\newcommand{\CATATTprodSminus}{\refresh{$+0.77$}}  % TATT prod K0 0.6: xi_- part of mu_S8 (acc_stitch_pm)
+\newcommand{\CATATTprodSplus}{\refresh{$-0.36$}}  % xi_+ part
+\newcommand{\CATATTSoneSminus}{\refresh{$+0.23$}}  % the same on S1, xi_-
+\newcommand{\CATATTSoneSplus}{\refresh{$-0.36$}}  % on S1, xi_+
+\newcommand{\CATATTprodSlarge}{\refresh{$+0.80$}}  % prod, angles >= split
+\newcommand{\CATATTSoneSlarge}{\refresh{$+0.21$}}  % S1, angles >= split
+\newcommand{\CNNLArTwo}{\refresh{1.3}}  % NLA: stitch shift / noise (low part), K0 0.2, indep (cs_stitch/data/noise_NLA.json)
+\newcommand{\CNNLArTwoZ}{\refresh{0.9}}  % zcorr
+\newcommand{\CNNLArIndLo}{\refresh{4.4}}  % indep, K0 0.3 to 0.6, min
+\newcommand{\CNNLArIndHi}{\refresh{5.9}}  % max
+\newcommand{\CNNLArZLo}{\refresh{2.4}}  % zcorr, K0 0.3 to 0.6, min
+\newcommand{\CNNLArZHi}{\refresh{2.9}}  % max
+\newcommand{\CNNLArQ}{\refresh{2.7}}  % indep at 0.25
+\newcommand{\CNNLArQZ}{\refresh{1.8}}  % zcorr at 0.25
+\newcommand{\CNNLAsigSind}{\refresh{0.10}}  % noise sigma of mu_S8 at 0.6, indep
+\newcommand{\CNNLAsigSz}{\refresh{0.25}}  % zcorr
+\newcommand{\CNNLAsigOind}{\refresh{0.23}}  % noise sigma of mu_Om at 0.6, indep
+\newcommand{\CNNLAsigOz}{\refresh{0.44}}  % zcorr
+\newcommand{\CNNLAfpLo}{\refresh{0.51}}  % FoB of prod plus noise at 0.6, 16th percentile
+\newcommand{\CNNLAfpHi}{\refresh{0.87}}  % 84th
+\newcommand{\CNTATTrTwo}{\refresh{1.2}}  % TATT: stitch shift / noise (low part), K0 0.2, indep (cs_stitch/data/noise_TATT.json)
+\newcommand{\CNTATTrTwoZ}{\refresh{0.9}}  % zcorr
+\newcommand{\CNTATTrIndLo}{\refresh{4.4}}  % indep, K0 0.3 to 0.6, min
+\newcommand{\CNTATTrIndHi}{\refresh{6.3}}  % max
+\newcommand{\CNTATTrZLo}{\refresh{3.0}}  % zcorr, K0 0.3 to 0.6, min
+\newcommand{\CNTATTrZHi}{\refresh{5.3}}  % max
+\newcommand{\CNTATTrQ}{\refresh{2.5}}  % indep at 0.25
+\newcommand{\CNTATTrQZ}{\refresh{1.6}}  % zcorr at 0.25
+\newcommand{\CNTATTsigSind}{\refresh{0.07}}  % noise sigma of mu_S8 at 0.6, indep
+\newcommand{\CNTATTsigSz}{\refresh{0.12}}  % zcorr
+\newcommand{\CNTATTsigOind}{\refresh{0.20}}  % noise sigma of mu_Om at 0.6, indep
+\newcommand{\CNTATTsigOz}{\refresh{0.28}}  % zcorr
+\newcommand{\CNTATTfpLo}{\refresh{0.35}}  % FoB of prod plus noise at 0.6, 16th percentile
+\newcommand{\CNTATTfpHi}{\refresh{0.54}}  % 84th
+\newcommand{\CNchiLo}{\refresh{1.0}}  % noise chi2 median at 0.2 (model independent)
+\newcommand{\CNchiHi}{\refresh{3.9}}  % at 0.6
+\newcommand{\CNstLo}{\refresh{3.6}}  % chi2 of xi_ia(prod) - xi_ia(S1) at 0.2
+\newcommand{\CNstHi}{\refresh{9.5}}  % at 0.6
+\newcommand{\CNfobMedLo}{\refresh{0.12}}  % FoB of noise alone, median, min over models and K0
+\newcommand{\CNfobMedHi}{\refresh{0.19}}  % max
+\newcommand{\CNfobNFLo}{\refresh{0.30}}  % 95th percentile, min
+\newcommand{\CNfobNFHi}{\refresh{0.46}}  % max
 % ---------------------------------------------------------------------
 % Part 2: inputs.
 \newcommand{\Tol}{0.3}
@@ -245,7 +416,7 @@
   \vspace{0.6em}
   {\large NLA and TATT against FLAMINGO's stitched alignment spectra\par}
   \vspace{0.6em}
-  {\large November 2026\par}
+  {\large November and December 2026\par}
   \ifnumbersfinal\else
     \vspace{0.6em}
     {\color{red}Numbers in red are being refreshed.\par}
@@ -276,7 +447,8 @@ at that cut and every larger-scale one.
 
 \paragraph{The total.}
 In cosmic shear alone the total stays below \Tol{} to $K_0 = 0.5$ (0.6 for
-NLA); in 3x2pt with $\gamma_t$ at 0.5 it crosses \Tol{} at $K_0 = 0.25$ for
+NLA) on the stitched truth, but only to 0.3 on a truth without the stitch;
+in 3x2pt with $\gamma_t$ at 0.5 it crosses \Tol{} at $K_0 = 0.25$ for
 NLA and 0.3 for TATT; 2x2pt alone passes to $K_0^{\gamma_t} = 0.5$
 (Figure~\ref{fig:fobscan}).
 
@@ -286,6 +458,17 @@ above $0.3\hMpc$ alone moves $S_8$ by \CSIIhiSeight$\sigma$ (NLA) and the
 other pieces push back (Figure~\ref{fig:pieces}), so the cut whose pieces all
 stay below \Tol{} is $K_0 = 0.35$. In 3x2pt with $\gamma_t$ at 0.5 the
 pieces add and none reaches \Tol; the total sets the cut.
+
+\paragraph{Cosmic shear and the stitch.}
+The cosmic-shear bias stays flat as the cut grows although the misfit grows
+tenfold, for two reasons (Section~\ref{sec:csflat}). The stitch makes the
+truth NLA on the large scales that the cut keeps, so NLA fits them exactly;
+and what bias is left is split between $\xi_+$ and $\xi_-$, which push $S_8$
+in opposite directions. On a truth that follows FLAMINGO's measurement down
+to $k = 0.05\hMpc$ the misfit is no larger, but the bias grows with the cut
+and crosses \Tol{} at $K_0 = 0.35$ for NLA and TATT. FLAMINGO's noise,
+propagated to Roman, does not explain that growth, but it is itself about as
+large as Roman's errors.
 
 \paragraph{One amplitude per source bin.}
 NLAz and TATTz, with one IA amplitude per source bin, are less biased than
@@ -304,7 +487,8 @@ bin pass (Section~\ref{sec:gbias}).
 
 \paragraph{Limits.}
 One simulation and galaxy sample; a truth that is NLA on large scales by
-construction; linear response about the reference fit
+construction, which in cosmic shear hides a bias that grows with the cut
+(Section~\ref{sec:csflat}); linear response about the reference fit
 (Appendix~\ref{app:open}).
 
 \section{Setup}
@@ -321,7 +505,10 @@ measured $\PdE$ and $\PEE$ above,
 \end{equation}
 with $w$ a logistic step in $\ln k$ at $k_t$ and the NLA amplitude that of
 the NLA fit to $0.05 \le k \le 0.3\hMpc$ (Figure~\ref{fig:truths}). Below
-$k_t$ the measured points carry a few modes each, too noisy for a spline.
+$k_t$ the measured points carry few modes each and scatter widely; the stitch
+was chosen to keep that noise out of the truth. Section~\ref{sec:csflat}
+tests the choice: in cosmic shear it lowers the bias by more than the noise
+it removes.
 II is $\PEE - N_s$, with $N_s$ the plateau of the measured B-mode spectrum at
 5 to $10\hMpc$. The truth is injected into cosmolike as tables, so the truth
 and the models share the Limber integrals and the Hankel transforms.
@@ -375,8 +562,8 @@ Addison and Bennett, arXiv:1908.01626),
   \label{eq:shift}
 \end{equation}
 with $J$ the Jacobian, $F = J\T C^{-1} J$, and $P$ the Gaussian priors plus
-the flat priors as Gaussians of variance width$^2/12$, all centred at the
-reference point (Appendix~\ref{app:cmb} has the general form). The bias is the figure
+the flat priors as Gaussians of variance width$^2/12$, all taken as centred
+at the reference point (Appendix~\ref{app:cmb} has the general form). The bias is the figure
 of bias $\sqrt{\Delta\bvec p\T C_p^{-1} \Delta\bvec p}$ of $\bvec p = (\Om,
 S_8)$, with $C_p$ their marginalized covariance from the same matrix; a cut
 passes when it is below \Tol.
@@ -417,7 +604,7 @@ is physical (no parameter that matters at a prior bound).
   \caption{The figure of bias on the stitched truth against the cut, every
     parameter free, CMB prior. Panels: cosmic shear and 3x2pt with
     $\gamma_t$ cut at 0.3 (top), 3x2pt with $\gamma_t$ cut at 0.5 ($w$ at
-    0.2 in both) and 2x2pt, with $\gamma_t$ and $w$ cut at $K_0$ (bottom). NLA orange squares, TATT blue circles; power law in
+    0.2 in both) and 2x2pt, with $\gamma_t$ cut at $K_0$ and $w$ at 0.2 (bottom). NLA orange squares, TATT blue circles; power law in
     redshift solid and filled, one amplitude per source bin (NLAz, TATTz)
     dashed and open. Dotted: \Tol.}
   \label{fig:fobscan}
@@ -429,7 +616,9 @@ and in 3x2pt with $\gamma_t$ at 0.5 they cross it at small $\xi_\pm$ cuts
 \begin{itemize}
   \item \textbf{Cosmic shear.} Below \Tol{} to $K_0 = 0.6$ for NLA (\CSNLALo{} to
     \CSNLAHi{} from $K_0 = 0.25$ on) and to 0.5 for TATT, which reaches \CSTATTSix{} at 0.6
-    with $\eta_2$ and $b_{\rm TA}$ at their bounds.
+    with $\eta_2$ and $b_{\rm TA}$ at their bounds. Section~\ref{sec:csflat}
+    explains why this bias stays flat, and shows that on a truth without
+    the stitch both models cross \Tol{} at $K_0 = 0.35$.
   \item \textbf{3x2pt, $\gamma_t$ at 0.3.} Below \Tol{} to $K_0 = 0.35$ for
     both (\TThrNLA{} and \TThrTATT); at 0.4 both are at \TThrFour.
   \item \textbf{3x2pt, $\gamma_t$ at 0.5.} NLA \TFiveNLATwo{} at $K_0 = 0.2$
@@ -490,7 +679,10 @@ $K_0 = 0.4$ is \CSBigFourNLA{} (NLA) and \CSBigFourTATT{} (TATT) while the
 totals are near 0.2, so a slightly different truth, sample or survey would
 not keep the balance. At $K_0 = 0.35$ the largest piece is \CSBigNLA{} and
 \CSBigTATT{} (totals \CSTotNLA{} and \CSTotTATT): the reliable cut of cosmic
-shear alone is $K_0 = 0.35$ for both models.
+shear alone on the stitched truth is $K_0 = 0.35$ for both models. Without
+the stitch both models reach \Tol{} at 0.35 (\CTNLAProdThreeFive{} and
+\CTTATTProdThreeFive; Section~\ref{sec:csflat}), so the cut that holds on
+both truths is 0.3.
 
 In 3x2pt with $\gamma_t$ at 0.5 the pieces add (bottom two rows). Up to
 $K_0 = 0.35$ they move $\Om$ the same way, the largest being II below
@@ -503,6 +695,328 @@ appears in $S_8$, II above $0.3\hMpc$ against II at 0.06 to 0.3. With
 $\gamma_t$ at 0.3 the reliable cut is 0.35 for both models (largest piece
 \TThrBig; \TThrBigFourLo{} to \TThrBigFourHi{} at 0.4), and 2x2pt passes to
 $K_0^{\gamma_t} = 0.5$ with every piece below \TwoBig.
+
+\section{Cosmic shear: why the bias stays flat}
+\label{sec:csflat}
+
+\paragraph{The question.}
+The cosmic-shear panel of Figure~\ref{fig:fobscan} holds a puzzle. From
+$K_0 = 0.25$ to 0.6 the cut keeps \CDnQuarter{} and then \CDnSix{} points of
+$\xi_\pm$; every point added is at smaller scales, where NLA and TATT
+describe FLAMINGO worse. One expects the bias to grow with them, but NLA's
+figure of bias stays near 0.24. This section explains why, with six tests on
+cosmic shear alone. In short: the misfit does grow, but almost none of it
+moves $(\Om, S_8)$; the part that does is split between $\xi_+$ and $\xi_-$,
+which pull $S_8$ in opposite directions; and both facts rest on the stitch,
+which makes the truth equal to NLA on the large scales that the cut keeps.
+Without the stitch the bias grows with $K_0$ and crosses \Tol{} at $K_0 =
+0.35$, and FLAMINGO's measurement noise does not explain that growth.
+
+\paragraph{A short guide to the quantities.}
+\begin{itemize}
+  \item \textbf{$\xi_+$ and $\xi_-$.} For every pair of source galaxies at
+    angular separation $\theta$, take each galaxy's shear along the line
+    joining them and across it (the tangential and cross components).
+    $\xi_+(\theta)$ is the average product of the tangential components
+    plus that of the cross components; $\xi_-$ is the difference. Both are
+    the same lensing power spectrum $C_\ell$ seen through different filters,
+    \begin{equation}
+      \xi_\pm(\theta) = \int_0^\infty \frac{\ell\,d\ell}{2\pi}\,
+        J_{0,4}(\ell\theta)\,C_\ell ,
+    \end{equation}
+    with the Bessel function $J_0$ for $\xi_+$ and $J_4$ for $\xi_-$.
+    $J_4(x)$ is small for $x$ below about 3, so at a given angle $\xi_-$ is
+    made of larger $\ell$, that is smaller physical scales, than $\xi_+$.
+    The scale cut (at most 5\% of the signal from $k > K_0/D(z)$) therefore
+    removes $\xi_-$ out to much larger angles. At $K_0 = 0.6$, $\xi_-$ keeps
+    \CXnMhi{} of the \CDnSix{} points, all at $\theta \ge
+    \CDthetaSplit$~arcmin, while $\xi_+$ reaches down to 4~arcmin.
+  \item \textbf{The IA terms.} Intrinsic alignment adds two terms to
+    $\xi_\pm$. GI: the shape of a near galaxy, aligned by the tidal field
+    around it, correlates with the lensing of a far galaxy by the same
+    structure. II: two neighbouring galaxies are aligned by the same tidal
+    field. They are integrals over $\PdE$ and $\PEE$.
+  \item \textbf{The misfit $\Delta\chi^2$.} The data have no noise, so at
+    the true cosmology the best-fitting IA model leaves a residual $\bvec E$
+    only because the model is wrong. $\Delta\chi^2 = \bvec E\T C^{-1} \bvec
+    E$ at the reference fit is its size in units of Roman's errors. A
+    $\Delta\chi^2$ well below 1 is invisible to Roman; one of a few is still
+    far inside the scatter of a real $\chi^2$, which is $\sqrt{2N} \approx
+    30$ for $N \approx 400$ points.
+  \item \textbf{The figure of bias.} The part of the residual that the fit
+    turns into a shift of $\Om$ and $S_8$, in units of their errors
+    (Section~\ref{sec:setup}).
+\end{itemize}
+
+\paragraph{Why a large misfit can give a small bias.}
+Divide each residual by its error and remove the correlations between points
+(whitening): the residual becomes a vector $\bvec r$ with $|\bvec r|^2 =
+\Delta\chi^2$. Each parameter moves the model along its own direction in
+this space. The cosmological parameters move by the part of $\bvec r$ that
+lies along their directions once the directions of the IA, photo-$z$ and
+calibration parameters are projected out; this is what marginalizing over
+those parameters does, and Eq.~\eqref{eq:shift} computes it. A projection is
+never longer than the vector, so ${\rm FoB}^2 \le \Delta\chi^2$. A large
+misfit allows a large bias but does not force one: the direction of $\bvec r$
+decides.
+
+\paragraph{The truth of this section, S1D.}
+FLAMINGO's pipeline has no matter field. It measures the correlation of
+galaxy positions with galaxy shapes, $P_{gI}$, and the stitched truth takes
+$\PdE = P_{gI}/b(k)$, with $b$ the galaxies' scale-dependent bias. A direct
+measurement against the dark matter at $z = 1.5$, 2 and 3
+(\texttt{analysis/pgi\_direct}) shows that this ratio is off by up to 3\% at
+$0.05 < k < 1.2\hMpc$. Truth S1D is S1 with $\PdE$ corrected by that
+measurement. In cosmic shear it changes the figure of bias of NLA and TATT by
+at most \CDvsSfob{} and $\Delta\chi^2$ by at most \CDvsSchi{}, so what is
+found here also holds for the S1 results of the sections above. Tests 5 and
+6 compare S1 with a truth built without the stitch from the same
+uncorrected $\PdE$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/fob_dchi2_cs/fob_dchi2_cs.pdf}
+  \caption{The figure of bias (left) and the misfit $\Delta\chi^2$ (right,
+    log scale) of cosmic shear against the $\xi_\pm$ cut, truth S1D, every
+    parameter free, CMB prior. Rows: one power law in redshift (NLA, TATT);
+    one amplitude per source bin (NLAz, TATTz); one amplitude per source bin
+    times one shared power law (NLAzp, TATTzp). Orange squares: the NLA form;
+    blue circles: the TATT form. Dotted: \Tol; grey: $\Delta\chi^2 = 0.2$. At
+    $K_0 = 0.05$ and 0.1 only 6 and 5 points remain and $\Delta\chi^2$ is
+    below 0.01: the line leaves the panel, and a down triangle on the bottom
+    edge marks each such point.}
+  \label{fig:csfob}
+\end{figure}
+
+\paragraph{Test 1: the bias and the misfit of six models.}
+The misfit grows steadily with the cut for every model, from \CDchiTwoLo{}
+to \CDchiTwoHi{} at $K_0 = 0.2$ to between \CDchiTATTzpSix{} and
+\CDchiNLASix{} at 0.6, while the figure of bias stays nearly flat
+(Figure~\ref{fig:csfob}): \CDfobNLALo{} to \CDfobNLAHi{} for NLA from $K_0 =
+0.25$ on, and \CDfobTATTLo{} to \CDfobTATTHi{} for TATT up to 0.5. Over the
+42 fits with $\Delta\chi^2 > 0.01$, ${\rm FoB}^2$ is a median \CDratMed\% of
+$\Delta\chi^2$ and at most \CDratMax\%: nearly all of the misfit points in
+directions that the cosmological parameters cannot follow. The more flexible
+models fit better, as they must: at $K_0 = 0.6$, $\Delta\chi^2 =$
+\CDchiNLAzSix{} (NLAz), \CDchiTATTzSix{} (TATTz), \CDchiNLAzpSix{} (NLAzp)
+and \CDchiTATTzpSix{} (TATTzp), against \CDchiNLASix{} (NLA) and
+\CDchiTATTSix{} (TATT). Their bias does not follow their misfit: NLAzp
+(\CDfobNLAzpSixB) is more biased than NLAz (\CDfobNLAzSixB) while fitting
+better, and TATT reaches \CDfobTATTSix{} at 0.6, above NLA's \CDfobNLASixB.
+Those TATT fits fail the physical checks: at 0.6, $\eta_2$ and $b_{\rm TA}$
+sit at their bounds, and TATTz and TATTzp put $b_{\rm TA}$ at its lower
+bound of 0 at every cut. The cuts $K_0 = 0.05$ and 0.1 keep 6 and 5 points.
+There $\sigma(S_8) =$ \CDsigLowLo{} to \CDsigLowHi, about a hundred times the
+\CDsigSix{} at 0.6: Roman measures almost nothing, the priors decide, and
+both the misfit and the bias vanish.
+
+\paragraph{Test 2: which data points make the shift.}
+Eq.~\eqref{eq:shift} is linear in the residual, so the shift is a sum over
+data points, $\Delta p = \sum_i w_{p,i} E_i$, with $w_{p,i}$ the weight of
+point $i$ (a row of $(F + P)^{-1} J\T C^{-1}$); in the same way $\Delta\chi^2 =
+\sum_i E_i\,(C^{-1}\bvec E)_i$. Summing these terms over source-bin pairs and
+accumulating them from the largest angle down shows where the shift builds up
+(Figure~\ref{fig:csacc}); the sums reproduce every stored fit exactly. For
+NLA at $K_0 = 0.6$:
+\begin{itemize}
+  \item \textbf{$S_8$.} $\xi_+$ contributes \CDaccNLASplus$\sigma$ and
+    $\xi_-$ \CDaccNLASminus$\sigma$, so the total is \CDaccNLAStot. Split by
+    angle instead, $\theta \ge \CDthetaSplit$~arcmin gives \CDaccNLASlarge{}
+    and smaller angles \CDaccNLASsmall. Since $\xi_-$ exists only at large
+    angles and $\xi_+$ alone reaches small ones, these are the same
+    cancellation seen twice.
+  \item \textbf{$\Om$.} The total is \CDaccNLAOtot, of which $\xi_+$ gives
+    \CDaccNLAOplus{} and $\xi_-$ \CDaccNLAOminus; the angles below
+    \CDthetaSplit~arcmin give \CDaccNLAOsmall. NLA's flat bias is mostly this
+    $\Om$ shift from small-angle $\xi_+$.
+  \item \textbf{$\Delta\chi^2$.} $\xi_+$ holds \CDaccNLACplus{} and $\xi_-$
+    \CDaccNLACminus: the misfit sits in both, only the shift cancels.
+\end{itemize}
+TATT shows the same pattern with less cancellation: in $S_8$, $\xi_+$ gives
+\CDaccTATTSplus{} and $\xi_-$ \CDaccTATTSminus{} (net \CDaccTATTStot), and
+$\Om$ moves by \CDaccTATTOtot. The accumulated $\Delta\chi^2$ can dip slightly
+as $\theta$ decreases: a single term $E_i (C^{-1}\bvec E)_i$ can be negative
+where the covariance couples points, although the sum cannot.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/acc_cs_pm/acc_cs_pm.pdf}
+  \caption{Where the cosmic-shear shift and misfit come from, at $K_0 =
+    0.6$ on truth S1D. Each point's share of $\mu_{\Om}$ (left),
+    $\mu_{S_8}$ (middle) and $\Delta\chi^2$ (right), summed over source-bin
+    pairs and accumulated from the largest angle down: the value at $\theta$
+    is the sum over all kept points at angles $\ge\theta$, so the leftmost
+    value is the fit's total. Solid with markers: $\xi_+$ and $\xi_-$
+    together; dashed: the $\xi_+$ part; dotted: the $\xi_-$ part (they add up
+    to the solid line). Orange: the NLA form; blue: the TATT form. Rows: as
+    Figure~\ref{fig:csfob}. Grey: 0.}
+  \label{fig:csacc}
+\end{figure}
+
+\paragraph{Test 3: fitting $\xi_+$ and $\xi_-$ apart.}
+Each part is fitted alone, with its own IA and nuisance parameters, inside
+the same cut (Figure~\ref{fig:csxi}). NLA on $\xi_+$ alone is more biased
+than on both: \CXNLAPfob{} at $K_0 = 0.6$ against \CDfobNLASixB, with
+$\mu_{S_8} = \CXNLAPs$ and $\mu_{\Om} = \CXNLAPom$. $\xi_-$ alone gives
+$\mu_{S_8} = \CXNLAMs$, the opposite sign, as in Test 2. $\xi_-$ alone is
+never biased beyond \CXNLAMmax{} (NLA) and \CXTATTMmax{} (TATT), but it
+keeps only \CXnMlo{} to \CXnMhi{} points and its $\sigma(S_8)$ is
+\CXNLASigLo{} to \CXNLASigHi{} times that of the joint fit. On $\xi_+$ alone
+TATT (\CXTATTPfob) is less biased than NLA (\CXNLAPfob), as expected for
+a model that contains NLA. The physical checks: on $\xi_+$ alone TATT puts
+$b_{\rm TA}$ at its lower bound of 0 from $K_0 = 0.25$ on, and on $\xi_-$
+alone $\eta_2$ runs to its bound (\CXetaTwo{} at $K_0 = 0.4$), because
+$\xi_-$ alone cannot constrain the torquing terms. The joint misfit is at
+least the sum of the two separate ones (NLA at 0.6: \CDchiNLASix{} against
+\CXNLAPchi{} + \CXNLAMchi), as it must be when one set of parameters serves
+both.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/fob_dchi2_xisplit/fob_dchi2_xisplit.pdf}
+  \caption{The figure of bias (left) and $\Delta\chi^2$ (right, log scale)
+    of cosmic shear with $\xi_+$ and $\xi_-$ fitted together (solid), $\xi_+$
+    alone (dashed) and $\xi_-$ alone (dotted), truth S1D, CMB prior; each fit
+    has its own IA and nuisance parameters inside the same cut. Rows: NLA
+    (orange squares) and TATT (blue circles). Dotted black: \Tol; grey:
+    $\Delta\chi^2 = 0.2$.}
+  \label{fig:csxi}
+\end{figure}
+
+\paragraph{Test 4: how much of the truth inside the cut is FLAMINGO.}
+The stitched truth is NLA where the weight $w = 0$ and FLAMINGO's spline
+where $w = 1$. $\xi_{\rm IA}$ is linear in the spectra, so inside a cut the
+IA signal splits exactly into a FLAMINGO side ($w$ times the signal) and an
+NLA side. Measured in Roman's units, the whole IA signal has $\chi^2 =$
+\CSSiaTwo{} at $K_0 = 0.2$ and \CSSiaSix{} at 0.6, while its FLAMINGO side has
+\CSSwTwo{} and \CSSwSix, that is \CSSfrTwo{} to \CSSfrSix\% of it. Inside
+the cuts the truth is NLA in its scale dependence except for a few percent,
+and that small FLAMINGO side carries the scale dependence that NLA could
+fail to fit. The misfits of Test 1 (0.4 to 4.5) are of that size.
+
+\paragraph{Test 5: the truth without the stitch.}
+Truth prod is built from the same measurement and the same shape-noise
+subtraction as S1, but the spline of the measured spectra runs down to $k =
+0.05\hMpc$ (held constant below) with no NLA patch. Neither prod nor S1 has
+the correction of $\PdE$, so prod is compared with S1. The misfit hardly
+changes (Figure~\ref{fig:csstitch}): at $K_0 = 0.6$, $\Delta\chi^2 =$
+\CTNLASonechi{} on S1 and \CTNLAProdchi{} on prod for NLA, \CTTATTSonechi{}
+and \CTTATTProdchi{} for TATT. The bias changes a lot. On prod it grows with
+the cut, from \CTNLAProdfobTwo{} at $K_0 = 0.2$ to \CTNLAProdfob{} at 0.6
+for NLA and from \CTTATTProdfobTwo{} to \CTTATTProdfob{} for TATT; both stay
+below \Tol{} to $K_0 = 0.3$ (\CTNLAProdThree{} and \CTTATTProdThree) and
+cross it at 0.35 (\CTNLAProdThreeFive{} and \CTTATTProdThreeFive). Its
+direction changes too: for NLA at $K_0 = 0.6$, $(\mu_{\Om}, \mu_{S_8}) =
+(\CTNLASoneom, \CTNLASones)$ on S1 and $(\CTNLAProdom, \CTNLAProds)$ on prod.
+The accumulation of Test 2 shows where (Figure~\ref{fig:csaccstitch}). On
+prod the $\xi_-$ pull on $S_8$, which comes from the large angles, grows from
+\CANLASoneSminus{} to \CANLAprodSminus{} for NLA and from \CATATTSoneSminus{}
+to \CATATTprodSminus{} for TATT, and for NLA the $\xi_+$ pull that cancelled
+it shrinks from \CANLASoneSplus{} to \CANLAprodSplus. The large angles are
+where the low $k$ enter, which is where prod and S1 differ. On prod TATT is
+less biased than NLA (\CTTATTProdfob{} against \CTNLAProdfob), as expected.
+The stitch replaces FLAMINGO's large-scale alignment by the NLA fit to it,
+which NLA reproduces exactly, so on S1 the large scales cannot bias NLA.
+With FLAMINGO's own large scales the misfit is no larger, but it lines up
+with $S_8$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/fob_dchi2_stitch/fob_dchi2_stitch.pdf}
+  \caption{The figure of bias (left) and $\Delta\chi^2$ (right, log scale)
+    of cosmic shear on two truths that differ only in the stitch: S1 (NLA
+    below $k_t(z)$, FLAMINGO's spline above; solid, filled) and prod
+    (FLAMINGO's spline down to $k = 0.05\hMpc$; dashed, open). CMB prior.
+    Rows: NLA (orange squares) and TATT (blue circles). Dotted: \Tol; grey:
+    $\Delta\chi^2 = 0.2$.}
+  \label{fig:csstitch}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/acc_stitch_pm/acc_stitch_pm.pdf}
+  \caption{As Figure~\ref{fig:csacc}, at $K_0 = 0.6$ for NLA (orange) and
+    TATT (blue), on truth S1 (top) and truth prod (bottom). Solid with
+    markers: $\xi_+$ and $\xi_-$ together; dashed: the $\xi_+$ part; dotted:
+    the $\xi_-$ part.}
+  \label{fig:csaccstitch}
+\end{figure}
+
+\paragraph{Test 6: is the difference FLAMINGO's noise?}
+At large scales the simulation box holds few Fourier modes, so the measured
+spectra scatter (open circles of Figure~\ref{fig:truths}), and the prod spline
+follows the points to $\chi^2$ equal to their number: part of its shape may
+be noise. To measure how much, the test
+\begin{enumerate}
+  \item takes the prod spline as if it were the true spectrum;
+  \item adds Gaussian noise with FLAMINGO's error bars to each $k$ bin;
+  \item fits the spline again exactly as before; its difference from the
+    noiseless refit is one realization of the noise that prod could carry;
+  \item turns this difference into $\xi_\pm$ with the tent base of
+    Section~\ref{sec:setup}, and into $(\Om, S_8)$ with the weights of
+    Test 2.
+\end{enumerate}
+It does this 4000 times, in two limits of the unknown correlation between
+snapshots: independent noise at each, and the same noise at all 13 (the same
+box at 13 times shares its large-scale modes). After the refit the noise is
+1.5 to 4.5\% of GI and 4 to 15\% of II at $k = 0.1\hMpc$. The results
+(Figure~\ref{fig:csnoise}):
+\begin{itemize}
+  \item \textbf{The noise is not small.} One realization has $\chi^2 =$
+    \CNchiLo{} (median) at $K_0 = 0.2$ to \CNchiHi{} at 0.6 in Roman's units,
+    and by itself a figure of bias with median \CNfobMedLo{} to
+    \CNfobMedHi{} and 95th percentile \CNfobNFLo{} to \CNfobNFHi: FLAMINGO's
+    large scales are measured about as precisely as Roman would measure them.
+  \item \textbf{The stitch's effect is larger.} The two truths differ by
+    $\chi^2 =$ \CNstLo{} to \CNstHi, above the noise median at every cut. In
+    the $(\Om, S_8)$ plane the shift from S1 to prod, in units of the noise
+    of the $k$ range the stitch replaces, is \CNNLArTwo{} (snapshots
+    independent) and \CNNLArTwoZ{} (correlated) for NLA at $K_0 = 0.2$,
+    within the noise; \CNNLArQ{} and \CNNLArQZ{} at 0.25; and from 0.3 on
+    \CNNLArIndLo{} to \CNNLArIndHi{} and \CNNLArZLo{} to \CNNLArZHi{} (TATT:
+    \CNTATTrIndLo{} to \CNTATTrIndHi{} and \CNTATTrZLo{} to \CNTATTrZHi).
+  \item \textbf{$S_8$ is the robust part.} NLA's $\mu_{S_8} = \CTNLAProds$ on
+    prod at 0.6 against a noise of \CNNLAsigSind{} to \CNNLAsigSz; the $\Om$
+    shift is noisier (\CNNLAsigOind{} to \CNNLAsigOz). With noise, prod's
+    figure of bias at 0.6 lies between \CNNLAfpLo{} and \CNNLAfpHi{} (16th to
+    84th percentile) for NLA and \CNTATTfpLo{} and \CNTATTfpHi{} for TATT,
+    above \Tol{} in both.
+\end{itemize}
+The test treats the errors as Gaussian and independent between $k$ bins, and
+leaves out the noise of the bias $b(k)$ and of the shape-noise level $N_s$.
+At 4 of the 13 snapshots the refit lands on slightly different spline knots
+than the stored prod spline, with the same $\chi^2$; since the noisy and the
+noiseless inputs are refitted the same way, this does not bias the estimate.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/noise_stitch/noise_stitch.pdf}
+  \caption{FLAMINGO's noise against the stitch, cosmic shear, CMB prior.
+    Left and middle: $\mu_{\Om}$ and $\mu_{S_8}$ on truth S1 (solid) and
+    truth prod (dashed); bands: prod $\pm 1\sigma$ from FLAMINGO's
+    measurement noise (dark: snapshots independent; light: correlated in
+    redshift). Right: $\chi^2$ against Roman's covariance of the difference
+    between the two truths (solid) and of one noise realization of prod
+    (dotted: median; band: 16th to 84th percentile, snapshots independent).
+    Rows: NLA (orange) and TATT (blue). Grey: 0.}
+  \label{fig:csnoise}
+\end{figure}
+
+\paragraph{What this means.}
+\begin{itemize}
+  \item The flat, low cosmic-shear bias of Figure~\ref{fig:fobscan} is a
+    property of the stitched truth. Two things keep it low: the truth is NLA
+    on the large scales that the cut keeps, and what bias is left is split
+    between $\xi_+$ and $\xi_-$, which push $S_8$ in opposite directions.
+  \item Without the stitch, cosmic shear alone passes up to $K_0 = 0.3$ and
+    fails from 0.35, for NLA and TATT. $K_0 = 0.2$ passes on every truth
+    tested (\CTNLAProdfobTwo{} and \CTTATTProdfobTwo{} on prod).
+  \item The stitch does more than remove noise: from $K_0 = 0.3$ on, its
+    effect is \CNNLArZLo{} to \CNNLArIndHi{} times FLAMINGO's noise for NLA.
+    The unstitched truth, however, is itself about as noisy as Roman is
+    precise, so neither truth settles the large scales
+    (Appendix~\ref{app:open}).
+\end{itemize}
 
 \section{One amplitude per source bin}
 \label{sec:perbin}
@@ -531,9 +1045,10 @@ NLA cannot do: these do not. The amplitude is constant across each source
 bin, while FLAMINGO's grows with redshift (NLA fits $\eta_1 \simeq 0.8$).
 $\xi_\pm$ collects IA from the whole bin; $\gamma_t$ collects it only from
 sources at the lens redshifts, the low-redshift part of the bin. Fitted
-alone the two want different constants (bin 1: \ZcsOne{} from cosmic shear,
-\ZtwoOne{} from 2x2pt; bin 8: \ZcsEight{} and \ZtwoEight{} at $K_0 = 0.2$), and in 3x2pt one
-constant per bin serves neither. The $\gamma_t$ rows then move $\Om$ by
+alone the two want different constants (bin 7: \ZcsSeven{} from cosmic shear,
+\ZtwoSeven{} from 2x2pt; bin 8: \ZcsEight{} and \ZtwoEight{} at $K_0 = 0.2$), and in 3x2pt one
+constant per bin serves neither. Source bin 1 lies behind no lens bin, so
+2x2pt does not constrain its amplitude. The $\gamma_t$ rows then move $\Om$ by
 \ZgtNLAz$\sigma$ (NLAz) and \ZgtTATTz$\sigma$ (TATTz), against \ZgtNLA$\sigma$
 and \ZgtTATT$\sigma$ for the power laws. In cosmic shear the reference fits
 of both per-bin models need a second start: $A_1$ of bin 8 otherwise stays
@@ -731,7 +1246,11 @@ largest at which 3x2pt passes with it for both models (NLA reaches
 $\gamma_t$ at 0.3, gives the same precision ($\sigma(S_8) = \SigThrThr$
 against \SigTwoFive) with less margin for TATT (\TThrTATT{} against
 \TFiveTATTTwo) and larger pieces (\TThrBig{} against \TFiveBigNLA); it also
-keeps the $\xi_\pm$ scales whose pieces cancel in cosmic shear. One
+keeps the $\xi_\pm$ scales whose pieces cancel in cosmic shear, and its
+$K_0 = 0.35$ is where cosmic shear alone crosses \Tol{} on the unstitched
+truth (Section~\ref{sec:csflat}). The recommended $K_0 = 0.2$ passes in
+cosmic shear on every truth tested (\CTNLAProdfobTwo{} and
+\CTTATTProdfobTwo{} without the stitch); 3x2pt was not run without it. One
 amplitude per source bin, as cosmolike implements it, is not used in 3x2pt
 (Section~\ref{sec:perbin}).
 
@@ -777,17 +1296,20 @@ breaks degeneracies, and in a second term proportional to the distance of
 its centre from the reference point. A prior on a function $f(\bvec\theta)$,
 here $\Omega_b h^2$, is the same with $P = \nabla f\,\nabla f\T/\sigma^2$
 and the second term $\nabla f\,[c - f(\bvec\theta_{\rm ref})]/\sigma^2$.
-Every prior of the note is centred at the reference point: the CMB prior at
-D3A, which is the cosmology of the truth and of $\bvec\theta_{\rm ref}$, and
-the photo-$z$ shifts and calibrations at zero. The second term is therefore
-zero, and Eq.~\eqref{eq:shiftprior} reduces to Eq.~\eqref{eq:shift}. In
-\texttt{fisher\_minimize.py} each prior is a row of the whitened residual,
-$-(f(\bvec\theta) - c)/\sigma$, differentiated with the whitened data rows:
-the Jacobian $J_w$ of the stacked rows gives $J_w\T J_w = F + P$, and the
-prior rows are zero at $\bvec\theta_{\rm ref}$, so they add nothing to
-$J_w\T \bvec r$. The flat priors as Gaussians are left out for
-$n_s$, $H_0$ and $\Omega_b$ when the CMB prior is on, so no constraint is
-counted twice. A prior centred away from the truth (for example at the
+The Gaussian priors of the note are centred at the reference point: the CMB
+prior at D3A, which is the cosmology of the truth and of $\bvec\theta_{\rm
+ref}$, and the photo-$z$ shifts and calibrations at zero. The flat priors as
+Gaussians are centred there by choice: a flat prior does not pull inside its
+range, so their second term is dropped although $\bvec\theta_{\rm ref}$ is
+not the middle of the range. With both, Eq.~\eqref{eq:shiftprior} reduces to
+Eq.~\eqref{eq:shift}. In \texttt{fisher\_minimize.py} each Gaussian prior is
+a row of the whitened residual, $-(f(\bvec\theta) - c)/\sigma$, differentiated
+with the whitened data rows: the Jacobian $J_w$ of the stacked rows gives
+$J_w\T J_w = F + P_{\rm G}$, with $P_{\rm G}$ the Gaussian priors alone, and
+the prior rows are zero at $\bvec\theta_{\rm ref}$, so they add nothing to
+$J_w\T \bvec r$. The flat priors are then added to the diagonal, $P = P_{\rm G}
++ P_{\rm flat}$; $n_s$, $H_0$ and $\Omega_b$ are left out of $P_{\rm flat}$
+when the CMB prior is on, so no constraint is counted twice. A prior centred away from the truth (for example at the
 Planck best fit, $n_s = 0.965$ and $H_0 = 67.4$, with D3A data) adds the
 second term, a shift from the prior's tension with the data and not from
 the IA model; it adds linearly to the IA shift.
@@ -966,6 +1488,12 @@ Paths relative to \texttt{analysis/} of the repository.
     linear maps, model errors & \texttt{cut\_validation/bias\_pieces.py} $\rightarrow$ \texttt{bias\_pieces.json}, \texttt{pieces\_maps/} \\
     pieces, data blocks & \texttt{cut\_validation/spline\_pieces.py} $\rightarrow$ \texttt{spline\_pieces.json} \\
     galaxy-bias data and cuts & \texttt{cut\_validation/galaxy\_bias/} (\texttt{gbias\_*.py}) \\
+    truth S1D ($\PdE$ corrected) & \texttt{pgi\_direct/build\_truth\_cs.py} $\rightarrow$ \texttt{ia\_base\_S1D.npz} \\
+    cosmic shear, six models (Sec.~\ref{sec:csflat}) & \texttt{cut\_validation/cs\_s1d/} (\texttt{jobs*.txt}, \texttt{results.json}) \\
+    masks at $K_0 = 0.05$, 0.1 & \texttt{cut\_validation/cs\_s1d/make\_masks\_lowk.py} \\
+    per-point shift, stitch share & \texttt{cs\_s1d/accumulate.py}, \texttt{cs\_s1d/stitch\_share.py} \\
+    $\xi_+$ and $\xi_-$ apart & \texttt{cut\_validation/cs\_xisplit/} (\texttt{fisher\_minimize.py --xi}) \\
+    S1 against prod, noise & \texttt{cut\_validation/cs\_stitch/} (\texttt{noise\_draws.py}, \texttt{noise\_project.py}) \\
     growth factor (Table~\ref{tab:growth}) & \texttt{notes/ia\_error\_budget/growth\_factor.py} \\
     figure data & \texttt{notes/ia\_error\_budget/plots/make\_figure\_data.py} \\
     & \texttt{roman\_dchi2/v3/truth\_lowk\_data.py} \\
@@ -982,8 +1510,17 @@ Paths relative to \texttt{analysis/} of the repository.
   \item One simulation and one galaxy selection, with a strong alignment
     ($A_1 \simeq 3.4$). A sample with real tidal torquing (blue galaxies)
     can rank NLA and TATT differently.
-  \item The truth is NLA below $k_t$ by construction, so a large-scale
-    amplitude or redshift law that differs from the NLA fit's is not tested.
+  \item The truth is NLA below $k_t$ by construction. In cosmic shear this
+    keeps the bias flat and low (Section~\ref{sec:csflat}); without the
+    stitch the bias crosses \Tol{} at $K_0 = 0.35$, by more than FLAMINGO's
+    noise, while that noise is itself comparable to Roman's errors. A truth
+    that follows FLAMINGO within its errors at large scales with a smooth
+    scale dependence (for example NLA times $1 + a_2k^2 + a_4k^4$, the
+    leading corrections of the effective field theory of IA, Vlah, Chisari
+    and Schmidt, arXiv:1910.08085) has not been built, and 3x2pt has not
+    been run without the stitch. The noise estimate treats FLAMINGO's errors
+    as Gaussian and independent in $k$, and only brackets their correlation
+    between snapshots.
   \item The truth subtracts the B-mode plateau $N_s$ from II as white shape
     noise. In the FLAMINGO catalogue the plateau is the shape correlation of
     close galaxy pairs, a one-halo signal; keeping it raises small-scale II.
@@ -991,6 +1528,11 @@ Paths relative to \texttt{analysis/} of the repository.
     they agree with the minimizer (Appendix~\ref{app:cmb}), and there are no
     converged chains. The CMB prior holds $n_s$, $\Omega_b h^2$ and $H_0$
     only; a full CMB likelihood also constrains $A_s$ and $\Om$.
+  \item The $\gamma_t$ rows of the $K_0$ scans (Sections~\ref{sec:total} to
+    \ref{sec:perbin}) are not nested: each cut lacks 1 to 8 rows that a smaller
+    cut keeps. \texttt{fisher\_minimize.py} now nests them, as
+    Section~\ref{sec:gbias} does; the numbers and figures of those sections
+    are from before this change.
   \item The 3x2pt covariance is Gaussian, because the shipped 3x2pt matrix
     is not positive definite; the lenses share the source $n(z)$.
   \item The amplitude per source bin times one power law (NLAzp, TATTzp)

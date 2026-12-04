@@ -1,0 +1,7 @@
+TATT K0 0.2: sum o_i -0.0322 vs stored mu_Om -0.0322; sum s_i +0.0487 vs stored mu_S8 +0.0487; sum c_i 0.2760 vs stored chi2_ref 0.2760
+TATT K0 0.25: sum o_i -0.1624 vs stored mu_Om -0.1624; sum s_i +0.0258 vs stored mu_S8 +0.0258; sum c_i 0.9366 vs stored chi2_ref 0.9366
+TATT K0 0.3: sum o_i -0.2023 vs stored mu_Om -0.2023; sum s_i -0.0477 vs stored mu_S8 -0.0477; sum c_i 1.7382 vs stored chi2_ref 1.7382
+TATT K0 0.35: sum o_i -0.2085 vs stored mu_Om -0.2085; sum s_i -0.0042 vs stored mu_S8 -0.0042; sum c_i 2.1267 vs stored chi2_ref 2.1267
+TATT K0 0.4: sum o_i -0.2373 vs stored mu_Om -0.2373; sum s_i -0.0187 vs stored mu_S8 -0.0187; sum c_i 2.7969 vs stored chi2_ref 2.7969
+TATT K0 0.5: sum o_i -0.2400 vs stored mu_Om -0.2400; sum s_i +0.0082 vs stored mu_S8 +0.0082; sum c_i 3.4362 vs stored chi2_ref 3.4362
+TATT K0 0.6: sum o_i -0.4438 vs stored mu_Om -0.4438; sum s_i -0.1592 vs stored mu_S8 -0.1592; sum c_i 4.0759 vs stored chi2_ref 4.0759

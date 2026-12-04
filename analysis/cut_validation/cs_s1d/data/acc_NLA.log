@@ -1,0 +1,7 @@
+NLA K0 0.2: sum o_i -0.0738 vs stored mu_Om -0.0738; sum s_i +0.0455 vs stored mu_S8 +0.0455; sum c_i 0.4179 vs stored chi2_ref 0.4179
+NLA K0 0.25: sum o_i -0.2306 vs stored mu_Om -0.2306; sum s_i -0.0116 vs stored mu_S8 -0.0116; sum c_i 1.1124 vs stored chi2_ref 1.1124
+NLA K0 0.3: sum o_i -0.2402 vs stored mu_Om -0.2402; sum s_i -0.0544 vs stored mu_S8 -0.0544; sum c_i 1.8043 vs stored chi2_ref 1.8043
+NLA K0 0.35: sum o_i -0.2590 vs stored mu_Om -0.2590; sum s_i -0.0152 vs stored mu_S8 -0.0152; sum c_i 2.1994 vs stored chi2_ref 2.1994
+NLA K0 0.4: sum o_i -0.2404 vs stored mu_Om -0.2404; sum s_i -0.0195 vs stored mu_S8 -0.0195; sum c_i 2.9268 vs stored chi2_ref 2.9268
+NLA K0 0.5: sum o_i -0.2419 vs stored mu_Om -0.2419; sum s_i +0.0130 vs stored mu_S8 +0.0130; sum c_i 3.5641 vs stored chi2_ref 3.5641
+NLA K0 0.6: sum o_i -0.2373 vs stored mu_Om -0.2373; sum s_i -0.0006 vs stored mu_S8 -0.0006; sum c_i 4.4971 vs stored chi2_ref 4.4971

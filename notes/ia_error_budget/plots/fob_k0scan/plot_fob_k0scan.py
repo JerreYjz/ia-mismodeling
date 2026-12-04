@@ -4,7 +4,7 @@ Roman with a CMB prior (n_s, Omega_b h^2, H0), every parameter free, the
 linearized maximum-likelihood shift of (Omega_m, S8) with the flat priors as
 Gaussians (Kable, Addison & Bennett 2019, arXiv:1908.01626), stitched
 FLAMINGO truth. Panels, 2x2, left to right and top to bottom: cosmic shear, 3x2pt with gamma_t cut at 0.3 and at
-0.5 (w at 0.2), 2x2pt (gamma_t and w cut at K0). NLA orange squares, TATT
+0.5 (w at 0.2), 2x2pt (gamma_t cut at K0, w at 0.2). NLA orange squares, TATT
 blue circles; power law in redshift solid and filled, one amplitude per
 source bin (NLAz, TATTz) dashed and open. Dotted: 0.3.
 
@@ -223,8 +223,8 @@ def draw(data):
         ax.set_yticks([0.0, 0.3, 0.6, 0.9])
         ax.grid(False, axis='x')
     for ax, su in zip(axes[-1], data['setups'][2:]):
-        cut = r'$\gamma_t$ and $w$' if su == '2x2' else r'$\xi_\pm$'
-        ax.set_xlabel(r'$K_0$ of the ' + cut + r' cut [$h\,\mathrm{Mpc}^{-1}$]')
+        cut = r'$\gamma_t$' if su == '2x2' else r'$\xi_\pm$'
+        ax.set_xlabel(r'$K_0$ of the ' + cut + r' cut [$h\,\mathrm{Mpc}^{-1}$]' + (r', $w$ at 0.2' if su == '2x2' else ''))
         ax.set_xlim(0.13, 0.62)
     h = [Line2D([], [], **style(m)) for m in data['models']]
     leg = fig.legend(h, data['models'], loc='lower center',

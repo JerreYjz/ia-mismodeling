@@ -9,7 +9,7 @@ priors as Gaussians; in units of the marginalized errors.
     fob_k0scan    the figure of bias against the xi_+- cut K0, for NLA and
                   TATT (power law in z) and NLAz and TATTz (one amplitude
                   per source bin), in cosmic shear, 3x2pt with gamma_t cut
-                  at 0.3 and 0.5 (w at 0.2) and 2x2pt (gamma_t and w at K0)
+                  at 0.3 and 0.5 (w at 0.2) and 2x2pt (gamma_t at K0, w at 0.2)
                   (analysis/cut_validation/fisher_minimize.json, keys
                   "<probe>+cmb|<model>|<K0>|S1[|gt0.5]|fisher": fob, sigma,
                   at_bound_ref, ref_restart).
@@ -24,7 +24,13 @@ priors as Gaussians; in units of the marginalized errors.
                   3x2pt with gamma_t at 0.5, all four models
                   (spline_pieces.json: data_blocks.block, direct.mu).
 
-    python make_figure_data.py           (any python with the standard library)
+The six figures of the cosmic-shear section (fob_dchi2_cs, acc_cs_pm,
+fob_dchi2_xisplit, fob_dchi2_stitch, acc_stitch_pm, noise_stitch) are not
+written here: each folder is a copy of
+analysis/cut_validation/cs_{s1d,xisplit,stitch}/plots/<name>/, whose
+make_data.py writes its data.json.
+
+    python make_figure_data.py          (any python with the standard library)
 """
 import json
 import os
