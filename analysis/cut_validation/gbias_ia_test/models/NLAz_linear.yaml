@@ -1,0 +1,147 @@
+# Galaxy-bias and IA test: NLAz_linear (NLAz, linear galaxy bias).
+# Written by make_yamls.py from design.yaml. Read by fisher_minimize.py --yaml,
+# which sets the data vector, the cuts and (2x2pt) masks xi_+-: not for cobaya-run,
+# the data_file is the all-points placeholder that carries the 3x2pt covariance.
+timing: False
+debug: False
+stop_at_error: False
+
+likelihood:
+  roman_real.combo_3x2pt:
+    use_emulator: 2
+    path: ./projects/roman_real/data
+    data_file: cutval_3x2_ones.dataset
+    print_datavector: False
+    accuracyboost: 1.0
+    integration_accuracy: 0
+    lmax: 100000
+    kmax_boltzmann: 5.0
+    non_linear_emul: 2                    # 2 = Halofit (emulmps w0wa_halofit_npce)
+    IA_model: 0                           # 0 = NLA, 1 = TATT
+    IA_code: 0                            # cosmolike C FAST-PT
+    IA_redshift_evolution: 2              # 3 = power law, 2 = one amplitude per source bin
+    bias_model: [0, 0, 0, 1, 0, 0]        # [b1, b2, bs2, b3, bmag, bK]; b2 = 0: the one-loop terms are off
+    adopt_limber_gs: 1
+    adopt_limber_gg: 1
+    ggl_exclude: [[6, 0], [7, 0], [7, 1]]
+    debug: false
+    use_baryon_pca: false
+    create_baryon_pca: false
+    external_baryon_suppression: False
+
+params:
+  # ---- cosmology: flat priors, ref at D3A ----
+  As_1e9:  {prior: {min: 0.5, max: 5},     ref: {dist: norm, loc: 2.099,  scale: 0.1},   proposal: 0.1,   latex: '10^9 A_\mathrm{s}', drop: false, renames: A}
+  ns:      {prior: {min: 0.87, max: 1.07}, ref: {dist: norm, loc: 0.967,  scale: 0.01},  proposal: 0.01,  latex: 'n_\mathrm{s}'}
+  H0:      {prior: {min: 55, max: 91},     ref: {dist: norm, loc: 68.1,   scale: 2},     proposal: 2,     latex: 'H_0'}
+  omegab:  {prior: {min: 0.03, max: 0.07}, ref: {dist: norm, loc: 0.0486, scale: 0.004}, proposal: 0.004, latex: '\Omega_\mathrm{b}', drop: false}
+  omegam:  {prior: {min: 0.1, max: 0.9},   ref: {dist: norm, loc: 0.306,  scale: 0.01},  proposal: 0.01,  latex: '\Omega_\mathrm{m}', drop: false}
+  w:   {value: -1.0, latex: 'w_0'}
+  wa:  {value: 0.0,  latex: 'w_a'}
+  mnu: {value: 0.06, latex: 'm_\nu'}       # emulmps has no mnu input
+  # ---- derived (keep: required by the emulators and cosmolike) ----
+  As:       {value: 'lambda As_1e9: 1e-9 * As_1e9', latex: 'A_\mathrm{s}'}
+  omegabh2: {value: 'lambda omegab, H0: omegab*(H0/100)**2', latex: '\Omega_\mathrm{b} h^2'}
+  omegach2: {value: 'lambda omegam, omegab, mnu, H0: (omegam-omegab)*(H0/100)**2-(mnu*(3.046/3)**0.75)/94.0708', latex: '\Omega_\mathrm{c} h^2'}
+  omegamh2: {derived: 'lambda omegam, H0: omegam*(H0/100)**2', latex: '\Omega_\mathrm{m} h^2'}
+  rdrag:    {latex: 'r_\mathrm{drag}'}
+  sigma8:   {latex: '\sigma_8'}           # from sigma8_from_pk (linear P(k) of emulmps)
+  S8:       {latex: 'S_8'}
+  # ---- photo-z shifts, N(0, 0.002) ----
+  roman_DZ_S1: {prior: {dist: norm, loc: 0, scale: 0.002}, ref: {dist: norm, loc: 0, scale: 0.002}, proposal: 0.002, latex: '\Delta z^1'}
+  roman_DZ_S2: {prior: {dist: norm, loc: 0, scale: 0.002}, ref: {dist: norm, loc: 0, scale: 0.002}, proposal: 0.002, latex: '\Delta z^2'}
+  roman_DZ_S3: {prior: {dist: norm, loc: 0, scale: 0.002}, ref: {dist: norm, loc: 0, scale: 0.002}, proposal: 0.002, latex: '\Delta z^3'}
+  roman_DZ_S4: {prior: {dist: norm, loc: 0, scale: 0.002}, ref: {dist: norm, loc: 0, scale: 0.002}, proposal: 0.002, latex: '\Delta z^4'}
+  roman_DZ_S5: {prior: {dist: norm, loc: 0, scale: 0.002}, ref: {dist: norm, loc: 0, scale: 0.002}, proposal: 0.002, latex: '\Delta z^5'}
+  roman_DZ_S6: {prior: {dist: norm, loc: 0, scale: 0.002}, ref: {dist: norm, loc: 0, scale: 0.002}, proposal: 0.002, latex: '\Delta z^6'}
+  roman_DZ_S7: {prior: {dist: norm, loc: 0, scale: 0.002}, ref: {dist: norm, loc: 0, scale: 0.002}, proposal: 0.002, latex: '\Delta z^7'}
+  roman_DZ_S8: {prior: {dist: norm, loc: 0, scale: 0.002}, ref: {dist: norm, loc: 0, scale: 0.002}, proposal: 0.002, latex: '\Delta z^8'}
+  # ---- shear calibration, N(0, 0.005) ----
+  roman_M1: {prior: {dist: norm, loc: 0, scale: 0.005}, ref: {dist: norm, loc: 0, scale: 0.005}, proposal: 0.005, latex: 'm^1'}
+  roman_M2: {prior: {dist: norm, loc: 0, scale: 0.005}, ref: {dist: norm, loc: 0, scale: 0.005}, proposal: 0.005, latex: 'm^2'}
+  roman_M3: {prior: {dist: norm, loc: 0, scale: 0.005}, ref: {dist: norm, loc: 0, scale: 0.005}, proposal: 0.005, latex: 'm^3'}
+  roman_M4: {prior: {dist: norm, loc: 0, scale: 0.005}, ref: {dist: norm, loc: 0, scale: 0.005}, proposal: 0.005, latex: 'm^4'}
+  roman_M5: {prior: {dist: norm, loc: 0, scale: 0.005}, ref: {dist: norm, loc: 0, scale: 0.005}, proposal: 0.005, latex: 'm^5'}
+  roman_M6: {prior: {dist: norm, loc: 0, scale: 0.005}, ref: {dist: norm, loc: 0, scale: 0.005}, proposal: 0.005, latex: 'm^6'}
+  roman_M7: {prior: {dist: norm, loc: 0, scale: 0.005}, ref: {dist: norm, loc: 0, scale: 0.005}, proposal: 0.005, latex: 'm^7'}
+  roman_M8: {prior: {dist: norm, loc: 0, scale: 0.005}, ref: {dist: norm, loc: 0, scale: 0.005}, proposal: 0.005, latex: 'm^8'}
+  # ---- IA: flat priors, all other IA parameters 0 ----
+  roman_A1_1:   {prior: {min: -5, max: 10}, ref: {dist: norm, loc: 3, scale: 0.1}, proposal: 0.1, latex: 'A_1^1'}
+  roman_A1_2:   {prior: {min: -5, max: 10}, ref: {dist: norm, loc: 3, scale: 0.1}, proposal: 0.1, latex: 'A_1^2'}
+  roman_A1_3:   {prior: {min: -5, max: 10}, ref: {dist: norm, loc: 3, scale: 0.1}, proposal: 0.1, latex: 'A_1^3'}
+  roman_A1_4:   {prior: {min: -5, max: 10}, ref: {dist: norm, loc: 3, scale: 0.1}, proposal: 0.1, latex: 'A_1^4'}
+  roman_A1_5:   {prior: {min: -5, max: 10}, ref: {dist: norm, loc: 3, scale: 0.1}, proposal: 0.1, latex: 'A_1^5'}
+  roman_A1_6:   {prior: {min: -5, max: 10}, ref: {dist: norm, loc: 3, scale: 0.1}, proposal: 0.1, latex: 'A_1^6'}
+  roman_A1_7:   {prior: {min: -5, max: 10}, ref: {dist: norm, loc: 3, scale: 0.1}, proposal: 0.1, latex: 'A_1^7'}
+  roman_A1_8:   {prior: {min: -5, max: 10}, ref: {dist: norm, loc: 3, scale: 0.1}, proposal: 0.1, latex: 'A_1^8'}
+  roman_A2_1:   {value: 0.0}
+  roman_A2_2:   {value: 0.0}
+  roman_A2_3:   {value: 0.0}
+  roman_A2_4:   {value: 0.0}
+  roman_A2_5:   {value: 0.0}
+  roman_A2_6:   {value: 0.0}
+  roman_A2_7:   {value: 0.0}
+  roman_A2_8:   {value: 0.0}
+  roman_BTA_1:  {value: 0.0}
+  roman_BTA_2:  {value: 0.0}
+  roman_BTA_3:  {value: 0.0}
+  roman_BTA_4:  {value: 0.0}
+  roman_BTA_5:  {value: 0.0}
+  roman_BTA_6:  {value: 0.0}
+  roman_BTA_7:  {value: 0.0}
+  roman_BTA_8:  {value: 0.0}
+  # ---- linear bias of the lens bins, ref at the data's values ----
+  roman_B1_1:  {prior: {min: 0.4, max: 4}, ref: {dist: norm, loc: 1.24, scale: 0.03}, proposal: 0.03, latex: 'b_1^1'}
+  roman_B1_2:  {prior: {min: 0.4, max: 4}, ref: {dist: norm, loc: 1.36, scale: 0.03}, proposal: 0.03, latex: 'b_1^2'}
+  roman_B1_3:  {prior: {min: 0.4, max: 4}, ref: {dist: norm, loc: 1.55, scale: 0.03}, proposal: 0.03, latex: 'b_1^3'}
+  roman_B1_4:  {prior: {min: 0.4, max: 4}, ref: {dist: norm, loc: 1.71, scale: 0.03}, proposal: 0.03, latex: 'b_1^4'}
+  roman_B1_5:  {prior: {min: 0.4, max: 4}, ref: {dist: norm, loc: 1.9, scale: 0.03}, proposal: 0.03, latex: 'b_1^5'}
+  roman_B1_6:  {prior: {min: 0.4, max: 4}, ref: {dist: norm, loc: 2.15, scale: 0.03}, proposal: 0.03, latex: 'b_1^6'}
+  roman_B1_7:  {prior: {min: 0.4, max: 4}, ref: {dist: norm, loc: 2.52, scale: 0.03}, proposal: 0.03, latex: 'b_1^7'}
+  roman_B1_8:  {prior: {min: 0.4, max: 4}, ref: {dist: norm, loc: 2.44, scale: 0.03}, proposal: 0.03, latex: 'b_1^8'}
+  # ---- second-order bias ----
+  roman_B2_1:  {value: 0.0}
+  roman_B2_2:  {value: 0.0}
+  roman_B2_3:  {value: 0.0}
+  roman_B2_4:  {value: 0.0}
+  roman_B2_5:  {value: 0.0}
+  roman_B2_6:  {value: 0.0}
+  roman_B2_7:  {value: 0.0}
+  roman_B2_8:  {value: 0.0}
+  # lens Delta z = source Delta z, no magnification, no point mass: the
+  # defaults of roman_real/likelihood/params_lens.yaml
+
+theory:
+  sigma8_from_pk:
+    python_path: ../ia_mismodeling/analysis/theories
+    provides: [sigma8, S8]
+  emulrdrag:
+    path: ./cobaya/cobaya/theories/
+    provides: ['rdrag']
+    extra_args:
+      file: ['external_modules/data/emultrf/BAO_SN_RES/emul_lcdm_rdrag_GP.joblib']
+      extra: ['external_modules/data/emultrf/BAO_SN_RES/extra_lcdm_rdrag.npy']
+      ord: [['omegabh2','omegach2']]
+  emulbaosn:
+    path: ./cobaya/cobaya/theories/
+    stop_at_error: True
+    provides: ['comoving_radial_distance', 'angular_diameter_distance', 'Hubble']
+    extra_args:
+      device: "cpu"                       # no CUDA on the M3
+      file:  [None, 'external_modules/data/emultrf/BAO_SN_RES/w0wa/emul_w0wa_H.pt']
+      extra: [None, 'external_modules/data/emultrf/BAO_SN_RES/w0wa/extra_w0wa_H.npy']
+      ord: [None, ['omegam','H0','w','wa']]
+      extrapar: [{'MLA': 'INT', 'ZMIN' : 0.0001, 'ZMAX' : 3, 'NZ' : 600},
+                 {'MLA': 'ResMLP', 'offset' : 0.0, 'INTDIM' : 4, 'NLAYER' : 6,
+                  'TMAT': 'external_modules/data/emultrf/BAO_SN_RES/w0wa/PCA_w0wa_H.npy',
+                  'ZLIN': 'external_modules/data/emultrf/BAO_SN_RES/w0wa/z_lin_w0wa.npy'}]
+  emulmps:
+    path: ./cobaya/cobaya/theories/
+    stop_at_error: True
+    extra_args:
+      model_file:       "external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras"
+      metadata_file:    "external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib"
+      nl_model_file:    "external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras"
+      nl_metadata_file: "external_modules/data/emultrf/emulmps/w0wa_halofit_npce/metadata.joblib"
+      use_syren: False
+      param_order: ["As_1e9", "ns", "H0", "omegab", "omegam", 'w', 'wa']

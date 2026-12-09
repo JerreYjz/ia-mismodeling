@@ -68,6 +68,8 @@ Run from ~/cocoa/Cocoa after start_cocoa.sh:
 (default 0.2; key suffix |w<K>), --w8 K cuts w of the eighth lens bin at K
 instead (key suffix |w8:<K>), --gbias NAME adds the nonlinear-bias vector
 galaxy_bias/gbias_dv_NAME.npz to the 3x2pt data (key suffix |gbNAME).
+--flamb1 puts FLAMINGO's linear bias B1_FLAM (instead of B1_FID) in the data's
+galaxy part and its gamma_t IA (b_i P_GI) and in the reference point (key suffix |fb1).
 --oneloop fits gamma_t and w with cosmolike's one-loop galaxy bias (3x2 and
 2x2 only, key suffix |ol): b2 free per lens bin in [-5, 5], b_s2 = -4/7 (b1 - 1)
 and b3 = b1 - 1 (bias_model [0, 0, 1, 1, 0, 0], the coevolution relations of
@@ -105,6 +107,13 @@ RD = os.path.join(HERE, "..", "roman_dchi2")
 LIKS = {"cs": "roman_real.cosmic_shear", "3x2": "roman_real.combo_3x2pt"}
 NXI, NDV = 1080, 2115
 B1_FID = [1.24, 1.36, 1.55, 1.71, 1.90, 2.15, 2.52, 2.44]
+# FLAMINGO's linear bias per lens bin (--flamb1): the large-scale ratio
+# P_gI/P_GI of the S1D truth, i.e. b = sqrt(P_hh/P_NL) of v2/flamingo_truth.py
+# mode-weighted over k <= 0.07 h/Mpc (1.16 at z = 0 to 3.28 at z = 3), divided
+# by the S1D correction Cbar (1.0073, 1.0049, 1.0123 at z = 1.5, 2, 3), then
+# averaged over the lens n(z) of example1.nz. 2026-12-09.
+B1_FLAM = [1.259, 1.345, 1.430, 1.532, 1.665, 1.844, 2.128, 2.959]
+B1_TRUE = list(B1_FID)      # the data's linear biases (and the reference's); --flamb1 sets B1_FLAM
 BB = [f"roman_B1_{i}" for i in range(1, 9)]
 B2 = [f"roman_B2_{i}" for i in range(1, 9)]
 QQ = [f"baryon_Q{j}" for j in range(1, 9)]          # baryon PC amplitudes (--bpca)
@@ -284,7 +293,7 @@ class Setup:
             cov = np.load(os.path.join(RD, "cocoa", "analysis", "cov_example1_xi.npy"))
             self.n = NXI
         else:
-            c = np.load(os.path.join(RD, "v9", "ia_base_3x2_common.npz"))
+            c = common_masks_3x2()
             xi = np.zeros(NXI, bool) if self.two else c[f"xi|{K0:g}"]
             self.mask = np.concatenate([xi, gt_mask(c, gt) & c["behind"], w_mask(c, wc, w8)]).astype(bool)
             assert self.mask.size == NDV
@@ -316,6 +325,10 @@ class Setup:
         base = "ia_base" if probe == "cs" else "ia_base_3x2"
         xi_ia = np.load(os.path.join(RD, "v9", f"{base}_{truth}.npz"))["xi_ia"]
         assert xi_ia.size == self.n
+        if probe != "cs" and B1_TRUE != B1_FID:
+            # gamma_t IA is b_i P_GI: rescale the stored rows (made at B1_FID) to the data's b_i
+            xi_ia = xi_ia.copy()
+            xi_ia[NXI:NXI + 915] *= (np.array(B1_TRUE)/np.array(B1_FID))[self.gt_lens]
         self.d = gg + xi_ia
         if gb is not None:       # nonlinear galaxy bias in the data (gbias_contamination.py)
             dD = np.load(os.path.join(HERE, "galaxy_bias", f"gbias_dv_{gb}.npz"))["dD"]
@@ -371,9 +384,9 @@ class Setup:
     def theta(self, cosmo, nuis, ia, zero_ia=False):
         t = [cosmo[p] for p in COSMO] + [nuis.get(p, 0.0) for p in DZ + MM]
         if self.probe == "3x2":
-            t += [nuis.get(p, b) for p, b in zip(BB, B1_FID)]
+            t += [nuis.get(p, b) for p, b in zip(BB, B1_TRUE)]
         if self.oneloop:
-            t += [nuis.get(p, lazeyras(b)) for p, b in zip(B2, B1_FID)]
+            t += [nuis.get(p, lazeyras(b)) for p, b in zip(B2, B1_TRUE)]
         t += [nuis.get(q, 0.0) for q in self.qq]
         return np.array(t + [0.0 if zero_ia else v for v in ia])
 
@@ -468,13 +481,26 @@ class Setup:
         return J, g
 
 
+def common_masks_3x2():
+    """ia_base_3x2_common.npz as a dict, with the cuts below its smallest ones
+    added: xi_+- at K0 0.05 and 0.1 (cs_s1d/make_masks_lowk.py, the recipe of
+    the stored xi masks) and gamma_t at K0 0.05 (gbias_ia_test/
+    make_gt_mask_lowk.py, the recipe of the stored gamma_t masks; its rows are
+    a subset of those at 0.1, so no stored cut changes)."""
+    c = dict(np.load(os.path.join(RD, "v9", "ia_base_3x2_common.npz")))
+    lo = np.load(os.path.join(HERE, "cs_s1d", "data", "masks_lowk.npz"))
+    c.update({f"xi|{K:g}": m.astype(bool) for K, m in zip(lo["K"], lo["masks"])})
+    c["gt|0.05"] = np.load(os.path.join(HERE, "gbias_ia_test", "data", "masks_3x2_lowk.npz"))["gt|0.05"]
+    return c
+
+
 def gt_mask(c, k):
     """gamma_t rows kept at the cut k: the IR/UV rows of ia_base_3x2_common.npz,
     joined with those of every smaller cut (as w_mask, and gt_mask of
     galaxy_bias/gbias_scan.py). The IR/UV fraction of gamma_t is not monotonic
     in K0: the rows of one cut alone lose 1 to 8 of the rows of the cut below.
     Runs stored before 2026-12-02 used the rows of one cut alone."""
-    ks = sorted(float(q[3:]) for q in c.files if q.startswith("gt|") and q != "gt|none")
+    ks = sorted(float(q[3:]) for q in c if q.startswith("gt|") and q != "gt|none")
     assert any(abs(q - k) < 1e-9 for q in ks), f"no gamma_t mask at {k}"
     m = np.zeros(c["gt|none"].size, bool)
     for q in ks:
@@ -489,7 +515,7 @@ def w_mask(c, wc, w8=None):
     K0 at a few angles (bins 3, 4 and 7 lose a row from 0.3 to 0.35), so a row
     kept at a smaller K0 stays kept; at K0 <= 0.3 nothing changes. w8 is the cut
     of the eighth lens bin (rows 105 to 119), wc the cut of the other seven."""
-    ks = sorted(float(k[2:]) for k in c.files if k.startswith("w|") and k != "w|none")
+    ks = sorted(float(k[2:]) for k in c if k.startswith("w|") and k != "w|none")
     m = np.zeros(c["w|none"].size, bool)
     for k in ks:
         if k <= wc + 1e-9:
@@ -605,7 +631,7 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
     C2P = G @ Fflat_inv @ G.T
     sigP = np.sqrt(np.diag(C2P))
     key = f"{probe}{'+cmb' if cmb else ''}|{mdl}|{K0:g}|{truth}" + (f"|gt{gt:g}" if gt != 0.3 and probe != "2x2" else "")
-    key += (f"|w{wc:g}" if abs(wc - 0.2) > 1e-9 else "") + (f"|w8:{w8:g}" if w8 is not None else "") + (f"|gb{gb}" if gb else "") + ("|ol" if oneloop else "") + ("|xs" if extra else "")
+    key += (f"|w{wc:g}" if abs(wc - 0.2) > 1e-9 else "") + (f"|w8:{w8:g}" if w8 is not None else "") + (f"|gb{gb}" if gb else "") + ("|fb1" if B1_TRUE != B1_FID else "") + ("|ol" if oneloop else "") + ("|xs" if extra else "")
     key += f"|bpca{bpca}" if bpca else ""
     key += {"plus": "|xip", "minus": "|xim"}.get(xi, "")
     if fisher_only:
@@ -772,6 +798,10 @@ def main():
     if "--w8" in a:
         w8 = float(a.pop(a.index("--w8") + 1))
         a.remove("--w8")
+    if "--flamb1" in a:     # linear bias at FLAMINGO's b1 in the data and the reference (key suffix |fb1)
+        a.remove("--flamb1")
+        global B1_TRUE
+        B1_TRUE = list(B1_FLAM)
     gb = None
     if "--gbias" in a:
         gb = a.pop(a.index("--gbias") + 1)

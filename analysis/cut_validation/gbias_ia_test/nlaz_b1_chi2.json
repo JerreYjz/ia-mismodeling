@@ -1,0 +1,67 @@
+{
+ "about": "Why the NLAz 3x2pt fit leaves the true b1 (design_flamb1.yaml: FLAMINGO's b1\nin the data, S1D, K0 0.2, gamma_t 0.2, +CMB). From the stored reference point\n(true cosmology and b1, the IA fitted), the linear step of Eq. (shift) is taken\nwith four sets of free parameters: the IA alone, IA and cosmology (b1 fixed),\nIA and b1 (cosmology fixed), and all. For each: chi2 predicted by the step,\nchi2 evaluated exactly at the stepped point, the Omega_m shift and b_i/b_i - 1.\nWrites nlaz_b1_chi2.json. Run through run_py.sh (cosmolike).",
+ "key": "3x2+cmb|NLAz|0.2|S1D|gt0.2|w8:0.15|fb1|fisher",
+ "chi2_ref": 2.110634148221383,
+ "steps": {
+  "IA": {
+   "chi2_pred": 2.1106341482206448,
+   "chi2_exact": 2.1106341482209667,
+   "dOm": 0.0,
+   "db1_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "IA+nuisance+cosmology": {
+   "chi2_pred": 2.043089420648618,
+   "chi2_exact": 2.0438367970740257,
+   "dOm": 3.4913050486196084e-05,
+   "db1_rel": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "IA+b1": {
+   "chi2_pred": 1.8140666977934512,
+   "chi2_exact": 1.809260935330466,
+   "dOm": 0.0,
+   "db1_rel": [
+    0.0019147948465814586,
+    0.0015188656537068964,
+    -0.0007673919993758913,
+    -0.003497227889803024,
+    -0.009400270940203521,
+    -0.007970794399888672,
+    0.0019122456366784033,
+    0.00010670639534120993
+   ]
+  },
+  "all": {
+   "chi2_pred": 1.5305490097733643,
+   "chi2_exact": 1.5194341170188155,
+   "dOm": -0.0026603806566856125,
+   "db1_rel": [
+    -0.004623619973986321,
+    -0.004088154765541177,
+    -0.0060768997675908955,
+    -0.009324991493749442,
+    -0.015401289240099545,
+    -0.015314486189213439,
+    -0.0060217561514734706,
+    -0.008274731812288582
+   ]
+  }
+ }
+}

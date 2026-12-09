@@ -1,0 +1,27 @@
+# The galaxy-bias and IA test with FLAMINGO's linear galaxy bias in the data: the
+# fits of design.yaml (FLAMINGO IA truth S1D) without the nonlinear-bias vector.
+# gamma_t and w are cosmolike's linear bias on Halofit at FLAMINGO's b1 per lens
+# bin (B1_FLAM of fisher_minimize.py, the large-scale P_gI/P_GI of the truth),
+# and the gamma_t IA is that b1 times P_GI. Isolates the IA part of the NLA
+# linear-bias FoB. Run with GBIAS_DESIGN=design_flamb1.yaml. Estimate: 126 fits, about 1.5 h on the M3 (4 at a time).
+out: results_flamb1.json # results of this design
+truth: S1D               # FLAMINGO IA truth S1 with P_GI corrected to the direct dark-matter measurement (analysis/pgi_direct)
+cmb: true                # Planck-width priors on n_s, Omega_b h^2, H0
+injection: none          # no nonlinear-bias vector: linear galaxy bias in the data
+b1: flam                 # FLAMINGO's linear bias per lens bin (fisher_minimize.py --flamb1)
+w_cut: 0.2               # w, lens bins 1 to 7
+w8_cut: 0.15             # w, lens bin 8
+probes:
+  2x2: {K0: [0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6]}               # K0 is the gamma_t cut
+  3x2: {K0: [0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6], gt_cut: 0.2}  # K0 is the xi_+- cut
+models:
+  NLA_linear:    {ia: NLA,   bias: linear}
+  NLA_oneloop:   {ia: NLA,   bias: oneloop}
+  TATT_oneloop:  {ia: TATT,  bias: oneloop, extra_starts: true}  # 3 more starts of the reference, lowest chi2 kept
+  NLAz_linear:   {ia: NLAz,  bias: linear}
+  NLAz_oneloop:  {ia: NLAz,  bias: oneloop}
+  TATTz_oneloop: {ia: TATTz, bias: oneloop}
+  # one amplitude per source bin times a power law shared by every bin (IA_redshift_evolution 4)
+  NLAzp_linear:   {ia: NLAzp,  bias: linear}
+  NLAzp_oneloop:  {ia: NLAzp,  bias: oneloop}
+  TATTzp_oneloop: {ia: TATTzp, bias: oneloop}

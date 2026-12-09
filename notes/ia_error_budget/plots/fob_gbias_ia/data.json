@@ -1,0 +1,948 @@
+{
+ "about": "FoB of analysis/cut_validation/gbias_ia_test/results.json (fisher_minimize.py, design.yaml), keys per point.",
+ "threshold": 0.3,
+ "lines": {
+  "2x2|NLA_linear": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.9667222376794777,
+    1.6679433447064518,
+    2.7775553398956543,
+    2.599863845798595,
+    2.5911679534316354,
+    2.3875536219388405,
+    5.547416948524464
+   ],
+   "chi2": [
+    5.9797458236184635,
+    14.192426339303905,
+    36.87688984651817,
+    37.16497512973497,
+    38.91052529324975,
+    39.38365444604569,
+    183.20850025387506
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "2x2+cmb|NLA|0.2|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLA|0.25|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLA|0.3|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLA|0.35|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLA|0.4|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLA|0.5|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLA|0.6|S1D|w8:0.15|gbflamlenstot|fisher"
+   ]
+  },
+  "3x2|NLA_linear": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.7145672642357109,
+    0.6510849384530598,
+    0.5662838800015486,
+    0.5810890856586798,
+    0.5546285367310174,
+    0.5620614539388502,
+    0.5370701207863061
+   ],
+   "chi2": [
+    8.058178150986667,
+    8.487622246002868,
+    9.035915633807026,
+    9.347986205289914,
+    9.988567644791926,
+    10.641919870093957,
+    11.426365904044296
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "3x2+cmb|NLA|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLA|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLA|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLA|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLA|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLA|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLA|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher"
+   ]
+  },
+  "2x2|NLA_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.12481318993315108,
+    0.15844811674847928,
+    0.1819541967362459,
+    0.165968214570114,
+    0.1713248918496078,
+    0.20180057374644902,
+    0.22308129295060367
+   ],
+   "chi2": [
+    0.37102693105222445,
+    0.4437758475962759,
+    0.5368156559313366,
+    0.5759439594635352,
+    0.6232266477788877,
+    0.775283542027012,
+    1.2221995024532881
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "2x2+cmb|NLA|0.2|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLA|0.25|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLA|0.3|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLA|0.35|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLA|0.4|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLA|0.5|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLA|0.6|S1D|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "3x2|NLA_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.2720336921021468,
+    0.26268917419997007,
+    0.3259839834272343,
+    0.34083797174687647,
+    0.37089829903133664,
+    0.3994021936048833,
+    0.42805211486860933
+   ],
+   "chi2": [
+    1.334397559877445,
+    1.86767782017123,
+    2.488822919776806,
+    2.8031653776882095,
+    3.4145518468737297,
+    4.001304786284284,
+    4.8278603736271535
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "3x2+cmb|NLA|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLA|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLA|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLA|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLA|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLA|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLA|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "2x2|TATT_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.04858581052187565,
+    0.14603487169585236,
+    0.16171720111363666,
+    0.1476221698454668,
+    0.15716204084939472,
+    0.1853944271700679,
+    0.21129955635937725
+   ],
+   "chi2": [
+    0.3383149776556674,
+    0.43149861275366896,
+    0.5118972018118862,
+    0.5559500372777026,
+    0.6028707233170957,
+    0.7333194465614069,
+    1.1422386570552887
+   ],
+   "at_bound": [
+    [
+     "roman_A2_2"
+    ],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "2x2+cmb|TATT|0.2|S1D|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "2x2+cmb|TATT|0.25|S1D|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "2x2+cmb|TATT|0.3|S1D|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "2x2+cmb|TATT|0.35|S1D|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "2x2+cmb|TATT|0.4|S1D|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "2x2+cmb|TATT|0.5|S1D|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "2x2+cmb|TATT|0.6|S1D|w8:0.15|gbflamlenstot|ol|xs|fisher"
+   ]
+  },
+  "3x2|TATT_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.23276771880148284,
+    0.2167835591252206,
+    0.30707631667271773,
+    0.310180030752909,
+    0.32263029621134615,
+    0.33636859882706305,
+    0.35251801586452075
+   ],
+   "chi2": [
+    1.156030507182491,
+    1.6451751773358931,
+    2.3381947758190127,
+    2.624469954812252,
+    3.0564415209260583,
+    3.4769531240800307,
+    4.136416914665724
+   ],
+   "at_bound": [
+    [],
+    [
+     "roman_A2_2"
+    ],
+    [],
+    [
+     "roman_A2_2",
+     "roman_BTA_1"
+    ],
+    [
+     "roman_A2_2",
+     "roman_BTA_1"
+    ],
+    [
+     "roman_A2_2",
+     "roman_BTA_1"
+    ],
+    [
+     "roman_A2_2",
+     "roman_BTA_1"
+    ]
+   ],
+   "keys": [
+    "3x2+cmb|TATT|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "3x2+cmb|TATT|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "3x2+cmb|TATT|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "3x2+cmb|TATT|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "3x2+cmb|TATT|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "3x2+cmb|TATT|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|xs|fisher",
+    "3x2+cmb|TATT|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|xs|fisher"
+   ]
+  },
+  "2x2|NLAz_linear": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.2272239577075474,
+    0.5694475920709343,
+    0.9507379493807654,
+    0.8908285535791345,
+    0.9114879397644892,
+    0.869182354737176,
+    1.9268279334399245
+   ],
+   "chi2": [
+    3.160232667294496,
+    6.281924617218399,
+    15.137883333440017,
+    15.441507012903966,
+    16.517774713869755,
+    17.112905451900964,
+    76.62738631250663
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "2x2+cmb|NLAz|0.2|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAz|0.25|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAz|0.3|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAz|0.35|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAz|0.4|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAz|0.5|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAz|0.6|S1D|w8:0.15|gbflamlenstot|fisher"
+   ]
+  },
+  "3x2|NLAz_linear": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.8254597826848437,
+    0.7650095953230107,
+    1.2512702547748655,
+    1.2366802870393867,
+    1.2823756370724382,
+    1.2444420260549938,
+    1.245195691331026
+   ],
+   "chi2": [
+    10.809381682116584,
+    11.65532689084565,
+    12.433206965839876,
+    12.885110306490905,
+    13.489120733657204,
+    14.135507773975174,
+    14.878303185320213
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "3x2+cmb|NLAz|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAz|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAz|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAz|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAz|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAz|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAz|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher"
+   ]
+  },
+  "2x2|NLAz_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.01641304173901129,
+    0.03555773479093208,
+    0.046354990520011796,
+    0.056718341328339854,
+    0.08067385633746801,
+    0.15138063918223849,
+    0.15919131297098357
+   ],
+   "chi2": [
+    0.23386804574467035,
+    0.2731048442177537,
+    0.2894159850783488,
+    0.3176414444683461,
+    0.3379743959893451,
+    0.40943135397546115,
+    0.7069781561590809
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [
+     "roman_A1_1"
+    ],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "2x2+cmb|NLAz|0.2|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAz|0.25|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAz|0.3|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAz|0.35|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAz|0.4|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAz|0.5|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAz|0.6|S1D|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "3x2|NLAz_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.7477336206679459,
+    0.7361110796663929,
+    0.752478335147914,
+    0.7511940337682737,
+    0.7682270141882822,
+    0.7669803671703035,
+    0.7767312522731046
+   ],
+   "chi2": [
+    3.81065914624154,
+    4.275960722542189,
+    4.670478122604002,
+    5.0072908991188605,
+    5.463470029100817,
+    5.879733958184514,
+    6.552839819677677
+   ],
+   "at_bound": [
+    [
+     "roman_B2_7"
+    ],
+    [
+     "roman_B2_7"
+    ],
+    [
+     "roman_B2_7"
+    ],
+    [
+     "roman_B2_7"
+    ],
+    [
+     "roman_B2_7"
+    ],
+    [
+     "roman_B2_7"
+    ],
+    [
+     "roman_B2_7"
+    ]
+   ],
+   "keys": [
+    "3x2+cmb|NLAz|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAz|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAz|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAz|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAz|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAz|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAz|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "2x2|TATTz_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.02862067751593258,
+    0.01736740617604033,
+    0.02543157324404119,
+    0.05166190750877182,
+    0.07920082637835184,
+    0.15077773901014885,
+    0.15609698121789475
+   ],
+   "chi2": [
+    0.20737738582663864,
+    0.2278335592473751,
+    0.2356172624955944,
+    0.2528835548708934,
+    0.26733955917604846,
+    0.3315603760099812,
+    0.6719014274678412
+   ],
+   "at_bound": [
+    [
+     "roman_A2_1"
+    ],
+    [
+     "roman_BTA"
+    ],
+    [
+     "roman_A1_1",
+     "roman_BTA"
+    ],
+    [
+     "roman_BTA"
+    ],
+    [],
+    [],
+    [
+     "roman_A1_1"
+    ]
+   ],
+   "keys": [
+    "2x2+cmb|TATTz|0.2|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTz|0.25|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTz|0.3|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTz|0.35|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTz|0.4|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTz|0.5|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTz|0.6|S1D|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "3x2|TATTz_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.5055684576484112,
+    0.545071849101603,
+    0.634882086118796,
+    0.6497884277718148,
+    0.6972997524441962,
+    0.7021043722445207,
+    0.7260689050578233
+   ],
+   "chi2": [
+    2.3989244987921143,
+    3.0572335043030696,
+    3.861456015504039,
+    4.338045497936564,
+    4.976763622874225,
+    5.491781302869999,
+    6.221809735841307
+   ],
+   "at_bound": [
+    [
+     "roman_A2_1",
+     "roman_BTA"
+    ],
+    [
+     "roman_BTA"
+    ],
+    [
+     "roman_B2_7",
+     "roman_BTA"
+    ],
+    [
+     "roman_B2_7",
+     "roman_BTA"
+    ],
+    [
+     "roman_B2_7",
+     "roman_BTA"
+    ],
+    [
+     "roman_B2_7",
+     "roman_BTA"
+    ],
+    [
+     "roman_B2_7",
+     "roman_BTA"
+    ]
+   ],
+   "keys": [
+    "3x2+cmb|TATTz|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTz|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTz|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTz|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTz|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTz|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTz|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "2x2|NLAzp_linear": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.22299257186840007,
+    0.5671654369638789,
+    0.9505877898905161,
+    0.8907325627426831,
+    0.9117635330557151,
+    0.8702877946282382,
+    1.9349860379019193
+   ],
+   "chi2": [
+    3.1537340252740167,
+    6.276450153869721,
+    15.130603198372967,
+    15.432476745044557,
+    16.502425087351625,
+    17.09424798953445,
+    76.60610453676716
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "2x2+cmb|NLAzp|0.2|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAzp|0.25|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAzp|0.3|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAzp|0.35|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAzp|0.4|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAzp|0.5|S1D|w8:0.15|gbflamlenstot|fisher",
+    "2x2+cmb|NLAzp|0.6|S1D|w8:0.15|gbflamlenstot|fisher"
+   ]
+  },
+  "3x2|NLAzp_linear": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.6698367976952176,
+    0.5913935029435402,
+    0.5887128147185353,
+    0.5797577255978462,
+    0.5961325703864606,
+    0.6006941176090018,
+    0.5997997415444606
+   ],
+   "chi2": [
+    6.304942424736592,
+    6.897560337073497,
+    7.178885454680962,
+    7.52945021313759,
+    7.904574633176999,
+    8.391620609588324,
+    8.966072149798203
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "3x2+cmb|NLAzp|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAzp|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAzp|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAzp|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAzp|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAzp|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher",
+    "3x2+cmb|NLAzp|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|fisher"
+   ]
+  },
+  "2x2|NLAzp_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.022087396795570174,
+    0.03067141342306608,
+    0.04281495158574229,
+    0.0550916174992666,
+    0.08012333612942153,
+    0.15112222461133884,
+    0.15877824213007277
+   ],
+   "chi2": [
+    0.23321058657716848,
+    0.27255931770973707,
+    0.28898264476936353,
+    0.3173149358525573,
+    0.3379445715978892,
+    0.40941899434600093,
+    0.7067850875144239
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    [
+     "roman_A1_1"
+    ]
+   ],
+   "keys": [
+    "2x2+cmb|NLAzp|0.2|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAzp|0.25|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAzp|0.3|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAzp|0.35|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAzp|0.4|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAzp|0.5|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|NLAzp|0.6|S1D|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "3x2|NLAzp_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.18383023914701457,
+    0.19911402922055327,
+    0.24088207227251376,
+    0.2657483659610718,
+    0.3101368479286283,
+    0.33279210425443756,
+    0.3644653203561201
+   ],
+   "chi2": [
+    0.798933396220585,
+    1.0227953620879364,
+    1.2378902593384011,
+    1.4317828929148888,
+    1.8408383274090063,
+    2.1171796809899437,
+    2.7365163926568803
+   ],
+   "at_bound": [
+    [],
+    [],
+    [],
+    [],
+    [],
+    [],
+    []
+   ],
+   "keys": [
+    "3x2+cmb|NLAzp|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAzp|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAzp|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAzp|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAzp|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAzp|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|NLAzp|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "2x2|TATTzp_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.04054147969689887,
+    0.020548654322937766,
+    0.029980134105105753,
+    0.0622876725945377,
+    0.09778884518166495,
+    0.1680074697508848,
+    0.16344081134940044
+   ],
+   "chi2": [
+    0.20628072018609586,
+    0.22634916118093396,
+    0.2344624637035712,
+    0.25173597469030173,
+    0.266675844219487,
+    0.33118129202997243,
+    0.6710784078929903
+   ],
+   "at_bound": [
+    [],
+    [
+     "roman_A2_8",
+     "roman_BTA"
+    ],
+    [
+     "roman_A2_1",
+     "roman_BTA"
+    ],
+    [
+     "roman_A2_1"
+    ],
+    [],
+    [],
+    [
+     "roman_A2_1",
+     "roman_A2_ETA"
+    ]
+   ],
+   "keys": [
+    "2x2+cmb|TATTzp|0.2|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTzp|0.25|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTzp|0.3|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTzp|0.35|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTzp|0.4|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTzp|0.5|S1D|w8:0.15|gbflamlenstot|ol|fisher",
+    "2x2+cmb|TATTzp|0.6|S1D|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  },
+  "3x2|TATTzp_oneloop": {
+   "K0": [
+    0.2,
+    0.25,
+    0.3,
+    0.35,
+    0.4,
+    0.5,
+    0.6
+   ],
+   "fob": [
+    0.12765404458099805,
+    0.15058725714599527,
+    0.205477763279788,
+    0.222288800950111,
+    0.26916433630212255,
+    0.2792975265637369,
+    0.30605051523951954
+   ],
+   "chi2": [
+    0.5206882596147733,
+    0.7198500117041238,
+    1.037207284265145,
+    1.1979987016669194,
+    1.6138885282935362,
+    1.8431053841254417,
+    2.434781001378033
+   ],
+   "at_bound": [
+    [
+     "roman_A2_8",
+     "roman_BTA"
+    ],
+    [
+     "roman_A2_8",
+     "roman_BTA"
+    ],
+    [
+     "roman_A2_8",
+     "roman_BTA"
+    ],
+    [
+     "roman_A2_8",
+     "roman_BTA"
+    ],
+    [
+     "roman_A2_8",
+     "roman_BTA"
+    ],
+    [
+     "roman_A2_8",
+     "roman_BTA"
+    ],
+    [
+     "roman_BTA"
+    ]
+   ],
+   "keys": [
+    "3x2+cmb|TATTzp|0.2|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTzp|0.25|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTzp|0.3|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTzp|0.35|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTzp|0.4|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTzp|0.5|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher",
+    "3x2+cmb|TATTzp|0.6|S1D|gt0.2|w8:0.15|gbflamlenstot|ol|fisher"
+   ]
+  }
+ }
+}

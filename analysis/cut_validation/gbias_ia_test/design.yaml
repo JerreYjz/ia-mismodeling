@@ -1,0 +1,23 @@
+# The galaxy-bias and IA test: NLA, TATT, NLAz, TATTz on 2x2pt and 3x2pt, with
+# FLAMINGO galaxy bias and S1 FLAMINGO IA injected. Read by make_yamls.py,
+# make_jobs.py and check_fits.py. Estimate: 84 fits, about 45 to 60 min on the M3; the 42 NLAzp/TATTzp fits about as long; the 36 fits at K0 0.05 and 0.1 about 1 h.
+truth: S1D               # FLAMINGO IA truth S1 with P_GI corrected to the direct dark-matter measurement (analysis/pgi_direct)
+cmb: true                # Planck-width priors on n_s, Omega_b h^2, H0
+injection: flamlenstot   # galaxy_bias/gbias_dv_flamlenstot.npz (lens bins 7 and 8 rebuilt, smooth k^2 form, all bins on total matter)
+w_cut: 0.2               # w, lens bins 1 to 7
+w8_cut: 0.15             # w, lens bin 8
+probes:
+  2x2: {K0: [0.05, 0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6]}   # K0 is the gamma_t cut (0.05: make_gt_mask_lowk.py)
+  3x2: {K0: [0.05, 0.1, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6], gt_cut: 0.2}  # K0 is the xi_+- cut (0.05, 0.1: cs_s1d masks_lowk)
+# name: IA model and galaxy bias (oneloop: b2 free per lens bin, b_s2 and b3 from b1)
+models:
+  NLA_linear:    {ia: NLA,   bias: linear}
+  NLA_oneloop:   {ia: NLA,   bias: oneloop}
+  TATT_oneloop:  {ia: TATT,  bias: oneloop, extra_starts: true}  # 3 more starts of the reference, lowest chi2 kept
+  NLAz_linear:   {ia: NLAz,  bias: linear}
+  NLAz_oneloop:  {ia: NLAz,  bias: oneloop}
+  TATTz_oneloop: {ia: TATTz, bias: oneloop}
+  # one amplitude per source bin times a power law shared by every bin (IA_redshift_evolution 4)
+  NLAzp_linear:   {ia: NLAzp,  bias: linear}
+  NLAzp_oneloop:  {ia: NLAzp,  bias: oneloop}
+  TATTzp_oneloop: {ia: TATTzp, bias: oneloop}

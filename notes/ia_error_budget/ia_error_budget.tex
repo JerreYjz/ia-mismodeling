@@ -394,6 +394,86 @@
 \newcommand{\CNfobMedHi}{\refresh{0.19}}  % max
 \newcommand{\CNfobNFLo}{\refresh{0.30}}  % 95th percentile, min
 \newcommand{\CNfobNFHi}{\refresh{0.46}}  % max
+% Part 1j: dark matter or total matter in P_dE (Section sec:pgitot), 9 December
+% 2026; analysis/pgi_direct/plots/: sqrt_ptot_pdm_vs_z/data.json (rel =
+% sqrt(P_tot/P_dm) - 1 of the SWIFT spectra, k1pc = first k > 0.1 where rel
+% < -1%), dm_vs_tot_kD/data.json (rows: crossings at z = 1.5, mapped by k/D, at z = 0).
+\newcommand{\PTplatLo}{\refresh{0.4}}     % -rel in percent, 0.03 < k < 0.3, all z, min
+\newcommand{\PTplatHi}{\refresh{0.8}}     % max (z = 3)
+\newcommand{\PTkZero}{\refresh{0.49}}     % k1pc at z = 0
+\newcommand{\PTkOne}{\refresh{0.66}}      % z = 1
+\newcommand{\PTkOneHalf}{\refresh{0.83}}  % z = 1.5
+\newcommand{\PTkTwo}{\refresh{1.08}}      % z = 2
+\newcommand{\PTkThree}{\refresh{1.88}}    % z = 3
+\newcommand{\PTminZero}{\refresh{8.6}}    % -rel in percent, minimum over k <= 10, z = 0 (at k 8 to 10)
+\newcommand{\PTminOneHalf}{\refresh{5.8}} % z = 1.5
+\newcommand{\PTminThree}{\refresh{2.1}}   % z = 3
+\newcommand{\PTcutTwoLo}{\refresh{0.6}}   % -rel at k = 0.2/D(z), z = 0 to 3, min
+\newcommand{\PTcutTwoHi}{\refresh{0.7}}   % max
+\newcommand{\PTcutFiveLo}{\refresh{0.9}}  % at k = 0.5/D(z), min
+\newcommand{\PTcutFiveHi}{\refresh{1.2}}  % max
+\newcommand{\PTkDfifteen}{\refresh{1.61}} % rows 0.02: crossing of -2% at z = 1.5
+\newcommand{\PTkDpred}{\refresh{3.23}}    % mapped to z = 0 at fixed k/D
+\newcommand{\PTkDzero}{\refresh{1.05}}    % measured at z = 0
+% Part 1k: linear galaxy bias in the data (Section sec:linbias), 9 December
+% 2026; analysis/cut_validation/gbias_ia_test/: results.json (design.yaml,
+% FLAMINGO nonlinear bias), results_flamb1.json (design_flamb1.yaml, FLAMINGO
+% b1), results_lin_b1fid.json (linear, cosmolike's b1), nlaz_probe_split.json,
+% nlaz_zeff.json, nlaz_b1_fixed.json, nlaz_b1_chi2.json. Truth S1D, CMB prior,
+% Fisher-only shift, gamma_t at 0.2 in 3x2pt, w at 0.2 (bin 8: 0.15), K0 = 0.2
+% unless stated.
+\newcommand{\LBnlTwoNLA}{\refresh{0.97}}  % results.json: 2x2 NLA linear
+\newcommand{\LBnlThreeNLA}{\refresh{0.71}} % 3x2 NLA linear
+\newcommand{\LBnlTwoMax}{\refresh{5.5}}   % 2x2 NLA linear at 0.6
+\newcommand{\LBnlTwoOl}{\refresh{0.12}}   % 2x2 NLA one-loop
+\newcommand{\LBnlThreeOl}{\refresh{0.27}} % 3x2 NLA one-loop
+\newcommand{\LBnlThreeNLAz}{\refresh{0.83}} % 3x2 NLAz linear
+\newcommand{\LBnlThreeNLAzp}{\refresh{0.67}} % 3x2 NLAzp linear
+\newcommand{\LBfbTwoNLA}{\refresh{0.11}}  % results_flamb1.json: 2x2 NLA linear
+\newcommand{\LBfbThreeNLA}{\refresh{0.12}} % 3x2 NLA linear
+\newcommand{\LBfbThreeNLAcross}{\refresh{0.5}} % 3x2 NLA linear: first K0 above 0.3 (0.31)
+\newcommand{\LBfbTwoNLAz}{\refresh{0.00}} % 2x2 NLAz linear
+\newcommand{\LBfbThreeNLAz}{\refresh{0.48}} % 3x2 NLAz linear
+\newcommand{\LBfbThreeNLAzHi}{\refresh{0.53}} % 3x2 NLAz linear at 0.6
+\newcommand{\LBfbThreeNLAzp}{\refresh{0.05}} % 3x2 NLAzp linear
+\newcommand{\LBfbThreeNLAzOl}{\refresh{0.33}} % 3x2 NLAz one-loop
+\newcommand{\LBfbThreeTATTz}{\refresh{0.24}} % 3x2 TATTz one-loop
+\newcommand{\LBfidTwoNLA}{\refresh{0.13}} % results_lin_b1fid.json: 2x2 NLA linear
+\newcommand{\LBfidThreeNLA}{\refresh{0.13}} % 3x2 NLA linear
+\newcommand{\LBfidThreeNLAz}{\refresh{0.58}} % 3x2 NLAz linear
+\newcommand{\LBtenNLA}{\refresh{0.42}}    % nlaz_probe_split.json: chi2_joint - chi2_xi - chi2_gt, NLA
+\newcommand{\LBtenNLAz}{\refresh{2.07}}   % NLAz
+\newcommand{\LBtenNLAzp}{\refresh{0.10}}  % NLAzp
+\newcommand{\LBjointNLA}{\refresh{0.77}}  % joint IA-only chi2, NLA
+\newcommand{\LBjointNLAz}{\refresh{2.11}} % NLAz
+\newcommand{\LBgtNLAz}{\refresh{0.003}}   % NLAz gamma_t alone chi2
+\newcommand{\LBxiEight}{\refresh{7.49}}   % NLAz A1 of bin 8, xi alone
+\newcommand{\LBgtEight}{\refresh{6.05}}   % gamma_t alone
+\newcommand{\LBxiSeven}{\refresh{5.52}}   % bin 7, xi alone
+\newcommand{\LBgtSeven}{\refresh{5.03}}   % gamma_t alone
+\newcommand{\LBsigXiSeven}{\refresh{0.31}} % sigma of A1_7, xi alone
+\newcommand{\LBsigGtSeven}{\refresh{0.74}} % gamma_t alone
+\newcommand{\LBdzLo}{\refresh{0.08}}      % nlaz_zeff.json: z_eff(xi) - z_eff(gamma_t), min over bins 2 to 8
+\newcommand{\LBdzHi}{\refresh{0.21}}      % max
+\newcommand{\LBgtOm}{\refresh{$-0.33$}}   % nlaz_probe_split.json NLAz split.gt mu_Om
+\newcommand{\LBtotOm}{\refresh{$-0.40$}}  % split.total mu_Om
+\newcommand{\LBtotS}{\refresh{$+0.14$}}   % split.total mu_S8
+\newcommand{\LBfixNLAz}{\refresh{0.12}}   % nlaz_b1_fixed.json: 3x2 NLAz, b1 fixed
+\newcommand{\LBfixNLA}{\refresh{0.15}}    % 3x2 NLA, b1 fixed
+\newcommand{\LBfixNLAzp}{\refresh{0.03}}  % 3x2 NLAzp, b1 fixed
+\newcommand{\LBfixOm}{\refresh{$+0.01$}}  % 3x2 NLAz, b1 fixed: mu_Om
+\newcommand{\LBfixGt}{\refresh{0.13}}     % 3x2 NLAz, b1 fixed: FoB of the gamma_t rows
+\newcommand{\LBfreeGt}{\refresh{0.39}}    % b1 free
+\newcommand{\LBsigFree}{\refresh{0.0066}} % sigma(Omega_m), 3x2 NLAz, b1 free
+\newcommand{\LBsigFix}{\refresh{0.0030}}  % b1 fixed
+\newcommand{\LBdOmFree}{\refresh{$-0.0027$}} % absolute Omega_m shift, b1 free
+\newcommand{\LBdbMax}{\refresh{1.5}}      % largest |db_i/b_i| in percent, b1 free (lens bins 5, 6)
+\newcommand{\LBdbSig}{\refresh{0.55}}     % largest |db_i|/sigma(b_i)
+\newcommand{\LBcIA}{\refresh{2.11}}       % nlaz_b1_chi2.json: chi2, IA fitted only
+\newcommand{\LBcCos}{\refresh{2.04}}      % IA, nuisances and cosmology free, b1 fixed
+\newcommand{\LBcBone}{\refresh{1.81}}     % IA and b1 free
+\newcommand{\LBcAll}{\refresh{1.52}}      % all free
+\newcommand{\LBcAllPred}{\refresh{1.53}}  % all free, predicted by the linear step
 % ---------------------------------------------------------------------
 % Part 2: inputs.
 \newcommand{\Tol}{0.3}
@@ -484,6 +564,24 @@ $\xi_\pm$ all of it, so one constant cannot serve both
 With FLAMINGO's nonlinear galaxy bias in the data the recommended pair
 fails through $w$ of lens bin 8 and $\gamma_t$ of bin 7; cuts set per lens
 bin pass (Section~\ref{sec:gbias}).
+
+\paragraph{Dark matter or total matter in the GI spectrum.}
+Truth S1D measures $\PdE$ against the dark matter and moves it to total
+matter with $\sqrt{P_{\rm tot}/P_{\rm dm}}$. That factor lowers $\PdE$ by
+\PTplatLo{} to \PTplatHi\% on large scales (neutrinos) and by more than 1\%
+only beyond $k = \PTkZero\hMpc$ at $z = 0$ and $\PTkThree\hMpc$ at $z = 3$
+(feedback). At the scales the cuts keep it is a near-constant
+\PTcutTwoLo{} to \PTcutFiveHi\%, the kind of change $A_1$ absorbs; no figure of bias
+was run without it (Section~\ref{sec:pgitot}).
+
+\paragraph{Linear galaxy bias in the data.}
+With FLAMINGO's linear $b_1$ in the data instead of its full scale-dependent
+bias, NLA with linear bias drops from \LBnlTwoNLA{} to \LBfbTwoNLA{} in 2x2pt
+and from \LBnlThreeNLA{} to \LBfbThreeNLA{} in 3x2pt at $K_0 = 0.2$: its
+large bias was the galaxy bias, not the IA. NLAz is then unbiased in 2x2pt
+(\LBfbTwoNLAz) but not in 3x2pt (\LBfbThreeNLAz). About three quarters of
+that 3x2pt bias goes through the free $b_1$: holding $b_1$ at the truth gives
+\LBfixNLAz{} (Section~\ref{sec:linbias}).
 
 \paragraph{Limits.}
 One simulation and galaxy sample; a truth that is NLA on large scales by
@@ -1225,6 +1323,199 @@ rows); per-bin cuts were not run through the minimizer, and the one-loop
 shifts are linear about $b_2$ fitted at F, which they move by at most 0.25
 in every configuration but A.
 
+\section{Dark matter or total matter in $\PdE$}
+\label{sec:pgitot}
+
+\paragraph{The question.}
+The direct measurement behind truth S1D correlates the galaxy shapes with
+the dark-matter particles, $P_{mE}^{\rm dm}$, while lensing responds to the
+total matter: dark matter, gas, stars and neutrinos. S1D moves from one to
+the other with the matter power spectra of the same run,
+\begin{equation}
+  \PdE = \frac{P_{mE}^{\rm dm}(k, z)}{W^2(k)}\,
+  \sqrt{\frac{P_{\rm tot}(k, z)}{P_{\rm dm}(k, z)}},
+\end{equation}
+with $W$ the mass-assignment window, which takes dark and total matter as fully
+correlated. How much does the last factor change the GI spectrum, and at
+which scales?
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.46\textwidth]{plots/dm_vs_tot/dm_vs_tot.pdf}\hfill
+  \includegraphics[width=0.5\textwidth]{plots/sqrt_ptot_pdm_vs_z/sqrt_ptot_pdm_vs_z.pdf}
+  \caption{Left: $-\PdE$ at $z = 1.5$ measured against the dark matter
+    (solid, band the mode scatter) and moved to total matter (dashed), and
+    their relative difference (bottom). Right: the factor
+    $\sqrt{P_{\rm tot}/P_{\rm dm}} - 1$ at the twelve snapshots from $z =
+    0$ to 3, colored by redshift, from the SWIFT spectra of FLAMINGO
+    L1\_m8; dashed, $-1\%$. Beyond $k = 10\hMpc$, not drawn, the factor
+    turns positive.}
+  \label{fig:pgitot}
+\end{figure}
+
+\paragraph{The factor.}
+Since the two curves differ only by the factor, their relative difference
+is $\sqrt{P_{\rm tot}/P_{\rm dm}} - 1$ exactly, and the SWIFT spectra give it
+at every snapshot, including $z = 0$ where no dark-matter grid exists
+(Figure~\ref{fig:pgitot}). Total matter is less clustered than dark matter
+at every $k < 10\hMpc$:
+\begin{itemize}
+  \item \textbf{Large scales.} A plateau of $-\PTplatLo$ to $-\PTplatHi\%$
+    for $0.03 < k < 0.3\hMpc$, the neutrino fraction ($f_\nu = 0.45\%$ for
+    $\sum m_\nu = 0.06$ eV): the neutrinos free-stream out of the
+    structures, so the total-matter contrast is diluted by $1 - f_\nu$.
+    It deepens slightly with redshift.
+  \item \textbf{Small scales.} Feedback pushes gas out of halos, so the
+    total falls further below the dark matter. The factor first passes
+    $-1\%$ at $k = \PTkZero$, \PTkOne, \PTkOneHalf, \PTkTwo{} and
+    \PTkThree$\hMpc$ at $z = 0$, 1, 1.5, 2 and 3, and reaches
+    $-\PTminZero\%$ at $z = 0$ ($-\PTminOneHalf\%$ at $z = 1.5$,
+    $-\PTminThree\%$ at $z = 3$) near $k = 6$ to $10\hMpc$.
+  \item \textbf{Not a growth rescaling.} Holding $k/D(z)$ fixed would carry
+    the $-2\%$ crossing of $z = 1.5$ ($k = \PTkDfifteen$) to $k = \PTkDpred$
+    at $z = 0$; it is at \PTkDzero. Feedback acts on fixed halo scales and
+    keeps growing after $z = 1.5$, so the gap opens at lower $k$ as
+    structure evolves.
+\end{itemize}
+At the scale cut itself, $k = K_0/D(z)$, the factor is $-\PTcutTwoLo$ to
+$-\PTcutTwoHi\%$ for $K_0 = 0.2$ and $-\PTcutFiveLo$ to $-\PTcutFiveHi\%$ for
+$K_0 = 0.5$, over $z = 0$ to 3. Within the cuts of this note it is therefore
+close to a constant rescaling of $\PdE$, which the IA amplitude absorbs; the
+scale-dependent part is at most about 0.5\% of the GI spectrum. The 3x2pt
+$\gamma_t$ term carries the same factor through $b_1\PdE$. The figure of
+bias with and without the factor was not computed
+(Appendix~\ref{app:open}).
+
+\section{Linear galaxy bias in the data: what is left of the IA bias}
+\label{sec:linbias}
+
+\paragraph{The question.}
+With FLAMINGO's scale-dependent galaxy bias in the data (the
+\texttt{flamlenstot} vector: $\beta_{\rm gm}$ and $\beta_{\rm gg}$ of
+Section~\ref{sec:gbias}, lens bins 7 and 8 rebuilt from stellar-mass-split
+samples), on truth S1D with $\gamma_t$ at 0.2, NLA fitted with linear bias
+is biased by \LBnlTwoNLA{} in 2x2pt and \LBnlThreeNLA{} in 3x2pt at $K_0 =
+0.2$, up to \LBnlTwoMax{} in 2x2pt at 0.6, while the one-loop model gives
+\LBnlTwoOl{} and \LBnlThreeOl{} (Figure~\ref{fig:lbnl}). Is that the galaxy
+bias or the IA?
+
+\paragraph{The test.}
+The same fits, nine IA and galaxy-bias models from $K_0 = 0.2$ to 0.6, on
+data whose galaxy bias is exactly linear: cosmolike's $\gamma_t$ and $w$ with
+FLAMINGO's linear bias of each lens bin (the large-scale $P_{gI}/\PdE$ of
+the truth averaged over the lens $n(z)$, 1.26 in bin 1 to 2.96 in bin 8),
+and the $\gamma_t$ IA as that $b_1$ times $\PdE$. The reference point takes
+the same $b_1$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/fob_gbias_ia/fob_gbias_ia.pdf}
+  \caption{Figure of bias against the cut with FLAMINGO's scale-dependent
+    galaxy bias in the data, truth S1D: 3x2pt with $\gamma_t$ at 0.2
+    against the $\xi_\pm$ cut (left), 2x2pt against the $\gamma_t$ cut
+    (right). Rows: the IA power law, one amplitude per source bin (z), and
+    per source bin times a power law (zp). Orange: NLA family, linear bias
+    (filled squares, solid) and one-loop bias (open squares, dashed); blue
+    circles: TATT family, one-loop. Dotted: \Tol. Note the larger range of
+    the 2x2pt panels.}
+  \label{fig:lbnl}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/fob_gbias_ia_flamb1/fob_gbias_ia_flamb1.pdf}
+  \caption{As Figure~\ref{fig:lbnl}, with FLAMINGO's linear galaxy bias in
+    the data instead of its scale-dependent bias.}
+  \label{fig:lbfb}
+\end{figure}
+
+\paragraph{The galaxy bias made NLA's large bias.}
+With linear bias in the data NLA with linear bias gives \LBfbTwoNLA{}
+(2x2pt) and \LBfbThreeNLA{} (3x2pt) at $K_0 = 0.2$, and stays below \Tol{}
+in 3x2pt to $K_0 = 0.4$ (Figure~\ref{fig:lbfb}). The same run with
+cosmolike's fiducial $b_1$ instead of FLAMINGO's gives \LBfidTwoNLA{} and
+\LBfidThreeNLA, so the value of $b_1$ does not matter; the scale dependence
+of the bias does. The one-loop fits are now slightly worse than the linear
+ones in 2x2pt, since $b_{s^2}$ and $b_3$ are tied to $b_1$ by coevolution
+while the data have $b_{s^2} = b_3 = 0$. Among the per-bin models, NLAz and NLAzp with
+linear bias are unbiased in 2x2pt (\LBfbTwoNLAz), and NLAzp stays at
+\LBfbThreeNLAzp{} in 3x2pt; NLAz in 3x2pt is not, at \LBfbThreeNLAz{} to
+\LBfbThreeNLAzHi{} over the cuts (\LBfbThreeNLAzOl{} with one-loop bias,
+\LBfbThreeTATTz{} for TATTz). TATT's fits keep $\eta_2$ at its bounds of
+$\pm5$ and $b_{\rm TA}$ at 0 in several runs.
+
+\paragraph{Why NLAz jumps from 2x2pt to 3x2pt.}
+This is the mechanism of Section~\ref{sec:perbin}, now without galaxy-bias
+error. Fitted to one probe at a time at the fiducial cosmology, NLAz's
+amplitudes reproduce each probe almost exactly ($\chi^2 = \LBgtNLAz$ for
+$\gamma_t$), but the two probes want different constants in the high-redshift
+bins: \LBxiSeven{} ($\xi_\pm$) against \LBgtSeven{} ($\gamma_t$) in bin 7,
+\LBxiEight{} against \LBgtEight{} in bin 8 (Figure~\ref{fig:lbtension},
+top). Weighting each snapshot by its contribution to a constant amplitude per
+bin, $\gamma_t$ reads every source bin \LBdzLo{} to \LBdzHi{} lower in
+redshift than $\xi_\pm$, because it sees only the part of the bin behind the
+lenses. Placed at those redshifts, the amplitudes of both probes fall on the
+NLA power law of the joint fit: the probes agree on $A(z)$, and a constant
+per bin cannot follow it inside the bin. The cost of one parameter set for
+both probes, $\chi^2_{\rm joint} - \chi^2_{\xi} - \chi^2_{\gamma_t}$, is
+\LBtenNLAz{} for NLAz against \LBtenNLA{} for NLA and \LBtenNLAzp{} for
+NLAzp; NLAz's joint $\chi^2$ (\LBjointNLAz) is worse than NLA's
+(\LBjointNLA) with eight amplitudes against two. The joint fit stays near the
+$\xi_\pm$ values, which constrain bins 6 and 7 better ($\sigma = \LBsigXiSeven$
+against \LBsigGtSeven{} in bin 7), so the IA of $\gamma_t$ is too large in
+source bins 6 to 8. Those rows move $\Om$ by \LBgtOm$\sigma$ of the total
+(\LBtotOm, \LBtotS)$\sigma$ in $(\Om, S_8)$ (bottom).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{plots/nlaz_probe_tension/nlaz_probe_tension.pdf}
+  \caption{NLAz in 3x2pt with FLAMINGO's linear bias, $K_0 = 0.2$. Top: the
+    amplitude of each source bin fitted to $\xi_\pm$ alone (open circles)
+    and to $\gamma_t$ alone (filled squares) at the fiducial cosmology,
+    placed at the redshift that probe weights in the bin, with its error;
+    dashed, the power law of NLA's joint fit. Source bin 1 has no $\gamma_t$.
+    Bottom: the $\Om$ shift by source bin from the $\xi_\pm$ rows (pairs
+    labeled by their front bin) and the $\gamma_t$ rows.}
+  \label{fig:lbtension}
+\end{figure}
+
+\paragraph{Most of it goes through the free $b_1$.}
+The galaxy-bias model is exact in these data, yet holding the eight $b_1$ at
+the truth lowers NLAz's 3x2pt bias from \LBfbThreeNLAz{} to \LBfixNLAz{},
+with $\mu_{\Om}$ from \LBtotOm{} to \LBfixOm{} (Figure~\ref{fig:lbbfix}).
+This is not a change of the error bar: fixing $b_1$ halves $\sigma(\Om)$
+(\LBsigFree{} to \LBsigFix), and the absolute shift of $\Om$ still falls
+from \LBdOmFree{} to zero. The $\gamma_t$ rows' share drops from \LBfreeGt{}
+to \LBfixGt; $\xi_\pm$ and $w$ barely change. For NLA (\LBfbThreeNLA{} to
+\LBfixNLA) and NLAzp (\LBfbThreeNLAzp{} to \LBfixNLAzp) $b_1$ matters little, and in
+2x2pt for no model.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=0.5\textwidth]{plots/nlaz_b1_fixed/nlaz_b1_fixed.pdf}
+  \caption{Figure of bias of NLA, NLAz and NLAzp with FLAMINGO's linear
+    bias in the data, $K_0 = 0.2$, with the eight linear biases free
+    (filled squares) or held at the truth (open circles), 2x2pt (top) and
+    3x2pt (bottom). Dotted: \Tol.}
+  \label{fig:lbbfix}
+\end{figure}
+
+\paragraph{Why the fit leaves the true $b_1$.}
+The true $b_1$ is the best fit only when the model can reproduce the data,
+and NLAz cannot: at the true cosmology and $b_1$, with the IA fitted,
+$\chi^2 = \LBcIA$. The one minimum lies wherever that misfit is best
+absorbed. Taking the linear step of Equation~\eqref{eq:shift} with more and
+more parameters free, $\chi^2$ falls to \LBcCos{} with cosmology and
+nuisances ($b_1$ fixed), to \LBcBone{} with $b_1$ (cosmology fixed) and to
+\LBcAll{} with both. $b_1$ sets the $\gamma_t$ amplitude of each lens bin
+separately, so it can trim the $\gamma_t$ misfit that one amplitude per
+source bin leaves; alone it is held back by $w \propto b_1^2$, and moving
+$\Om$ with it keeps $w$ fitted. The step moves $b_1$ by at most
+\LBdbMax\% (\LBdbSig$\sigma$, lens bins 5 and 6), but $b_1$ is degenerate
+with $\Om$ in 3x2pt, so that small move carries the $\Om$ shift. The
+$\chi^2$ at the stepped point, evaluated exactly, is \LBcAll{} against
+\LBcAllPred{} predicted: the surface is quadratic there, with one minimum.
+
 
 \section{Recommendation}
 \label{sec:recommend}
@@ -1458,6 +1749,13 @@ part of it (Section~\ref{sec:total}).
     the matched controls give $\chi^2 = 0$ at their truth. Cobaya returns a
     cached data vector when a parameter point repeats;
     \texttt{fisher\_minimize.py} keeps its own cache by parameter values.
+  \item \textbf{The linear-bias test of Section~\ref{sec:linbias}.} Each
+    split script rebuilds the reference point and reproduces its stored
+    $\chi^2$ to $10^{-3}$; with every parameter free the recomputed figure
+    of bias equals the stored one to $10^{-3}$ in all six runs; the shifts
+    by data block and by source bin add up to the total. The $\sqrt{P_{\rm
+    tot}/P_{\rm dm}}$ crossings of Section~\ref{sec:pgitot} agree between
+    the interpolated and the bin-by-bin evaluation to 0.1\%.
   \item \textbf{The galaxy-bias data of Section~\ref{sec:gbias}.} The
     contamination recomputes cosmolike's own 3x2pt vector exactly at
     $\beta = 1$ and raises $\gamma_t$ and $w$ by exactly 10\% at a
@@ -1488,6 +1786,11 @@ Paths relative to \texttt{analysis/} of the repository.
     linear maps, model errors & \texttt{cut\_validation/bias\_pieces.py} $\rightarrow$ \texttt{bias\_pieces.json}, \texttt{pieces\_maps/} \\
     pieces, data blocks & \texttt{cut\_validation/spline\_pieces.py} $\rightarrow$ \texttt{spline\_pieces.json} \\
     galaxy-bias data and cuts & \texttt{cut\_validation/galaxy\_bias/} (\texttt{gbias\_*.py}) \\
+    IA and galaxy-bias models (Sec.~\ref{sec:linbias}) & \texttt{cut\_validation/gbias\_ia\_test/} (\texttt{design*.yaml}, \texttt{make\_jobs.py}) \\
+    \quad linear $b_1$ in the data & \texttt{fisher\_minimize.py --flamb1} $\rightarrow$ \texttt{results\_flamb1.json} \\
+    \quad probes apart, $z_{\rm eff}$ & \texttt{nlaz\_probe\_split.py}, \texttt{nlaz\_zeff.py} \\
+    \quad $b_1$ fixed, $\chi^2$ steps & \texttt{nlaz\_b1\_fixed.py}, \texttt{nlaz\_b1\_chi2.py} \\
+    $\sqrt{P_{\rm tot}/P_{\rm dm}}$ (Sec.~\ref{sec:pgitot}) & \texttt{pgi\_direct/plots/*/make\_data.py} \\
     truth S1D ($\PdE$ corrected) & \texttt{pgi\_direct/build\_truth\_cs.py} $\rightarrow$ \texttt{ia\_base\_S1D.npz} \\
     cosmic shear, six models (Sec.~\ref{sec:csflat}) & \texttt{cut\_validation/cs\_s1d/} (\texttt{jobs*.txt}, \texttt{results.json}) \\
     masks at $K_0 = 0.05$, 0.1 & \texttt{cut\_validation/cs\_s1d/make\_masks\_lowk.py} \\
@@ -1496,6 +1799,7 @@ Paths relative to \texttt{analysis/} of the repository.
     S1 against prod, noise & \texttt{cut\_validation/cs\_stitch/} (\texttt{noise\_draws.py}, \texttt{noise\_project.py}) \\
     growth factor (Table~\ref{tab:growth}) & \texttt{notes/ia\_error\_budget/growth\_factor.py} \\
     figure data & \texttt{notes/ia\_error\_budget/plots/make\_figure\_data.py} \\
+    & \texttt{gbias\_ia\_test/plots/*/make\_data.py} \\
     & \texttt{roman\_dchi2/v3/truth\_lowk\_data.py} \\
     & \texttt{cut\_validation/make\_fisher\_figures.py} \\
     & \texttt{cut\_validation/galaxy\_bias/make\_gbias\_figures.py} \\
@@ -1544,6 +1848,14 @@ Paths relative to \texttt{analysis/} of the repository.
     bin 8, 2.1 against 2.52 in bin 7); a lens-like FLAMINGO sample would set
     the $w$ cut of bins 7 and 8 more firmly. They were found with the linear
     shift, checked against the minimizer only for uniform cuts.
+  \item The figure of bias on a truth without the factor $\sqrt{P_{\rm
+    tot}/P_{\rm dm}}$ (Section~\ref{sec:pgitot}) was not computed; the
+    factor also assumes dark and total matter fully correlated, which
+    SWIFT's dark-matter-total cross spectrum would test.
+  \item The linear-bias test (Section~\ref{sec:linbias}) is linear about
+    the reference fit, with no minimizer run; the $b_1$-fixed comparison
+    was made at $K_0 = 0.2$ only. The one-loop fits tie $b_{s^2}$ and $b_3$
+    to $b_1$.
 \end{itemize}
 
 \end{document}
