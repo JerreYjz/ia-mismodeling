@@ -1517,34 +1517,6 @@ $\chi^2$ at the stepped point, evaluated exactly, is \LBcAll{} against
 \LBcAllPred{} predicted: the surface is quadratic there, with one minimum.
 
 
-\section{Recommendation}
-\label{sec:recommend}
-
-\begin{center}
-\fbox{\parbox{0.92\textwidth}{\textbf{Scale cuts.} Cosmic shear: $\kuv =
-K_0/D(z)$ with \textbf{$K_0 = 0.2\hMpc$}. Galaxy-galaxy lensing ($\gamma_t$
-of sources behind lenses): \textbf{$K_0^{\gamma_t} = 0.5\hMpc$}, with $w$ at
-0.2; with nonlinear galaxy bias, the per-lens-bin cuts D of
-Section~\ref{sec:gbias}. IA model: NLA or TATT with a power law in redshift.
-At this pair the 3x2pt bias is \TFiveNLATwo$\sigma$ (NLA) and
-\TFiveTATTTwo$\sigma$ (TATT), every piece at most \TFiveBigNLA$\sigma$,
-every parameter free and the CMB prior, on the stitched FLAMINGO truth.}}
-\end{center}
-
-The $\gamma_t$ cut is the one 2x2pt allows alone. The $\xi_\pm$ cut is the
-largest at which 3x2pt passes with it for both models (NLA reaches
-\TFiveNLAQuarter{} at 0.25). The other pair that passes, $K_0 = 0.35$ with
-$\gamma_t$ at 0.3, gives the same precision ($\sigma(S_8) = \SigThrThr$
-against \SigTwoFive) with less margin for TATT (\TThrTATT{} against
-\TFiveTATTTwo) and larger pieces (\TThrBig{} against \TFiveBigNLA); it also
-keeps the $\xi_\pm$ scales whose pieces cancel in cosmic shear, and its
-$K_0 = 0.35$ is where cosmic shear alone crosses \Tol{} on the unstitched
-truth (Section~\ref{sec:csflat}). The recommended $K_0 = 0.2$ passes in
-cosmic shear on every truth tested (\CTNLAProdfobTwo{} and
-\CTTATTProdfobTwo{} without the stitch); 3x2pt was not run without it. One
-amplitude per source bin, as cosmolike implements it, is not used in 3x2pt
-(Section~\ref{sec:perbin}).
-
 \clearpage
 \appendix
 
