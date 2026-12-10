@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=0.8in,landscape]{geometry}
+\usepackage{amsmath,booktabs,array}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+
+% spectra
+\newcommand{\Phf}{P^{\rm HF}_{\rm mm}}          % Halofit total matter (emulmps)
+\newcommand{\PF}[1]{P^{\rm F}_{#1}}              % measured in FLAMINGO L1_m8
+\newcommand{\Pol}{P^{\rm 1L}}                    % one-loop bias terms
+\newcommand{\tot}{{\rm t}}
+\newcommand{\dm}{{\rm d}}
+
+\newcolumntype{C}{>{$}c<{$}}
+\renewcommand{\arraystretch}{1.35}
+
+\begin{document}\sloppy
+\begin{center}
+{\Large Components of the data vector and of the models in the three tests}\\[4pt]
+Steps of the IA and galaxy-bias ladder, Roman cosmic shear, 2x2pt and 3x2pt (2026-12-10)
+\end{center}
+
+\paragraph{Notation.}
+G is the lensing shear (total matter), I the intrinsic shape of a source galaxy, g a lens galaxy, m matter.
+Subscripts t and d are total and dark matter.
+$\Phf$ is the Halofit nonlinear total-matter spectrum of the emulator (emulmps, \texttt{non\_linear\_emul 2}), with no baryonic feedback;
+$\PF{XY}$ is a spectrum measured in FLAMINGO L1\_m8.
+$b_1$ is the linear bias of each lens bin; in every data vector it is FLAMINGO's large-scale bias,
+$b_1 = 1.26, 1.35, 1.43, 1.53, 1.67, 1.84, 2.13, 2.96$, and in every model it is free in $[0.4, 4]$.
+``RSD'' is cosmolike's linear redshift-space term of the Limber $w(\theta)$, the same in data and models.
+Everywhere: no magnification, multiplicative shear bias $m = 0$ (fixed in the fits), $\Delta z = 0$ in the data
+and free with a $\mathcal N(0, 0.002)$ prior in the fits. NLA and TATT stand for the whole family:
+NLA, NLAz, NLAzp and TATT, TATTz, TATTzp.
+
+\bigskip
+\noindent\textbf{Step 1: TATT data vector, linear bias.}
+\begin{center}
+\begin{tabular}{l*{6}{C}}
+\toprule
+ & {\rm GG} & {\rm II} & {\rm GI} & {\rm gI} & {\rm gm} & {\rm gg} \\
+\midrule
+Data & \Phf & P_{\rm II}^{\rm TATT} & P_{\rm mI}^{\rm TATT} & b_1 P_{\rm mI}^{\rm TATT} & b_1 \Phf & b_1^2 \Phf + {\rm RSD} \\
+NLA model & \Phf & P_{\rm II}^{\rm NLA} & P_{\rm mI}^{\rm NLA} & b_1 P_{\rm mI}^{\rm NLA} & b_1 \Phf & b_1^2 \Phf + {\rm RSD} \\
+TATT model & \Phf & P_{\rm II}^{\rm TATT} & P_{\rm mI}^{\rm TATT} & b_1 P_{\rm mI}^{\rm TATT} & b_1 \Phf & b_1^2 \Phf + {\rm RSD} \\
+\bottomrule
+\end{tabular}
+\end{center}
+Data: cosmolike's TATT at $A_1 = 2$, $\eta_1 = 0.8$, $A_2 = 1$, $\eta_2 = 0.8$, $b_{\rm TA} = 1$, with $A(z) \propto [(1+z)/1.62]^{\eta}$.
+Only the IA columns differ between the data and the NLA model; nothing differs from the TATT model.
+
+\newpage
+\noindent\textbf{Step 2: FLAMINGO IA, linear bias on dark matter.}
+\begin{center}
+\begin{tabular}{l*{6}{C}}
+\toprule
+ & {\rm GG} & {\rm II} & {\rm GI} & {\rm gI} & {\rm gm} & {\rm gg} \\
+\midrule
+Data & \Phf & \PF{\rm II} & \PF{\tot\rm I} & b_1 \PF{\dm\rm I} & b_1 P_{\dm\tot} & b_1^2 P_{\dm\dm} + {\rm RSD} \\
+NLA model & \Phf & P_{\rm II}^{\rm NLA} & P_{\rm mI}^{\rm NLA} & b_1 P_{\rm mI}^{\rm NLA} & b_1 \Phf & b_1^2 \Phf + {\rm RSD} \\
+TATT model & \Phf & P_{\rm II}^{\rm TATT} & P_{\rm mI}^{\rm TATT} & b_1 P_{\rm mI}^{\rm TATT} & b_1 \Phf & b_1^2 \Phf + {\rm RSD} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{itemize}\setlength\itemsep{1pt}
+\item The galaxies trace dark matter, $\delta_{\rm g} = b_1 \delta_\dm$. Each term pairs this one galaxy field with the field its
+observable probes: lensing sees total matter (gm, GI, GG); the shapes see the intrinsic field (gI, GI, II).
+\item IA from the FLAMINGO truth S1D; $\PF{\dm\rm I}$ is measured directly against the dark matter, and
+$\PF{\tot\rm I} = \PF{\dm\rm I}/\beta_{\rm gm}$.
+\item No absolute FLAMINGO matter power enters: the dark-matter spectra are FLAMINGO's ratios applied to Halofit,
+$P_{\dm\dm} = \beta_{\rm gg} \Phf$ and $P_{\dm\tot} = \beta_{\rm gm} \Phf$.
+Here $\beta_{\rm gg} = \PF{\dm\dm}/\PF{\tot\tot}$, normalized to 1 at $0.01 < k < 0.05\,h/{\rm Mpc}$, and
+$\beta_{\rm gm} = \beta_{\rm gg}^{1/2}$ (dark and total matter fully correlated);
+$\beta_{\rm gm} = 1.003$, 1.015, 1.05 at $k = 0.3$, 1, 3\,$h/{\rm Mpc}$ ($z \le 0.6$).
+\item Known mismatch: the S1D correction of $\PF{\tot\rm I}$ includes FLAMINGO's hydro-to-Halofit total-matter ratio
+(decided 2026-12-03), so GI and gI carry baryonic feedback and Halofit's error, while II, gm, gg and GG do not.
+\end{itemize}
+
+\newpage
+\noindent\textbf{Step 3: FLAMINGO IA, nonlinear bias on dark matter} (planned, not run).
+\begin{center}\small
+\begin{tabular}{l*{6}{C}}
+\toprule
+ & {\rm GG} & {\rm II} & {\rm GI} & {\rm gI} & {\rm gm} & {\rm gg} \\
+\midrule
+Data & \Phf & \PF{\rm II} & \PF{\tot\rm I} & b_1 \PF{\dm\rm I} & \beta_{\rm gm}\,\Pol_{\rm gm} & \beta_{\rm gg}\,\Pol_{\rm gg} + {\rm RSD} \\
+NLA model & \Phf & P_{\rm II}^{\rm NLA} & P_{\rm mI}^{\rm NLA} & b_1 P_{\rm mI}^{\rm NLA} + \Pol_{\rm gm,loop}\, C_1 & \Pol_{\rm gm} & \Pol_{\rm gg} + {\rm RSD} \\
+TATT model & \Phf & P_{\rm II}^{\rm TATT} & P_{\rm mI}^{\rm TATT} & b_1 P_{\rm mI}^{\rm TATT} + \Pol_{\rm gm,loop}\, C_1 & \Pol_{\rm gm} & \Pol_{\rm gg} + {\rm RSD} \\
+\bottomrule
+\end{tabular}
+\end{center}
+One-loop bias of cosmolike (FAST-PT kernels of the linear spectrum at $z = 0$, times $D^4$):
+\begin{align*}
+\Pol_{\rm gm} &= b_1 \Phf + \tfrac12 D^4 \left( b_2 P_{\rm d1d2} + b_{s2} P_{\rm d1s2} + b_3 P_{\rm d1p3} \right),\\
+\Pol_{\rm gg} &= b_1^2 \Phf + D^4 \left[ b_1 b_2 P_{\rm d1d2} + \tfrac14 b_2^2 (P_{\rm d2d2} - 2\sigma^4) + b_1 b_{s2} P_{\rm d1s2}
+ + \tfrac12 b_2 b_{s2} P_{\rm d2s2} + \tfrac14 b_{s2}^2 P_{\rm s2s2} + b_1 b_3 P_{\rm d1p3} \right].
+\end{align*}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Data: $b_2$ from the halo relation of Lazeyras et al.\ (arXiv:1511.01096) at FLAMINGO's $b_1$:
+$b_2 = -0.80$, $-0.77$, $-0.73$, $-0.66$, $-0.54$, $-0.33$, $+0.14$, $+2.41$.
+Same convention as cosmolike, $\delta_{\rm g} = b_1\delta + \tfrac12 b_2 \delta^2 + \dots$
+\item Models: $b_2$ free per lens bin in $[-5, 5]$.
+\item Both: $b_{s2} = -\tfrac47 (b_1 - 1)$, $b_3 = b_1 - 1$, no $k^2$ term.
+\item In the models cosmolike multiplies the one-loop galaxy terms, $\Pol_{\rm gm,loop} = \Pol_{\rm gm} - b_1\Phf$,
+by the linear IA amplitude $C_1(z)$ only (TATT's quadratic terms times one-loop bias would be two-loop).
+FLAMINGO gives no matching galaxy-density-squared $\times$ shape spectrum, so the data's gI keeps linear bias (open choice).
+\end{itemize}
+
+\end{document}
