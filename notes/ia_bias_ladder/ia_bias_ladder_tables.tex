@@ -113,33 +113,51 @@ $\beta_{\rm gm} = 1.003$, 1.015, 1.05 at $k = 0.3$, 1, 3\,$h/{\rm Mpc}$ ($z \le 
 \end{itemize}
 
 \newpage
-\noindent\textbf{Step 3: FLAMINGO IA, nonlinear bias on dark matter} (planned, not run).
+\noindent\textbf{Step 3: FLAMINGO IA, nonlinear bias of the FLAMINGO galaxies} (planned, not run).
 \begin{center}\small
 \begin{tabular}{l*{6}{C}}
 \toprule
  & {\rm GG} & {\rm II} & {\rm GI} & {\rm gI} & {\rm gm} & {\rm gg} \\
 \midrule
-Data & \Phf & \PF{\rm II} & \PF{\tot\rm I} & b_1 \PF{\dm\rm I} & \beta_{\rm gm}\,\Pol_{\rm gm} & \beta_{\rm gg}\,\Pol_{\rm gg} + {\rm RSD} \\
+Data & \Phf & \PF{\rm II} & \PF{\tot\rm I} & \PF{\rm gI} & b_1 \beta^{\rm F}_{\rm gm} \Phf & b_1^2 \beta^{\rm F}_{\rm gg} \Phf + {\rm RSD} \\
 NLA model & \Phf & P_{\rm II}^{\rm NLA} & P_{\rm mI}^{\rm NLA} & b_1 P_{\rm mI}^{\rm NLA} + \Pol_{\rm gm,loop}\, C_1 & \Pol_{\rm gm} & \Pol_{\rm gg} + {\rm RSD} \\
 TATT model & \Phf & P_{\rm II}^{\rm TATT} & P_{\rm mI}^{\rm TATT} & b_1 P_{\rm mI}^{\rm TATT} + \Pol_{\rm gm,loop}\, C_1 & \Pol_{\rm gm} & \Pol_{\rm gg} + {\rm RSD} \\
 \bottomrule
 \end{tabular}
 \end{center}
-One-loop bias of cosmolike (FAST-PT kernels of the linear spectrum at $z = 0$, times $D^4$):
+\textbf{Data.} All three galaxy terms come from the same FLAMINGO galaxies (the IA shape sample, $10 < \log M_* < 11.1$ to 11.35),
+so they share one galaxy field with FLAMINGO's own nonlinear bias.
+\begin{itemize}\setlength\itemsep{1pt}
+\item gI: $\PF{\rm gI}$ is the measured galaxy $\times$ shape spectrum, at all 13 snapshots of the IA pipeline ($z = 0$ to 4).
+Its linear-bias limit is step 2's $b_1 \PF{\dm\rm I}$. At $z = 1.5$, 2, 3 its ratio to $\PF{\dm\rm I}$ agrees with
+$b_{\rm gg}(k) = [(\PF{\rm gg} - V/N)/\PF{\dm\dm}]^{1/2}$ to 0.4\% at large scales and to 6\% at small scales
+(\texttt{analysis/pgi\_direct}).
+\item gm, gg: FLAMINGO's ratios applied to Halofit, as in step 2, with
+$\beta^{\rm F}_{\rm gm} = \PF{{\rm g}\tot}/(b_1 \PF{\tot\tot})$ and $\beta^{\rm F}_{\rm gg} = (\PF{\rm gg} - V/N)/(b_1^2 \PF{\tot\tot})$,
+each normalized to 1 at $0.01 < k < 0.05\,h/{\rm Mpc}$. They hold both the galaxies' nonlinear bias and the
+dark-to-total-matter difference of step 2.
+Tables: \texttt{analysis/cut\_validation/galaxy\_bias/beta\_tables.npz} (\texttt{flamingo\_beta.py}), those of the
+error budget's galaxy-bias test; measurement in \texttt{notes/flamingo\_pgm}.
+\item Coverage: $\PF{\rm gg}$ is measured at all 13 redshifts. $\PF{{\rm g}\dm}$ only at $z = 1.5$, 2 and 3, where every dark-matter
+particle was read; at the other redshifts $\beta^{\rm F}_{\rm gm} = r \sqrt{\beta^{\rm F}_{\rm gg}}$ with the cross-correlation
+coefficient $r(k)$ of $z = 1.5$ ($z = 3$ for $z = 4$). The lower Roman lens bins rely on this.
+\item $b_1$ = FLAMINGO's large-scale bias of the same galaxies, as in steps 1 and 2.
+\item Known mismatches: $\PF{\rm gI}$, like $\PF{\tot\rm I}$, is an absolute FLAMINGO spectrum, so gI and GI carry FLAMINGO's matter clustering
+(baryonic feedback, Halofit's error), while gm, gg and GG do not. The galaxies are the IA shape sample, not Roman's lenses.
+Above $k \approx 1\,h/{\rm Mpc}$, $\beta^{\rm F}_{\rm gg}$ depends on the noise model (the noise there is below Poisson).
+\end{itemize}
+\textbf{Models.} One-loop bias of cosmolike (FAST-PT kernels of the linear spectrum at $z = 0$, times $D^4$):
 \begin{align*}
 \Pol_{\rm gm} &= b_1 \Phf + \tfrac12 D^4 \left( b_2 P_{\rm d1d2} + b_{s2} P_{\rm d1s2} + b_3 P_{\rm d1p3} \right),\\
 \Pol_{\rm gg} &= b_1^2 \Phf + D^4 \left[ b_1 b_2 P_{\rm d1d2} + \tfrac14 b_2^2 (P_{\rm d2d2} - 2\sigma^4) + b_1 b_{s2} P_{\rm d1s2}
  + \tfrac12 b_2 b_{s2} P_{\rm d2s2} + \tfrac14 b_{s2}^2 P_{\rm s2s2} + b_1 b_3 P_{\rm d1p3} \right].
 \end{align*}
 \begin{itemize}\setlength\itemsep{1pt}
-\item Data: $b_2$ from the halo relation of Lazeyras et al.\ (arXiv:1511.01096) at FLAMINGO's $b_1$:
-$b_2 = -0.80$, $-0.77$, $-0.73$, $-0.66$, $-0.54$, $-0.33$, $+0.14$, $+2.41$.
-Same convention as cosmolike, $\delta_{\rm g} = b_1\delta + \tfrac12 b_2 \delta^2 + \dots$
-\item Models: $b_2$ free per lens bin in $[-5, 5]$.
-\item Both: $b_{s2} = -\tfrac47 (b_1 - 1)$, $b_3 = b_1 - 1$, no $k^2$ term.
-\item In the models cosmolike multiplies the one-loop galaxy terms, $\Pol_{\rm gm,loop} = \Pol_{\rm gm} - b_1\Phf$,
-by the linear IA amplitude $C_1(z)$ only (TATT's quadratic terms times one-loop bias would be two-loop).
-FLAMINGO gives no matching galaxy-density-squared $\times$ shape spectrum, so the data's gI keeps linear bias (open choice).
+\item $b_2$ free per lens bin in $[-5, 5]$ ($\delta_{\rm g} = b_1\delta + \tfrac12 b_2 \delta^2 + \dots$);
+$b_{s2} = -\tfrac47 (b_1 - 1)$, $b_3 = b_1 - 1$, no $k^2$ term.
+\item In gI cosmolike multiplies the one-loop galaxy terms, $\Pol_{\rm gm,loop} = \Pol_{\rm gm} - b_1\Phf$,
+by the linear IA amplitude $C_1(z) = A_1(z)\,\Omega_{\rm m} \bar C_1 \rho_{\rm crit}/D(z)$ only
+(TATT's quadratic terms times one-loop bias would be two-loop).
 \end{itemize}
 
 \end{document}
