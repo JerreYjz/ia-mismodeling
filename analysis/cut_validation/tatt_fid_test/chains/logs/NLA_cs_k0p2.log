@@ -1,0 +1,1062 @@
+[0 : output] Output to be read-from/written-into folder './projects/roman_real/chains/tattfid', with prefix 'NLA_cs_k0p2'
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+[0 : prior] *WARNING* External prior 'cmb_planck_width' loaded. Mind that it might not be normalized!
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[3 : emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[3 : emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[3 : emulmps] emulmps emulator initialized with w0waCDM cosmology
+[3 : emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[1 : emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[1 : emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[1 : emulmps] emulmps emulator initialized with w0waCDM cosmology
+[1 : emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[1 : roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[3 : roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-10 02:41:20.237] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-10 02:41:20.237] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-10 02:41:20.237] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[2026-12-10 02:41:20.237] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-10 02:41:20.237] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-10 02:41:20.237] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[2 : emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[2 : emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[2 : emulmps] emulmps emulator initialized with w0waCDM cosmology
+[2 : emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[2 : roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-10 02:41:20.255] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-10 02:41:20.255] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-10 02:41:20.255] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[0 : emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[0 : emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[0 : emulmps] emulmps emulator initialized with w0waCDM cosmology
+[0 : emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[0 : roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-10 02:41:20.280] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-10 02:41:20.280] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-10 02:41:20.280] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[1 : roman_real.cosmic_shear] use_baryon_pca = False
+[3 : roman_real.cosmic_shear] use_baryon_pca = False
+[2 : roman_real.cosmic_shear] use_baryon_pca = False
+[0 : roman_real.cosmic_shear] use_baryon_pca = False
+[0 : mcmc] Getting initial point... (this may take a few seconds)
+[2 : mcmc] Getting initial point... (this may take a few seconds)
+[1 : mcmc] Getting initial point... (this may take a few seconds)
+[3 : mcmc] Getting initial point... (this may take a few seconds)
+[2 : mcmc] Initial point: As_1e9:2.081817, ns:0.9685893, H0:67.91646, omegab:0.0483662, omegam:0.310995, roman_DZ_S1:-0.000342041, roman_DZ_S2:-0.0008919847, roman_DZ_S3:0.0007886741, roman_DZ_S4:-0.0004904761, roman_DZ_S5:0.0001305729, roman_DZ_S6:0.0005356303, roman_DZ_S7:0.0004272957, roman_DZ_S8:-0.001304698, roman_A1_1:2.107232, roman_A1_2:0.6983857
+[0 : mcmc] Initial point: As_1e9:2.059977, ns:0.9688348, H0:68.06879, omegab:0.04840058, omegam:0.3035358, roman_DZ_S1:-0.0006916779, roman_DZ_S2:-0.0002709413, roman_DZ_S3:0.0008287213, roman_DZ_S4:0.001013603, roman_DZ_S5:0.0004647713, roman_DZ_S6:0.0006782373, roman_DZ_S7:-0.0002224021, roman_DZ_S8:0.000125585, roman_A1_1:2.010135, roman_A1_2:0.7713128
+[1 : mcmc] Initial point: As_1e9:2.183502, ns:0.9660485, H0:68.07429, omegab:0.04807028, omegam:0.3048335, roman_DZ_S1:-0.000538585, roman_DZ_S2:-0.0002909761, roman_DZ_S3:-8.430767e-05, roman_DZ_S4:-0.000201139, roman_DZ_S5:-0.0004576297, roman_DZ_S6:-0.0003743635, roman_DZ_S7:-0.0007323008, roman_DZ_S8:-0.0002732713, roman_A1_1:1.958861, roman_A1_2:0.7513797
+[3 : mcmc] Initial point: As_1e9:2.013113, ns:0.9655837, H0:67.99132, omegab:0.04876298, omegam:0.3087198, roman_DZ_S1:-0.001144965, roman_DZ_S2:0.0008586259, roman_DZ_S3:0.0005122908, roman_DZ_S4:8.902989e-05, roman_DZ_S5:0.0004740822, roman_DZ_S6:-0.0005018792, roman_DZ_S7:0.001100362, roman_DZ_S8:0.0008942827, roman_A1_1:2.025935, roman_A1_2:0.9160461
+[0 : mcmc] Covariance matrix loaded for params ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'roman_DZ_S1', 'roman_DZ_S2', 'roman_DZ_S3', 'roman_DZ_S4', 'roman_DZ_S5', 'roman_DZ_S6', 'roman_DZ_S7', 'roman_DZ_S8', 'roman_A1_1', 'roman_A1_2']
+[0 : mcmc] All parameters' covariance loaded from given covmat.
+[0 : mcmc] Sampling!
+[0 : mcmc] Progress @ 2026-12-10 02:41:32 : 1 steps taken, and 0 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:41:32 : 1 steps taken, and 0 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:41:32 : 1 steps taken, and 0 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:41:32 : 1 steps taken, and 0 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:42:32 : 421 steps taken, and 127 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:42:32 : 421 steps taken, and 130 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:42:32 : 421 steps taken, and 124 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:42:32 : 422 steps taken, and 127 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:43:32 : 845 steps taken, and 267 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:43:32 : 847 steps taken, and 235 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:43:32 : 848 steps taken, and 263 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:43:32 : 847 steps taken, and 228 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:44:32 : 1266 steps taken, and 402 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:44:32 : 1267 steps taken, and 371 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:44:32 : 1271 steps taken, and 368 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:44:32 : 1267 steps taken, and 362 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:45:32 : 1687 steps taken, and 524 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:45:32 : 1691 steps taken, and 504 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:45:32 : 1695 steps taken, and 498 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:45:32 : 1689 steps taken, and 483 accepted.
+[1 : mcmc] Learn + convergence test @ 600 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129994 s (1910 evaluations, 248.289 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00394158 s (647 evaluations, 2.5502 s total)
+   emulrdrag : 0.00721146 s (383 evaluations, 2.76199 s total)
+   emulbaosn : 0.00987014 s (383 evaluations, 3.78026 s total)
+   emulmps : 0.0208125 s (647 evaluations, 13.4657 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 600 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129011 s (2039 evaluations, 263.052 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00396822 s (686 evaluations, 2.7222 s total)
+   emulrdrag : 0.00721893 s (406 evaluations, 2.93089 s total)
+   emulbaosn : 0.00984142 s (406 evaluations, 3.99562 s total)
+   emulmps : 0.0224774 s (686 evaluations, 15.4195 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 600 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129609 s (2053 evaluations, 266.088 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00389184 s (697 evaluations, 2.71261 s total)
+   emulrdrag : 0.00726059 s (411 evaluations, 2.9841 s total)
+   emulbaosn : 0.00992994 s (411 evaluations, 4.08121 s total)
+   emulmps : 0.021302 s (697 evaluations, 14.8475 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 02:46:32 : 2109 steps taken, and 654 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:46:32 : 2115 steps taken, and 613 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:46:32 : 2120 steps taken, and 618 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:46:32 : 2108 steps taken, and 596 accepted.
+[3 : mcmc] Learn + convergence test @ 600 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129867 s (2133 evaluations, 277.007 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00393593 s (723 evaluations, 2.84568 s total)
+   emulrdrag : 0.00732433 s (428 evaluations, 3.13481 s total)
+   emulbaosn : 0.00949093 s (428 evaluations, 4.06212 s total)
+   emulmps : 0.0218338 s (723 evaluations, 15.7858 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.288 = avg([0.3003, 0.2951, 0.2737, 0.2822])
+[0 : mcmc]  - Convergence of means: R-1 = 0.749233 after 2517 accepted steps = sum([630, 663, 624, 600])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[1 : mcmc] Progress @ 2026-12-10 02:47:32 : 2527 steps taken, and 781 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:47:32 : 2543 steps taken, and 732 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:47:32 : 2541 steps taken, and 733 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:47:32 : 2524 steps taken, and 711 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:48:32 : 2952 steps taken, and 924 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:48:32 : 2964 steps taken, and 856 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:48:32 : 2968 steps taken, and 829 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:48:32 : 2949 steps taken, and 844 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:49:32 : 3356 steps taken, and 1041 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:49:32 : 3373 steps taken, and 953 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:49:32 : 3369 steps taken, and 964 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:49:32 : 3361 steps taken, and 962 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:50:32 : 3774 steps taken, and 1169 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:50:32 : 3791 steps taken, and 1070 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:50:32 : 3792 steps taken, and 1087 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:50:32 : 3782 steps taken, and 1068 accepted.
+[1 : mcmc] Learn + convergence test @ 1200 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.13038 s (3864 evaluations, 503.788 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00382287 s (1322 evaluations, 5.05383 s total)
+   emulrdrag : 0.0071288 s (778 evaluations, 5.5462 s total)
+   emulbaosn : 0.00977779 s (778 evaluations, 7.60712 s total)
+   emulmps : 0.0214227 s (1322 evaluations, 28.3207 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 1200 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129611 s (4196 evaluations, 543.847 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00392622 s (1423 evaluations, 5.58701 s total)
+   emulrdrag : 0.00718735 s (842 evaluations, 6.05175 s total)
+   emulbaosn : 0.00985838 s (842 evaluations, 8.30076 s total)
+   emulmps : 0.0222446 s (1423 evaluations, 31.654 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 1200 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129826 s (4210 evaluations, 546.567 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00386799 s (1433 evaluations, 5.54283 s total)
+   emulrdrag : 0.00717413 s (846 evaluations, 6.06931 s total)
+   emulbaosn : 0.00982907 s (846 evaluations, 8.3154 s total)
+   emulmps : 0.0214831 s (1433 evaluations, 30.7853 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 02:51:32 : 4198 steps taken, and 1299 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:51:32 : 4214 steps taken, and 1205 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:51:32 : 4205 steps taken, and 1181 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:51:32 : 4217 steps taken, and 1202 accepted.
+[3 : mcmc] Learn + convergence test @ 1200 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129644 s (4279 evaluations, 554.745 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00391751 s (1452 evaluations, 5.68823 s total)
+   emulrdrag : 0.00729456 s (858 evaluations, 6.25873 s total)
+   emulbaosn : 0.00960458 s (858 evaluations, 8.24073 s total)
+   emulmps : 0.0222194 s (1452 evaluations, 32.2625 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.286 = avg([0.2786, 0.3088, 0.2768, 0.2795])
+[0 : mcmc]  - Convergence of means: R-1 = 0.325389 after 4969 accepted steps = sum([1226, 1323, 1220, 1200])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[1 : mcmc] Progress @ 2026-12-10 02:52:32 : 4623 steps taken, and 1434 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:52:32 : 4640 steps taken, and 1318 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:52:32 : 4642 steps taken, and 1322 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:52:33 : 4623 steps taken, and 1305 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:53:32 : 5047 steps taken, and 1564 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:53:32 : 5067 steps taken, and 1442 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:53:32 : 5065 steps taken, and 1417 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:53:33 : 5048 steps taken, and 1424 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:54:32 : 5473 steps taken, and 1692 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:54:33 : 5489 steps taken, and 1564 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:54:33 : 5493 steps taken, and 1577 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:54:33 : 5472 steps taken, and 1551 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:55:32 : 5895 steps taken, and 1798 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:55:33 : 5913 steps taken, and 1691 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:55:33 : 5918 steps taken, and 1691 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:55:33 : 5895 steps taken, and 1689 accepted.
+[1 : mcmc] Learn + convergence test @ 1800 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129887 s (5903 evaluations, 766.722 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00377382 s (2012 evaluations, 7.59293 s total)
+   emulrdrag : 0.00711301 s (1186 evaluations, 8.43603 s total)
+   emulbaosn : 0.00967776 s (1186 evaluations, 11.4778 s total)
+   emulmps : 0.0214063 s (2012 evaluations, 43.0695 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 1800 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129277 s (6248 evaluations, 807.723 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00390147 s (2116 evaluations, 8.25552 s total)
+   emulrdrag : 0.0071315 s (1252 evaluations, 8.92864 s total)
+   emulbaosn : 0.00980754 s (1252 evaluations, 12.279 s total)
+   emulmps : 0.0221624 s (2116 evaluations, 46.8957 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 1800 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129372 s (6292 evaluations, 814.012 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00387393 s (2142 evaluations, 8.29796 s total)
+   emulrdrag : 0.00715315 s (1263 evaluations, 9.03443 s total)
+   emulbaosn : 0.00978036 s (1263 evaluations, 12.3526 s total)
+   emulmps : 0.0216153 s (2142 evaluations, 46.2999 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 1800 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129343 s (6283 evaluations, 812.661 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00394341 s (2131 evaluations, 8.40341 s total)
+   emulrdrag : 0.00727584 s (1259 evaluations, 9.16029 s total)
+   emulbaosn : 0.00957651 s (1259 evaluations, 12.0568 s total)
+   emulmps : 0.0220649 s (2131 evaluations, 47.0202 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.293 = avg([0.2976, 0.2977, 0.2864, 0.2883])
+[0 : mcmc]  - Convergence of means: R-1 = 0.217114 after 7343 accepted steps = sum([1822, 1915, 1806, 1800])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[1 : mcmc] Progress @ 2026-12-10 02:56:33 : 6314 steps taken, and 1918 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:56:33 : 6346 steps taken, and 1814 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:56:33 : 6335 steps taken, and 1832 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:56:33 : 6315 steps taken, and 1810 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:57:33 : 6739 steps taken, and 2034 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:57:33 : 6771 steps taken, and 1932 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:57:33 : 6763 steps taken, and 1952 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:57:33 : 6740 steps taken, and 1934 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:58:33 : 7194 steps taken, and 2048 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:58:33 : 7159 steps taken, and 2162 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:58:33 : 7185 steps taken, and 2073 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:58:33 : 7163 steps taken, and 2048 accepted.
+[2 : mcmc] Progress @ 2026-12-10 02:59:33 : 7617 steps taken, and 2154 accepted.
+[1 : mcmc] Progress @ 2026-12-10 02:59:33 : 7584 steps taken, and 2298 accepted.
+[0 : mcmc] Progress @ 2026-12-10 02:59:33 : 7609 steps taken, and 2189 accepted.
+[3 : mcmc] Progress @ 2026-12-10 02:59:33 : 7589 steps taken, and 2178 accepted.
+[1 : mcmc] Learn + convergence test @ 2400 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129746 s (7981 evaluations, 1035.5 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00377288 s (2720 evaluations, 10.2622 s total)
+   emulrdrag : 0.00712117 s (1603 evaluations, 11.4152 s total)
+   emulbaosn : 0.00968755 s (1603 evaluations, 15.5291 s total)
+   emulmps : 0.021429 s (2720 evaluations, 58.2869 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:00:33 : 8041 steps taken, and 2278 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:00:33 : 8005 steps taken, and 2407 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:00:33 : 8034 steps taken, and 2312 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:00:33 : 8013 steps taken, and 2309 accepted.
+[0 : mcmc] Learn + convergence test @ 2400 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129126 s (8366 evaluations, 1080.27 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00393456 s (2833 evaluations, 11.1466 s total)
+   emulrdrag : 0.00708246 s (1679 evaluations, 11.8914 s total)
+   emulbaosn : 0.00979133 s (1679 evaluations, 16.4396 s total)
+   emulmps : 0.0220827 s (2833 evaluations, 62.5603 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 2400 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129225 s (8383 evaluations, 1083.29 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00396447 s (2847 evaluations, 11.2868 s total)
+   emulrdrag : 0.00717636 s (1680 evaluations, 12.0563 s total)
+   emulbaosn : 0.00959942 s (1680 evaluations, 16.127 s total)
+   emulmps : 0.0219491 s (2847 evaluations, 62.4891 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 2400 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129185 s (8443 evaluations, 1090.7 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00387667 s (2877 evaluations, 11.1532 s total)
+   emulrdrag : 0.00711946 s (1698 evaluations, 12.0888 s total)
+   emulbaosn : 0.00977895 s (1698 evaluations, 16.6047 s total)
+   emulmps : 0.0216772 s (2877 evaluations, 62.3654 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.289 = avg([0.2875, 0.2934, 0.2834, 0.2916])
+[0 : mcmc]  - Convergence of means: R-1 = 0.129999 after 9759 accepted steps = sum([2420, 2531, 2400, 2408])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:01:33 : 8460 steps taken, and 2403 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:01:33 : 8427 steps taken, and 2533 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:01:33 : 8455 steps taken, and 2424 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:01:33 : 8435 steps taken, and 2414 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:02:33 : 8883 steps taken, and 2528 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:02:33 : 8851 steps taken, and 2654 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:02:33 : 8876 steps taken, and 2538 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:02:33 : 8857 steps taken, and 2535 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:03:33 : 9306 steps taken, and 2649 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:03:33 : 9272 steps taken, and 2786 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:03:33 : 9296 steps taken, and 2673 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:03:33 : 9273 steps taken, and 2650 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:04:33 : 9691 steps taken, and 2898 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:04:33 : 9728 steps taken, and 2781 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:04:33 : 9717 steps taken, and 2791 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:04:33 : 9695 steps taken, and 2779 accepted.
+[1 : mcmc] Learn + convergence test @ 3000 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129754 s (9979 evaluations, 1294.82 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00379213 s (3399 evaluations, 12.8894 s total)
+   emulrdrag : 0.00712323 s (2004 evaluations, 14.2749 s total)
+   emulbaosn : 0.00966356 s (2004 evaluations, 19.3658 s total)
+   emulmps : 0.0213763 s (3399 evaluations, 72.6579 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:05:33 : 10155 steps taken, and 2911 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:05:33 : 10120 steps taken, and 3046 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:05:33 : 10142 steps taken, and 2913 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:05:34 : 10122 steps taken, and 2911 accepted.
+[0 : mcmc] Learn + convergence test @ 3000 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129135 s (10423 evaluations, 1345.97 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00395333 s (3542 evaluations, 14.0027 s total)
+   emulrdrag : 0.00706655 s (2096 evaluations, 14.8115 s total)
+   emulbaosn : 0.00978379 s (2096 evaluations, 20.5068 s total)
+   emulmps : 0.0220537 s (3542 evaluations, 78.114 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 3000 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129207 s (10439 evaluations, 1348.79 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00388004 s (3557 evaluations, 13.8013 s total)
+   emulrdrag : 0.00707537 s (2101 evaluations, 14.8654 s total)
+   emulbaosn : 0.00974969 s (2101 evaluations, 20.4841 s total)
+   emulmps : 0.0215991 s (3557 evaluations, 76.8282 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 3000 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.12925 s (10432 evaluations, 1348.34 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.0039564 s (3540 evaluations, 14.0057 s total)
+   emulrdrag : 0.007141 s (2091 evaluations, 14.9318 s total)
+   emulbaosn : 0.00963825 s (2091 evaluations, 20.1536 s total)
+   emulmps : 0.0219858 s (3540 evaluations, 77.8297 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.291 = avg([0.2922, 0.2905, 0.2881, 0.2913])
+[0 : mcmc]  - Convergence of means: R-1 = 0.087329 after 12148 accepted steps = sum([3009, 3131, 3008, 3000])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:06:33 : 10578 steps taken, and 3034 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:06:33 : 10541 steps taken, and 3162 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:06:33 : 10563 steps taken, and 3043 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:06:34 : 10538 steps taken, and 3029 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:07:33 : 11004 steps taken, and 3150 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:07:33 : 10969 steps taken, and 3282 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:07:33 : 10989 steps taken, and 3158 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:07:34 : 10960 steps taken, and 3162 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:08:33 : 11418 steps taken, and 3262 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:08:33 : 11381 steps taken, and 3416 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:08:33 : 11403 steps taken, and 3264 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:08:34 : 11371 steps taken, and 3274 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:09:33 : 11838 steps taken, and 3364 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:09:34 : 11805 steps taken, and 3548 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:09:34 : 11821 steps taken, and 3394 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:09:34 : 11795 steps taken, and 3389 accepted.
+[1 : mcmc] Learn + convergence test @ 3600 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129789 s (11977 evaluations, 1554.49 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00380927 s (4073 evaluations, 15.5152 s total)
+   emulrdrag : 0.00715726 s (2400 evaluations, 17.1774 s total)
+   emulbaosn : 0.00971763 s (2400 evaluations, 23.3223 s total)
+   emulmps : 0.0214286 s (4073 evaluations, 87.2788 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:10:33 : 12255 steps taken, and 3480 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:10:34 : 12222 steps taken, and 3666 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:10:34 : 12238 steps taken, and 3522 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:10:34 : 12213 steps taken, and 3490 accepted.
+[0 : mcmc] Learn + convergence test @ 3600 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129356 s (12490 evaluations, 1615.66 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00396296 s (4257 evaluations, 16.8703 s total)
+   emulrdrag : 0.00709874 s (2514 evaluations, 17.8462 s total)
+   emulbaosn : 0.00982221 s (2514 evaluations, 24.693 s total)
+   emulmps : 0.0220659 s (4257 evaluations, 93.9347 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 3600 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.12947 s (12592 evaluations, 1630.29 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00401878 s (4276 evaluations, 17.1843 s total)
+   emulrdrag : 0.00714543 s (2527 evaluations, 18.0565 s total)
+   emulbaosn : 0.00970412 s (2527 evaluations, 24.5223 s total)
+   emulmps : 0.0220882 s (4276 evaluations, 94.4491 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 3600 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129434 s (12652 evaluations, 1637.6 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00389411 s (4310 evaluations, 16.7836 s total)
+   emulrdrag : 0.00710922 s (2542 evaluations, 18.0716 s total)
+   emulbaosn : 0.00974083 s (2542 evaluations, 24.7612 s total)
+   emulmps : 0.0216839 s (4310 evaluations, 93.4574 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.287 = avg([0.2861, 0.2947, 0.2829, 0.2856])
+[0 : mcmc]  - Convergence of means: R-1 = 0.085260 after 14629 accepted steps = sum([3634, 3785, 3600, 3610])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:11:33 : 12661 steps taken, and 3601 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:11:34 : 12634 steps taken, and 3787 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:11:34 : 12647 steps taken, and 3635 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:11:34 : 12626 steps taken, and 3610 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:12:33 : 13084 steps taken, and 3724 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:12:34 : 13070 steps taken, and 3752 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:12:34 : 13059 steps taken, and 3892 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:12:34 : 13052 steps taken, and 3739 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:13:34 : 13509 steps taken, and 3863 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:13:34 : 13486 steps taken, and 4020 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:13:34 : 13490 steps taken, and 3864 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:13:34 : 13477 steps taken, and 3853 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:14:34 : 13931 steps taken, and 3977 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:14:34 : 13907 steps taken, and 4138 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:14:34 : 13914 steps taken, and 3983 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:14:34 : 13899 steps taken, and 3983 accepted.
+[1 : mcmc] Learn + convergence test @ 4200 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129887 s (14091 evaluations, 1830.24 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00382381 s (4788 evaluations, 18.3084 s total)
+   emulrdrag : 0.00717279 s (2824 evaluations, 20.256 s total)
+   emulbaosn : 0.00971819 s (2824 evaluations, 27.4442 s total)
+   emulmps : 0.0214396 s (4788 evaluations, 102.653 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:15:34 : 14354 steps taken, and 4107 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:15:34 : 14328 steps taken, and 4256 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:15:34 : 14338 steps taken, and 4124 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:15:34 : 14321 steps taken, and 4118 accepted.
+[0 : mcmc] Learn + convergence test @ 4200 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129314 s (14580 evaluations, 1885.4 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.0039692 s (4970 evaluations, 19.7269 s total)
+   emulrdrag : 0.00710045 s (2935 evaluations, 20.8398 s total)
+   emulbaosn : 0.0098276 s (2935 evaluations, 28.844 s total)
+   emulmps : 0.0221363 s (4970 evaluations, 110.017 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 4200 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129424 s (14588 evaluations, 1888.03 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00401071 s (4953 evaluations, 19.865 s total)
+   emulrdrag : 0.00708513 s (2923 evaluations, 20.7098 s total)
+   emulbaosn : 0.0096882 s (2923 evaluations, 28.3186 s total)
+   emulmps : 0.0221429 s (4953 evaluations, 109.674 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 4200 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129415 s (14695 evaluations, 1901.76 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00392131 s (4999 evaluations, 19.6026 s total)
+   emulrdrag : 0.00706135 s (2951 evaluations, 20.838 s total)
+   emulbaosn : 0.00975594 s (2951 evaluations, 28.7898 s total)
+   emulmps : 0.0216943 s (4999 evaluations, 108.45 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.290 = avg([0.2888, 0.2922, 0.2874, 0.2898])
+[0 : mcmc]  - Convergence of means: R-1 = 0.082678 after 17024 accepted steps = sum([4236, 4362, 4200, 4226])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:16:34 : 14771 steps taken, and 4217 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:16:34 : 14746 steps taken, and 4385 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:16:34 : 14756 steps taken, and 4257 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:16:34 : 14745 steps taken, and 4245 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:17:34 : 15194 steps taken, and 4333 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:17:34 : 15170 steps taken, and 4506 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:17:34 : 15178 steps taken, and 4374 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:17:34 : 15168 steps taken, and 4383 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:18:34 : 15620 steps taken, and 4451 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:18:34 : 15591 steps taken, and 4628 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:18:34 : 15605 steps taken, and 4496 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:18:34 : 15589 steps taken, and 4522 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:19:34 : 16041 steps taken, and 4581 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:19:34 : 16013 steps taken, and 4743 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:19:34 : 16031 steps taken, and 4629 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:19:34 : 16005 steps taken, and 4641 accepted.
+[1 : mcmc] Learn + convergence test @ 4800 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129798 s (16160 evaluations, 2097.54 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00381618 s (5493 evaluations, 20.9623 s total)
+   emulrdrag : 0.00715821 s (3241 evaluations, 23.1998 s total)
+   emulbaosn : 0.00972021 s (3241 evaluations, 31.5032 s total)
+   emulmps : 0.0214941 s (5493 evaluations, 118.067 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:20:34 : 16470 steps taken, and 4713 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:20:34 : 16454 steps taken, and 4729 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:20:35 : 16429 steps taken, and 4764 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:20:35 : 16437 steps taken, and 4871 accepted.
+[3 : mcmc] Learn + convergence test @ 4800 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129406 s (16506 evaluations, 2135.98 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00401174 s (5609 evaluations, 22.5019 s total)
+   emulrdrag : 0.00708433 s (3309 evaluations, 23.442 s total)
+   emulbaosn : 0.00974656 s (3309 evaluations, 32.2514 s total)
+   emulmps : 0.0220988 s (5609 evaluations, 123.952 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 4800 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129224 s (16673 evaluations, 2154.55 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00397597 s (5677 evaluations, 22.5716 s total)
+   emulrdrag : 0.00716546 s (3354 evaluations, 24.033 s total)
+   emulbaosn : 0.00983013 s (3354 evaluations, 32.9702 s total)
+   emulmps : 0.0220974 s (5677 evaluations, 125.447 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 4800 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129334 s (16729 evaluations, 2163.63 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00392486 s (5688 evaluations, 22.3246 s total)
+   emulrdrag : 0.00704808 s (3356 evaluations, 23.6534 s total)
+   emulbaosn : 0.00978575 s (3356 evaluations, 32.841 s total)
+   emulmps : 0.0216387 s (5688 evaluations, 123.081 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.292 = avg([0.2882, 0.2913, 0.2894, 0.2973])
+[0 : mcmc]  - Convergence of means: R-1 = 0.061667 after 19428 accepted steps = sum([4812, 4950, 4800, 4866])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:21:34 : 16883 steps taken, and 4840 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:21:35 : 16885 steps taken, and 4839 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:21:35 : 16844 steps taken, and 4912 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:21:35 : 16862 steps taken, and 4987 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:22:34 : 17310 steps taken, and 4962 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:22:35 : 17312 steps taken, and 4963 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:22:35 : 17270 steps taken, and 5008 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:22:35 : 17283 steps taken, and 5129 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:23:34 : 17734 steps taken, and 5079 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:23:35 : 17731 steps taken, and 5067 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:23:35 : 17689 steps taken, and 5124 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:23:35 : 17704 steps taken, and 5236 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:24:34 : 18158 steps taken, and 5210 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:24:35 : 18111 steps taken, and 5251 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:24:35 : 18154 steps taken, and 5191 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:24:35 : 18126 steps taken, and 5334 accepted.
+[1 : mcmc] Learn + convergence test @ 5400 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129745 s (18320 evaluations, 2376.93 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00381992 s (6221 evaluations, 23.7637 s total)
+   emulrdrag : 0.00712492 s (3673 evaluations, 26.1698 s total)
+   emulbaosn : 0.00971919 s (3673 evaluations, 35.6986 s total)
+   emulmps : 0.0214549 s (6221 evaluations, 133.471 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:25:34 : 18586 steps taken, and 5322 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:25:35 : 18535 steps taken, and 5372 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:25:35 : 18579 steps taken, and 5297 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:25:35 : 18549 steps taken, and 5461 accepted.
+[3 : mcmc] Learn + convergence test @ 5400 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129321 s (18622 evaluations, 2408.22 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00401793 s (6330 evaluations, 25.4335 s total)
+   emulrdrag : 0.00709466 s (3733 evaluations, 26.4844 s total)
+   emulbaosn : 0.00972946 s (3733 evaluations, 36.3201 s total)
+   emulmps : 0.0221224 s (6330 evaluations, 140.035 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 5400 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129202 s (18834 evaluations, 2433.4 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00392338 s (6402 evaluations, 25.1175 s total)
+   emulrdrag : 0.00703931 s (3777 evaluations, 26.5875 s total)
+   emulbaosn : 0.00979484 s (3777 evaluations, 36.9951 s total)
+   emulmps : 0.0216035 s (6402 evaluations, 138.305 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 5400 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129106 s (18936 evaluations, 2444.75 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00396907 s (6451 evaluations, 25.6045 s total)
+   emulrdrag : 0.00714121 s (3808 evaluations, 27.1937 s total)
+   emulbaosn : 0.00982801 s (3808 evaluations, 37.4251 s total)
+   emulmps : 0.02205 s (6451 evaluations, 142.244 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.288 = avg([0.2830, 0.2893, 0.2877, 0.2932])
+[0 : mcmc]  - Convergence of means: R-1 = 0.064557 after 21885 accepted steps = sum([5400, 5578, 5430, 5477])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:26:34 : 19007 steps taken, and 5444 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:26:35 : 18956 steps taken, and 5497 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:26:35 : 19000 steps taken, and 5417 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:26:35 : 18977 steps taken, and 5595 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:27:35 : 19426 steps taken, and 5563 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:27:35 : 19376 steps taken, and 5624 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:27:35 : 19421 steps taken, and 5546 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:27:35 : 19398 steps taken, and 5702 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:28:35 : 19853 steps taken, and 5678 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:28:35 : 19799 steps taken, and 5751 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:28:35 : 19844 steps taken, and 5676 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:28:35 : 19821 steps taken, and 5834 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:29:35 : 20281 steps taken, and 5793 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:29:35 : 20224 steps taken, and 5890 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:29:35 : 20273 steps taken, and 5814 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:29:35 : 20249 steps taken, and 5964 accepted.
+[1 : mcmc] Learn + convergence test @ 6000 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129674 s (20366 evaluations, 2640.93 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00381877 s (6910 evaluations, 26.3877 s total)
+   emulrdrag : 0.0071208 s (4082 evaluations, 29.0671 s total)
+   emulbaosn : 0.00974776 s (4082 evaluations, 39.7904 s total)
+   emulmps : 0.0213741 s (6910 evaluations, 147.695 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 6000 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129249 s (20587 evaluations, 2660.85 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00401512 s (6997 evaluations, 28.0938 s total)
+   emulrdrag : 0.00709652 s (4129 evaluations, 29.3015 s total)
+   emulbaosn : 0.00974374 s (4129 evaluations, 40.2319 s total)
+   emulmps : 0.0220935 s (6997 evaluations, 154.588 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:30:35 : 20707 steps taken, and 5940 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:30:35 : 20651 steps taken, and 6015 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:30:35 : 20674 steps taken, and 6097 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:30:35 : 20699 steps taken, and 5931 accepted.
+[2 : mcmc] Learn + convergence test @ 6000 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.12912 s (20888 evaluations, 2697.05 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00391722 s (7104 evaluations, 27.8279 s total)
+   emulrdrag : 0.00705915 s (4187 evaluations, 29.5567 s total)
+   emulbaosn : 0.00982102 s (4187 evaluations, 41.1206 s total)
+   emulmps : 0.0216117 s (7104 evaluations, 153.53 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 6000 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.129056 s (20918 evaluations, 2699.58 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00396513 s (7120 evaluations, 28.2317 s total)
+   emulrdrag : 0.00713222 s (4203 evaluations, 29.9767 s total)
+   emulbaosn : 0.0098389 s (4203 evaluations, 41.3529 s total)
+   emulmps : 0.0219952 s (7120 evaluations, 156.605 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.290 = avg([0.2857, 0.2892, 0.2867, 0.2963])
+[0 : mcmc]  - Convergence of means: R-1 = 0.061485 after 24269 accepted steps = sum([6000, 6166, 6013, 6090])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:31:35 : 21133 steps taken, and 6072 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:31:35 : 21070 steps taken, and 6139 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:31:35 : 21099 steps taken, and 6223 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:31:35 : 21118 steps taken, and 6051 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:32:35 : 21635 steps taken, and 6225 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:32:35 : 21576 steps taken, and 6287 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:32:35 : 21603 steps taken, and 6370 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:32:35 : 21621 steps taken, and 6215 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:33:35 : 22194 steps taken, and 6396 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:33:35 : 22130 steps taken, and 6466 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:33:35 : 22171 steps taken, and 6372 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:33:36 : 22160 steps taken, and 6519 accepted.
+[1 : mcmc] Learn + convergence test @ 6600 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.128154 s (22417 evaluations, 2872.84 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00376248 s (7607 evaluations, 28.6212 s total)
+   emulrdrag : 0.0070067 s (4493 evaluations, 31.4811 s total)
+   emulbaosn : 0.00960923 s (4493 evaluations, 43.1743 s total)
+   emulmps : 0.0207436 s (7607 evaluations, 157.797 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 6600 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.127597 s (22548 evaluations, 2877.06 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00394362 s (7659 evaluations, 30.2042 s total)
+   emulrdrag : 0.0069529 s (4520 evaluations, 31.4271 s total)
+   emulbaosn : 0.00961848 s (4520 evaluations, 43.4755 s total)
+   emulmps : 0.0213906 s (7659 evaluations, 163.83 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:34:35 : 22739 steps taken, and 6542 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:34:35 : 22681 steps taken, and 6628 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:34:36 : 22713 steps taken, and 6676 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:34:36 : 22719 steps taken, and 6529 accepted.
+[2 : mcmc] Learn + convergence test @ 6600 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.127061 s (22931 evaluations, 2913.64 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00382524 s (7803 evaluations, 29.8483 s total)
+   emulrdrag : 0.00690574 s (4598 evaluations, 31.7526 s total)
+   emulbaosn : 0.00961567 s (4598 evaluations, 44.2129 s total)
+   emulmps : 0.020739 s (7803 evaluations, 161.827 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 6600 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.126962 s (22946 evaluations, 2913.27 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00386549 s (7813 evaluations, 30.201 s total)
+   emulrdrag : 0.00696886 s (4613 evaluations, 32.1474 s total)
+   emulbaosn : 0.00962697 s (4613 evaluations, 44.4092 s total)
+   emulmps : 0.0211018 s (7813 evaluations, 164.869 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.291 = avg([0.2883, 0.2877, 0.2900, 0.2975])
+[0 : mcmc]  - Convergence of means: R-1 = 0.057198 after 26662 accepted steps = sum([6600, 6751, 6611, 6700])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:35:35 : 23352 steps taken, and 6719 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:35:36 : 23305 steps taken, and 6800 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:35:36 : 23339 steps taken, and 6866 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:35:36 : 23340 steps taken, and 6710 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:36:35 : 23983 steps taken, and 6907 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:36:36 : 23944 steps taken, and 6991 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:36:36 : 23994 steps taken, and 7078 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:36:36 : 23988 steps taken, and 6907 accepted.
+[1 : mcmc] Learn + convergence test @ 7200 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.125038 s (24412 evaluations, 3052.43 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00360589 s (8283 evaluations, 29.8676 s total)
+   emulrdrag : 0.00674532 s (4893 evaluations, 33.0049 s total)
+   emulbaosn : 0.00928192 s (4893 evaluations, 45.4165 s total)
+   emulmps : 0.0196036 s (8283 evaluations, 162.376 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:37:35 : 24619 steps taken, and 7098 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:37:36 : 24583 steps taken, and 7178 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:37:36 : 24637 steps taken, and 7087 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:37:36 : 24647 steps taken, and 7258 accepted.
+[3 : mcmc] Learn + convergence test @ 7200 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.124489 s (24619 evaluations, 3064.8 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00375706 s (8365 evaluations, 31.4278 s total)
+   emulrdrag : 0.00667532 s (4935 evaluations, 32.9427 s total)
+   emulbaosn : 0.00927243 s (4935 evaluations, 45.7594 s total)
+   emulmps : 0.0201296 s (8365 evaluations, 168.384 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 7200 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.124044 s (24961 evaluations, 3096.26 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00365003 s (8495 evaluations, 31.007 s total)
+   emulrdrag : 0.0066341 s (5005 evaluations, 33.2037 s total)
+   emulbaosn : 0.00926934 s (5005 evaluations, 46.393 s total)
+   emulmps : 0.0195474 s (8495 evaluations, 166.056 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 7200 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.123696 s (25030 evaluations, 3096.1 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00368136 s (8531 evaluations, 31.4057 s total)
+   emulrdrag : 0.00668422 s (5036 evaluations, 33.6617 s total)
+   emulbaosn : 0.0092713 s (5036 evaluations, 46.6902 s total)
+   emulmps : 0.01985 s (8531 evaluations, 169.341 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.291 = avg([0.2870, 0.2885, 0.2920, 0.2975])
+[0 : mcmc]  - Convergence of means: R-1 = 0.043849 after 29078 accepted steps = sum([7200, 7371, 7215, 7292])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:38:35 : 25250 steps taken, and 7270 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:38:36 : 25221 steps taken, and 7362 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:38:36 : 25276 steps taken, and 7266 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:38:36 : 25294 steps taken, and 7434 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:39:35 : 25887 steps taken, and 7462 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:39:36 : 25863 steps taken, and 7538 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:39:36 : 25929 steps taken, and 7449 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:39:36 : 25948 steps taken, and 7632 accepted.
+[1 : mcmc] Learn + convergence test @ 7800 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.122037 s (26506 evaluations, 3234.7 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00345223 s (8995 evaluations, 31.0528 s total)
+   emulrdrag : 0.00649208 s (5315 evaluations, 34.5054 s total)
+   emulbaosn : 0.00896567 s (5315 evaluations, 47.6525 s total)
+   emulmps : 0.0185408 s (8995 evaluations, 166.774 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:40:35 : 26525 steps taken, and 7647 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:40:36 : 26501 steps taken, and 7718 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:40:36 : 26587 steps taken, and 7648 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:40:36 : 26604 steps taken, and 7821 accepted.
+[3 : mcmc] Learn + convergence test @ 7800 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.121693 s (26741 evaluations, 3254.18 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00358894 s (9093 evaluations, 32.6342 s total)
+   emulrdrag : 0.00642567 s (5362 evaluations, 34.4544 s total)
+   emulbaosn : 0.00896039 s (5362 evaluations, 48.0456 s total)
+   emulmps : 0.019008 s (9093 evaluations, 172.84 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 7800 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.121436 s (27032 evaluations, 3282.66 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00349828 s (9197 evaluations, 32.1737 s total)
+   emulrdrag : 0.00639734 s (5421 evaluations, 34.68 s total)
+   emulbaosn : 0.00896869 s (5421 evaluations, 48.6192 s total)
+   emulmps : 0.0185208 s (9197 evaluations, 170.335 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 7800 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.120888 s (27112 evaluations, 3277.51 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00352652 s (9245 evaluations, 32.6027 s total)
+   emulrdrag : 0.00644573 s (5454 evaluations, 35.155 s total)
+   emulbaosn : 0.00897497 s (5454 evaluations, 48.9495 s total)
+   emulmps : 0.0187935 s (9245 evaluations, 173.746 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.292 = avg([0.2887, 0.2903, 0.2909, 0.2972])
+[0 : mcmc]  - Convergence of means: R-1 = 0.044435 after 31469 accepted steps = sum([7800, 7984, 7802, 7883])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:41:35 : 27158 steps taken, and 7827 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:41:36 : 27135 steps taken, and 7916 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:41:36 : 27230 steps taken, and 7826 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:41:36 : 27256 steps taken, and 8022 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:42:35 : 27792 steps taken, and 8019 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:42:36 : 27771 steps taken, and 8113 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:42:36 : 27883 steps taken, and 8013 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:42:36 : 27909 steps taken, and 8202 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:43:35 : 28427 steps taken, and 8189 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:43:36 : 28409 steps taken, and 8312 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:43:36 : 28538 steps taken, and 8195 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:43:36 : 28561 steps taken, and 8384 accepted.
+[1 : mcmc] Learn + convergence test @ 8400 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.1195 s (28581 evaluations, 3415.43 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00332404 s (9699 evaluations, 32.2398 s total)
+   emulrdrag : 0.00627877 s (5732 evaluations, 35.9899 s total)
+   emulbaosn : 0.00870106 s (5732 evaluations, 49.8744 s total)
+   emulmps : 0.0176588 s (9699 evaluations, 171.273 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 8400 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.119498 s (28705 evaluations, 3430.19 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00345643 s (9764 evaluations, 33.7486 s total)
+   emulrdrag : 0.00623111 s (5754 evaluations, 35.8538 s total)
+   emulbaosn : 0.00871569 s (5754 evaluations, 50.1501 s total)
+   emulmps : 0.0181215 s (9764 evaluations, 176.939 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:44:35 : 29063 steps taken, and 8372 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:44:36 : 29049 steps taken, and 8500 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:44:36 : 29194 steps taken, and 8382 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:44:36 : 29215 steps taken, and 8574 accepted.
+[0 : mcmc] Learn + convergence test @ 8400 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.118451 s (29226 evaluations, 3461.84 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00339435 s (9956 evaluations, 33.7941 s total)
+   emulrdrag : 0.00624023 s (5874 evaluations, 36.6551 s total)
+   emulbaosn : 0.00871738 s (5874 evaluations, 51.2059 s total)
+   emulmps : 0.0178933 s (9956 evaluations, 178.146 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 8400 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.119155 s (29133 evaluations, 3471.33 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00336682 s (9909 evaluations, 33.3618 s total)
+   emulrdrag : 0.00619083 s (5844 evaluations, 36.1792 s total)
+   emulbaosn : 0.00870423 s (5844 evaluations, 50.8675 s total)
+   emulmps : 0.0176289 s (9909 evaluations, 174.685 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.291 = avg([0.2865, 0.2896, 0.2908, 0.2969])
+[0 : mcmc]  - Convergence of means: R-1 = 0.040968 after 33931 accepted steps = sum([8411, 8598, 8400, 8522])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:45:35 : 29687 steps taken, and 8572 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:45:36 : 29831 steps taken, and 8549 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:45:36 : 29684 steps taken, and 8691 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:45:36 : 29865 steps taken, and 8764 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:46:36 : 30305 steps taken, and 8741 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:46:36 : 30464 steps taken, and 8743 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:46:36 : 30303 steps taken, and 8856 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:46:36 : 30499 steps taken, and 8972 accepted.
+[1 : mcmc] Learn + convergence test @ 9000 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.117411 s (30618 evaluations, 3594.89 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.0032157 s (10390 evaluations, 33.4111 s total)
+   emulrdrag : 0.00610064 s (6140 evaluations, 37.4579 s total)
+   emulbaosn : 0.00847977 s (6140 evaluations, 52.0658 s total)
+   emulmps : 0.0169 s (10390 evaluations, 175.591 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 9000 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.117484 s (30829 evaluations, 3621.91 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00333335 s (10491 evaluations, 34.9701 s total)
+   emulrdrag : 0.00604784 s (6181 evaluations, 37.3817 s total)
+   emulbaosn : 0.00848901 s (6181 evaluations, 52.4706 s total)
+   emulmps : 0.0172912 s (10491 evaluations, 181.402 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:47:36 : 30938 steps taken, and 8932 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:47:36 : 30937 steps taken, and 9032 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:47:36 : 31113 steps taken, and 8934 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:47:36 : 31149 steps taken, and 9149 accepted.
+[0 : mcmc] Learn + convergence test @ 9000 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.116432 s (31346 evaluations, 3649.69 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00328049 s (10677 evaluations, 35.0258 s total)
+   emulrdrag : 0.00606209 s (6299 evaluations, 38.1851 s total)
+   emulbaosn : 0.00849588 s (6299 evaluations, 53.5155 s total)
+   emulmps : 0.0171076 s (10677 evaluations, 182.657 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 9000 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.11726 s (31211 evaluations, 3659.81 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00325663 s (10610 evaluations, 34.5528 s total)
+   emulrdrag : 0.00601827 s (6260 evaluations, 37.6744 s total)
+   emulbaosn : 0.00848744 s (6260 evaluations, 53.1314 s total)
+   emulmps : 0.0168759 s (10610 evaluations, 179.053 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.290 = avg([0.2857, 0.2910, 0.2914, 0.2929])
+[0 : mcmc]  - Convergence of means: R-1 = 0.042527 after 36362 accepted steps = sum([9013, 9240, 9000, 9109])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:48:36 : 31562 steps taken, and 9082 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:48:36 : 31758 steps taken, and 9125 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:48:36 : 31579 steps taken, and 9200 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:48:36 : 31799 steps taken, and 9320 accepted.
+[2 : mcmc] Progress @ 2026-12-10 03:49:36 : 32191 steps taken, and 9268 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:49:36 : 32403 steps taken, and 9304 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:49:36 : 32209 steps taken, and 9367 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:49:36 : 32447 steps taken, and 9496 accepted.
+[1 : mcmc] Learn + convergence test @ 9600 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.115454 s (32770 evaluations, 3783.42 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00311607 s (11121 evaluations, 34.6539 s total)
+   emulrdrag : 0.00593551 s (6571 evaluations, 39.0022 s total)
+   emulbaosn : 0.00827376 s (6571 evaluations, 54.3669 s total)
+   emulmps : 0.0161997 s (11121 evaluations, 180.157 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 03:50:36 : 32817 steps taken, and 9452 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:50:36 : 33046 steps taken, and 9493 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:50:36 : 32840 steps taken, and 9528 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:50:36 : 33090 steps taken, and 9686 accepted.
+[3 : mcmc] Learn + convergence test @ 9600 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.115621 s (33057 evaluations, 3822.08 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00322102 s (11256 evaluations, 36.2558 s total)
+   emulrdrag : 0.00588023 s (6627 evaluations, 38.9683 s total)
+   emulbaosn : 0.00828146 s (6627 evaluations, 54.8813 s total)
+   emulmps : 0.0165342 s (11256 evaluations, 186.109 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 9600 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.114658 s (33437 evaluations, 3833.82 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.0031819 s (11384 evaluations, 36.2227 s total)
+   emulrdrag : 0.00590758 s (6720 evaluations, 39.6989 s total)
+   emulbaosn : 0.00830351 s (6720 evaluations, 55.7996 s total)
+   emulmps : 0.0164304 s (11384 evaluations, 187.043 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 9600 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.cosmic_shear : 0.115587 s (33296 evaluations, 3848.6 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.003157 s (11323 evaluations, 35.7467 s total)
+   emulrdrag : 0.00586413 s (6679 evaluations, 39.1666 s total)
+   emulbaosn : 0.00829163 s (6679 evaluations, 55.3798 s total)
+   emulmps : 0.0162023 s (11323 evaluations, 183.459 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.289 = avg([0.2870, 0.2893, 0.2896, 0.2889])
+[0 : mcmc]  - Convergence of means: R-1 = 0.043644 after 38741 accepted steps = sum([9634, 9836, 9600, 9671])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[2 : mcmc] Progress @ 2026-12-10 03:51:36 : 33446 steps taken, and 9636 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:51:36 : 33700 steps taken, and 9673 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:51:36 : 33475 steps taken, and 9703 accepted.
+[1 : mcmc] Progress @ 2026-12-10 03:51:36 : 33743 steps taken, and 9881 accepted.
+[1 : mcmc] Reached maximum number of accepted steps allowed (10000). Stopping.
+[2 : mcmc] Progress @ 2026-12-10 03:52:36 : 34140 steps taken, and 9843 accepted.
+[0 : mcmc] Progress @ 2026-12-10 03:52:36 : 34411 steps taken, and 9872 accepted.
+[3 : mcmc] Progress @ 2026-12-10 03:52:36 : 34173 steps taken, and 9906 accepted.
+[3 : mcmc] Reached maximum number of accepted steps allowed (10000). Stopping.
+[0 : mcmc] Reached maximum number of accepted steps allowed (10000). Stopping.
+[2 : mcmc] Reached maximum number of accepted steps allowed (10000). Stopping.
+[1 : roman_real.cosmic_shear] Average evaluation time for roman_real.cosmic_shear: 0.114363 s  (34096 evaluations)
+[1 : sigma8_from_pk] Average evaluation time for sigma8_from_pk: 0.00306012 s  (11574 evaluations)
+[1 : emulrdrag] Average evaluation time for emulrdrag: 0.00584453 s  (6838 evaluations)
+[1 : emulbaosn] Average evaluation time for emulbaosn: 0.00816045 s  (6838 evaluations)
+[1 : emulmps] Average evaluation time for emulmps: 0.0158094 s  (11574 evaluations)
+[2 : roman_real.cosmic_shear] Average evaluation time for roman_real.cosmic_shear: 0.114061 s  (34634 evaluations)
+[0 : mcmc] Sampling complete after 40000 accepted steps.
+[2 : sigma8_from_pk] Average evaluation time for sigma8_from_pk: 0.00308945 s  (11780 evaluations)
+[3 : roman_real.cosmic_shear] Average evaluation time for roman_real.cosmic_shear: 0.114201 s  (34489 evaluations)
+[2 : emulrdrag] Average evaluation time for emulrdrag: 0.00576088 s  (6950 evaluations)
+[2 : emulbaosn] Average evaluation time for emulbaosn: 0.00814641 s  (6950 evaluations)
+[3 : sigma8_from_pk] Average evaluation time for sigma8_from_pk: 0.00314989 s  (11746 evaluations)
+[2 : emulmps] Average evaluation time for emulmps: 0.0157807 s  (11780 evaluations)
+[3 : emulrdrag] Average evaluation time for emulrdrag: 0.00577681 s  (6915 evaluations)
+[3 : emulbaosn] Average evaluation time for emulbaosn: 0.00814075 s  (6915 evaluations)
+[0 : roman_real.cosmic_shear] Average evaluation time for roman_real.cosmic_shear: 0.113172 s  (34820 evaluations)
+[0 : sigma8_from_pk] Average evaluation time for sigma8_from_pk: 0.00311453 s  (11858 evaluations)
+[3 : emulmps] Average evaluation time for emulmps: 0.0160833 s  (11746 evaluations)
+[0 : emulrdrag] Average evaluation time for emulrdrag: 0.00580378 s  (7001 evaluations)
+[0 : emulbaosn] Average evaluation time for emulbaosn: 0.00816156 s  (7001 evaluations)
+[0 : emulmps] Average evaluation time for emulmps: 0.0159985 s  (11858 evaluations)
+[0m[0m[0m[0m

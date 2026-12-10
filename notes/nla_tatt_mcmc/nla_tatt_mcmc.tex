@@ -1,0 +1,335 @@
+% NLA and TATT chains on the TATT data vector: the MCMC check of step 1.
+% Build with assets/build_note.sh of the summary-notes skill.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Om}{\Omega_{\rm m}}
+\newcommand{\bTA}{b_{\rm TA}}
+\newcommand{\KO}{K_0}
+\newcommand{\FoB}{{\rm FoB}}
+\newcommand{\Rm}{R{-}1}
+
+% =====================================================================
+% Numbers
+% =====================================================================
+% Part 1: results, from analysis/cut_validation/tatt_fid_test/chains/
+% chain_summary.json (analyze_chains.py), keys <run>.mu, .mu_mc_err,
+% .fisher.mu, .Rminus1_all, .params.<p>.{mean,sd,Rminus1_1d}.
+% Every Part-1 number is provisional: the chains are not converged.
+% Statements resting on Part 1:
+%   - NLA 2x2pt fails 0.3 in the chains, passes in Fisher (Summary, Results).
+%   - TATT's own shift (projection) is largest in 2x2pt (Summary, Results).
+%   - NLA chain shift ~ Fisher shift + TATT shift (Results).
+\newif\ifnumbersfinal
+\numbersfinalfalse
+\newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
+% mu = (posterior mean - truth)/posterior sd; MC error = std of 4 chain means / sd / 2
+\newcommand{\csNLAOm}{\refresh{\ensuremath{+0.19}}}   \newcommand{\csNLAS}{\refresh{\ensuremath{-0.00}}}
+\newcommand{\csTATTOm}{\refresh{\ensuremath{-0.00}}}  \newcommand{\csTATTS}{\refresh{\ensuremath{-0.12}}}
+\newcommand{\twoNLAOm}{\refresh{\ensuremath{+0.27}}}  \newcommand{\twoNLAS}{\refresh{\ensuremath{-0.42}}}
+\newcommand{\twoTATTOm}{\refresh{\ensuremath{+0.24}}} \newcommand{\twoTATTS}{\refresh{\ensuremath{-0.18}}}
+\newcommand{\threeNLAOm}{\refresh{\ensuremath{+0.16}}} \newcommand{\threeNLAS}{\refresh{\ensuremath{-0.17}}}
+\newcommand{\threeTATTOm}{\refresh{\ensuremath{+0.13}}} \newcommand{\threeTATTS}{\refresh{\ensuremath{-0.11}}}
+% Fisher mu of NLA (results.json, rows <probe>+cmb|NLA|<K0>|TATTfid|...|fisher, "mu")
+\newcommand{\csFisOm}{\ensuremath{+0.23}}  \newcommand{\csFisS}{\ensuremath{+0.07}}
+\newcommand{\twoFisOm}{\ensuremath{+0.00}} \newcommand{\twoFisS}{\ensuremath{-0.22}}
+\newcommand{\threeFisOm}{\ensuremath{+0.00}} \newcommand{\threeFisS}{\ensuremath{-0.15}}
+% NLA chain minus NLA Fisher (difference of the above, unrounded)
+\newcommand{\csDiffOm}{\refresh{\ensuremath{-0.04}}}  \newcommand{\csDiffS}{\refresh{\ensuremath{-0.07}}}
+\newcommand{\twoDiffOm}{\refresh{\ensuremath{+0.27}}} \newcommand{\twoDiffS}{\refresh{\ensuremath{-0.19}}}
+\newcommand{\threeDiffOm}{\refresh{\ensuremath{+0.16}}} \newcommand{\threeDiffS}{\refresh{\ensuremath{-0.02}}}
+\newcommand{\mcErrLo}{\refresh{0.02}}   % smallest mu_mc_err of Om, S8 over the six runs
+\newcommand{\mcErrHi}{\refresh{0.05}}   % largest (TATT 3x2pt S8, 0.051)
+\newcommand{\RallLo}{\refresh{0.041}}   % cobaya's multi-parameter R-1 at the last check, smallest (TATT 2x2pt)
+\newcommand{\RallHi}{\refresh{0.087}}   % largest (TATT 3x2pt)
+\newcommand{\ROneMax}{\refresh{0.015}}  % worst 1D R-1 of any parameter (TATT 3x2pt)
+\newcommand{\sdRatioLo}{\refresh{0.90}} % posterior sd / Fisher sigma, smallest (TATT cs, Om)
+\newcommand{\sdRatioHi}{\refresh{1.04}} % largest (NLA 3x2pt, S8)
+\newcommand{\etaTwoShiftLo}{\refresh{\ensuremath{-0.8}}} % mu of eta_2 in TATT, smallest |.| (2x2pt)
+\newcommand{\etaTwoShiftHi}{\refresh{\ensuremath{-1.1}}} % largest (cs)
+\newcommand{\bTAsd}{\refresh{0.56}}     % posterior sd of b_TA (all probes)
+% Part 2: inputs (make_chains.py, run_chains.sh)
+\newcommand{\nChains}{4}
+\newcommand{\burn}{30}                 % percent of each chain dropped
+\newcommand{\capSamples}{10\,000}      % max_samples of the capped runs
+\newcommand{\RStopCap}{0.02}           % Rminus1_stop of the capped runs
+\newcommand{\RStopTATT}{0.01}          % Rminus1_stop of TATT 2x2pt, 3x2pt
+\newcommand{\hoursTATT}{4.7}           % wall time of TATT 2x2pt, 3x2pt before the stop
+
+\begin{document}
+
+\begin{center}
+  {\LARGE NLA and TATT chains on the TATT data vector\par}
+  \vspace{0.6em}
+  {\large The MCMC check of step 1 of the IA and galaxy-bias tests\par}
+  \vspace{0.6em}
+  {\large December 2026\par}
+  \vspace{0.6em}
+  {\color{red}Provisional: the chains are not converged, and every result
+  number (in red) comes from them.\par}
+\end{center}
+\vspace{1em}
+
+\section{Summary}
+\label{sec:summary}
+
+\paragraph{The question.}
+At the last scale cuts where NLA passes in the Fisher scan of step 1
+(note \emph{NLA and TATT on a TATT data vector}), do full posteriors
+give the same shifts of $\Om$ and $S_8$, for NLA and for TATT itself?
+
+\paragraph{The answer (provisional).}
+Not quite. TATT fitted to its own noiseless data has a nonzero
+posterior-mean shift, a projection effect, largest in 2x2pt
+($\mu_{\Om}=\twoTATTOm$, $\mu_{S_8}=\twoTATTS$) and smaller in 3x2pt
+(\threeTATTOm, \threeTATTS) and cosmic shear (\csTATTOm, \csTATTS).
+NLA's chain shift is close to its Fisher shift plus this TATT shift.
+With it, NLA in 2x2pt at $\gamma_t$ $\KO=0.25$ reaches
+$\mu_{S_8}=\twoNLAS$, beyond the 0.3 threshold that its Fisher value
+(\twoFisS) passes. Cosmic shear (\csNLAOm{} in $\Om$) and 3x2pt
+(\threeNLAS{} in $S_8$) stay below 0.3.
+
+\paragraph{How.}
+Six cobaya chains (NLA and TATT, each on cosmic shear, 2x2pt and
+3x2pt), each with \nChains{} MPI chains, on the same data vector,
+covariance, masks and priors as the Fisher fits.
+$\mu_p=(\bar p-p_{\rm true})/\sigma_p$, with $\bar p$ and $\sigma_p$
+the posterior mean and standard deviation.
+
+\paragraph{Limits.}
+No chain reached its convergence target. Cobaya's multi-parameter
+$\Rm$ ended between \RallLo{} and \RallHi{}, against a target of 0.01.
+The one-dimensional $\Rm$ of every parameter is below \ROneMax{}, and
+the four chains agree on the means of $\Om$ and $S_8$ to a Monte Carlo
+error of \mcErrLo{} to \mcErrHi{} in $\mu$. That is small next to the
+2x2pt result, but not next to the differences between NLA and Fisher
+in cosmic shear and 3x2pt. A converged rerun is required before any
+number here is used (Appendix~\ref{app:open}, Open issues).
+
+
+\section{Fiducial setup}
+\label{sec:setup}
+
+\paragraph{Data, covariance, priors.}
+Exactly those of the step-1 Fisher fits (note \emph{NLA and TATT on a
+TATT data vector}, section Fiducial setup), written by
+\texttt{make\_chains.py} from the Fisher code's own setup:
+
+\begin{itemize}
+  \item \emph{Data:} the noiseless cosmolike TATT data vector at
+    $A_1=2$, $\eta_1=0.8$, $A_2=1$, $\eta_2=0.8$, $\bTA=1$, D3A
+    cosmology ($\Om=0.306$, $S_8=0.8158$), FLAMINGO linear bias.
+  \item \emph{Model:} NLA or TATT with linear bias; $b_1$ free in
+    $\mathcal{U}(0.4,4)$; IA parameters flat in $(-5,5)$, $\bTA$ in
+    $(0,2)$.
+  \item \emph{Priors:} $\Delta z$ Gaussian of width 0.002; $m$ fixed
+    at 0; Planck-width Gaussian priors on $n_{\rm s}$, $H_0$ and
+    $\Omega_{\rm b}h^2$.
+\end{itemize}
+
+\paragraph{The cuts.}
+One per configuration, the last that NLA passes in the Fisher scan:
+\begin{itemize}
+  \item cosmic shear: $\xi_\pm$ at $\KO=0.2$ (192 points);
+  \item 2x2pt: $\gamma_t$ at $\KO=0.25$, $w$ at 0.2 (lens bin 8 at
+        0.15), 215 points;
+  \item 3x2pt: $\xi_\pm$ at 0.2, $\gamma_t$ at 0.2, $w$ as in 2x2pt
+        (389 points).
+\end{itemize}
+
+\paragraph{The sampler.}
+Cobaya's Metropolis sampler with \nChains{} chains per run (MPI), one
+thread each.
+\begin{itemize}
+  \item \emph{Proposal:} starts from the Fisher covariance at the
+    truth, and is learned during the run.
+  \item \emph{Starting points:} drawn around the truth with 0.3 Fisher
+    $\sigma$ scatter.
+  \item \emph{Stopping, TATT 2x2pt and 3x2pt:} run with
+    $\Rm<\RStopTATT$ (or 40\,000 samples) as the target, and stopped
+    by hand after \hoursTATT{} hours, with 16\,000 and 13\,000
+    accepted samples per chain.
+  \item \emph{Stopping, the other four:} run with
+    $\Rm<\RStopCap$ or \capSamples{} accepted samples per chain,
+    whichever comes first. All four stopped at the sample cap.
+  \item \emph{Burn-in:} the first \burn{} percent of each chain is
+    dropped.
+  \item \emph{Monte Carlo error of $\mu$:} the standard deviation of
+    the four chain means, divided by $\sigma_p$ and by $\sqrt4$.
+\end{itemize}
+
+
+\section{Results}
+\label{sec:results}
+
+Figure~\ref{fig:shift} compares the chain shifts with the Fisher
+shifts. Read it in three steps.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=3.5in]{plots/shift_mcmc_fisher/shift_mcmc_fisher.pdf}
+  \caption{Shift of $\Om$ (top) and $S_8$ (bottom) in units of the
+  posterior standard deviation, for NLA (squares) and TATT (circles)
+  fitted to the TATT data vector at one cut per configuration.
+  Filled: posterior mean of the chains, with the Monte Carlo error
+  (often smaller than the marker). Open: the linear Fisher shift of
+  step 1 (zero for TATT by construction). Dotted: $\pm0.3$. The chains
+  are not converged.}
+  \label{fig:shift}
+\end{figure}
+
+\paragraph{TATT's own shift is a projection effect.}
+TATT fitted to its own noiseless data has its maximum exactly at the
+truth: the best sample of each TATT chain has $\chi^2\le1.8$, and
+$\chi^2=0$ at the truth. Any shift of the posterior mean is therefore
+a projection effect: the marginalization over parameters whose
+posteriors are bounded or non-Gaussian. It is
+\begin{itemize}
+  \item 2x2pt: \twoTATTOm{} in $\Om$, \twoTATTS{} in $S_8$;
+  \item 3x2pt: \threeTATTOm{} and \threeTATTS;
+  \item cosmic shear: \csTATTOm{} and \csTATTS.
+\end{itemize}
+All are below 0.3.
+
+\paragraph{NLA's chain shift is its Fisher shift plus the projection.}
+The difference between NLA's chain shift and its Fisher shift is:
+\begin{itemize}
+  \item 2x2pt: \twoDiffOm{} in $\Om$, \twoDiffS{} in $S_8$, against
+    TATT's \twoTATTOm{} and \twoTATTS;
+  \item 3x2pt: \threeDiffOm{} and \threeDiffS, against \threeTATTOm{}
+    and \threeTATTS;
+  \item cosmic shear: \csDiffOm{} and \csDiffS, against \csTATTOm{}
+    and \csTATTS.
+\end{itemize}
+The agreement is within the Monte Carlo errors except 3x2pt $S_8$,
+which is off by 0.09, about 1.7 times the combined error. The
+projection is about the same with and without $A_2$, $\eta_2$ and
+$\bTA$, so it comes mainly from the parameters the two models share
+(cosmology, $\Delta z$, $b_1$, $A_1$, $\eta_1$), not from TATT's extra
+terms.
+
+\paragraph{NLA 2x2pt crosses 0.3.}
+The two add up in 2x2pt, where the Fisher shift of NLA (\twoFisS{} in
+$S_8$) and the projection (\twoTATTS) have the same sign: NLA reaches
+\twoNLAS. All four chains agree on this, with chain means between
+$-0.36$ and $-0.50$. In cosmic shear and 3x2pt the largest NLA shifts,
+\csNLAOm{} and \threeNLAS, are below 0.3.
+
+\paragraph{The IA parameters.}
+TATT's $A_2$, $\eta_2$ and $\bTA$ are weakly constrained at these
+cuts:
+\begin{itemize}
+  \item $\bTA$ has a posterior standard deviation of \bTAsd, about
+    that of its flat prior on $(0,2)$ (0.58). It is prior-dominated.
+  \item The mean of $\eta_2$ sits \etaTwoShiftLo{} to
+    \etaTwoShiftHi{} $\sigma$ from its true value in every
+    configuration. The posterior is wide ($\sigma\approx2$) and
+    skewed toward negative values.
+  \item $A_1$ and $\eta_1$ are within 0.2 $\sigma$ of the truth.
+\end{itemize}
+NLA's $A_1$ is high in 2x2pt (2.26 against 2), as in the Fisher fit,
+where it absorbs the missing tidal terms.
+
+\FloatBarrier
+\appendix
+
+\section{Numerical checks}
+\label{app:checks}
+
+\begin{itemize}
+  \item \emph{Likelihood at the truth.} Before sampling, each yaml was
+    evaluated at the truth: $\chi^2=0$ for TATT. For NLA, its Fisher
+    reference point gives $\chi^2$ = 1.155, 1.986 and 3.111 (cosmic
+    shear, 2x2pt, 3x2pt), equal to the Fisher code's values to four
+    digits. The chains use the same data, mask and covariance as the
+    Fisher fits.
+  \item \emph{Posterior widths.} The posterior standard deviations of
+    $\Om$ and $S_8$ are \sdRatioLo{} to \sdRatioHi{} times the Fisher
+    $\sigma$, so the Fisher errors describe the chains' widths.
+  \item \emph{Prior bounds.} No cosmological or bias parameter puts
+    more than 1 percent of its mass within 2 percent of a flat bound.
+    TATT's $\eta_2$ and $\bTA$ put 2 to 3 percent there, as expected
+    for prior-dominated parameters.
+  \item \emph{Drift.} $\mu$ computed from the first 50, 65, 80 and 100
+    percent of each chain (after burn-in) moves by up to 0.07 in
+    cosmic shear and 3x2pt and up to 0.10 in 2x2pt. NLA 2x2pt's
+    $\mu_{S_8}$ goes $-0.51$, $-0.43$, $-0.46$, $-0.42$: it stays
+    beyond 0.3 throughout.
+\end{itemize}
+
+
+\section{Convergence}
+\label{app:conv}
+
+\begin{center}
+  \begin{tabular}{lccc}
+    \toprule
+    run & accepted per chain & multi-param.\ $\Rm$ & worst 1D $\Rm$ \\
+    \midrule
+    NLA cosmic shear & 10\,000 & 0.044 & 0.011 \\
+    TATT cosmic shear & 10\,000 & 0.062 & 0.014 \\
+    NLA 2x2pt & 10\,000 & 0.074 & 0.010 \\
+    TATT 2x2pt & 15\,926 & 0.041 & 0.011 \\
+    NLA 3x2pt & 10\,000 & 0.074 & 0.011 \\
+    TATT 3x2pt & 13\,228 & 0.087 & 0.015 \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+The multi-parameter $\Rm$ is cobaya's last value (eigenvalues of the
+chain-mean covariance against the mean chain covariance). The 1D
+$\Rm$ is computed per parameter from the kept samples. The
+multi-parameter value was still falling at the stop in every run
+except NLA cosmic shear, where it sat at 0.04 for the last three checks.
+
+
+\section{Where the code and results are}
+\label{app:code}
+
+Paths are relative to \texttt{analysis/cut\_validation/tatt\_fid\_test/chains/}.
+
+\begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    result & script $\rightarrow$ output \\
+    \midrule
+    yaml, data, proposal & \texttt{make\_chains.py} $\rightarrow$ \texttt{yaml/}, \texttt{covmat/}, \texttt{tattfid\_<cfg>.*} \\
+    chains & \texttt{run\_chains.sh} $\rightarrow$ \texttt{Cocoa/projects/roman\_real/chains/tattfid/} \\
+    summary & \texttt{analyze\_chains.py} $\rightarrow$ \texttt{chain\_summary.json} \\
+    figure data & \texttt{notes/nla\_tatt\_mcmc/plots/make\_figure\_data.py} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+The chain files (about 210 MB) stay on the local machine. A rerun resumes
+from them: raise \texttt{max\_samples} and lower
+\texttt{Rminus1\_stop} to 0.01 in the yaml files, then run
+\texttt{run\_chains.sh} (cobaya resumes).
+
+\section{Open issues}
+\label{app:open}
+
+\begin{itemize}
+  \item \emph{Convergence.} The chains stopped at $\Rm$ of 0.04 to
+    0.09. Every number in red is provisional until a rerun reaches
+    $\Rm<0.01$.
+  \item \emph{Source of the projection.} The projection appears in
+    NLA and TATT alike, which points to shared parameters, but which
+    ones (the $b_1$ and $S_8$ degeneracy is the likely one in 2x2pt) is
+    not isolated. Importance-weighting the chains with $b_1$ or
+    $\Delta z$ fixed would isolate it.
+  \item \emph{Pass or fail under projection.} Whether the 0.3
+    threshold applies to the Fisher shift (the model error alone) or
+    to the chain shift (model error plus projection) is a choice of
+    convention. With the second, NLA 2x2pt fails at $\KO=0.25$, and
+    the 2x2pt cut moves to a smaller $\KO$ (not sampled here).
+\end{itemize}
+
+\end{document}

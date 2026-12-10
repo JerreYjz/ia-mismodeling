@@ -77,6 +77,10 @@ and b3 = b1 - 1 (bias_model [0, 0, 1, 1, 0, 0], the coevolution relations of
 b2(b1) of Lazeyras et al. (1511.01096) at B1_FID. The data keep linear bias
 (b2 = 0, where cosmolike's one-loop terms are off) times the --gbias ratio.
 --xi plus|minus keeps only the xi_+ or the xi_- points of the cosmic-shear cut (key suffix |xip or |xim).
+--data FILE takes the whole data vector from FILE (npz, key "cs" or "3x2", full length)
+instead of gg + xi_IA(truth); the truth argument is then only a label. --fix-m holds the
+shear calibration at m = 0 instead of freeing it with N(0, 0.005) (key suffix |fixm).
+--ia-start v1,v2,... starts the reference IA fit there (order of IA[model]["free"]).
 Each run appends to fisher_minimize.json, key <probe>[+cmb]|<model>|<K0>|<truth>[|gt<K>]
 (the first cosmic-shear runs, without prior, are under <model>|<K0>|<truth>).
 --yaml FILE takes the whole cobaya model (likelihood options, parameters,
@@ -134,8 +138,10 @@ FID = dict(As_1e9=2.099, ns=0.967, H0=68.1, omegab=0.0486, omegam=0.306)
 COSMO = list(FID)
 BOUNDS = dict(As_1e9=(0.5, 5), ns=(0.87, 1.07), H0=(55, 91), omegab=(0.03, 0.07), omegam=(0.1, 0.9))
 DZ = [f"roman_DZ_S{i}" for i in range(1, 9)]
-MM = [f"roman_M{i}" for i in range(1, 9)]
+MM_ALL = [f"roman_M{i}" for i in range(1, 9)]
+MM = list(MM_ALL)           # the free m; --fix-m empties it (m = 0, key suffix |fixm)
 PRIOR = {**{p: 0.002 for p in DZ}, **{p: 0.005 for p in MM}}
+DATA = None                 # --data FILE: the data vector from FILE instead of gg + xi_IA(truth)
 # absolute derivative steps, about a tenth of each parameter's error
 STEP = dict(As_1e9=0.02, ns=0.004, H0=0.4, omegab=0.001, omegam=0.002,
             **{p: 0.0004 for p in DZ}, **{p: 0.001 for p in MM}, **{p: 0.02 for p in BB})
@@ -320,16 +326,21 @@ class Setup:
             pairs = np.load(os.path.join(RD, "v9", "ia_base_3x2_common.npz"))["pairs"]
             self.gt_lens = np.repeat(pairs[:, 0], 15)
             assert self.gt_lens.size == 915
-        # the data's galaxy part is linear bias (b2 = 0 turns the one-loop terms off)
-        gg, _ = self.vector(self.theta(FID, {p: 0.0 for p in B2}, IA_START[mdl], zero_ia=True))
-        base = "ia_base" if probe == "cs" else "ia_base_3x2"
-        xi_ia = np.load(os.path.join(RD, "v9", f"{base}_{truth}.npz"))["xi_ia"]
-        assert xi_ia.size == self.n
-        if probe != "cs" and B1_TRUE != B1_FID:
-            # gamma_t IA is b_i P_GI: rescale the stored rows (made at B1_FID) to the data's b_i
-            xi_ia = xi_ia.copy()
-            xi_ia[NXI:NXI + 915] *= (np.array(B1_TRUE)/np.array(B1_FID))[self.gt_lens]
-        self.d = gg + xi_ia
+        if DATA is not None:
+            # --data: the whole data vector from a file (key "cs" or "3x2"); truth is only a label
+            self.d = np.array(np.load(DATA)[probe], float)
+            assert self.d.size == self.n
+        else:
+            # the data's galaxy part is linear bias (b2 = 0 turns the one-loop terms off)
+            gg, _ = self.vector(self.theta(FID, {p: 0.0 for p in B2}, IA_START[mdl], zero_ia=True))
+            base = "ia_base" if probe == "cs" else "ia_base_3x2"
+            xi_ia = np.load(os.path.join(RD, "v9", f"{base}_{truth}.npz"))["xi_ia"]
+            assert xi_ia.size == self.n
+            if probe != "cs" and B1_TRUE != B1_FID:
+                # gamma_t IA is b_i P_GI: rescale the stored rows (made at B1_FID) to the data's b_i
+                xi_ia = xi_ia.copy()
+                xi_ia[NXI:NXI + 915] *= (np.array(B1_TRUE)/np.array(B1_FID))[self.gt_lens]
+            self.d = gg + xi_ia
         if gb is not None:       # nonlinear galaxy bias in the data (gbias_contamination.py)
             dD = np.load(os.path.join(HERE, "galaxy_bias", f"gbias_dv_{gb}.npz"))["dD"]
             assert dD.size == NDV and probe == "3x2"
@@ -351,6 +362,9 @@ class Setup:
         pr = info["params"]
         for p in ALL_IA:
             pr[p] = {"value": 0.0}
+        if not MM:               # --fix-m: shear calibration held at m = 0
+            for p in MM_ALL:
+                pr[p] = {"value": 0.0}
         for p, (lo, hi, _) in IA[mdl]["free"].items():
             if p in ALPHA or p in ZEVO:
                 continue
@@ -633,6 +647,7 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
     key = f"{probe}{'+cmb' if cmb else ''}|{mdl}|{K0:g}|{truth}" + (f"|gt{gt:g}" if gt != 0.3 and probe != "2x2" else "")
     key += (f"|w{wc:g}" if abs(wc - 0.2) > 1e-9 else "") + (f"|w8:{w8:g}" if w8 is not None else "") + (f"|gb{gb}" if gb else "") + ("|fb1" if B1_TRUE != B1_FID else "") + ("|ol" if oneloop else "") + ("|xs" if extra else "")
     key += f"|bpca{bpca}" if bpca else ""
+    key += "" if MM else "|fixm"
     key += {"plus": "|xip", "minus": "|xim"}.get(xi, "")
     if fisher_only:
         # Fisher only (Kable, Addison & Bennett 2019, arXiv:1908.01626, Eq. 6):
@@ -835,7 +850,22 @@ def main():
     if "--xi" in a:
         xi = a.pop(a.index("--xi") + 1)
         a.remove("--xi")
+    global MM, PRIOR, DATA
+    if "--fix-m" in a:      # shear calibration not varied: m = 0, not a parameter
+        a.remove("--fix-m")
+        MM = []
+        PRIOR = {p: PRIOR[p] for p in DZ}
+    if "--data" in a:       # data vector from a file (keys "cs", "3x2"); the truth argument is a label
+        DATA = a.pop(a.index("--data") + 1)
+        a.remove("--data")
+    ia_start = None
+    if "--ia-start" in a:   # start of the reference IA fit, comma separated, in the order of IA[model]["free"]
+        ia_start = [float(v) for v in a.pop(a.index("--ia-start") + 1).split(",")]
+        a.remove("--ia-start")
     for i in range(0, len(a), 3):
+        if ia_start is not None:
+            assert len(ia_start) == len(IA[a[i]]["free"]), "--ia-start length"
+            IA_START[a[i]] = ia_start
         run(a[i], float(a[i + 1]), a[i + 2], probe, cmb, gt, wc, gb, fisher_only, hscale, oneloop, w8, yaml, extra,
             bpca, xi)
 

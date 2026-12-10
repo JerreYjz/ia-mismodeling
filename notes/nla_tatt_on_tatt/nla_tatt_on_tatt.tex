@@ -1,0 +1,346 @@
+% NLA and TATT on a TATT data vector: step 1 of the IA and galaxy-bias ladder.
+% Build with assets/build_note.sh of the summary-notes skill.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+% Symbols, one macro per object.
+\newcommand{\Om}{\Omega_{\rm m}}
+\newcommand{\Ob}{\Omega_{\rm b}}
+\newcommand{\bTA}{b_{\rm TA}}
+\newcommand{\KO}{K_0}
+\newcommand{\FoB}{{\rm FoB}}
+\newcommand{\kuvclause}{$\KO$ sets $k_{\rm UV}=\KO/D(z)$ of the varied probe}
+
+% =====================================================================
+% Numbers
+% =====================================================================
+% Part 1: results (analysis/cut_validation/tatt_fid_test/results.json,
+% through plots/fob_nla_tatt/data.json; minimizer rows in results_min.json).
+% Statements of the text that rest on Part 1 (re-check after a refresh):
+%   - NLA passes cosmic shear and 3x2pt up to K0 = 0.2 and 2x2pt up to 0.25,
+%     and fails at the next cut (Summary; section "NLA").
+%   - TATT is unbiased at every cut, by construction (Summary; "TATT").
+%   - Cosmic shear's bias is in Omega_m, 2x2pt's and 3x2pt's in S8 ("NLA").
+%   - The minimizer agrees with Fisher to 0.03 at the 8 cuts checked ("Numerical checks").
+\newif\ifnumbersfinal
+\numbersfinaltrue
+\newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
+% Part 1: results.
+% FoB = max|mu| of NLA (results.json, Fisher rows, key <probe>+cmb|NLA|<K0>|TATTfid|...|fisher).
+\newcommand{\csPassK}{\refresh{0.2}}       % largest passing K0, cosmic shear
+\newcommand{\csFoBPass}{\refresh{0.23}}    % cs, K0 0.2
+\newcommand{\csFoBFail}{\refresh{0.41}}    % cs, K0 0.25
+\newcommand{\twoPassK}{\refresh{0.25}}     % 2x2pt (gamma_t cut)
+\newcommand{\twoFoBPass}{\refresh{0.22}}   % 2x2, K0 0.25
+\newcommand{\twoFoBFail}{\refresh{0.41}}   % 2x2, K0 0.3
+\newcommand{\threePassK}{\refresh{0.2}}    % 3x2pt (xi cut, gamma_t 0.2)
+\newcommand{\threeFoBPass}{\refresh{0.15}} % 3x2, K0 0.2
+\newcommand{\threeFoBFail}{\refresh{0.44}} % 3x2, K0 0.25
+\newcommand{\csNLAAOneLo}{\refresh{1.9}}   % NLA A1 (reference), cs K0 0.15
+\newcommand{\csNLAAOneHi}{\refresh{2.3}}   % cs K0 0.8
+\newcommand{\twoNLAAOneHi}{\refresh{3.1}}  % 2x2 K0 0.8
+\newcommand{\csChiPass}{\refresh{1.2}}     % chi2_ref of NLA, cs K0 0.2, 192 points
+\newcommand{\threeChiPass}{\refresh{3.1}}  % 3x2 K0 0.2, 389 points
+\newcommand{\minDiffMax}{\refresh{0.03}}   % max |FoB_min - FoB_Fisher| over results_min.json (0.026, cs 0.25)
+\newcommand{\gtSplitLo}{\refresh{$-0.149$}} % mu_S8 from the gamma_t residual, 3x2 K0 0.1 (shift_split.py)
+\newcommand{\gtSplitHi}{\refresh{$-0.027$}} % same, 3x2 K0 0.15
+\newcommand{\sigSEightLo}{\refresh{0.013}}  % sigma_S8, 3x2 K0 0.1
+\newcommand{\sigSEightHi}{\refresh{0.008}}  % sigma_S8, 3x2 K0 0.15
+% Part 2: inputs (make_fid_dv.py, fisher_minimize.py, make_jobs.py).
+\newcommand{\AOneTrue}{2}
+\newcommand{\EtaOneTrue}{0.8}
+\newcommand{\ATwoTrue}{1}
+\newcommand{\EtaTwoTrue}{0.8}
+\newcommand{\bTATrue}{1}
+\newcommand{\SEightTrue}{0.8158}     % derived S8 of the data (fid_dv_tatt.npz, S8_cs)
+\newcommand{\sigEightTrue}{0.8077}   % S8 / sqrt(Om/0.3)
+\newcommand{\gtCut}{0.2}             % gamma_t cut of 3x2pt
+\newcommand{\wCut}{0.2}              % w cut, lens bins 1 to 7
+\newcommand{\wEightCut}{0.15}        % w cut, lens bin 8
+
+\begin{document}
+
+\begin{center}
+  {\LARGE NLA and TATT on a TATT data vector\par}
+  \vspace{0.6em}
+  {\large Step 1 of the IA and galaxy-bias tests: which scale cuts keep each model unbiased?\par}
+  \vspace{0.6em}
+  {\large December 2026\par}
+  \ifnumbersfinal\else
+    \vspace{0.6em}
+    {\color{red}Numbers in red are being refreshed.\par}
+  \fi
+\end{center}
+\vspace{1em}
+
+\section{Summary}
+\label{sec:summary}
+
+\paragraph{The question.}
+When the true intrinsic alignments are TATT and the galaxy bias is
+linear, up to which scale cut does NLA stay unbiased in $\Om$ and
+$S_8$, for Roman cosmic shear, 2x2pt and 3x2pt?
+
+\paragraph{The answer.}
+NLA passes ($\FoB\le0.3$) up to $\KO=\csPassK$ in cosmic shear
+($\FoB=\csFoBPass$), $\KO=\twoPassK$ in 2x2pt with the $\gamma_t$ cut
+varied (\twoFoBPass), and $\KO=\threePassK$ in 3x2pt with $\gamma_t$
+held at \gtCut{} (\threeFoBPass); one step further it fails in all
+three (\csFoBFail, \twoFoBFail, \threeFoBFail). TATT, the true model,
+is unbiased at every cut.
+
+\paragraph{How.}
+The data vector is cosmolike's TATT model at $A_1=\AOneTrue$,
+$A_2=\ATwoTrue$, $\bTA=\bTATrue$, $\eta_1=\eta_2=\EtaOneTrue$, with
+FLAMINGO's cosmology and FLAMINGO's linear bias, and no noise
+(Section~\ref{sec:setup}, Fiducial setup). NLA and TATT with linear
+bias are fitted with all cosmological, photometric-redshift and bias
+parameters free and $m=0$. The figure of bias is the larger of the two
+one-dimensional shifts in $\Om$ and $S_8$, in units of their
+marginalized errors, from the linear Fisher prediction; the minimizer
+confirms it at the cuts near the threshold.
+
+\paragraph{Limits.}
+One TATT truth, noiseless, with a Gaussian covariance. TATT fitted to
+TATT is exact by construction here, so this test does not probe TATT's
+own degeneracies or projection effects (Appendix~\ref{app:open}, Open
+issues).
+
+
+\section{Fiducial setup}
+\label{sec:setup}
+
+\paragraph{The data vector.}
+The data are cosmolike's own TATT model at the parameters of
+Table~\ref{tab:truth}, without noise: the Roman cosmic shear vector
+$\xi_\pm$ (1080 points) and the 3x2pt vector $\xi_\pm$, $\gamma_t$, $w$
+(2115 points), from the same cobaya model the fits use (emulated
+linear $P(k)$ with Halofit, cosmolike, Limber $\gamma_t$ and $w$). The
+cosmology is FLAMINGO's D3A. The intrinsic alignments are TATT with
+the amplitudes
+\begin{equation}
+  A_1(z) = A_1\left(\frac{1+z}{1.62}\right)^{\eta_1},\qquad
+  A_2(z) = A_2\left(\frac{1+z}{1.62}\right)^{\eta_2},
+\end{equation}
+and the density weighting $\bTA$. The galaxy bias is linear,
+$P_{gg}=b_1^2P_{\rm NL}$ and $P_{gm}=b_1P_{\rm NL}$, with one $b_1$ per
+lens bin: the values measured from FLAMINGO's galaxies ($b=\sqrt{P_{gg}/P_{\rm NL}}$
+at $k\le0.07\,h\,{\rm Mpc}^{-1}$, averaged over each lens $n(z)$).
+Photometric redshift shifts, shear calibration, magnification and
+nonlinear bias are all zero. $\eta_1=\EtaOneTrue$ is close to what an
+NLA fit to FLAMINGO's alignments finds; $\eta_2$ is set equal to it,
+so the ratio $A_2(z)/A_1(z)$ is constant.
+
+\begin{table}[tbp]
+  \centering
+  \caption{The parameters of the data vector.}
+  \label{tab:truth}
+  \begin{tabular}{lll}
+    \toprule
+    group & parameter & value \\
+    \midrule
+    cosmology (D3A) & $10^9A_{\rm s}$, $n_{\rm s}$, $H_0$ & 2.099, 0.967, 68.1 \\
+     & $\Ob$, $\Om$ & 0.0486, 0.306 \\
+     & $w_0$, $w_a$, $\sum m_\nu$ & $-1$, 0, 0.06 eV \\
+     & derived $\sigma_8$, $S_8$ & \sigEightTrue, \SEightTrue \\
+    \midrule
+    IA (TATT) & $A_1$, $\eta_1$ & \AOneTrue, \EtaOneTrue \\
+     & $A_2$, $\eta_2$ & \ATwoTrue, \EtaTwoTrue \\
+     & $\bTA$ & \bTATrue \\
+     & pivot & $1+z_0=1.62$ \\
+    \midrule
+    linear bias & $b_1$, lens bins 1 to 4 & 1.259, 1.345, 1.430, 1.532 \\
+     & $b_1$, lens bins 5 to 8 & 1.665, 1.844, 2.128, 2.959 \\
+    \midrule
+    nuisance & $\Delta z$ (all bins), $m$ (all bins) & 0, 0 \\
+     & $b_2$, $b_{\rm mag}$ & 0, 0 \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The fits.}
+Each fit has NLA ($A_1$, $\eta_1$) or TATT ($A_1$, $\eta_1$, $A_2$,
+$\eta_2$, $\bTA$) and linear bias, with the parameters and priors of
+Table~\ref{tab:fit}. The shear calibration is not varied. The
+covariance is the example1 $\xi_\pm$ covariance of the Roman project
+for cosmic shear, and a Gaussian 3x2pt covariance at D3A for 2x2pt and
+3x2pt.
+
+\begin{table}[tbp]
+  \centering
+  \caption{The parameters of the fits and their priors. $\mathcal{U}$: flat; $\mathcal{N}(\mu,\sigma)$: Gaussian.}
+  \label{tab:fit}
+  \begin{tabular}{lll}
+    \toprule
+    parameter & prior & probes \\
+    \midrule
+    $10^9A_{\rm s}$ & $\mathcal{U}(0.5,5)$ & all \\
+    $n_{\rm s}$ & $\mathcal{U}(0.87,1.07)$ and $\mathcal{N}(0.967,0.0042)$ & all \\
+    $H_0$ & $\mathcal{U}(55,91)$ and $\mathcal{N}(68.1,0.54)$ & all \\
+    $\Ob$ & $\mathcal{U}(0.03,0.07)$, and $\mathcal{N}(0.02254,0.00015)$ on $\Ob h^2$ & all \\
+    $\Om$ & $\mathcal{U}(0.1,0.9)$ & all \\
+    $\Delta z_i$, 8 source bins & $\mathcal{N}(0,0.002)$; lens shift equal to the source shift & all \\
+    $m_i$ & fixed at 0 & all \\
+    $b_{1,i}$, 8 lens bins & $\mathcal{U}(0.4,4)$ & 2x2pt, 3x2pt \\
+    $A_1$, $\eta_1$ & $\mathcal{U}(-5,5)$ each & NLA, TATT \\
+    $A_2$, $\eta_2$ & $\mathcal{U}(-5,5)$ each & TATT \\
+    $\bTA$ & $\mathcal{U}(0,2)$ & TATT \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{The scale cuts.}
+Every cut is the IR/UV cut with $k_{\rm UV}=\KO/D(z)$, applied per
+bin pair. Three configurations are scanned in $\KO$:
+\begin{itemize}
+  \item cosmic shear: $\xi_\pm$ at $\KO$;
+  \item 2x2pt: $\gamma_t$ at $\KO$ (sources behind lenses only), $w$ at
+        $\KO=\wCut$ (lens bin 8 at \wEightCut);
+  \item 3x2pt: $\xi_\pm$ at $\KO$, $\gamma_t$ at \gtCut, $w$ as in 2x2pt.
+\end{itemize}
+$\KO$ runs over 0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6, 0.8.
+
+\paragraph{The figure of bias.}
+For each fit, the shift of $\Om$ and $S_8$ from the truth is the linear
+Fisher prediction (Kable, Addison and Bennett 2019, arXiv:1908.01626):
+the IA parameters are first fitted at the true cosmology (all other
+parameters at their true values), giving the reference point
+$\theta_{\rm ref}$ with residual $r$; then
+\begin{equation}
+  \Delta\theta = -F^{-1}J^{\mathsf T}r,\qquad F=J^{\mathsf T}J+P,
+\end{equation}
+with $J$ the derivatives of the whitened model (all free parameters),
+and $P$ the Gaussian priors plus the flat priors as Gaussians of the
+same variance. With $\sigma$ the marginalized error from $F^{-1}$ and
+$\mu_p=\Delta p/\sigma_p$,
+\begin{equation}
+  \FoB = \max\left(|\mu_{\Om}|,\,|\mu_{S_8}|\right),
+\end{equation}
+and a cut passes when $\FoB\le0.3$.
+
+\section{NLA is unbiased up to $\KO=0.2$ to $0.25$; TATT at every cut}
+\label{sec:results}
+
+Figure~\ref{fig:fob} shows the figure of bias against the cut of the
+varied probe. NLA's bias grows with $\KO$ in every configuration: the
+tidal-torquing ($A_2$) and density-weighting ($\bTA$) terms it lacks
+grow on small scales, and its $A_1$ absorbs part of them by drifting
+upward as the cut opens (from \csNLAAOneLo{} at $\KO=0.15$ to
+\csNLAAOneHi{} at 0.8 in cosmic shear, up to \twoNLAAOneHi{} in 2x2pt).
+At the last passing cut the misfit is small ($\chi^2=\csChiPass$ on 192
+points in cosmic shear, \threeChiPass{} on 389 in 3x2pt), so the bias
+there is not visible in the goodness of fit.
+
+The bias goes into different parameters. In cosmic shear it is mostly
+$\Om$ (shifted up); in 2x2pt and 3x2pt it is mostly $S_8$ (shifted
+down), with free linear biases absorbing part of the $\gamma_t$ misfit.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=3.5in]{plots/fob_nla_tatt/fob_nla_tatt.pdf}
+  \caption{Figure of bias, $\max(|\mu_{\Om}|,|\mu_{S_8}|)$, of NLA and
+  TATT with linear bias fitted to the TATT data vector, against the
+  cut \kuvclause: $\xi_\pm$ in cosmic shear and 3x2pt ($\gamma_t$ at
+  \gtCut), $\gamma_t$ in 2x2pt ($w$ at \wCut). Color, line width and
+  marker: the model. Dotted: $\FoB=0.3$. Values above the y range are
+  written in the panel and drawn at its top. TATT is zero by
+  construction.}
+  \label{fig:fob}
+\end{figure}
+
+\paragraph{Where $\FoB$ falls as a cut opens.}
+Two dips break the rise. In 3x2pt, $\FoB$ falls from 0.15 at
+$\KO=0.1$ to 0.02 at 0.15. At $\KO\le0.1$ the cosmic shear cut keeps
+only 5 or 6 points, so 3x2pt is nearly the 2x2pt fit at $\gamma_t$ 0.2
+(0.13 and 0.15, against 0.15). At 0.15, $\xi_\pm$ adds 113 points: $\sigma_{S_8}$
+falls from \sigSEightLo{} to \sigSEightHi{}, the $b_1$ and $S_8$
+degeneracy breaks, and the part of the $S_8$ shift driven by the
+$\gamma_t$ residual falls from \gtSplitLo{} to \gtSplitHi{} $\sigma$,
+while the $\xi_\pm$ residual adds only $+0.005\,\sigma$. In 2x2pt,
+$\FoB$ falls from 0.41 at $\KO=0.3$ to 0.33 at 0.35 for the same
+reason: the 10 added $\gamma_t$ points carry almost no residual, but
+their information reduces the response to the residual of the points
+already kept. Both dips come from the split of the linear shift by
+data rows (\texttt{shift\_split.py}); neither moves a passing cut.
+
+
+\FloatBarrier
+\appendix
+
+\section{Numerical checks}
+\label{app:checks}
+
+\begin{itemize}
+  \item \emph{Matched model.} TATT's reference fit, started at the
+    injected values, returns them with $\chi^2=0$ at every cut, so its
+    shift and $\FoB$ are zero.
+  \item \emph{NLA parameters.} The fitted $A_1$ stays between 1.6 and
+    3.1 and $\eta_1$ between 0.46 and 0.86; no parameter of any fit sits
+    at a prior bound. At $\KO\le0.1$ in cosmic shear the data barely
+    constrain the IA parameters ($\sigma_{S_8}\approx0.5$), and TATT's
+    $\eta_2$ is unconstrained there and in 2x2pt at $\KO=0.05$; those
+    fits have $\FoB=0$ with no constraining power.
+  \item \emph{Minimizer.} At the eight NLA cuts around the threshold
+    (cosmic shear 0.2, 0.25; 2x2pt 0.25, 0.3, 0.35; 3x2pt 0.15, 0.2,
+    0.25), the maximum a posteriori from three starts reaches the same
+    $\chi^2$ from every start, and its $\FoB$ (same $\sigma$) agrees
+    with the Fisher value to \minDiffMax{} or better. No cut changes
+    between pass and fail.
+  \item \emph{Cross-probe consistency.} 3x2pt at $\KO=0.1$, with 5
+    $\xi_\pm$ points, equals 2x2pt at $\gamma_t$ 0.2 to 0.002 in $\FoB$
+    (0.150 and 0.152).
+  \item \emph{Data vector.} The $\xi_\pm$ part of the 3x2pt vector and
+    the cosmic shear vector agree to $10^{-5}$ (median relative
+    difference). The IA part is 10 (23) percent of the lensing signal
+    in $\xi_+$ ($\xi_-$) at the median, and up to twice the lensing signal in the pairs with
+    source bin 1, where the lensing signal is small.
+\end{itemize}
+
+
+\section{Where the code and results are}
+\label{app:code}
+
+All paths are relative to \texttt{analysis/cut\_validation/} of the
+repository.
+
+\begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    result & script $\rightarrow$ output \\
+    \midrule
+    data vector & \texttt{tatt\_fid\_test/make\_fid\_dv.py} $\rightarrow$ \texttt{data/fid\_dv\_tatt.npz} \\
+    job lines & \texttt{tatt\_fid\_test/make\_jobs.py} $\rightarrow$ \texttt{jobs.txt}, \texttt{jobs\_min.txt} \\
+    Fisher fits & \texttt{fisher\_minimize.py} (flags: \texttt{make\_jobs.py}) $\rightarrow$ \texttt{results.json} \\
+    minimizer checks & the same without \texttt{--fisher-only} $\rightarrow$ \texttt{results\_min.json} \\
+    shift split & \texttt{tatt\_fid\_test/shift\_split.py} (printed) \\
+    figure data & \texttt{notes/nla\_tatt\_on\_tatt/plots/make\_figure\_data.py} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\section{Open issues}
+\label{app:open}
+
+\begin{itemize}
+  \item TATT fitted to its own noiseless data is exact in the linear
+    Fisher method once the reference fit finds the truth. Its
+    degeneracies ($A_2$, $\eta_2$, $\bTA$) and projection effects in a
+    full posterior are not tested here; chains would test them.
+  \item The result is for one TATT truth. NLA's bias comes from the
+    $A_2$ and $\bTA$ terms it lacks; how the passing cuts move with
+    their size is not tested.
+  \item The cosmic shear masks at $\KO=0.05$ and 0.1 are not nested (6
+    and 5 points); both carry almost no information.
+\end{itemize}
+
+
+\end{document}

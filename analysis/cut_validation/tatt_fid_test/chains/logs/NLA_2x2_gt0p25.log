@@ -1,0 +1,1129 @@
+[0 : output] Output to be read-from/written-into folder './projects/roman_real/chains/tattfid', with prefix 'NLA_2x2_gt0p25'
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+[0 : parameterization] *WARNING* There are repeated parameter labels: {'\\Delta z_\\mathrm{l,Roman}^1': ['roman_DZ_L1', 'roman_DZ_L2', 'roman_DZ_L3', 'roman_DZ_L4', 'roman_DZ_L5', 'roman_DZ_L6', 'roman_DZ_L7', 'roman_DZ_L8'], 'b_\\mathrm{BMAG-Roman}^1': ['roman_BMAG_1', 'roman_B3NL_1', 'roman_BK_1'], 'b_\\mathrm{BMAG-Roman}^2': ['roman_BMAG_2', 'roman_B3NL_2', 'roman_BK_2'], 'b_\\mathrm{BMAG-Roman}^3': ['roman_BMAG_3', 'roman_B3NL_3', 'roman_BK_3'], 'b_\\mathrm{BMAG-Roman}^4': ['roman_BMAG_4', 'roman_B3NL_4', 'roman_BK_4'], 'b_\\mathrm{BMAG-Roman}^5': ['roman_BMAG_5', 'roman_B3NL_5', 'roman_BK_5'], 'b_\\mathrm{BMAG-Roman}^6': ['roman_BMAG_6', 'roman_B3NL_6', 'roman_BK_6'], 'b_\\mathrm{BMAG-Roman}^7': ['roman_BMAG_7', 'roman_B3NL_7', 'roman_BK_7'], 'b_\\mathrm{BMAG-Roman}^8': ['roman_BMAG_8', 'roman_B3NL_8', 'roman_BK_8']}
+[0 : prior] *WARNING* External prior 'cmb_planck_width' loaded. Mind that it might not be normalized!
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[2 : emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[2 : emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[2 : emulmps] emulmps emulator initialized with w0waCDM cosmology
+[2 : emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[2 : roman_real.combo_3x2pt] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-09 23:21:08.665] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-09 23:21:08.665] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-09 23:21:08.665] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[0 : emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[0 : emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[0 : emulmps] emulmps emulator initialized with w0waCDM cosmology
+[0 : emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[0 : roman_real.combo_3x2pt] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-09 23:21:08.695] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-09 23:21:08.695] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-09 23:21:08.695] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[3 : emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[3 : emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[3 : emulmps] emulmps emulator initialized with w0waCDM cosmology
+[3 : emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[3 : roman_real.combo_3x2pt] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-09 23:21:08.949] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-09 23:21:08.949] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-09 23:21:08.949] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[1 : emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[1 : emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[1 : emulmps] emulmps emulator initialized with w0waCDM cosmology
+[1 : emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[1 : roman_real.combo_3x2pt] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-09 23:21:08.973] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-09 23:21:08.973] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-09 23:21:08.973] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[0 : roman_real.combo_3x2pt] use_baryon_pca = False
+[2 : roman_real.combo_3x2pt] use_baryon_pca = False
+[3 : roman_real.combo_3x2pt] use_baryon_pca = False
+[1 : roman_real.combo_3x2pt] use_baryon_pca = False
+[0 : mcmc] Getting initial point... (this may take a few seconds)
+[2 : mcmc] Getting initial point... (this may take a few seconds)
+[1 : mcmc] Getting initial point... (this may take a few seconds)
+[3 : mcmc] Getting initial point... (this may take a few seconds)
+[1 : mcmc] Initial point: As_1e9:2.148027, ns:0.9666241, H0:68.16996, omegab:0.04878583, omegam:0.3094059, roman_DZ_S1:-0.0009116089, roman_DZ_S2:-0.0004244819, roman_DZ_S3:-0.0003879569, roman_DZ_S4:-0.0003432629, roman_DZ_S5:5.659963e-05, roman_DZ_S6:-0.0002709075, roman_DZ_S7:-0.0001934627, roman_DZ_S8:-0.0003368388, roman_A1_1:2.048199, roman_A1_2:0.7003183, roman_B1_1:1.257423, roman_B1_2:1.336656, roman_B1_3:1.449321, roman_B1_4:1.536138, roman_B1_5:1.684727, roman_B1_6:1.84964, roman_B1_7:2.111114, roman_B1_8:2.947646
+[2 : mcmc] Initial point: As_1e9:2.100416, ns:0.9669535, H0:68.28943, omegab:0.04853442, omegam:0.3089871, roman_DZ_S1:0.0003969885, roman_DZ_S2:0.0005676755, roman_DZ_S3:0.0002573334, roman_DZ_S4:-0.0002044978, roman_DZ_S5:0.0004454582, roman_DZ_S6:0.0002960241, roman_DZ_S7:-0.001084174, roman_DZ_S8:-0.001533118, roman_A1_1:1.924339, roman_A1_2:0.9538149, roman_B1_1:1.257106, roman_B1_2:1.334934, roman_B1_3:1.43327, roman_B1_4:1.538248, roman_B1_5:1.630091, roman_B1_6:1.848857, roman_B1_7:2.128558, roman_B1_8:2.950792
+[3 : mcmc] Initial point: As_1e9:2.15009, ns:0.967428, H0:67.93439, omegab:0.04859118, omegam:0.3059442, roman_DZ_S1:0.0004730333, roman_DZ_S2:-0.0009059198, roman_DZ_S3:-0.0002798769, roman_DZ_S4:0.0002190562, roman_DZ_S5:-0.0004167594, roman_DZ_S6:-0.0001290089, roman_DZ_S7:-0.0006936199, roman_DZ_S8:-4.909298e-05, roman_A1_1:2.038961, roman_A1_2:0.9964233, roman_B1_1:1.265772, roman_B1_2:1.328226, roman_B1_3:1.420458, roman_B1_4:1.515872, roman_B1_5:1.633965, roman_B1_6:1.837328, roman_B1_7:2.130551, roman_B1_8:2.956648
+[0 : mcmc] Initial point: As_1e9:2.125599, ns:0.9679204, H0:68.14385, omegab:0.04864833, omegam:0.3054639, roman_DZ_S1:6.45366e-05, roman_DZ_S2:0.000286512, roman_DZ_S3:0.0006814883, roman_DZ_S4:4.886294e-05, roman_DZ_S5:-0.0004877533, roman_DZ_S6:0.0001581959, roman_DZ_S7:3.334939e-05, roman_DZ_S8:-0.000225046, roman_A1_1:2.081055, roman_A1_2:0.7832297, roman_B1_1:1.248333, roman_B1_2:1.355547, roman_B1_3:1.418366, roman_B1_4:1.564876, roman_B1_5:1.644307, roman_B1_6:1.816159, roman_B1_7:2.12215, roman_B1_8:2.969384
+[0 : mcmc] Covariance matrix loaded for params ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'roman_DZ_S1', 'roman_DZ_S2', 'roman_DZ_S3', 'roman_DZ_S4', 'roman_DZ_S5', 'roman_DZ_S6', 'roman_DZ_S7', 'roman_DZ_S8', 'roman_B1_1', 'roman_B1_2', 'roman_B1_3', 'roman_B1_4', 'roman_B1_5', 'roman_B1_6', 'roman_B1_7', 'roman_B1_8', 'roman_A1_1', 'roman_A1_2']
+[0 : mcmc] All parameters' covariance loaded from given covmat.
+[0 : mcmc] Sampling!
+[0 : mcmc] Progress @ 2026-12-09 23:21:20 : 1 steps taken, and 0 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:21:20 : 1 steps taken, and 0 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:21:20 : 1 steps taken, and 0 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:21:20 : 1 steps taken, and 0 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:22:20 : 211 steps taken, and 61 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:22:20 : 211 steps taken, and 59 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:22:20 : 211 steps taken, and 60 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:22:20 : 210 steps taken, and 53 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:23:20 : 432 steps taken, and 125 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:23:20 : 432 steps taken, and 128 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:23:20 : 432 steps taken, and 112 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:23:20 : 432 steps taken, and 131 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:24:20 : 626 steps taken, and 173 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:24:20 : 626 steps taken, and 179 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:24:20 : 627 steps taken, and 184 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:24:20 : 627 steps taken, and 175 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:25:20 : 832 steps taken, and 252 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:25:20 : 831 steps taken, and 250 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:25:20 : 833 steps taken, and 225 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:25:20 : 833 steps taken, and 237 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:26:20 : 1038 steps taken, and 310 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:26:20 : 1039 steps taken, and 299 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:26:20 : 1040 steps taken, and 290 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:26:21 : 1037 steps taken, and 316 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:27:20 : 1241 steps taken, and 367 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:27:21 : 1243 steps taken, and 353 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:27:21 : 1242 steps taken, and 355 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:27:21 : 1241 steps taken, and 373 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:28:21 : 1448 steps taken, and 416 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:28:21 : 1452 steps taken, and 407 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:28:21 : 1450 steps taken, and 417 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:28:21 : 1451 steps taken, and 433 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:29:21 : 1658 steps taken, and 481 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:29:21 : 1663 steps taken, and 467 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:29:21 : 1661 steps taken, and 483 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:29:21 : 1662 steps taken, and 489 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:30:21 : 1868 steps taken, and 537 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:30:21 : 1871 steps taken, and 545 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:30:21 : 1874 steps taken, and 533 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:30:21 : 1872 steps taken, and 549 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:31:21 : 2076 steps taken, and 611 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:31:21 : 2079 steps taken, and 605 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:31:21 : 2083 steps taken, and 602 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:31:22 : 2079 steps taken, and 612 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:32:21 : 2285 steps taken, and 672 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:32:21 : 2285 steps taken, and 650 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:32:21 : 2291 steps taken, and 666 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:32:22 : 2286 steps taken, and 677 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:33:21 : 2515 steps taken, and 747 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:33:21 : 2520 steps taken, and 748 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:33:21 : 2514 steps taken, and 713 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:33:22 : 2515 steps taken, and 742 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:34:21 : 2751 steps taken, and 811 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:34:21 : 2746 steps taken, and 815 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:34:22 : 2745 steps taken, and 776 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:34:22 : 2746 steps taken, and 801 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:35:22 : 2975 steps taken, and 878 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:35:22 : 2981 steps taken, and 883 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:35:22 : 2976 steps taken, and 841 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:35:22 : 2975 steps taken, and 870 accepted.
+[0 : mcmc] Learn + convergence test @ 920 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.274768 s (3095 evaluations, 850.408 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.0035803 s (679 evaluations, 2.43102 s total)
+   emulrdrag : 0.00597939 s (404 evaluations, 2.41568 s total)
+   emulbaosn : 0.00855795 s (404 evaluations, 3.45741 s total)
+   emulmps : 0.0162248 s (679 evaluations, 11.0167 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 920 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.275227 s (3132 evaluations, 862.012 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00352246 s (691 evaluations, 2.43402 s total)
+   emulrdrag : 0.00601591 s (411 evaluations, 2.47254 s total)
+   emulbaosn : 0.00876116 s (411 evaluations, 3.60084 s total)
+   emulmps : 0.0156143 s (691 evaluations, 10.7895 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Learn + convergence test @ 920 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.274762 s (3185 evaluations, 875.117 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00360099 s (702 evaluations, 2.52789 s total)
+   emulrdrag : 0.00612168 s (419 evaluations, 2.56498 s total)
+   emulbaosn : 0.00880302 s (419 evaluations, 3.68847 s total)
+   emulmps : 0.0165814 s (702 evaluations, 11.6401 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Progress @ 2026-12-09 23:36:22 : 3211 steps taken, and 951 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:36:22 : 3204 steps taken, and 941 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:36:22 : 3206 steps taken, and 910 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:36:22 : 3204 steps taken, and 928 accepted.
+[3 : mcmc] Learn + convergence test @ 920 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.274361 s (3234 evaluations, 887.284 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00382067 s (705 evaluations, 2.69357 s total)
+   emulrdrag : 0.00611597 s (422 evaluations, 2.58094 s total)
+   emulbaosn : 0.00891648 s (422 evaluations, 3.76275 s total)
+   emulmps : 0.0161647 s (705 evaluations, 11.3961 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.295 = avg([0.3140, 0.2886, 0.2975, 0.2793])
+[0 : mcmc]  - Convergence of means: R-1 = 0.641225 after 3770 accepted steps = sum([961, 938, 951, 920])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[0 : mcmc] Progress @ 2026-12-09 23:37:22 : 3435 steps taken, and 1014 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:37:22 : 3428 steps taken, and 984 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:37:22 : 3430 steps taken, and 1002 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:37:22 : 3436 steps taken, and 999 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:38:22 : 3667 steps taken, and 1081 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:38:22 : 3660 steps taken, and 1053 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:38:22 : 3659 steps taken, and 1058 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:38:23 : 3668 steps taken, and 1064 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:39:22 : 3899 steps taken, and 1158 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:39:22 : 3892 steps taken, and 1136 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:39:22 : 3890 steps taken, and 1132 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:39:23 : 3900 steps taken, and 1145 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:40:22 : 4131 steps taken, and 1229 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:40:22 : 4120 steps taken, and 1214 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:40:23 : 4123 steps taken, and 1210 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:40:23 : 4132 steps taken, and 1219 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:41:22 : 4362 steps taken, and 1286 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:41:23 : 4354 steps taken, and 1275 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:41:23 : 4352 steps taken, and 1290 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:41:23 : 4364 steps taken, and 1296 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:42:23 : 4593 steps taken, and 1352 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:42:23 : 4582 steps taken, and 1374 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:42:23 : 4585 steps taken, and 1337 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:42:23 : 4594 steps taken, and 1366 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:43:23 : 4824 steps taken, and 1415 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:43:23 : 4812 steps taken, and 1442 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:43:23 : 4816 steps taken, and 1402 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:43:23 : 4826 steps taken, and 1432 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:44:23 : 5040 steps taken, and 1504 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:44:23 : 5053 steps taken, and 1496 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:44:23 : 5045 steps taken, and 1469 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:44:23 : 5055 steps taken, and 1506 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:45:23 : 5271 steps taken, and 1569 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:45:23 : 5284 steps taken, and 1573 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:45:23 : 5276 steps taken, and 1547 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:45:24 : 5285 steps taken, and 1592 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:46:23 : 5502 steps taken, and 1642 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:46:23 : 5514 steps taken, and 1642 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:46:23 : 5507 steps taken, and 1623 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:46:24 : 5515 steps taken, and 1664 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:47:23 : 5732 steps taken, and 1717 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:47:23 : 5745 steps taken, and 1705 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:47:23 : 5736 steps taken, and 1704 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:47:24 : 5746 steps taken, and 1736 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:48:23 : 5973 steps taken, and 1765 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:48:24 : 5962 steps taken, and 1787 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:48:24 : 5965 steps taken, and 1768 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:48:24 : 5975 steps taken, and 1821 accepted.
+[1 : mcmc] Learn + convergence test @ 1840 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.26498 s (6027 evaluations, 1597.03 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00348439 s (1323 evaluations, 4.60985 s total)
+   emulrdrag : 0.0058848 s (790 evaluations, 4.64899 s total)
+   emulbaosn : 0.00846486 s (790 evaluations, 6.68724 s total)
+   emulmps : 0.0158639 s (1323 evaluations, 20.9879 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 1840 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.265012 s (6137 evaluations, 1626.38 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00365257 s (1339 evaluations, 4.89079 s total)
+   emulrdrag : 0.00585776 s (802 evaluations, 4.69792 s total)
+   emulbaosn : 0.0085687 s (802 evaluations, 6.8721 s total)
+   emulmps : 0.0155131 s (1339 evaluations, 20.772 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 1840 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.264625 s (6170 evaluations, 1632.74 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00344361 s (1352 evaluations, 4.65576 s total)
+   emulrdrag : 0.00575864 s (807 evaluations, 4.64722 s total)
+   emulbaosn : 0.0083273 s (807 evaluations, 6.72014 s total)
+   emulmps : 0.0153558 s (1352 evaluations, 20.7611 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Progress @ 2026-12-09 23:49:24 : 6193 steps taken, and 1856 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:49:24 : 6205 steps taken, and 1852 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:49:24 : 6196 steps taken, and 1833 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:49:24 : 6208 steps taken, and 1903 accepted.
+[2 : mcmc] Learn + convergence test @ 1840 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.265091 s (6214 evaluations, 1647.28 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00338862 s (1366 evaluations, 4.62885 s total)
+   emulrdrag : 0.00584106 s (813 evaluations, 4.74878 s total)
+   emulbaosn : 0.00840762 s (813 evaluations, 6.8354 s total)
+   emulmps : 0.0149386 s (1366 evaluations, 20.4061 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.309 = avg([0.3002, 0.3229, 0.2985, 0.3148])
+[0 : mcmc]  - Convergence of means: R-1 = 0.484445 after 7471 accepted steps = sum([1860, 1909, 1840, 1862])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[0 : mcmc] Progress @ 2026-12-09 23:50:24 : 6429 steps taken, and 1927 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:50:24 : 6425 steps taken, and 1924 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:50:24 : 6415 steps taken, and 1900 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:50:24 : 6433 steps taken, and 1973 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:51:24 : 6660 steps taken, and 1997 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:51:24 : 6656 steps taken, and 2000 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:51:24 : 6647 steps taken, and 1973 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:51:24 : 6664 steps taken, and 2055 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:52:24 : 6890 steps taken, and 2063 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:52:24 : 6876 steps taken, and 2031 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:52:24 : 6887 steps taken, and 2076 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:52:24 : 6893 steps taken, and 2134 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:53:24 : 7123 steps taken, and 2128 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:53:24 : 7120 steps taken, and 2143 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:53:24 : 7110 steps taken, and 2100 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:53:24 : 7127 steps taken, and 2195 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:54:24 : 7354 steps taken, and 2204 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:54:24 : 7340 steps taken, and 2174 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:54:24 : 7352 steps taken, and 2225 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:54:25 : 7359 steps taken, and 2264 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:55:24 : 7584 steps taken, and 2276 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:55:24 : 7582 steps taken, and 2305 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:55:25 : 7570 steps taken, and 2239 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:55:25 : 7589 steps taken, and 2333 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:56:25 : 7813 steps taken, and 2362 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:56:25 : 7815 steps taken, and 2353 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:56:25 : 7801 steps taken, and 2309 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:56:25 : 7819 steps taken, and 2410 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:57:25 : 8043 steps taken, and 2428 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:57:25 : 8044 steps taken, and 2424 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:57:25 : 8049 steps taken, and 2480 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:57:25 : 8031 steps taken, and 2374 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:58:25 : 8278 steps taken, and 2496 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:58:25 : 8278 steps taken, and 2496 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:58:25 : 8284 steps taken, and 2558 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:58:25 : 8265 steps taken, and 2433 accepted.
+[3 : mcmc] Progress @ 2026-12-09 23:59:25 : 8506 steps taken, and 2561 accepted.
+[0 : mcmc] Progress @ 2026-12-09 23:59:25 : 8505 steps taken, and 2566 accepted.
+[1 : mcmc] Progress @ 2026-12-09 23:59:25 : 8512 steps taken, and 2624 accepted.
+[2 : mcmc] Progress @ 2026-12-09 23:59:25 : 8493 steps taken, and 2511 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:00:25 : 8733 steps taken, and 2628 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:00:25 : 8732 steps taken, and 2636 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:00:25 : 8738 steps taken, and 2686 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:00:26 : 8720 steps taken, and 2582 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:01:25 : 8963 steps taken, and 2700 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:01:25 : 8967 steps taken, and 2756 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:01:25 : 8961 steps taken, and 2710 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:01:26 : 8949 steps taken, and 2647 accepted.
+[1 : mcmc] Learn + convergence test @ 2760 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.261396 s (8985 evaluations, 2348.64 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00343308 s (1970 evaluations, 6.76318 s total)
+   emulrdrag : 0.00580531 s (1177 evaluations, 6.83285 s total)
+   emulbaosn : 0.00838655 s (1177 evaluations, 9.87097 s total)
+   emulmps : 0.0155574 s (1970 evaluations, 30.6481 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Learn + convergence test @ 2760 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.261503 s (9143 evaluations, 2390.92 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00356373 s (1999 evaluations, 7.12389 s total)
+   emulrdrag : 0.0058062 s (1194 evaluations, 6.9326 s total)
+   emulbaosn : 0.00843896 s (1194 evaluations, 10.0761 s total)
+   emulmps : 0.0153558 s (1999 evaluations, 30.6962 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 2760 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.261479 s (9159 evaluations, 2394.89 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00340705 s (2008 evaluations, 6.84135 s total)
+   emulrdrag : 0.00570366 s (1197 evaluations, 6.82728 s total)
+   emulbaosn : 0.00821713 s (1197 evaluations, 9.83591 s total)
+   emulmps : 0.0153386 s (2008 evaluations, 30.8 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 00:02:26 : 9196 steps taken, and 2820 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:02:26 : 9191 steps taken, and 2774 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:02:26 : 9189 steps taken, and 2767 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:02:26 : 9177 steps taken, and 2716 accepted.
+[2 : mcmc] Learn + convergence test @ 2760 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.261712 s (9330 evaluations, 2441.77 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00338155 s (2044 evaluations, 6.91188 s total)
+   emulrdrag : 0.00576542 s (1219 evaluations, 7.02805 s total)
+   emulbaosn : 0.00829396 s (1219 evaluations, 10.1103 s total)
+   emulmps : 0.0148301 s (2044 evaluations, 30.3128 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.308 = avg([0.3059, 0.3193, 0.3014, 0.3048])
+[0 : mcmc]  - Convergence of means: R-1 = 0.274257 after 11267 accepted steps = sum([2805, 2876, 2760, 2826])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[3 : mcmc] Progress @ 2026-12-10 00:03:26 : 9412 steps taken, and 2845 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:03:26 : 9415 steps taken, and 2891 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:03:26 : 9419 steps taken, and 2819 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:03:26 : 9394 steps taken, and 2774 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:04:26 : 9643 steps taken, and 2913 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:04:26 : 9646 steps taken, and 2956 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:04:26 : 9650 steps taken, and 2885 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:04:26 : 9624 steps taken, and 2848 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:05:26 : 9874 steps taken, and 2991 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:05:26 : 9877 steps taken, and 3028 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:05:26 : 9855 steps taken, and 2917 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:05:26 : 9882 steps taken, and 2940 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:06:26 : 10105 steps taken, and 3094 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:06:26 : 10103 steps taken, and 3062 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:06:26 : 10110 steps taken, and 3005 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:06:26 : 10084 steps taken, and 2985 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:07:26 : 10332 steps taken, and 3129 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:07:26 : 10336 steps taken, and 3157 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:07:26 : 10340 steps taken, and 3075 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:07:26 : 10312 steps taken, and 3056 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:08:26 : 10561 steps taken, and 3199 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:08:26 : 10569 steps taken, and 3145 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:08:26 : 10565 steps taken, and 3214 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:08:26 : 10542 steps taken, and 3119 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:09:26 : 10790 steps taken, and 3271 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:09:26 : 10794 steps taken, and 3280 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:09:26 : 10800 steps taken, and 3214 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:09:27 : 10772 steps taken, and 3183 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:10:26 : 11019 steps taken, and 3350 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:10:26 : 11024 steps taken, and 3350 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:10:27 : 11031 steps taken, and 3278 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:10:27 : 11003 steps taken, and 3259 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:11:26 : 11254 steps taken, and 3412 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:11:27 : 11249 steps taken, and 3430 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:11:27 : 11261 steps taken, and 3346 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:11:27 : 11233 steps taken, and 3337 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:12:27 : 11484 steps taken, and 3487 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:12:27 : 11479 steps taken, and 3503 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:12:27 : 11492 steps taken, and 3413 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:12:27 : 11465 steps taken, and 3416 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:13:27 : 11713 steps taken, and 3564 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:13:27 : 11722 steps taken, and 3484 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:13:27 : 11709 steps taken, and 3576 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:13:27 : 11695 steps taken, and 3486 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:14:27 : 11944 steps taken, and 3636 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:14:27 : 11940 steps taken, and 3645 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:14:27 : 11954 steps taken, and 3548 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:14:27 : 11927 steps taken, and 3556 accepted.
+[3 : mcmc] Learn + convergence test @ 3680 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.260012 s (12026 evaluations, 3126.91 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00354503 s (2633 evaluations, 9.33406 s total)
+   emulrdrag : 0.00578893 s (1570 evaluations, 9.08862 s total)
+   emulbaosn : 0.00836493 s (1570 evaluations, 13.1329 s total)
+   emulmps : 0.0153211 s (2633 evaluations, 40.3406 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Learn + convergence test @ 3680 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.259732 s (12113 evaluations, 3146.14 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00340723 s (2656 evaluations, 9.04959 s total)
+   emulrdrag : 0.00581946 s (1585 evaluations, 9.22384 s total)
+   emulbaosn : 0.0083322 s (1585 evaluations, 13.2065 s total)
+   emulmps : 0.0155057 s (2656 evaluations, 41.1832 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 00:15:27 : 12173 steps taken, and 3699 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:15:27 : 12168 steps taken, and 3732 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:15:27 : 12182 steps taken, and 3616 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:15:28 : 12157 steps taken, and 3621 accepted.
+[2 : mcmc] Learn + convergence test @ 3680 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.260039 s (12324 evaluations, 3204.72 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00335766 s (2701 evaluations, 9.06903 s total)
+   emulrdrag : 0.00576107 s (1611 evaluations, 9.28108 s total)
+   emulbaosn : 0.00824725 s (1611 evaluations, 13.2863 s total)
+   emulmps : 0.0148106 s (2701 evaluations, 40.0035 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 00:16:27 : 12404 steps taken, and 3764 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:16:27 : 12398 steps taken, and 3789 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:16:28 : 12412 steps taken, and 3678 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:16:28 : 12387 steps taken, and 3698 accepted.
+[0 : mcmc] Learn + convergence test @ 3680 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.259738 s (12416 evaluations, 3224.91 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00337208 s (2719 evaluations, 9.16869 s total)
+   emulrdrag : 0.00568926 s (1621 evaluations, 9.2223 s total)
+   emulbaosn : 0.00819435 s (1621 evaluations, 13.283 s total)
+   emulmps : 0.0151829 s (2719 evaluations, 41.2822 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.302 = avg([0.2946, 0.3000, 0.3007, 0.3118])
+[0 : mcmc]  - Convergence of means: R-1 = 0.286718 after 14938 accepted steps = sum([3680, 3767, 3700, 3791])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[1 : mcmc] Progress @ 2026-12-10 00:17:27 : 12628 steps taken, and 3822 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:17:28 : 12634 steps taken, and 3745 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:17:28 : 12628 steps taken, and 3849 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:17:28 : 12612 steps taken, and 3779 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:18:27 : 12858 steps taken, and 3893 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:18:28 : 12859 steps taken, and 3915 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:18:28 : 12864 steps taken, and 3811 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:18:28 : 12843 steps taken, and 3841 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:19:27 : 13090 steps taken, and 3960 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:19:28 : 13095 steps taken, and 3870 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:19:28 : 13072 steps taken, and 3889 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:19:28 : 13090 steps taken, and 3986 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:20:27 : 13322 steps taken, and 4037 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:20:28 : 13327 steps taken, and 3934 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:20:28 : 13303 steps taken, and 3951 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:20:28 : 13323 steps taken, and 4053 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:21:27 : 13553 steps taken, and 4109 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:21:28 : 13558 steps taken, and 4014 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:21:28 : 13534 steps taken, and 4022 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:21:28 : 13555 steps taken, and 4120 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:22:28 : 13782 steps taken, and 4183 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:22:28 : 13788 steps taken, and 4084 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:22:28 : 13764 steps taken, and 4092 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:22:28 : 13785 steps taken, and 4192 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:23:28 : 14012 steps taken, and 4229 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:23:28 : 14017 steps taken, and 4149 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:23:28 : 13994 steps taken, and 4150 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:23:29 : 14015 steps taken, and 4264 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:24:28 : 14241 steps taken, and 4295 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:24:28 : 14248 steps taken, and 4235 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:24:28 : 14224 steps taken, and 4230 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:24:29 : 14245 steps taken, and 4345 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:25:28 : 14472 steps taken, and 4373 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:25:28 : 14479 steps taken, and 4307 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:25:29 : 14456 steps taken, and 4302 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:25:29 : 14478 steps taken, and 4425 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:26:28 : 14702 steps taken, and 4440 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:26:29 : 14708 steps taken, and 4382 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:26:29 : 14686 steps taken, and 4367 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:26:29 : 14707 steps taken, and 4497 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:27:28 : 14931 steps taken, and 4518 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:27:29 : 14937 steps taken, and 4466 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:27:29 : 14915 steps taken, and 4424 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:27:29 : 14936 steps taken, and 4569 accepted.
+[3 : mcmc] Learn + convergence test @ 4600 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.258899 s (15053 evaluations, 3897.21 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00350977 s (3296 evaluations, 11.5682 s total)
+   emulrdrag : 0.00578184 s (1966 evaluations, 11.3671 s total)
+   emulbaosn : 0.00832054 s (1966 evaluations, 16.3582 s total)
+   emulmps : 0.0152047 s (3296 evaluations, 50.1148 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 00:28:28 : 15163 steps taken, and 4588 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:28:29 : 15169 steps taken, and 4532 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:28:29 : 15147 steps taken, and 4499 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:28:29 : 15168 steps taken, and 4638 accepted.
+[1 : mcmc] Learn + convergence test @ 4600 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.258655 s (15212 evaluations, 3934.66 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00339707 s (3336 evaluations, 11.3326 s total)
+   emulrdrag : 0.00582219 s (1992 evaluations, 11.5978 s total)
+   emulbaosn : 0.00830603 s (1992 evaluations, 16.5456 s total)
+   emulmps : 0.0153114 s (3336 evaluations, 51.0787 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 4600 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.258732 s (15387 evaluations, 3981.11 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00336962 s (3372 evaluations, 11.3624 s total)
+   emulrdrag : 0.00567118 s (2009 evaluations, 11.3934 s total)
+   emulbaosn : 0.00817484 s (2009 evaluations, 16.4233 s total)
+   emulmps : 0.0151087 s (3372 evaluations, 50.9464 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 00:29:28 : 15394 steps taken, and 4657 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:29:29 : 15400 steps taken, and 4606 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:29:29 : 15378 steps taken, and 4567 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:29:29 : 15398 steps taken, and 4698 accepted.
+[2 : mcmc] Learn + convergence test @ 4600 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.25889 s (15508 evaluations, 4014.86 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00332785 s (3399 evaluations, 11.3114 s total)
+   emulrdrag : 0.00572778 s (2027 evaluations, 11.6102 s total)
+   emulbaosn : 0.00823046 s (2027 evaluations, 16.6831 s total)
+   emulmps : 0.0147374 s (3399 evaluations, 50.0925 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.300 = avg([0.2976, 0.2976, 0.2976, 0.3073])
+[0 : mcmc]  - Convergence of means: R-1 = 0.229597 after 18680 accepted steps = sum([4650, 4699, 4600, 4731])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[1 : mcmc] Progress @ 2026-12-10 00:30:28 : 15622 steps taken, and 4725 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:30:29 : 15627 steps taken, and 4680 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:30:29 : 15604 steps taken, and 4629 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:30:30 : 15629 steps taken, and 4761 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:31:29 : 15850 steps taken, and 4787 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:31:29 : 15855 steps taken, and 4736 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:31:29 : 15832 steps taken, and 4702 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:31:30 : 15856 steps taken, and 4829 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:32:29 : 16081 steps taken, and 4852 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:32:29 : 16086 steps taken, and 4796 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:32:29 : 16064 steps taken, and 4770 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:32:30 : 16087 steps taken, and 4893 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:33:29 : 16313 steps taken, and 4908 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:33:29 : 16318 steps taken, and 4867 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:33:29 : 16294 steps taken, and 4837 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:33:30 : 16319 steps taken, and 4963 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:34:29 : 16544 steps taken, and 4974 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:34:30 : 16548 steps taken, and 4940 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:34:30 : 16524 steps taken, and 4923 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:34:30 : 16549 steps taken, and 5039 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:35:29 : 16775 steps taken, and 5032 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:35:30 : 16755 steps taken, and 4996 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:35:30 : 16779 steps taken, and 5022 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:35:30 : 16779 steps taken, and 5112 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:36:29 : 17006 steps taken, and 5116 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:36:30 : 16986 steps taken, and 5072 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:36:30 : 17010 steps taken, and 5082 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:36:31 : 17009 steps taken, and 5185 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:37:29 : 17238 steps taken, and 5176 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:37:30 : 17217 steps taken, and 5153 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:37:30 : 17242 steps taken, and 5160 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:37:31 : 17241 steps taken, and 5254 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:38:30 : 17468 steps taken, and 5263 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:38:30 : 17472 steps taken, and 5221 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:38:30 : 17448 steps taken, and 5217 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:38:31 : 17471 steps taken, and 5331 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:39:30 : 17699 steps taken, and 5319 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:39:30 : 17702 steps taken, and 5300 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:39:30 : 17679 steps taken, and 5297 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:39:31 : 17701 steps taken, and 5408 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:40:30 : 17929 steps taken, and 5386 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:40:30 : 17932 steps taken, and 5376 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:40:30 : 17910 steps taken, and 5367 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:40:31 : 17930 steps taken, and 5476 accepted.
+[3 : mcmc] Learn + convergence test @ 5520 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.258164 s (18079 evaluations, 4667.35 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00350543 s (3964 evaluations, 13.8955 s total)
+   emulrdrag : 0.00579101 s (2363 evaluations, 13.6842 s total)
+   emulbaosn : 0.00833036 s (2363 evaluations, 19.6846 s total)
+   emulmps : 0.0151829 s (3964 evaluations, 60.1848 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 00:41:30 : 18161 steps taken, and 5461 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:41:30 : 18165 steps taken, and 5447 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:41:31 : 18143 steps taken, and 5442 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:41:31 : 18162 steps taken, and 5537 accepted.
+[1 : mcmc] Learn + convergence test @ 5520 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.257857 s (18368 evaluations, 4736.31 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.0034045 s (4031 evaluations, 13.7235 s total)
+   emulrdrag : 0.00579169 s (2404 evaluations, 13.9232 s total)
+   emulbaosn : 0.00829448 s (2404 evaluations, 19.9399 s total)
+   emulmps : 0.0152689 s (4031 evaluations, 61.549 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 00:42:30 : 18392 steps taken, and 5527 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:42:30 : 18396 steps taken, and 5518 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:42:31 : 18374 steps taken, and 5513 accepted.
+[0 : mcmc] Learn + convergence test @ 5520 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.258007 s (18398 evaluations, 4746.81 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00336722 s (4029 evaluations, 13.5665 s total)
+   emulrdrag : 0.00565107 s (2401 evaluations, 13.5682 s total)
+   emulbaosn : 0.00816133 s (2401 evaluations, 19.5954 s total)
+   emulmps : 0.0149525 s (4029 evaluations, 60.2436 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[3 : mcmc] Progress @ 2026-12-10 00:42:32 : 18394 steps taken, and 5616 accepted.
+[2 : mcmc] Learn + convergence test @ 5520 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.258149 s (18405 evaluations, 4751.22 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00333097 s (4033 evaluations, 13.4338 s total)
+   emulrdrag : 0.00570921 s (2406 evaluations, 13.7364 s total)
+   emulbaosn : 0.00822754 s (2406 evaluations, 19.7955 s total)
+   emulmps : 0.0146953 s (4033 evaluations, 59.2662 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.301 = avg([0.2990, 0.2933, 0.3041, 0.3085])
+[0 : mcmc]  - Convergence of means: R-1 = 0.155180 after 22211 accepted steps = sum([5530, 5534, 5520, 5627])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[1 : mcmc] Progress @ 2026-12-10 00:43:30 : 18622 steps taken, and 5597 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:43:31 : 18618 steps taken, and 5584 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:43:31 : 18596 steps taken, and 5579 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:43:32 : 18624 steps taken, and 5685 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:44:30 : 18854 steps taken, and 5663 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:44:31 : 18850 steps taken, and 5640 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:44:31 : 18829 steps taken, and 5645 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:44:32 : 18856 steps taken, and 5749 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:45:31 : 19084 steps taken, and 5721 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:45:31 : 19058 steps taken, and 5709 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:45:31 : 19081 steps taken, and 5718 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:45:32 : 19084 steps taken, and 5807 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:46:31 : 19316 steps taken, and 5785 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:46:31 : 19313 steps taken, and 5792 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:46:31 : 19291 steps taken, and 5791 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:46:32 : 19316 steps taken, and 5868 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:47:31 : 19547 steps taken, and 5849 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:47:31 : 19522 steps taken, and 5864 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:47:31 : 19545 steps taken, and 5865 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:47:32 : 19547 steps taken, and 5924 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:48:31 : 19778 steps taken, and 5928 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:48:31 : 19752 steps taken, and 5925 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:48:31 : 19776 steps taken, and 5935 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:48:32 : 19777 steps taken, and 5985 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:49:31 : 20009 steps taken, and 5983 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:49:31 : 19983 steps taken, and 5995 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:49:32 : 20008 steps taken, and 6001 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:49:32 : 20007 steps taken, and 6066 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:50:31 : 20240 steps taken, and 6039 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:50:31 : 20214 steps taken, and 6061 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:50:32 : 20239 steps taken, and 6063 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:50:32 : 20237 steps taken, and 6142 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:51:31 : 20474 steps taken, and 6112 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:51:32 : 20449 steps taken, and 6142 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:51:32 : 20473 steps taken, and 6138 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:51:32 : 20471 steps taken, and 6201 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:52:31 : 20704 steps taken, and 6176 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:52:32 : 20680 steps taken, and 6205 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:52:32 : 20704 steps taken, and 6192 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:52:33 : 20701 steps taken, and 6264 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:53:32 : 20936 steps taken, and 6255 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:53:32 : 20911 steps taken, and 6270 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:53:32 : 20935 steps taken, and 6257 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:53:33 : 20931 steps taken, and 6339 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:54:32 : 21168 steps taken, and 6326 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:54:32 : 21143 steps taken, and 6349 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:54:32 : 21167 steps taken, and 6319 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:54:33 : 21163 steps taken, and 6416 accepted.
+[3 : mcmc] Learn + convergence test @ 6440 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.257524 s (21274 evaluations, 5478.56 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00348428 s (4661 evaluations, 16.2402 s total)
+   emulrdrag : 0.00577324 s (2780 evaluations, 16.0496 s total)
+   emulbaosn : 0.00828969 s (2780 evaluations, 23.0453 s total)
+   emulmps : 0.0151364 s (4661 evaluations, 70.5508 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 00:55:32 : 21400 steps taken, and 6391 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:55:32 : 21374 steps taken, and 6408 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:55:33 : 21398 steps taken, and 6392 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:55:33 : 21394 steps taken, and 6480 accepted.
+[2 : mcmc] Learn + convergence test @ 6440 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.25749 s (21501 evaluations, 5536.3 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00330386 s (4714 evaluations, 15.5744 s total)
+   emulrdrag : 0.00568618 s (2812 evaluations, 15.9895 s total)
+   emulbaosn : 0.00819878 s (2812 evaluations, 23.055 s total)
+   emulmps : 0.0145991 s (4714 evaluations, 68.8201 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Learn + convergence test @ 6440 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.257194 s (21573 evaluations, 5548.44 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00339734 s (4731 evaluations, 16.0728 s total)
+   emulrdrag : 0.00577432 s (2822 evaluations, 16.2951 s total)
+   emulbaosn : 0.00827519 s (2822 evaluations, 23.3526 s total)
+   emulmps : 0.0151734 s (4731 evaluations, 71.7855 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Learn + convergence test @ 6440 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.257343 s (21598 evaluations, 5558.1 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00337776 s (4732 evaluations, 15.9835 s total)
+   emulrdrag : 0.0056565 s (2821 evaluations, 15.957 s total)
+   emulbaosn : 0.00815339 s (2821 evaluations, 23.0007 s total)
+   emulmps : 0.01487 s (4732 evaluations, 70.3648 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.299 = avg([0.2993, 0.2930, 0.3028, 0.3019])
+[0 : mcmc]  - Convergence of means: R-1 = 0.130483 after 25881 accepted steps = sum([6440, 6449, 6458, 6534])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[1 : mcmc] Progress @ 2026-12-10 00:56:32 : 21629 steps taken, and 6459 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:56:32 : 21607 steps taken, and 6463 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:56:33 : 21624 steps taken, and 6446 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:56:33 : 21624 steps taken, and 6545 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:57:32 : 21861 steps taken, and 6527 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:57:33 : 21840 steps taken, and 6536 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:57:33 : 21856 steps taken, and 6510 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:57:33 : 21856 steps taken, and 6610 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:58:32 : 22092 steps taken, and 6591 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:58:33 : 22071 steps taken, and 6602 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:58:33 : 22087 steps taken, and 6578 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:58:33 : 22086 steps taken, and 6679 accepted.
+[1 : mcmc] Progress @ 2026-12-10 00:59:32 : 22324 steps taken, and 6666 accepted.
+[0 : mcmc] Progress @ 2026-12-10 00:59:33 : 22318 steps taken, and 6656 accepted.
+[2 : mcmc] Progress @ 2026-12-10 00:59:33 : 22303 steps taken, and 6657 accepted.
+[3 : mcmc] Progress @ 2026-12-10 00:59:33 : 22317 steps taken, and 6737 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:00:33 : 22548 steps taken, and 6741 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:00:33 : 22526 steps taken, and 6727 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:00:33 : 22541 steps taken, and 6735 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:00:34 : 22540 steps taken, and 6811 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:01:33 : 22778 steps taken, and 6812 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:01:33 : 22758 steps taken, and 6796 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:01:34 : 22772 steps taken, and 6798 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:01:34 : 22771 steps taken, and 6869 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:02:33 : 23010 steps taken, and 6879 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:02:33 : 22992 steps taken, and 6853 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:02:34 : 23002 steps taken, and 6928 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:02:34 : 23005 steps taken, and 6874 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:03:33 : 23241 steps taken, and 6951 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:03:33 : 23223 steps taken, and 6921 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:03:34 : 23236 steps taken, and 6948 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:03:34 : 23234 steps taken, and 7009 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:04:34 : 23471 steps taken, and 7033 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:04:34 : 23452 steps taken, and 6975 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:04:34 : 23466 steps taken, and 7015 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:04:34 : 23464 steps taken, and 7083 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:05:34 : 23702 steps taken, and 7099 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:05:34 : 23684 steps taken, and 7048 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:05:34 : 23698 steps taken, and 7090 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:05:34 : 23694 steps taken, and 7149 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:06:34 : 23932 steps taken, and 7160 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:06:34 : 23915 steps taken, and 7125 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:06:34 : 23929 steps taken, and 7158 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:06:34 : 23925 steps taken, and 7228 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:07:34 : 24166 steps taken, and 7224 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:07:34 : 24147 steps taken, and 7178 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:07:34 : 24160 steps taken, and 7219 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:07:34 : 24155 steps taken, and 7296 accepted.
+[3 : mcmc] Learn + convergence test @ 7360 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.257151 s (24376 evaluations, 6268.3 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00348469 s (5340 evaluations, 18.6082 s total)
+   emulrdrag : 0.00574689 s (3184 evaluations, 18.2981 s total)
+   emulbaosn : 0.0083246 s (3184 evaluations, 26.5055 s total)
+   emulmps : 0.0151201 s (5340 evaluations, 80.7413 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Progress @ 2026-12-10 01:08:34 : 24395 steps taken, and 7298 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:08:34 : 24378 steps taken, and 7243 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:08:34 : 24389 steps taken, and 7290 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:08:35 : 24385 steps taken, and 7363 accepted.
+[1 : mcmc] Learn + convergence test @ 7360 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256852 s (24622 evaluations, 6324.22 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00339864 s (5401 evaluations, 18.356 s total)
+   emulrdrag : 0.00576213 s (3220 evaluations, 18.554 s total)
+   emulbaosn : 0.00826723 s (3220 evaluations, 26.6205 s total)
+   emulmps : 0.015138 s (5401 evaluations, 81.7602 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Progress @ 2026-12-10 01:09:34 : 24611 steps taken, and 7316 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:09:34 : 24627 steps taken, and 7360 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:09:34 : 24620 steps taken, and 7350 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:09:35 : 24617 steps taken, and 7434 accepted.
+[0 : mcmc] Learn + convergence test @ 7360 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256987 s (24645 evaluations, 6333.44 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00337025 s (5399 evaluations, 18.196 s total)
+   emulrdrag : 0.00566801 s (3220 evaluations, 18.251 s total)
+   emulbaosn : 0.00813383 s (3220 evaluations, 26.1909 s total)
+   emulmps : 0.0148549 s (5399 evaluations, 80.2014 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[2 : mcmc] Learn + convergence test @ 7360 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.257014 s (24757 evaluations, 6362.9 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00329631 s (5427 evaluations, 17.8891 s total)
+   emulrdrag : 0.00567341 s (3237 evaluations, 18.3648 s total)
+   emulbaosn : 0.00816525 s (3237 evaluations, 26.4309 s total)
+   emulmps : 0.0145602 s (5427 evaluations, 79.0183 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.297 = avg([0.3000, 0.2941, 0.2960, 0.2974])
+[0 : mcmc]  - Convergence of means: R-1 = 0.113192 after 29632 accepted steps = sum([7388, 7406, 7360, 7478])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[0 : mcmc] Progress @ 2026-12-10 01:10:34 : 24852 steps taken, and 7415 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:10:34 : 24838 steps taken, and 7388 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:10:34 : 24859 steps taken, and 7422 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:10:35 : 24847 steps taken, and 7501 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:11:35 : 25083 steps taken, and 7487 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:11:35 : 25090 steps taken, and 7486 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:11:35 : 25070 steps taken, and 7453 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:11:35 : 25079 steps taken, and 7567 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:12:35 : 25312 steps taken, and 7564 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:12:35 : 25299 steps taken, and 7521 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:12:35 : 25321 steps taken, and 7556 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:12:35 : 25308 steps taken, and 7627 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:13:35 : 25529 steps taken, and 7585 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:13:35 : 25542 steps taken, and 7630 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:13:35 : 25552 steps taken, and 7623 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:13:35 : 25538 steps taken, and 7689 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:14:35 : 25760 steps taken, and 7644 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:14:35 : 25773 steps taken, and 7692 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:14:35 : 25783 steps taken, and 7693 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:14:35 : 25769 steps taken, and 7760 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:15:35 : 26004 steps taken, and 7761 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:15:35 : 25992 steps taken, and 7704 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:15:35 : 26015 steps taken, and 7754 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:15:36 : 26001 steps taken, and 7839 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:16:35 : 26222 steps taken, and 7771 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:16:35 : 26232 steps taken, and 7828 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:16:35 : 26244 steps taken, and 7814 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:16:36 : 26230 steps taken, and 7890 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:17:35 : 26463 steps taken, and 7902 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:17:35 : 26454 steps taken, and 7839 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:17:36 : 26475 steps taken, and 7877 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:17:36 : 26461 steps taken, and 7965 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:18:35 : 26684 steps taken, and 7906 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:18:36 : 26705 steps taken, and 7934 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:18:36 : 26695 steps taken, and 7961 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:18:36 : 26691 steps taken, and 8031 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:19:36 : 26914 steps taken, and 7971 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:19:36 : 26925 steps taken, and 8019 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:19:36 : 26935 steps taken, and 7995 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:19:36 : 26921 steps taken, and 8102 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:20:36 : 27145 steps taken, and 8033 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:20:36 : 27155 steps taken, and 8093 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:20:36 : 27165 steps taken, and 8069 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:20:37 : 27151 steps taken, and 8163 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:21:36 : 27376 steps taken, and 8092 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:21:36 : 27385 steps taken, and 8171 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:21:36 : 27397 steps taken, and 8136 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:21:37 : 27382 steps taken, and 8231 accepted.
+[3 : mcmc] Learn + convergence test @ 8280 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256827 s (27565 evaluations, 7079.43 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00348305 s (6036 evaluations, 21.0237 s total)
+   emulrdrag : 0.0057419 s (3603 evaluations, 20.6881 s total)
+   emulbaosn : 0.00831811 s (3603 evaluations, 29.9702 s total)
+   emulmps : 0.0150914 s (6036 evaluations, 91.0919 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Progress @ 2026-12-10 01:22:36 : 27616 steps taken, and 8238 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:22:36 : 27608 steps taken, and 8159 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:22:36 : 27628 steps taken, and 8207 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:22:37 : 27613 steps taken, and 8291 accepted.
+[0 : mcmc] Learn + convergence test @ 8280 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256727 s (27763 evaluations, 7127.5 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00336819 s (6080 evaluations, 20.4786 s total)
+   emulrdrag : 0.00567417 s (3626 evaluations, 20.5745 s total)
+   emulbaosn : 0.00814247 s (3626 evaluations, 29.5246 s total)
+   emulmps : 0.0148002 s (6080 evaluations, 89.9854 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Progress @ 2026-12-10 01:23:36 : 27844 steps taken, and 8300 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:23:36 : 27838 steps taken, and 8217 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:23:36 : 27858 steps taken, and 8268 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:23:37 : 27842 steps taken, and 8365 accepted.
+[1 : mcmc] Learn + convergence test @ 8280 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256526 s (27938 evaluations, 7166.81 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00340322 s (6128 evaluations, 20.855 s total)
+   emulrdrag : 0.00578212 s (3654 evaluations, 21.1279 s total)
+   emulbaosn : 0.00827592 s (3654 evaluations, 30.2402 s total)
+   emulmps : 0.0151413 s (6128 evaluations, 92.7861 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Progress @ 2026-12-10 01:24:36 : 28073 steps taken, and 8356 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:24:36 : 28068 steps taken, and 8273 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:24:36 : 28088 steps taken, and 8321 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:24:37 : 28071 steps taken, and 8421 accepted.
+[2 : mcmc] Learn + convergence test @ 8280 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256686 s (28091 evaluations, 7210.56 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00329579 s (6158 evaluations, 20.2955 s total)
+   emulrdrag : 0.00569667 s (3671 evaluations, 20.9125 s total)
+   emulbaosn : 0.00815104 s (3671 evaluations, 29.9225 s total)
+   emulmps : 0.0145757 s (6158 evaluations, 89.7574 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.294 = avg([0.2989, 0.2893, 0.2928, 0.2962])
+[0 : mcmc]  - Convergence of means: R-1 = 0.088612 after 33406 accepted steps = sum([8366, 8330, 8280, 8430])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[0 : mcmc] Progress @ 2026-12-10 01:25:36 : 28295 steps taken, and 8420 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:25:37 : 28286 steps taken, and 8347 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:25:37 : 28319 steps taken, and 8396 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:25:37 : 28291 steps taken, and 8486 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:26:36 : 28523 steps taken, and 8487 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:26:37 : 28517 steps taken, and 8415 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:26:37 : 28550 steps taken, and 8468 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:26:37 : 28521 steps taken, and 8555 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:27:37 : 28754 steps taken, and 8569 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:27:37 : 28748 steps taken, and 8478 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:27:37 : 28781 steps taken, and 8533 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:27:38 : 28752 steps taken, and 8618 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:28:37 : 28982 steps taken, and 8626 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:28:37 : 29010 steps taken, and 8604 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:28:37 : 28977 steps taken, and 8546 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:28:38 : 28981 steps taken, and 8700 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:29:37 : 29211 steps taken, and 8685 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:29:37 : 29206 steps taken, and 8609 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:29:37 : 29240 steps taken, and 8677 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:29:38 : 29210 steps taken, and 8761 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:30:37 : 29440 steps taken, and 8737 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:30:37 : 29469 steps taken, and 8738 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:30:38 : 29436 steps taken, and 8673 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:30:38 : 29438 steps taken, and 8835 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:31:37 : 29670 steps taken, and 8809 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:31:38 : 29698 steps taken, and 8799 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:31:38 : 29665 steps taken, and 8748 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:31:38 : 29666 steps taken, and 8908 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:32:37 : 29898 steps taken, and 8872 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:32:38 : 29928 steps taken, and 8869 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:32:38 : 29894 steps taken, and 8815 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:32:38 : 29895 steps taken, and 8991 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:33:37 : 30127 steps taken, and 8939 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:33:38 : 30122 steps taken, and 8896 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:33:38 : 30158 steps taken, and 8930 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:33:38 : 30124 steps taken, and 9050 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:34:37 : 30357 steps taken, and 9022 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:34:38 : 30388 steps taken, and 8992 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:34:38 : 30354 steps taken, and 8963 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:34:38 : 30354 steps taken, and 9110 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:35:37 : 30587 steps taken, and 9082 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:35:38 : 30618 steps taken, and 9070 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:35:38 : 30582 steps taken, and 9029 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:35:38 : 30583 steps taken, and 9180 accepted.
+[3 : mcmc] Learn + convergence test @ 9200 samples accepted.
+[3 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256696 s (30641 evaluations, 7865.43 s total)
+[3 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.0034878 s (6710 evaluations, 23.4031 s total)
+   emulrdrag : 0.00574295 s (4003 evaluations, 22.989 s total)
+   emulbaosn : 0.00831606 s (4003 evaluations, 33.2892 s total)
+   emulmps : 0.015126 s (6710 evaluations, 101.496 s total)
+[3 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Progress @ 2026-12-10 01:36:37 : 30817 steps taken, and 9154 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:36:38 : 30849 steps taken, and 9137 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:36:38 : 30813 steps taken, and 9247 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:36:38 : 30813 steps taken, and 9095 accepted.
+[0 : mcmc] Learn + convergence test @ 9200 samples accepted.
+[0 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.25661 s (30992 evaluations, 7952.85 s total)
+[0 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00337935 s (6788 evaluations, 22.9391 s total)
+   emulrdrag : 0.00567734 s (4048 evaluations, 22.9819 s total)
+   emulbaosn : 0.008131 s (4048 evaluations, 32.9143 s total)
+   emulmps : 0.0147982 s (6788 evaluations, 100.45 s total)
+[0 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[1 : mcmc] Learn + convergence test @ 9200 samples accepted.
+[1 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256357 s (31058 evaluations, 7961.95 s total)
+[1 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00340533 s (6811 evaluations, 23.1937 s total)
+   emulrdrag : 0.00577948 s (4063 evaluations, 23.482 s total)
+   emulbaosn : 0.00826599 s (4063 evaluations, 33.5847 s total)
+   emulmps : 0.0151374 s (6811 evaluations, 103.101 s total)
+[1 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] Progress @ 2026-12-10 01:37:38 : 31048 steps taken, and 9213 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:37:38 : 31079 steps taken, and 9207 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:37:39 : 31043 steps taken, and 9318 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:37:39 : 31043 steps taken, and 9165 accepted.
+[2 : mcmc] Learn + convergence test @ 9200 samples accepted.
+[2 : likelihoodcollection] Average computation time:
+   roman_real.combo_3x2pt : 0.256526 s (31162 evaluations, 7993.87 s total)
+[2 : theorycollection] Average computation time:
+   sigma8_from_pk : 0.00329914 s (6838 evaluations, 22.5595 s total)
+   emulrdrag : 0.00570909 s (4077 evaluations, 23.276 s total)
+   emulbaosn : 0.00814734 s (4077 evaluations, 33.2167 s total)
+   emulmps : 0.0146311 s (6838 evaluations, 100.048 s total)
+[2 : mcmc] Ready to check convergence and learn a new proposal covmat (waiting for the rest...)
+[0 : mcmc] All chains are ready to check convergence and learn a new proposal covmat
+[0 : mcmc]  - Acceptance rate: 0.293 = avg([0.2939, 0.2902, 0.2939, 0.2956])
+[0 : mcmc]  - Convergence of means: R-1 = 0.073742 after 37052 accepted steps = sum([9247, 9244, 9200, 9361])
+[0 : mcmc]  - Updated covariance matrix of proposal pdf.
+[0 : mcmc] Progress @ 2026-12-10 01:38:38 : 31281 steps taken, and 9275 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:38:38 : 31301 steps taken, and 9274 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:38:39 : 31269 steps taken, and 9389 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:38:39 : 31263 steps taken, and 9217 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:39:38 : 31508 steps taken, and 9336 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:39:38 : 31528 steps taken, and 9345 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:39:39 : 31497 steps taken, and 9456 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:39:39 : 31492 steps taken, and 9281 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:40:38 : 31739 steps taken, and 9410 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:40:39 : 31758 steps taken, and 9412 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:40:39 : 31726 steps taken, and 9511 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:40:39 : 31722 steps taken, and 9348 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:41:38 : 31969 steps taken, and 9475 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:41:39 : 31989 steps taken, and 9468 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:41:39 : 31951 steps taken, and 9405 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:41:39 : 31956 steps taken, and 9581 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:42:38 : 32200 steps taken, and 9533 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:42:39 : 32220 steps taken, and 9535 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:42:39 : 32183 steps taken, and 9467 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:42:39 : 32189 steps taken, and 9647 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:43:38 : 32429 steps taken, and 9589 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:43:39 : 32449 steps taken, and 9609 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:43:39 : 32412 steps taken, and 9533 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:43:40 : 32418 steps taken, and 9712 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:44:38 : 32658 steps taken, and 9649 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:44:39 : 32678 steps taken, and 9678 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:44:40 : 32641 steps taken, and 9592 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:44:40 : 32646 steps taken, and 9779 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:45:39 : 32889 steps taken, and 9715 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:45:39 : 32909 steps taken, and 9759 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:45:40 : 32871 steps taken, and 9669 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:45:40 : 32878 steps taken, and 9837 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:46:39 : 33118 steps taken, and 9773 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:46:39 : 33139 steps taken, and 9816 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:46:40 : 33100 steps taken, and 9721 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:46:40 : 33107 steps taken, and 9903 accepted.
+[0 : mcmc] Progress @ 2026-12-10 01:47:39 : 33347 steps taken, and 9846 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:47:39 : 33368 steps taken, and 9881 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:47:40 : 33330 steps taken, and 9779 accepted.
+[3 : mcmc] Progress @ 2026-12-10 01:47:40 : 33336 steps taken, and 9971 accepted.
+[3 : mcmc] Reached maximum number of accepted steps allowed (10000). Stopping.
+[0 : mcmc] Progress @ 2026-12-10 01:48:39 : 33584 steps taken, and 9915 accepted.
+[1 : mcmc] Progress @ 2026-12-10 01:48:40 : 33606 steps taken, and 9941 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:48:40 : 33568 steps taken, and 9847 accepted.
+[1 : mcmc] Reached maximum number of accepted steps allowed (10000). Stopping.
+[0 : mcmc] Progress @ 2026-12-10 01:49:39 : 33834 steps taken, and 9990 accepted.
+[2 : mcmc] Progress @ 2026-12-10 01:49:40 : 33817 steps taken, and 9921 accepted.
+[0 : mcmc] Reached maximum number of accepted steps allowed (10000). Stopping.
+[2 : mcmc] Reached maximum number of accepted steps allowed (10000). Stopping.
+[1 : roman_real.combo_3x2pt] Average evaluation time for roman_real.combo_3x2pt: 0.25608 s  (33787 evaluations)
+[1 : sigma8_from_pk] Average evaluation time for sigma8_from_pk: 0.00340443 s  (7411 evaluations)
+[1 : emulrdrag] Average evaluation time for emulrdrag: 0.00576949 s  (4419 evaluations)
+[1 : emulbaosn] Average evaluation time for emulbaosn: 0.00824859 s  (4419 evaluations)
+[1 : emulmps] Average evaluation time for emulmps: 0.015093 s  (7411 evaluations)
+[3 : roman_real.combo_3x2pt] Average evaluation time for roman_real.combo_3x2pt: 0.256564 s  (33456 evaluations)
+[3 : sigma8_from_pk] Average evaluation time for sigma8_from_pk: 0.00347799 s  (7327 evaluations)
+[0 : mcmc] Sampling complete after 40000 accepted steps.
+[2 : roman_real.combo_3x2pt] Average evaluation time for roman_real.combo_3x2pt: 0.256005 s  (34057 evaluations)
+[3 : emulrdrag] Average evaluation time for emulrdrag: 0.00574202 s  (4372 evaluations)
+[0 : roman_real.combo_3x2pt] Average evaluation time for roman_real.combo_3x2pt: 0.256265 s  (33861 evaluations)
+[2 : sigma8_from_pk] Average evaluation time for sigma8_from_pk: 0.0032874 s  (7469 evaluations)
+[3 : emulbaosn] Average evaluation time for emulbaosn: 0.00830825 s  (4372 evaluations)
+[2 : emulrdrag] Average evaluation time for emulrdrag: 0.00567886 s  (4454 evaluations)
+[2 : emulbaosn] Average evaluation time for emulbaosn: 0.00813823 s  (4454 evaluations)
+[2 : emulmps] Average evaluation time for emulmps: 0.0145825 s  (7469 evaluations)
+[0 : sigma8_from_pk] Average evaluation time for sigma8_from_pk: 0.00337718 s  (7414 evaluations)
+[0 : emulrdrag] Average evaluation time for emulrdrag: 0.00566285 s  (4422 evaluations)
+[0 : emulbaosn] Average evaluation time for emulbaosn: 0.00812548 s  (4422 evaluations)
+[3 : emulmps] Average evaluation time for emulmps: 0.015098 s  (7327 evaluations)
+[0 : emulmps] Average evaluation time for emulmps: 0.014751 s  (7414 evaluations)
+[0m[0m[0m[0m
