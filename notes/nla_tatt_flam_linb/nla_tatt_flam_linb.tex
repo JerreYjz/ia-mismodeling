@@ -1,0 +1,467 @@
+% NLA, TATT and their redshift variants on FLAMINGO with linear bias on the
+% dark matter: step 2 of the IA and galaxy-bias ladder.
+% Build with assets/build_note.sh of the summary-notes skill.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Om}{\Omega_{\rm m}}
+\newcommand{\bTA}{b_{\rm TA}}
+\newcommand{\KO}{K_0}
+\newcommand{\FoB}{{\rm FoB}}
+\newcommand{\PNL}{P_{\rm NL}}
+\newcommand{\hMpc}{\,h\,{\rm Mpc}^{-1}}
+
+% =====================================================================
+% Numbers
+% =====================================================================
+% Part 1: results, analysis/cut_validation/flam_linb_test/results.json
+% (Fisher rows; TATT: the --extra-starts rows "|xs|"), through
+% plots/fob_flam_linb/data.json; minimizer: results_min.json; no-beta:
+% results_nobeta.json; shift split: flam_linb_test/shift_split.py.
+% FoB = max(|mu_Om|, |mu_S8|).
+% Statements resting on Part 1:
+%   - 2x2pt: every model passes to K0 0.8 (Summary, Results).
+%   - 3x2pt: zp variants pass everywhere; NLA to 0.4, TATT to 0.6, NLAz to 0.15, TATTz to 0.25.
+%   - Cosmic shear: TATT fails from 0.5 or 0.6; the others stay below 0.3 (TATTzp marginal).
+%   - TATT sits at b_TA = 0 with eta2 at +-5 (TATT's minima).
+\newif\ifnumbersfinal
+\numbersfinaltrue
+\newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
+\newcommand{\twoMax}{\refresh{0.21}}          % largest 2x2pt FoB, any model (NLA, K0 0.6)
+\newcommand{\twoFloor}{\refresh{0.08}}        % 2x2pt FoB of every model at K0 0.05
+\newcommand{\csNLAmax}{\refresh{0.28}}        % largest cs FoB of NLA (K0 0.35)
+\newcommand{\csNLAlo}{\refresh{0.25}}         % cs NLA FoB at K0 0.25
+\newcommand{\csTATTpass}{\refresh{0.27}}      % cs TATT FoB at K0 0.4 (0.265)
+\newcommand{\csTATTfiveA}{\refresh{0.25}}     % cs TATT, K0 0.5, minimizer (eta2 = +2 minimum)
+\newcommand{\csTATTfiveB}{\refresh{0.41}}     % cs TATT, K0 0.5, Fisher at the eta2 = -5 minimum
+\newcommand{\csTATTsix}{\refresh{0.46}}       % cs TATT, K0 0.6, Fisher (minimizer 0.51)
+\newcommand{\csTATTsixMin}{\refresh{0.51}}
+\newcommand{\csTATTzpSix}{\refresh{0.29}}     % cs TATTzp K0 0.6 Fisher (minimizer 0.32)
+\newcommand{\csTATTzpSixMin}{\refresh{0.32}}
+\newcommand{\csTATTzpEight}{\refresh{0.34}}   % cs TATTzp K0 0.8 Fisher (minimizer 0.31)
+\newcommand{\csTATTzpEightMin}{\refresh{0.31}}
+\newcommand{\csNLAzpSixMin}{\refresh{0.31}}   % cs NLAzp K0 0.6 minimizer (Fisher 0.27)
+\newcommand{\threeNLApass}{\refresh{0.27}}    % 3x2 NLA K0 0.4
+\newcommand{\threeNLAfail}{\refresh{0.31}}    % 3x2 NLA K0 0.5
+\newcommand{\threeNLAzPass}{\refresh{0.23}}   % 3x2 NLAz K0 0.15
+\newcommand{\threeNLAzFail}{\refresh{0.36}}   % 3x2 NLAz K0 0.2
+\newcommand{\threeNLAzMax}{\refresh{0.48}}    % 3x2 NLAz largest (K0 0.6)
+\newcommand{\threeTATTpass}{\refresh{0.27}}   % 3x2 TATT K0 0.6
+\newcommand{\threeTATTfail}{\refresh{0.31}}   % 3x2 TATT K0 0.8 (minimizer 0.33)
+\newcommand{\threeTATTzPass}{\refresh{0.30}}  % 3x2 TATTz K0 0.25 (0.295; minimizer 0.31)
+\newcommand{\threeTATTzPassMin}{\refresh{0.31}}
+\newcommand{\threeTATTzFail}{\refresh{0.37}}  % 3x2 TATTz K0 0.3
+\newcommand{\threeZpMax}{\refresh{0.21}}      % largest 3x2 FoB of NLAzp and TATTzp
+\newcommand{\minDiff}{\refresh{0.05}}         % largest |FoB_min - FoB_Fisher| outside the TATT basin case
+% no-beta comparison (results_nobeta.json against results.json)
+\newcommand{\nbTwoLow}{\refresh{0.006}}       % 2x2 NLA K0 0.05 FoB without beta (with: 0.081)
+\newcommand{\nbTwoLowB}{\refresh{0.081}}
+\newcommand{\nbTwoSixS}{\refresh{$-0.30$}}    % 2x2 NLA K0 0.6 mu_S8 without beta (with: -0.21)
+\newcommand{\nbTwoSixSB}{\refresh{$-0.21$}}
+\newcommand{\nbThreeNLAz}{\refresh{0.40}}     % 3x2 NLAz K0 0.2 FoB without beta (with: 0.36)
+% shift split, cs NLA (shift_split.py)
+\newcommand{\splitPlusS}{\refresh{$-0.42$}}   % mu_S8 from the xi_+ residual, K0 0.6
+\newcommand{\splitMinusS}{\refresh{$+0.44$}}  % mu_S8 from the xi_- residual, K0 0.6
+\newcommand{\splitAddOm}{\refresh{$+0.18$}}   % mu_Om from the xi_- rows added at 0.8
+\newcommand{\csNLAsix}{\refresh{0.26}}        % cs NLA K0 0.6
+\newcommand{\csNLAeight}{\refresh{0.14}}      % cs NLA K0 0.8
+% Part 2: inputs (make_beta_dm.py, make_fid_dv.py, make_jobs.py)
+\newcommand{\betaOneZero}{1.03}    % beta_gg, z = 0, k = 1 h/Mpc
+\newcommand{\betaThreeZero}{1.10}  % beta_gg, z = 0, k = 3
+\newcommand{\betaOneThree}{1.002}  % beta_gg, z = 3, k = 1
+\newcommand{\baryLSzero}{1.0086}   % bary_LS at z = 0
+\newcommand{\baryLSfour}{1.0153}   % bary_LS at z = 4
+\newcommand{\chiGalTwo}{0.04}      % chi2 of the galaxy beta piece inside gamma_t 0.2, w 0.2
+\newcommand{\chiGalSix}{0.13}      % same, gamma_t 0.6
+\newcommand{\chiIA}{0.001}         % chi2 of the IA beta piece, gamma_t 0.6
+
+\begin{document}
+
+\begin{center}
+  {\LARGE NLA, TATT and their redshift variants on FLAMINGO\par}
+  \vspace{0.6em}
+  {\large Step 2 of the IA and galaxy-bias tests: FLAMINGO's alignments with linear bias on its dark matter\par}
+  \vspace{0.6em}
+  {\large December 2026\par}
+\end{center}
+\vspace{1em}
+
+\section{Summary}
+\label{sec:summary}
+
+\paragraph{The question.}
+When the intrinsic alignments are FLAMINGO's and the galaxies are a
+linearly biased tracer of FLAMINGO's dark matter, up to which scale cut
+is each of six IA models (NLA, TATT, and their per-bin variants z and
+zp), all with linear bias, unbiased in $\Om$ and $S_8$ for Roman cosmic
+shear, 2x2pt and 3x2pt?
+
+\paragraph{The answer.}
+\begin{itemize}
+  \item \emph{2x2pt:} every model passes at every $\gamma_t$ cut up to
+    $\KO=0.8$ ($\FoB\le\twoMax$).
+  \item \emph{3x2pt} ($\gamma_t$ at 0.2):
+    \begin{itemize}
+      \item NLAzp and TATTzp pass at every cut ($\le\threeZpMax$).
+      \item NLA passes up to $\KO=0.4$ (\threeNLApass; \threeNLAfail{}
+        at 0.5).
+      \item TATT passes up to 0.6 (\threeTATTpass; \threeTATTfail{} at
+        0.8).
+      \item TATTz passes only up to 0.25, and only just
+        (\threeTATTzPass; the minimizer gives \threeTATTzPassMin).
+      \item NLAz passes only up to 0.15 (\threeNLAzPass;
+        \threeNLAzFail{} at 0.2).
+    \end{itemize}
+  \item \emph{Cosmic shear:}
+    \begin{itemize}
+      \item NLA, NLAz and TATTz stay below 0.3 at every cut. NLA sits
+        at \csNLAlo{} to \csNLAmax{} from $\KO=0.25$ to 0.6.
+      \item NLAzp also stays below 0.3 in the Fisher scan, but the
+        minimizer gives \csNLAzpSixMin{} at $\KO=0.6$.
+      \item TATTzp is at the threshold from 0.6.
+      \item TATT fails from 0.5 or 0.6, depending on which of its two
+        minima it is in.
+    \end{itemize}
+\end{itemize}
+
+\paragraph{Failed checks, first.}
+\begin{itemize}
+  \item \emph{TATT's fits are not physical.} In every probe the
+    density-weighting $\bTA$ sits at its lower bound 0, and the
+    tidal-torquing amplitude $A_2$ is near zero ($|A_2|\lesssim0.3$),
+    with its redshift slope $\eta_2$ at the $\pm5$ bounds. Two minima
+    with nearly equal $\chi^2$ ($\eta_2\approx+2$ and $\eta_2=-5$) give
+    different shifts. In cosmic shear at $\KO=0.5$ the figure of bias
+    is \csTATTfiveA{} in one and \csTATTfiveB{} in the other
+    (Section~\ref{sec:tatt}, TATT's minima).
+  \item \emph{TATT is worse than NLA in cosmic shear from $\KO=0.5$,}
+    and the TATTz and TATTzp variants have their $\bTA$ at 0 as well.
+    The extra terms absorb residuals that NLA leaves, and this moves
+    $\Om$.
+  \item \emph{NLA's figure of bias in cosmic shear is a cancellation.}
+    At $\KO=0.6$ the $\xi_+$ residual alone shifts $S_8$ by
+    \splitPlusS{} $\sigma$ and the $\xi_-$ residual by \splitMinusS.
+    The drop from \csNLAsix{} to \csNLAeight{} at $\KO=0.8$ is more
+    cancellation, not a smaller model error
+    (Appendix~\ref{app:checks}, Numerical checks).
+\end{itemize}
+
+\paragraph{How.}
+The data vector is noise-free:
+\begin{itemize}
+  \item cosmolike's linear-bias 3x2pt at the D3A cosmology, with
+    FLAMINGO's linear bias per lens bin;
+  \item FLAMINGO's IA spectra (truth S1D);
+  \item FLAMINGO's ratio of dark-matter to total-matter power put on
+    $P_{gg}$, $P_{gm}$ and the $\gamma_t$ IA term, so that the
+    galaxies trace the dark matter.
+\end{itemize}
+Every decision is listed in Section~\ref{sec:decisions}, Decisions.
+The figure of bias is the linear Fisher shift, checked with the
+minimizer at 15 cuts.
+
+\paragraph{Limits.}
+\begin{itemize}
+  \item One simulation and one IA sample.
+  \item Linear Fisher shifts, about reference points that for the TATT
+    family sit at prior bounds (Appendix~\ref{app:open}, Open issues).
+  \item Shear calibration is fixed at its true value.
+\end{itemize}
+
+
+\section{Decisions}
+\label{sec:decisions}
+
+The test was specified as linear bias with $P_{gm}\approx b_1P_{mm}$ and
+$P_{gI}\approx b_1P_{mI}$, where the galaxy-side $m$ is FLAMINGO's dark
+matter. These are the choices made to build it.
+
+\begin{enumerate}
+  \item \emph{Linear bias on the dark matter, $\delta_g=b_1\delta_{\rm dm}$,
+    with dark and total matter fully correlated.} Then, against the
+    total matter that lensing sees,
+    \begin{equation}
+      P_{gm}=b_1\,\beta_{gm}\,\PNL,\qquad P_{gg}=b_1^2\,\beta_{gg}\,\PNL,\qquad
+      P_{gI}=b_1\,\beta_{gm}\,P_{GI},
+    \end{equation}
+    with $\beta_{gg}=P_{\rm dm}/P_{\rm tot}$ and
+    $\beta_{gm}=\sqrt{\beta_{gg}}$. The full correlation is an
+    assumption: the cross-spectrum of dark and total matter was not
+    measured.
+  \item \emph{$\beta$ is a ratio taken from FLAMINGO, applied to
+    Halofit.} The data's matter power stays the model's own (emulated
+    linear power with Halofit), as in every data vector of this project,
+    and only the ratio $P_{\rm dm}/P_{\rm tot}$ comes from FLAMINGO
+    (the SWIFT on-the-fly spectra of the cold dark matter and of all
+    matter, L1\_m8, 13 snapshots from $z=0$ to 4). Using FLAMINGO's
+    $P_{\rm dm}$ directly would put the difference between FLAMINGO's
+    and Halofit's matter power into $\gamma_t$ and $w$ but not into
+    $\xi_\pm$, which is a matter-power error rather than a bias error.
+  \item \emph{$\beta$ is normalized to 1 at large scales}, by its mode-weighted
+    mean over $0.01<k<0.05\hMpc$ (\baryLSzero{} at $z=0$, rising to
+    \baryLSfour{} at $z=4$, close to the neutrino factor
+    $(1-f_\nu)^{-2}$). So $b_1$ keeps its meaning as the large-scale
+    bias against total matter, the same $b_1$ as step 1: FLAMINGO's
+    $\sqrt{P_{hh}/\PNL}$ at $k\le0.07\hMpc$, divided by the S1D
+    correction $\bar C$ and averaged over each lens $n(z)$
+    (1.259, 1.345, 1.430, 1.532, 1.665, 1.844, 2.128, 2.959). Only the
+    scale dependence of $\beta$ enters (Figure~\ref{fig:beta}): 1.002 at
+    $k=0.1\hMpc$, \betaOneZero{} at 1 and \betaThreeZero{} at 3 at
+    $z=0$, fading with redshift (\betaOneThree{} at $k=1$, $z=3$).
+    $\beta=1$ below the first SWIFT point and is held flat above
+    $k=10\hMpc$.
+  \item \emph{$\xi_\pm$ is unchanged}: lensing sees total matter, and
+    the IA spectra of truth S1D are already against total matter.
+  \item \emph{The IA truth is S1D}: FLAMINGO L1\_m8 GI and II spectra,
+    with $P_{GI}$ from the direct dark-matter measurement moved to
+    total matter (the truth of the error-budget note).
+  \item \emph{The fits are those of step 1}, with all six IA models
+    and linear bias:
+    \begin{itemize}
+      \item $b_1$ free in $\mathcal{U}(0.4,4)$; $\Delta z$ with
+        $\mathcal{N}(0,0.002)$; shear calibration fixed at 0;
+        Planck-width priors on $n_{\rm s}$, $H_0$, $\Omega_{\rm b}h^2$.
+      \item NLA and TATT as power laws in $(1+z)/1.62$.
+      \item z: one $A_1$ (and one $A_2$) per source bin, constant
+        across the bin, with one shared $\bTA$.
+      \item zp: the per-bin amplitudes times one shared power law.
+      \item IA bounds: $(-5,5)$, or $(-5,10)$ for per-bin $A_1$;
+        $\bTA$ in $(0,2)$.
+    \end{itemize}
+  \item \emph{Reference starts.} The reference fit (IA at the true
+    cosmology) starts from fixed values, since there are no injected
+    IA parameters to start from. The per-bin models are restarted
+    along a trend, and TATT is refitted from three more starts
+    (lowest $\chi^2$ kept).
+  \item \emph{The cuts are those of step 1:}
+    \begin{itemize}
+      \item cosmic shear: $\xi_\pm$ at $\KO$;
+      \item 2x2pt: $\gamma_t$ at $\KO$, $w$ at 0.2 (lens bin 8 at
+        0.15);
+      \item 3x2pt: $\xi_\pm$ at $\KO$, $\gamma_t$ at 0.2, $w$ as in
+        2x2pt.
+    \end{itemize}
+    $\KO$ runs from 0.05 to 0.8.
+\end{enumerate}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=3.5in]{plots/beta_dm/beta_dm.pdf}
+  \caption{The factor that puts the linear bias on the dark matter:
+  FLAMINGO's $P_{\rm dm}/P_{\rm tot}$ divided by its value at
+  $0.01<k<0.05\hMpc$, at four redshifts. Feedback moves gas out of
+  halos and lowers the total-matter power, raising the ratio from
+  $k\approx0.3\hMpc$; it turns over above $k\approx6\hMpc$. Dotted: 1.}
+  \label{fig:beta}
+\end{figure}
+
+\paragraph{The figure of bias.}
+As in step 1:
+\begin{equation}
+  \mu_p=\Delta p/\sigma_p,\qquad \FoB=\max(|\mu_{\Om}|,|\mu_{S_8}|),
+\end{equation}
+where $\Delta p$ is the linear Fisher shift about the reference fit
+(Kable, Addison and Bennett 2019, arXiv:1908.01626), with flat priors
+as Gaussians of the same variance. A cut passes when
+$\FoB\le0.3$.
+
+
+\section{Results}
+\label{sec:results}
+
+Figure~\ref{fig:fob} shows the figure of bias of the six models against
+the cut of the varied probe.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=3.5in]{plots/fob_flam_linb/fob_flam_linb.pdf}
+  \caption{Figure of bias of six IA models, each with linear bias,
+  fitted to FLAMINGO's alignments with linear bias on FLAMINGO's dark
+  matter, against the cut of the varied probe: $\xi_\pm$ in cosmic shear
+  and 3x2pt ($\gamma_t$ at 0.2), $\gamma_t$ in 2x2pt ($w$ at 0.2).
+  Color, line width and filled marker: NLA or TATT; dashed with open
+  markers, one amplitude per source bin (z); dash-dot with open
+  triangles, per-bin amplitudes times a shared power law (zp). TATT
+  uses the lowest-$\chi^2$ reference of four starts. Dotted:
+  $\FoB=0.3$. Linear Fisher shifts.}
+  \label{fig:fob}
+\end{figure}
+
+\paragraph{2x2pt.}
+No model reaches 0.3. Every model has $\FoB\approx\twoFloor$ at
+$\KO=0.05$, where almost no $\gamma_t$ is kept. This floor comes from
+$\beta_{gg}$ in $w$: without $\beta$, NLA's figure of bias there is
+\nbTwoLow{}, and with it \nbTwoLowB{}, all in $\Om$.
+
+\paragraph{3x2pt.}
+The ordering follows the redshift freedom:
+\begin{itemize}
+  \item \emph{zp variants:} pass everywhere.
+  \item \emph{Power laws (NLA, TATT):} pass to 0.4 and 0.6.
+  \item \emph{z variants:} fail early, NLAz already at 0.2, rising to
+    \threeNLAzMax.
+\end{itemize}
+The z variants keep each amplitude constant across a source bin, so
+$\xi_\pm$ and $\gamma_t$ read it at different effective redshifts.
+The error-budget note traced this failure to the free $b_1$ absorbing
+the mismatch (section Linear galaxy bias in the data).
+
+\paragraph{Cosmic shear.}
+NLA's figure of bias stays at 0.26 to 0.28 from $\KO=0.3$ to 0.6. As the
+cancellation check shows, this value is a balance of larger $\xi_+$
+and $\xi_-$ parts, not a small model error. TATT follows NLA up to 0.4
+and then fails. The TATTzp line reaches the threshold at 0.6 (Fisher
+\csTATTzpSix, minimizer \csTATTzpSixMin) and 0.8 (\csTATTzpEight,
+\csTATTzpEightMin).
+
+\paragraph{The dark-matter factor.}
+$\beta$ does not change cosmic shear. In 2x2pt and 3x2pt its effect is
+small inside the cuts: the $\beta$ part of $\gamma_t$ and $w$ adds
+$\chi^2=\chiGalTwo$ inside $\gamma_t$ 0.2 (\chiGalSix{} at 0.6), and
+its IA part adds less than \chiIA. It moves the shifts by up to 0.1:
+\begin{itemize}
+  \item 2x2pt NLA at 0.6: $\mu_{S_8}$ \nbTwoSixS{} without $\beta$,
+    \nbTwoSixSB{} with it;
+  \item 3x2pt NLAz at 0.2: \nbThreeNLAz{} without $\beta$, against
+    \threeNLAzFail{} with it.
+\end{itemize}
+Without $\beta$ this step is the linear-bias test of the error-budget
+note with shear calibration fixed, and it agrees with that test to
+0.01 in $\FoB$ at the seven cuts compared (3x2pt NLA, NLAz, NLAzp at
+0.2; 2x2pt NLA at 0.2 and 0.6, NLAz and NLAzp at 0.2).
+
+
+\section{TATT's minima}
+\label{sec:tatt}
+
+TATT's reference fit, with the IA free at the true cosmology, has two
+minima within $\Delta\chi^2\approx0.1$ of each other:
+\begin{itemize}
+  \item $A_2\approx-0.1$, $\eta_2\approx+2$, $\bTA\approx0.1$;
+  \item $A_2\approx+0.2$, $\eta_2=-5$ (the bound), $\bTA=0$ (the
+    bound). With $\eta_2=-5$ the tidal term is $(0.8)^{-5}\approx3$
+    times larger at $z=0.3$ than at the pivot and negligible above
+    $z\approx1$.
+\end{itemize}
+In both, $A_1\approx3.4$ and $\eta_1\approx0.8$, as in NLA.
+
+\begin{itemize}
+  \item \emph{Cosmic shear, up to $\KO=0.4$:} the first minimum wins,
+    and TATT is at or below NLA (0.18 to 0.27 against 0.25 to 0.28 from
+    0.25 to 0.4).
+  \item \emph{Cosmic shear, $\KO=0.5$:} the extra starts find the
+    second minimum (lower reference $\chi^2$, $\FoB=\csTATTfiveB$),
+    while the minimizer with cosmology free ends in the first
+    (\csTATTfiveA).
+  \item \emph{Cosmic shear, $\KO=0.6$:} both methods are in the second
+    minimum (\csTATTsix, minimizer \csTATTsixMin).
+  \item \emph{2x2pt and 3x2pt:} at most cuts $\bTA=0$ and $\eta_2$ is
+    at $-5$ or $+5$ with $|A_2|\le0.3$. The shifts there stay below
+    NLA's (3x2pt: \threeTATTpass{} at 0.6 against NLA's 0.34).
+\end{itemize}
+
+These fits fail the physical check: $\bTA$ at 0 and $\eta_2$ at a bound
+mean that TATT's extra terms are not describing a tidal alignment
+signal. They absorb residuals of FLAMINGO's spectra that NLA leaves,
+in a way that moves $\Om$. The TATT figure of bias in cosmic shear from
+$\KO=0.5$ is therefore not a robust number: it depends on the minimum,
+and a posterior would also pick up projection from the bounded
+directions (note \emph{NLA and TATT chains on the TATT data vector}).
+
+\FloatBarrier
+\appendix
+
+\section{Numerical checks}
+\label{app:checks}
+
+\begin{itemize}
+  \item \emph{The $\beta$ machinery.} Multiplying $\PNL$ by 1.1 in the
+    cosmolike driver changes every $\gamma_t$ and $w$ point by 0.10000.
+    The $\xi_\pm$ of the cosmic shear and 3x2pt vectors agree to
+    $10^{-5}$ (median). The largest relative difference, 3 percent, is
+    at a zero crossing of $\xi_-$.
+  \item \emph{Minimizer.} At 15 cuts near the threshold, the minimizer
+    reaches the same $\chi^2$ from three starts (to 0.002), and
+    its figure of bias agrees with Fisher to \minDiff{} or better,
+    except TATT in cosmic shear at 0.5 (the two minima). It turns
+    three passing cuts into failing ones, each by less than 0.02:
+    NLAzp cosmic shear 0.6 (\csNLAzpSixMin, Fisher 0.27), TATTzp cosmic
+    shear 0.6 (\csTATTzpSixMin, Fisher \csTATTzpSix) and TATTz 3x2pt
+    0.25 (\threeTATTzPassMin, Fisher 0.295). The minimizer failed
+    (singular Fisher matrix at its maximum) for NLAz 3x2pt at 0.15.
+  \item \emph{Parameters at bounds.}
+    \begin{itemize}
+      \item NLA and NLAzp: none, at any cut above $\KO=0.1$.
+      \item NLAz: none above 0.1; its $A_1$ rises from 3.0 in source
+        bin 1 to 7.2 in bin 8.
+      \item TATT family: $\bTA$ at 0 at most cuts, and some $A_2$ or
+        $\eta_2$ at $\pm5$ (Section~\ref{sec:tatt}, TATT's minima).
+    \end{itemize}
+  \item \emph{Cancellation in cosmic shear.} The NLA shift split by
+    data rows (\texttt{shift\_split.py}):
+    \begin{itemize}
+      \item At $\KO=0.6$, $\xi_+$ gives $(\mu_{\Om},\mu_{S_8})=(-0.34,
+        \splitPlusS)$ and $\xi_-$ gives $(+0.08,\splitMinusS)$.
+      \item At 0.8, the $\xi_-$ rows added since 0.6 give
+        $(\splitAddOm,+0.24)$, which takes $\mu_{\Om}$ from $-0.26$
+        to $-0.13$, while $\chi^2$ rises by 2.5 on 70 added points.
+    \end{itemize}
+    The same balance makes NLAz fall at 0.8.
+  \item \emph{Cross-probe.} 3x2pt at $\KO\le0.1$ (5 or 6 $\xi_\pm$
+    points) equals 2x2pt at $\gamma_t$ 0.2 to 0.01 in $\FoB$ for every
+    model.
+\end{itemize}
+
+
+\section{Where the code and results are}
+\label{app:code}
+
+Paths are relative to \texttt{analysis/cut\_validation/flam\_linb\_test/}.
+
+\begin{center}
+  \begin{tabular}{ll}
+    \toprule
+    result & script $\rightarrow$ output \\
+    \midrule
+    $\beta$ tables & \texttt{make\_beta\_dm.py} $\rightarrow$ \texttt{data/beta\_dm\_tables.npz} \\
+    data vector & \texttt{make\_fid\_dv.py} $\rightarrow$ \texttt{data/fid\_dv\_flam\_linb.npz} \\
+    job lines & \texttt{make\_jobs.py} $\rightarrow$ \texttt{jobs.txt}, \texttt{jobs\_xs.txt}, \texttt{jobs\_min.txt}, \texttt{jobs\_nobeta.txt} \\
+    Fisher fits & \texttt{../fisher\_minimize.py} $\rightarrow$ \texttt{results.json} (TATT extra starts: key \texttt{|xs|}) \\
+    minimizer & the same without \texttt{--fisher-only} $\rightarrow$ \texttt{results\_min.json} \\
+    no-$\beta$ fits & \texttt{data/fid\_dv\_flam\_linb\_nobeta.npz} $\rightarrow$ \texttt{results\_nobeta.json} \\
+    shift split & \texttt{shift\_split.py} (printed) \\
+    figure data & \texttt{notes/nla\_tatt\_flam\_linb/plots/make\_figure\_data.py} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+Runner: \texttt{bash ../run\_fisher\_jobs.sh \$PWD/jobs.txt 4} (the job
+file needs an absolute path); the 198 main fits took 1.5 hours on the M3.
+
+\section{Open issues}
+\label{app:open}
+
+\begin{itemize}
+  \item \emph{TATT's minima.} The TATT family's references sit at
+    $\bTA=0$ and $\eta_2=\pm5$, where the linear Fisher shift is not
+    reliable. Chains, or tighter physical priors on $\eta_2$ and $\bTA$,
+    would settle TATT's cosmic shear cut.
+  \item \emph{Cancellation.} The cosmic shear figure of bias is a
+    balance of $\xi_+$ and $\xi_-$ parts larger than 0.3, so a passing
+    value does not bound the model error of either.
+  \item \emph{Shear calibration} is fixed. Without $\beta$, the
+    error-budget test with it free gives figures of bias within 0.01
+    of these at the seven cuts compared.
+  \item \emph{Projection.} Step 1's chains show projection shifts of
+    0.1 to 0.25 $\sigma$, which these Fisher numbers do not include.
+\end{itemize}
+
+\end{document}
