@@ -3,6 +3,8 @@
 \usepackage{amsmath,booktabs,array}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
+\usepackage{graphicx,xcolor}
+\definecolor{provis}{HTML}{D55E00}
 
 % spectra
 \newcommand{\Phf}{P^{\rm HF}_{\rm mm}}          % Halofit total matter (emulmps)
@@ -47,6 +49,41 @@ TATT model & \Phf & P_{\rm II}^{\rm TATT} & P_{\rm mI}^{\rm TATT} & b_1 P_{\rm m
 \end{center}
 Data: cosmolike's TATT at $A_1 = 2$, $\eta_1 = 0.8$, $A_2 = 1$, $\eta_2 = 0.8$, $b_{\rm TA} = 1$, with $A(z) \propto [(1+z)/1.62]^{\eta}$.
 Only the IA columns differ between the data and the NLA model; nothing differs from the TATT model.
+
+\newpage
+\noindent\textbf{Step 1 results}
+\begin{center}
+\begin{minipage}[t]{3.3in}
+\vspace{0pt}\centering
+\includegraphics[width=3.2in]{../nla_tatt_on_tatt/plots/fob_nla_tatt/fob_nla_tatt.pdf}\\[2pt]
+\small FoB $= \max(|\mu_{\Omega_{\rm m}}|, |\mu_{S_8}|)$ against the scale cut $K_0$ of the varied probe
+(cosmic shear and 3x2pt: the $\xi_\pm$ cut, $\gamma_t$ at 0.2 in 3x2pt; 2x2pt: the $\gamma_t$ cut), Fisher linear shift.
+The dotted line is 0.3; NLA values above the axis are written in the panel.
+TATT is zero because it is the data's model.
+\end{minipage}\hfill
+\begin{minipage}[t]{5.9in}
+\vspace{0pt}\centering
+\includegraphics[width=5.9in]{plots/posterior_step1/posterior_step1.pdf}\\[2pt]
+\small \textcolor{provis}{\textbf{Provisional, may change:}} MCMC posterior of the step-1 chains, which are not converged
+(cobaya's $R-1$ = 0.04 to 0.09 against 0.01), with the first 30\% of each chain dropped.
+68\% (solid) and 95\% (dashed) contours of $(\Omega_{\rm m}, S_8)$; TATT filled, NLA lines;
+circle and square are the posterior means, the star the truth. Cuts: cosmic shear $K_0 = 0.2$; 2x2pt $\gamma_t$ at 0.25;
+3x2pt $\xi_\pm$ at 0.2 with $\gamma_t$ at 0.2.
+\end{minipage}
+\end{center}
+
+\medskip
+\noindent Shifts of the posterior mean, $\mu = ({\rm mean} - {\rm truth})/\sigma$ for $(\Omega_{\rm m}, S_8)$, \textcolor{provis}{provisional}:
+\begin{itemize}\setlength\itemsep{1pt}
+\item NLA: cosmic shear $(+0.19, 0.00)$, 2x2pt $(+0.27, -0.42)$, 3x2pt $(+0.16, -0.17)$.
+\item TATT: cosmic shear $(0.00, -0.12)$, 2x2pt $(+0.24, -0.18)$, 3x2pt $(+0.13, -0.11)$.
+TATT's best fit sits at the truth, so its shift is consistent with a projection effect; with the chains unconverged this is
+not yet established.
+\item NLA 2x2pt passes in Fisher at this cut ($-0.22$ in $S_8$) but not in the chains ($-0.42$).
+\end{itemize}
+{\raggedright Code and results: \texttt{analysis/cut\_validation/tatt\_fid\_test/}, with the Fisher shifts in \texttt{results.json}
+and the chains summarized by \texttt{chains/analyze\_chains.py}. Details: the notes \texttt{nla\_tatt\_on\_tatt} and
+\texttt{nla\_tatt\_mcmc}. Posterior figure: \texttt{plots/posterior\_step1/}, from \texttt{plots/make\_figure\_data.py}.\par}
 
 \newpage
 \noindent\textbf{Step 2: FLAMINGO IA, linear bias on dark matter.}
