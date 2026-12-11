@@ -74,6 +74,14 @@
 \newcommand{\splitAddOm}{\refresh{$+0.18$}}   % mu_Om from the xi_- rows added at 0.8
 \newcommand{\csNLAsix}{\refresh{0.26}}        % cs NLA K0 0.6
 \newcommand{\csNLAeight}{\refresh{0.14}}      % cs NLA K0 0.8
+% Part 3: rerun with dark matter in GI and gm (2026-12-10): flam_linb_test/results_dd.json,
+% results_dd_min.json, through plots/fob_flam_linb_dd/data.json and plots/dfob_flam_linb_dd/data.json;
+% data checks printed by make_fid_dv_dd.py; T from make_beta_dd.py.
+\newcommand{\ddMaxD}{\refresh{0.03}}          % largest |FoB_rerun - FoB_step2| (2x2 TATTzp K0 0.8: -0.028)
+\newcommand{\ddChi}{\refresh{0.009}}          % largest chi2 of the data change inside a cut (3x2 K0 0.6)
+\newcommand{\ddTATTz}{\refresh{0.304}}        % 3x2 TATTz K0 0.25 (was 0.295)
+\newcommand{\ddTone}{1.011}                   % T at k = 1, z = 0
+\newcommand{\ddTthree}{1.021}                 % T at k = 3, z = 0
 % Part 2: inputs (make_beta_dm.py, make_fid_dv.py, make_jobs.py)
 \newcommand{\betaOneZero}{1.03}    % beta_gg, z = 0, k = 1 h/Mpc
 \newcommand{\betaThreeZero}{1.10}  % beta_gg, z = 0, k = 3
@@ -132,6 +140,13 @@ shear, 2x2pt and 3x2pt?
         minima it is in.
     \end{itemize}
 \end{itemize}
+
+\paragraph{Rerun with dark matter in GI and gm (2026-12-10).}
+With GI $=P_{\rm dI}$ instead of $P_{\rm tI}$ and $P_{gm}=b_1P_{\rm dd}$
+instead of $b_1P_{\rm dt}$ (and $P_{\rm dd}$ the hydro run's own dark
+matter in $P_{gg}$ too), every figure of bias moves by at most \ddMaxD{}
+and the verdicts above hold, except TATTz 3x2pt at 0.25, which now just
+fails (\ddTATTz). Section~\ref{sec:dd}.
 
 \paragraph{Failed checks, first.}
 \begin{itemize}
@@ -377,6 +392,85 @@ $\KO=0.5$ is therefore not a robust number: it depends on the minimum,
 and a posterior would also pick up projection from the bounded
 directions (note \emph{NLA and TATT chains on the TATT data vector}).
 
+\section{Rerun with dark matter in GI and gm}
+\label{sec:dd}
+
+\paragraph{What changed.} Yijie's choice of 2026-12-10, to keep
+FLAMINGO's baryonic effects on the total matter out of the data:
+\begin{itemize}
+  \item GI: $P_{GI}=P^{\rm F}_{\rm dI}$, the shapes against the dark
+    matter, instead of the total matter. In the data vector
+    $P^{\rm F}_{\rm dI}=\beta_{gm}P^{\rm F}_{\rm tI}$: the S1D truth's
+    total-matter spectrum is the direct dark-matter measurement divided
+    by $(P_{\rm dm}/P_{\rm tot})^{1/2}$, so this undoes that step up to
+    a constant 1.006 (the normalization of $\beta$), which gI carries
+    too. $P^{\rm F}_{\rm dI}$ is measured at $z=1.5$, 2, 3 only.
+  \item gm: $P_{gm}=b_1P_{\rm dd}$ instead of $b_1P_{\rm dt}$.
+  \item $P_{\rm dd}=T\,\PNL$ in gm and gg, with
+    $T=P^{\rm hydro}_{\rm cdm}/P^{\rm DMO}_{\rm matter}$ from FLAMINGO
+    L1\_m8 and its dark-matter-only twin L1\_m8\_DMO (same box and
+    output list, SWIFT spectra), normalized like $\beta$. Halofit is
+    fitted to dark-matter-only simulations, so $T\PNL$ is the hydro
+    run's own dark-matter spectrum: $T=1.003$, \ddTone{}, \ddTthree{}
+    at $k=0.3$, 1, $3\hMpc$ ($z=0$), the baryons' pull on the dark
+    matter. The first version's $\beta_{gg}\PNL$ is that spectrum
+    divided by the hydro total-matter suppression, 7.5\% high at
+    $k=3\hMpc$, $z=0$, and up to 10\% near $z=0.6$. Below
+    $k\approx0.08\hMpc$, $T$ and $\beta_{gg}$ are equal.
+  \item Unchanged: GG (Halofit), II, gI ($b_1\beta_{gm}P^{\rm F}_{\rm
+    tI}=b_1P^{\rm F}_{\rm dI}$), the models, the fits and the cuts.
+\end{itemize}
+
+\paragraph{Size of the change in the data.} Inside every cut the data
+vector moves by $\chi^2\le\ddChi$ (at most $0.025\sigma$ per point):
+cosmic shear 0.001, 2x2pt 0.002 to 0.005, 3x2pt 0.007 to 0.009 at
+$\KO=0.2$ and 0.6. The spectra differ by at most 0.35\% at
+$k\le0.3\hMpc$; the large relative changes, up to 6\% in $\gamma_t$, are
+at small angles outside the cuts.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=3.3in]{plots/fob_flam_linb_dd/fob_flam_linb_dd.pdf}\hfill
+  \includegraphics[width=3.1in]{plots/dfob_flam_linb_dd/dfob_flam_linb_dd.pdf}
+  \caption{Left: as Figure~\ref{fig:fob}, for the rerun with dark matter
+  in GI and gm. Right: its figure of bias minus that of the first
+  version, same fits and cuts. Dotted: 0.3 (left), 0 (right).}
+  \label{fig:dd}
+\end{figure}
+
+\paragraph{Result (Figure~\ref{fig:dd}).}
+\begin{itemize}
+  \item Every figure of bias moves by at most \ddMaxD. Cosmic shear
+    goes down by 0.01 to 0.015 from $\KO=0.25$: the dark-matter GI is
+    up to 5\% larger at $k=3\hMpc$. 3x2pt goes up by about 0.01.
+    2x2pt moves by $\pm0.01$, by $-0.03$ for TATTz and TATTzp at 0.8.
+  \item One Fisher verdict changed: TATTz 3x2pt at 0.25 (0.295 to
+    \ddTATTz). The cuts of the Summary hold otherwise: 3x2pt NLA to
+    0.4 (0.28), TATT to 0.6 (0.29), NLAz to 0.15 (0.25), TATTz now to
+    0.2 (0.22), zp everywhere ($\le0.22$); 2x2pt everywhere ($\le0.20$);
+    cosmic shear NLA at most 0.27, TATT failing from 0.5 (0.40),
+    TATTzp failing at 0.8 (0.33).
+  \item Minimizer at the same 15 cuts: it agrees with Fisher to 0.035,
+    except TATT in cosmic shear at 0.5 (0.24 against 0.40, its two
+    minima). Two of its verdicts change, both from failing to passing:
+    cosmic shear NLAzp at 0.6 (0.308 to 0.293) and TATTzp at 0.6
+    (0.309 to 0.299). It passes TATTzp cosmic shear at 0.8 (0.295
+    against Fisher's 0.33). NLAz 3x2pt at 0.15 still ends with a
+    singular Fisher matrix.
+  \item Unchanged failed checks: the TATT family at $\bTA=0$ in almost
+    every fit, with $A_2$ of bin 2 (TATT) or $\eta_2$ (TATTzp) at a bound.
+    The 2x2pt floor of 0.08 at $\KO=0.05$ stays: it comes from
+    $k<0.05\hMpc$ in $w$, where $T$ and $\beta_{gg}$ are equal (the dark
+    matter against total matter with massive neutrinos, $-0.5\%$ at
+    $k=0.01\hMpc$ after the normalization), not from the baryons.
+\end{itemize}
+
+\paragraph{Why so small.} The swap of $t$ for $d$ matters at
+$k\gtrsim1\hMpc$, where the cuts keep little: at $\KO\le0.3$ the dark
+and total matter differ by less than 0.35\%. The choice between the two
+is a statement about the data model, not a change of the step-2
+conclusions.
+
 \FloatBarrier
 \appendix
 
@@ -427,7 +521,7 @@ directions (note \emph{NLA and TATT chains on the TATT data vector}).
 
 Paths are relative to \texttt{analysis/cut\_validation/flam\_linb\_test/}.
 
-\begin{center}
+\begin{center}\small
   \begin{tabular}{ll}
     \toprule
     result & script $\rightarrow$ output \\
@@ -439,6 +533,9 @@ Paths are relative to \texttt{analysis/cut\_validation/flam\_linb\_test/}.
     minimizer & the same without \texttt{--fisher-only} $\rightarrow$ \texttt{results\_min.json} \\
     no-$\beta$ fits & \texttt{data/fid\_dv\_flam\_linb\_nobeta.npz} $\rightarrow$ \texttt{results\_nobeta.json} \\
     shift split & \texttt{shift\_split.py} (printed) \\
+    rerun: $T$ table & \texttt{make\_beta\_dd.py} $\rightarrow$ \texttt{data/beta\_dd\_tables.npz} \\
+    rerun: data vector & \texttt{make\_fid\_dv\_dd.py} $\rightarrow$ \texttt{data/fid\_dv\_flam\_linb\_dd.npz} \\
+    rerun: fits & \texttt{make\_jobs.py --dd}, \texttt{run\_dd.sh} $\rightarrow$ \texttt{results\_dd*.json} \\
     figure data & \texttt{notes/nla\_tatt\_flam\_linb/plots/make\_figure\_data.py} \\
     \bottomrule
   \end{tabular}

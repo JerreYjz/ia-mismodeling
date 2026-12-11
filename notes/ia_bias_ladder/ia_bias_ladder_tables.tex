@@ -19,7 +19,7 @@
 \begin{document}\sloppy
 \begin{center}
 {\Large Components of the data vector and of the models in the three tests}\\[4pt]
-Steps of the IA and galaxy-bias ladder, Roman cosmic shear, 2x2pt and 3x2pt (2026-12-10)
+Steps of the IA and galaxy-bias ladder, Roman cosmic shear, 2x2pt and 3x2pt (2026-12-11)
 \end{center}
 
 \paragraph{Notation.}
@@ -86,65 +86,116 @@ and the chains summarized by \texttt{chains/analyze\_chains.py}. Details: the no
 \texttt{nla\_tatt\_mcmc}. Posterior figure: \texttt{plots/posterior\_step1/}, from \texttt{plots/make\_figure\_data.py}.\par}
 
 \newpage
-\noindent\textbf{Step 2: FLAMINGO IA, linear bias on dark matter.}
+\noindent\textbf{Step 2: FLAMINGO IA, linear bias on dark matter} (rerun 2026-12-10 with dark matter in GI and gm).
 \begin{center}
 \begin{tabular}{l*{6}{C}}
 \toprule
  & {\rm GG} & {\rm II} & {\rm GI} & {\rm gI} & {\rm gm} & {\rm gg} \\
 \midrule
-Data & \Phf & \PF{\rm II} & \PF{\tot\rm I} & b_1 \PF{\dm\rm I} & b_1 P_{\dm\tot} & b_1^2 P_{\dm\dm} + {\rm RSD} \\
+Data & \Phf & \PF{\rm II} & \PF{\dm\rm I} & b_1 \PF{\dm\rm I} & b_1 P_{\dm\dm} & b_1^2 P_{\dm\dm} + {\rm RSD} \\
 NLA model & \Phf & P_{\rm II}^{\rm NLA} & P_{\rm mI}^{\rm NLA} & b_1 P_{\rm mI}^{\rm NLA} & b_1 \Phf & b_1^2 \Phf + {\rm RSD} \\
 TATT model & \Phf & P_{\rm II}^{\rm TATT} & P_{\rm mI}^{\rm TATT} & b_1 P_{\rm mI}^{\rm TATT} & b_1 \Phf & b_1^2 \Phf + {\rm RSD} \\
 \bottomrule
 \end{tabular}
 \end{center}
 \begin{itemize}\setlength\itemsep{1pt}
-\item The galaxies trace dark matter, $\delta_{\rm g} = b_1 \delta_\dm$. Each term pairs this one galaxy field with the field its
-observable probes: lensing sees total matter (gm, GI, GG); the shapes see the intrinsic field (gI, GI, II).
-\item IA from the FLAMINGO truth S1D; $\PF{\dm\rm I}$ is measured directly against the dark matter, and
-$\PF{\tot\rm I} = \PF{\dm\rm I}/\beta_{\rm gm}$.
-\item No absolute FLAMINGO matter power enters: the dark-matter spectra are FLAMINGO's ratios applied to Halofit,
-$P_{\dm\dm} = \beta_{\rm gg} \Phf$ and $P_{\dm\tot} = \beta_{\rm gm} \Phf$.
-Here $\beta_{\rm gg} = \PF{\dm\dm}/\PF{\tot\tot}$, normalized to 1 at $0.01 < k < 0.05\,h/{\rm Mpc}$, and
-$\beta_{\rm gm} = \beta_{\rm gg}^{1/2}$ (dark and total matter fully correlated);
-$\beta_{\rm gm} = 1.003$, 1.015, 1.05 at $k = 0.3$, 1, 3\,$h/{\rm Mpc}$ ($z \le 0.6$).
-\item Known mismatch: the S1D correction of $\PF{\tot\rm I}$ includes FLAMINGO's hydro-to-Halofit total-matter ratio
-(decided 2026-12-03), so GI and gI carry baryonic feedback and Halofit's error, while II, gm, gg and GG do not.
+\item The galaxies trace dark matter, $\delta_{\rm g} = b_1 \delta_\dm$, and every term but GG pairs them, and the shapes,
+with the dark matter: only lensing $\times$ lensing (GG) is total matter. The first version of step 2 had
+GI $= \PF{\tot\rm I}$ and gm $= b_1 P_{\dm\tot}$ (lensing sees total matter); the rerun takes the dark matter there too,
+to keep FLAMINGO's baryonic effects on the total matter out of the data.
+\item IA from the FLAMINGO truth S1D. $\PF{\dm\rm I}$ is measured directly against the dark matter at $z = 1.5$, 2, 3
+(S1D's correction is held at its $z = 1.5$ value below and its $z = 3$ value above);
+in the data vector $\PF{\dm\rm I} = \beta_{\rm gm}\PF{\tot\rm I}$, which is the measured spectrum divided by a constant
+1.006 (the neutrino offset of the dark-matter field at large scales), the same constant in gI, so gI $= b_1\,$GI exactly.
+\item $P_{\dm\dm} = T\,\Phf$, with $T = \PF{\dm\dm}/P^{\rm F,\,DMO}_{\tot\tot}$, the hydro run's dark matter over the total matter of its
+dark-matter-only twin (L1\_m8\_DMO, same box), normalized to 1 at $0.01 < k < 0.05\,h/{\rm Mpc}$.
+Halofit is fitted to dark-matter-only simulations, so $T\Phf$ is the hydro run's own dark-matter spectrum:
+$T = 1.003$, 1.011, 1.021 at $k = 0.3$, 1, 3\,$h/{\rm Mpc}$ ($z = 0$), the baryons' pull on the dark matter.
+The first version used $\beta_{\rm gg}\Phf$ with $\beta_{\rm gg} = \PF{\dm\dm}/\PF{\tot\tot}$, which divides the hydro $P_{\dm\dm}$ by
+the hydro total-matter suppression: 7.5\% too high at $k = 3$, $z = 0$. The same $P_{\dm\dm}$ is in gm and gg.
+\item $\beta_{\rm gm} = \beta_{\rm gg}^{1/2}$ (dark and total matter fully correlated), $\beta_{\rm gg} = \PF{\dm\dm}/\PF{\tot\tot}$
+normalized as $T$; $\beta_{\rm gm} = 1.003$, 1.015, 1.05 at $k = 0.3$, 1, 3\,$h/{\rm Mpc}$ ($z \le 0.6$).
+\item Known mismatch: S1D's correction includes FLAMINGO's hydro-to-Halofit total-matter ratio (decided 2026-12-03),
+so GI and gI keep some of FLAMINGO's matter clustering, while II, gm, gg and GG do not.
 \end{itemize}
 
 \newpage
-\noindent\textbf{Step 3: FLAMINGO IA, nonlinear bias of the FLAMINGO galaxies} (planned, not run).
+\noindent\textbf{Step 2 results} (rerun with dark matter in GI and gm)
+\begin{center}
+\begin{minipage}[t]{3.6in}
+\vspace{0pt}\centering
+\includegraphics[width=2.9in]{../nla_tatt_flam_linb/plots/fob_flam_linb_dd/fob_flam_linb_dd.pdf}\\[2pt]
+\small FoB of the six models, linear bias, against the cut $K_0$ of the varied probe
+(cosmic shear and 3x2pt: $\xi_\pm$, $\gamma_t$ at 0.2 in 3x2pt; 2x2pt: $\gamma_t$; $w$ at 0.2, lens bin 8 at 0.15).
+Linear Fisher shift; TATT the lowest-$\chi^2$ reference of four starts. Dotted: 0.3.
+\end{minipage}\hfill
+\begin{minipage}[t]{3.6in}
+\vspace{0pt}\centering
+\includegraphics[width=3.1in]{../nla_tatt_flam_linb/plots/dfob_flam_linb_dd/dfob_flam_linb_dd.pdf}\\[2pt]
+\small Change of FoB from the first version of step 2 (GI $= \PF{\tot\rm I}$, gm $= b_1 P_{\dm\tot}$,
+gg $= b_1^2\beta_{\rm gg}\Phf$), same fits and cuts. Dotted: 0.
+\end{minipage}
+\end{center}
+\begin{itemize}\setlength\itemsep{1pt}
+\item \textbf{The change is small: $|\Delta{\rm FoB}| \le 0.03$ everywhere.} Inside every cut the data vector moves by
+$\chi^2 \le 0.009$ (at most 0.025$\sigma$ per point), because the three spectra differ by at most 0.35\% at $k \le 0.3\,h/{\rm Mpc}$.
+Cosmic shear goes down by 0.01 to 0.015 from $K_0 = 0.25$ (larger GI), 3x2pt up by about 0.01.
+\item Verdicts, FoB $\le 0.3$ to pass:
+  \begin{itemize}\setlength\itemsep{0pt}
+  \item 2x2pt: every model passes at every cut (largest 0.20, NLA at 0.6).
+  \item 3x2pt: NLAzp and TATTzp pass everywhere ($\le 0.22$); NLA to 0.4 (0.28; 0.32 at 0.5); TATT to 0.6 (0.29; 0.33 at 0.8);
+  NLAz to 0.15 (0.25; 0.36 at 0.2); TATTz to 0.2 (0.22; 0.304 at 0.25).
+  \item Cosmic shear: NLA, NLAz, NLAzp, TATTz pass at every cut (NLA's largest 0.27 at 0.35); TATT fails from 0.5 (0.40, 0.45 at 0.6);
+  TATTzp fails only at 0.8 (0.33).
+  \end{itemize}
+\item One Fisher verdict changed: TATTz 3x2pt at 0.25, 0.295 $\to$ 0.304. Two minimizer verdicts changed the other way:
+cosmic shear NLAzp at 0.6 (0.308 $\to$ 0.293) and TATTzp at 0.6 (0.309 $\to$ 0.299). The minimizer agrees with Fisher to
+0.035 at the 15 cuts checked, except TATT in cosmic shear at 0.5 (0.24 against 0.40: its two minima, as in the first version);
+it passes TATTzp cosmic shear at 0.8 (0.295, Fisher 0.33). The NLAz 3x2pt minimizer at 0.15 fails with a singular Fisher matrix, as before.
+\item Unchanged failed checks: the TATT family sits at $b_{\rm TA} = 0$ in almost every fit, and $A_2$ of bin 2 or $\eta_2$ at a bound;
+the 2x2pt floor of 0.08 at $K_0 = 0.05$ is still there. It comes from $k < 0.05\,h/{\rm Mpc}$ in $w$, where $T$ and
+$\beta_{\rm gg}$ are identical (the dark matter against total matter with neutrinos, $-0.5\%$ at $k = 0.01$), not from baryons.
+\end{itemize}
+{\raggedright Code: \texttt{analysis/cut\_validation/flam\_linb\_test/} (\texttt{make\_beta\_dd.py}, \texttt{make\_fid\_dv\_dd.py},
+\texttt{make\_jobs.py --dd}; results \texttt{results\_dd.json}, \texttt{results\_dd\_min.json}). Figures:
+\texttt{notes/nla\_tatt\_flam\_linb/plots/make\_figure\_data.py}. Details: the note \texttt{nla\_tatt\_flam\_linb}, section
+``Rerun with dark matter in GI and gm''.\par}
+
+\newpage
+\noindent\textbf{Step 3: FLAMINGO IA, nonlinear bias of the FLAMINGO galaxies on dark matter} (run 2026-12-11).
 \begin{center}\small
 \begin{tabular}{l*{6}{C}}
 \toprule
  & {\rm GG} & {\rm II} & {\rm GI} & {\rm gI} & {\rm gm} & {\rm gg} \\
 \midrule
-Data & \Phf & \PF{\rm II} & \PF{\tot\rm I} & \PF{\rm gI} & b_1 \beta^{\rm F}_{\rm gm} \Phf & b_1^2 \beta^{\rm F}_{\rm gg} \Phf + {\rm RSD} \\
+Data & \Phf & \PF{\rm II} & \PF{\dm\rm I} & b_{\rm gI}\PF{\dm\rm I} & b_{\rm gm} P_{\dm\dm} & b_{\rm gg}^2 P_{\dm\dm} + {\rm RSD} \\
 NLA model & \Phf & P_{\rm II}^{\rm NLA} & P_{\rm mI}^{\rm NLA} & b_1 P_{\rm mI}^{\rm NLA} + \Pol_{\rm gm,loop}\, C_1 & \Pol_{\rm gm} & \Pol_{\rm gg} + {\rm RSD} \\
 TATT model & \Phf & P_{\rm II}^{\rm TATT} & P_{\rm mI}^{\rm TATT} & b_1 P_{\rm mI}^{\rm TATT} + \Pol_{\rm gm,loop}\, C_1 & \Pol_{\rm gm} & \Pol_{\rm gg} + {\rm RSD} \\
 \bottomrule
 \end{tabular}
 \end{center}
-\textbf{Data.} All three galaxy terms come from the same FLAMINGO galaxies (the IA shape sample, $10 < \log M_* < 11.1$ to 11.35),
-so they share one galaxy field with FLAMINGO's own nonlinear bias.
+{\small
+\textbf{Data.} Step 2 (rerun) with the constant $b_1$ replaced by the measured, scale-dependent biases of one set of FLAMINGO galaxies
+(the IA shape sample, $10 < \log M_* < 11.1$ to 11.35), each against FLAMINGO's dark matter, so the three galaxy terms share one galaxy field.
+GG, II and GI are step 2's; cosmic shear is unchanged.
 \begin{itemize}\setlength\itemsep{1pt}
-\item gI: $\PF{\rm gI}$ is the measured galaxy $\times$ shape spectrum, at all 13 snapshots of the IA pipeline ($z = 0$ to 4).
-Its linear-bias limit is step 2's $b_1 \PF{\dm\rm I}$. At $z = 1.5$, 2, 3 its ratio to $\PF{\dm\rm I}$ agrees with
-$b_{\rm gg}(k) = [(\PF{\rm gg} - V/N)/\PF{\dm\dm}]^{1/2}$ to 0.4\% at large scales and to 6\% at small scales
-(\texttt{analysis/pgi\_direct}).
-\item gm, gg: FLAMINGO's ratios applied to Halofit, as in step 2, with
-$\beta^{\rm F}_{\rm gm} = \PF{{\rm g}\tot}/(b_1 \PF{\tot\tot})$ and $\beta^{\rm F}_{\rm gg} = (\PF{\rm gg} - V/N)/(b_1^2 \PF{\tot\tot})$,
-each normalized to 1 at $0.01 < k < 0.05\,h/{\rm Mpc}$. They hold both the galaxies' nonlinear bias and the
-dark-to-total-matter difference of step 2.
-Tables: \texttt{analysis/cut\_validation/galaxy\_bias/beta\_tables.npz} (\texttt{flamingo\_beta.py}), those of the
-error budget's galaxy-bias test; measurement in \texttt{notes/flamingo\_pgm}.
-\item Coverage: $\PF{\rm gg}$ is measured at all 13 redshifts. $\PF{{\rm g}\dm}$ only at $z = 1.5$, 2 and 3, where every dark-matter
-particle was read; at the other redshifts $\beta^{\rm F}_{\rm gm} = r \sqrt{\beta^{\rm F}_{\rm gg}}$ with the cross-correlation
-coefficient $r(k)$ of $z = 1.5$ ($z = 3$ for $z = 4$). The lower Roman lens bins rely on this.
-\item $b_1$ = FLAMINGO's large-scale bias of the same galaxies, as in steps 1 and 2.
-\item Known mismatches: $\PF{\rm gI}$, like $\PF{\tot\rm I}$, is an absolute FLAMINGO spectrum, so gI and GI carry FLAMINGO's matter clustering
-(baryonic feedback, Halofit's error), while gm, gg and GG do not. The galaxies are the IA shape sample, not Roman's lenses.
-Above $k \approx 1\,h/{\rm Mpc}$, $\beta^{\rm F}_{\rm gg}$ depends on the noise model (the noise there is below Poisson).
+\item gm, gg: $b_{\rm gm}/b_1 = \beta^{\rm F}_{\rm gm}/\beta^\dm_{\rm gm}$ and $b_{\rm gg}^2/b_1^2 = \beta^{\rm F}_{\rm gg}/\beta^\dm_{\rm gg}$, on step 2's $P_{\dm\dm} = T\Phf$.
+$\beta^{\rm F}_{\rm gm} = \PF{{\rm g}\tot}/(b_1\PF{\tot\tot})$ and $\beta^{\rm F}_{\rm gg} = (\PF{\rm gg} - V/N)/(b_1^2\PF{\tot\tot})$ are the galaxy tables of the
+error budget's galaxy-bias test (\texttt{galaxy\_bias/beta\_tables.npz}, \texttt{flamingo\_beta.py}); $\beta^\dm$ are step 2's dark-to-total tables.
+The ratio takes the total matter back out, so $b_{\rm gm}$ and $b_{\rm gg}$ are galaxy-over-dark-matter biases.
+\item Change from the plan: the plan applied $\beta^{\rm F}$ to Halofit ($b_1\beta^{\rm F}_{\rm gm}\Phf$). That divides the hydro spectra by FLAMINGO's
+total-matter suppression, the same 7.5\% overshoot at $k = 3$ that the step-2 rerun removed; on $P_{\dm\dm}$ the overshoot is gone.
+\item gI: $b_{\rm gI}/b_1 = (b_{\rm gg}/b_1)\,K(k)$, with $K = b_{\rm gI}/b_{\rm gg}$ measured directly at $z = 1.5$, 2, 3 (\texttt{analysis/pgi\_direct}:
+$P_{\rm hE}/P_{\rm mE}$ against $[(\PF{\rm gg} - V/N)/(\PF{\dm\dm} - V/N_\dm)]^{1/2}$): $K = 1$ within 0.5\% below $k = 0.3$, 1.10 at $k = 2$ to 3,
+1.05 at 7\,$h/{\rm Mpc}$, the three redshifts within 2.7\%. Their mean is used at every redshift, set to 1 below $k = 0.25$.
+Check: $b_{\rm gI}$ built this way matches the direct $b_{\rm gI}$ at $0.05 < k < 1.2$ to 0.7\% ($z = 1.5$), 1.2\% ($z = 2$), 2.6\% ($z = 3$).
+\item Coverage: $\PF{\rm gg}$ at all 13 redshifts; $\PF{{\rm g}\dm}$ only at $z = 1.5$, 2, 3; elsewhere $\beta^{\rm F}_{\rm gm} = r\sqrt{\beta^{\rm F}_{\rm gg}}$
+with the cross-correlation coefficient $r(k)$ of the nearest of the three. The lower Roman lens bins rely on this.
+\item $b_1$ = FLAMINGO's large-scale bias, as in steps 1 and 2; every factor tends to 1 at large scales.
+\item Size of the change: inside the cuts the data move from the step-2 rerun by $\chi^2 = 4.3$ (3x2pt), 4.1 (2x2pt, $K_0 = 0.2$)
+and 29.6 (2x2pt, $K_0 = 0.6$), about a hundred times the step-2 rerun's change.
+\item Known mismatches: GI and gI keep S1D's hydro-to-Halofit correction (step 2); the galaxies are the IA shape sample, not Roman's lenses;
+above $k \approx 1\,h/{\rm Mpc}$, $\beta^{\rm F}_{\rm gg}$ depends on the noise model.
 \end{itemize}
 \textbf{Models.} One-loop bias of cosmolike (FAST-PT kernels of the linear spectrum at $z = 0$, times $D^4$):
 \begin{align*}
@@ -159,5 +210,69 @@ $b_{s2} = -\tfrac47 (b_1 - 1)$, $b_3 = b_1 - 1$, no $k^2$ term.
 by the linear IA amplitude $C_1(z) = A_1(z)\,\Omega_{\rm m} \bar C_1 \rho_{\rm crit}/D(z)$ only
 (TATT's quadratic terms times one-loop bias would be two-loop).
 \end{itemize}
+}
+
+\newpage
+\noindent\textbf{Step 3 results} (one-loop bias, $b_2$ free per lens bin)
+\begin{center}
+\begin{minipage}[t]{3.6in}
+\vspace{0pt}\centering
+\includegraphics[width=2.55in]{plots/fob_step3/fob_step3.pdf}\\[2pt]
+\small FoB of the six models, one-loop bias, against the cut $K_0$ of the varied probe, cuts as in step 2.
+Cosmic shear has no galaxy term: it is the step-2 rerun. Linear Fisher shift; TATT the lowest-$\chi^2$ reference of four starts. Dotted: 0.3.
+\end{minipage}\hfill
+\begin{minipage}[t]{3.6in}
+\vspace{0pt}\centering
+\includegraphics[width=2.9in]{plots/dfob_step3/dfob_step3.pdf}\\[2pt]
+\small FoB(step 3) $-$ FoB(step-2 rerun, linear bias on linear-bias data), 2x2pt and 3x2pt, same cuts. Dotted: 0.
+\end{minipage}
+\end{center}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Verdicts, FoB $\le 0.3$ to pass (step-2 rerun in brackets):
+  \begin{itemize}\setlength\itemsep{0pt}
+  \item 2x2pt: every model passes at every cut, largest 0.25 (TATT at 0.8) [0.20].
+  \item 3x2pt: NLAzp and TATTzp pass everywhere ($\le 0.27$, $\le 0.25$) [$\le 0.22$]; NLA to 0.25 (0.23; 0.32 at 0.3) [to 0.4];
+  TATT to 0.25 (0.21; 0.303 at 0.3) [to 0.6]; NLAz to 0.1 (0.11; 0.34 at 0.15) [to 0.15]; TATTz to 0.15 (0.25; 0.31 at 0.2) [to 0.2].
+  \item Cosmic shear: as the step-2 rerun.
+  \end{itemize}
+\item \textbf{Nonlinear galaxy bias costs 3x2pt about 0.1 in FoB and moves the NLA and TATT cuts from 0.4 and 0.6 to 0.25.}
+The residual that one-loop bias leaves in $\gamma_t$ and $w$ shifts $\Omega_{\rm m}$ by about $-0.2\sigma$ at every cut
+(step 3 minus step 2 at $K_0 = 0.05$, both probes). In 3x2pt the IA shift of $\Omega_{\rm m}$ is negative too ($-0.2$ to $-0.45\sigma$ from
+$K_0 = 0.3$), so the two add: $\Delta$FoB $= +0.08$ to $+0.11$ for NLA and TATT from $K_0 = 0.25$, $+0.03$ to $+0.09$ for the zp variants.
+NLAz and TATTz rise by 0.09 and 0.12 at 0.15 to 0.2 and not beyond 0.4, where they already fail.
+In 2x2pt step 2's $\mu_{\Omega_{\rm m}} \approx +0.1$ turns into $-0.1$, so $|$FoB$|$ barely moves at $K_0 = 0.2$ to 0.4; the floor at $K_0 = 0.05$
+goes from 0.08 to 0.13, and the shift grows to $+0.15$ at 0.8 where $\gamma_t$ reaches the scales of the largest bias excess.
+\end{itemize}
+
+\newpage
+\noindent\textbf{Step 3 results, continued: the biases and the checks}
+\begin{center}
+\includegraphics[width=5.6in]{plots/bias_step3/bias_step3.pdf}\\[2pt]
+\begin{minipage}{8.5in}\centering\small
+The factors that turn the step-2 rerun into the step-3 data, at six redshifts:
+$A_{\rm gm} = (b_{\rm gm}/b_1)T$ on $b_1\Phf$ ($\gamma_t$), $A_{\rm gg} = (b_{\rm gg}/b_1)^2 T$ on $b_1^2\Phf$ ($w$),
+$A_{\rm gI} = \beta^\dm_{\rm gm} b_{\rm gI}/b_1$ on $b_1\PF{\tot\rm I}$ ($\gamma_t$ IA). All tend to 1 at large scales. Markers at $k = 0.2$, 0.3, 1\,$h/{\rm Mpc}$.
+\end{minipage}
+\end{center}
+\begin{itemize}\setlength\itemsep{1pt}
+\item Reference fits: $\chi^2_{\rm ref} = 0.51$ to 2.1 (2x2pt), 0.52 to 7.3 (3x2pt), for 200 to 600 points of noise-free data.
+\item \textbf{Failed check, $b_2$:} the fitted $b_2$ is above the coevolution value of Lazeyras et al.\ (2016) at FLAMINGO's $b_1$ in every lens bin:
+bins 1 to 6 at $-0.75$ to $+0.7$ (median $-0.2$ to $+0.3$) against $-0.8$ to $-0.3$; bin 7 at 0.7 to 3.4 (median 1.4 to 2.1) against 0.14;
+\textbf{bin 8 at the $+5$ prior bound in every fit} against 2.4. The FLAMINGO galaxies' bias rises faster with $k$ than one-loop bias
+with $b_{s2}$ and $b_3$ on the coevolution relations allows at natural $b_2$, most at the highest redshift ($b_1 = 2.96$, the steepest $A_{\rm gg}$ in the figure).
+The error budget's one-loop galaxy-bias test showed the same. A wider $b_2$ prior, free $b_{s2}$ or a $k^2$ term would absorb more of it.
+\item \textbf{Failed check, cross-correlation above 1:} $b_{\rm gm}/b_{\rm gg} = 1.00$ at $k = 0.3$, 1.03 at 1, 1.15 at 3 and 1.3 to 1.5 at 5\,$h/{\rm Mpc}$,
+at every redshift including $z = 1.5$, 2, 3 where both are measured (0.96 at $k = 0.3$, $z = 3$). A coefficient above 1 means $\PF{\rm gg} - V/N$ is
+over-subtracted (the noise is below Poisson), so $b_{\rm gg}$ is too low above $k \approx 1$ by at least that factor. Only $w$ uses $b_{\rm gg}$
+alone, and its cut ($K_0 = 0.2$, 0.15 in bin 8) keeps it below $k \approx 0.6$; gI is not affected, since $K$ was measured with the same subtraction.
+The low-redshift $A_{\rm gg}$ dip to 0.88 at $k \approx 1$ ($z = 0$, anti-bias) is inside the scales where $r \approx 1$.
+\item Unchanged from step 2: the TATT family sits at $b_{\rm TA} = 0$ or $A_2$ of bin 1 or 2 at a bound in most fits; $A_1$ of bin 1 is not constrained in the z and zp
+variants (singular Fisher, restarted).
+\item Minimizer spot checks at the 3x2pt cuts just above 0.3 (MAP from the reference and two Fisher starts, flat priors):
+NLA at 0.3, 0.340 (Fisher 0.323); TATT at 0.3, 0.323 (0.303); TATTz at 0.2, 0.36 (0.31). All three fail as Fisher says, by 0.02 to 0.05 more;
+the three starts agree. NLAz at 0.15 fails with a singular Fisher matrix, as in step 2.
+\end{itemize}
+{\raggedright Code: \texttt{analysis/cut\_validation/flam\_nlb\_test/} (\texttt{make\_fid\_dv.py}, \texttt{make\_jobs.py}, \texttt{run.sh};
+results \texttt{results.json}, \texttt{results\_min.json}). Figures: \texttt{notes/ia\_bias\_ladder/plots/make\_step3\_data.py}.\par}
 
 \end{document}

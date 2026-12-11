@@ -39,7 +39,7 @@ DDIR = os.path.join(COCOA, "projects", "roman_real", "data")
 CHAINS = "./projects/roman_real/chains/tattfid"          # relative to ~/cocoa/Cocoa (cobaya-run there)
 CONFIGS = {"cs_k0p2": ("cs", 0.2), "2x2_gt0p25": ("2x2", 0.25), "3x2_k0p2": ("3x2", 0.2)}
 IA_TRUE = {"NLA": [2.0, 0.8], "TATT": [2.0, 0.8, 1.0, 0.8, 1.0]}
-RMINUS1, MAX_SAMPLES = 0.02, 10000  # TATT 2x2 and 3x2 ran with 0.01, 40000 and were stopped by hand at 23:20
+RMINUS1, MAX_SAMPLES = 0.01, 40000  # full rule; 2026-12-11 every run resumed from its checkpoint under it (first runs: NLA and TATT cs with 0.02, 10000; TATT 2x2, 3x2 stopped by hand at R-1 0.04, 0.09)
 CMB_PRIOR = ("lambda ns, H0, omegab: -0.5*((ns - 0.967)/0.0042)**2 - 0.5*((H0 - 68.1)/0.54)**2"
              f" - 0.5*((omegab*(H0/100)**2 - {FM.OBH2_FID:.8f})/0.00015)**2")
 

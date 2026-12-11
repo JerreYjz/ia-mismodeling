@@ -1,0 +1,13 @@
+2026-12-09 18:40:42 start TATT_3x2_k0p2
+2026-12-09 18:40:42 start TATT_2x2_gt0p25
+2026-12-09 23:20:48 end TATT_2x2_gt0p25 (exit 0)
+2026-12-09 23:20:48 end TATT_3x2_k0p2 (exit 0)
+2026-12-09 23:20:48 start NLA_3x2_k0p2
+2026-12-09 23:20:48 start NLA_2x2_gt0p25
+2026-12-10 01:50:37 end NLA_2x2_gt0p25 (exit 0)
+2026-12-10 01:50:37 start TATT_cs_k0p2
+2026-12-10 02:41:01 end NLA_3x2_k0p2 (exit 0)
+2026-12-10 02:41:01 start NLA_cs_k0p2
+2026-12-10 03:34:39 end TATT_cs_k0p2 (exit 0)
+2026-12-10 03:53:13 end NLA_cs_k0p2 (exit 0)
+2026-12-10 03:53:13 ALL DONE

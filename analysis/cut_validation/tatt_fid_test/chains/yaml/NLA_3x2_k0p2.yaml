@@ -420,10 +420,10 @@ sampler:
     covmat: /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/tatt_fid_test/chains/covmat/NLA_3x2_k0p2.covmat
     learn_proposal: true
     learn_proposal_Rminus1_max: 30.0
-    Rminus1_stop: 0.02
+    Rminus1_stop: 0.01
     Rminus1_cl_stop: 0.2
     Rminus1_cl_level: 0.95
-    max_samples: 10000
+    max_samples: 40000
     measure_speeds: false
     drag: false
     burn_in: 0

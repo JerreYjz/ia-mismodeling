@@ -26,6 +26,9 @@ FLAMINGO IA with linear bias on total matter), into results_nobeta.json.
     python make_jobs.py --min cs:NLA:0.2 3x2:NLA:0.3   -> jobs_min.txt
     python make_jobs.py --xs                           -> jobs_xs.txt
     python make_jobs.py --nobeta 2x2:NLA:0.2           -> jobs_nobeta.txt
+--dd (with any of the above) uses the data vector with dark matter in GI and
+gm (data/fid_dv_flam_linb_dd.npz, make_fid_dv_dd.py) and writes jobs_dd*.txt
+into results_dd*.json, e.g. python make_jobs.py --dd --xs -> jobs_dd_xs.txt.
 """
 import os
 import sys
@@ -41,8 +44,15 @@ TRUTH = "FLAMlinb"     # a label only: --data sets the data vector
 DATA_NOBETA = os.path.join(HERE, "data", "fid_dv_flam_linb_nobeta.npz")
 
 
-def line(probe, model, K, fisher=True, extra="", data=DATA, out=None):
-    out = out or os.path.join(HERE, "results.json" if fisher else "results_min.json")
+DD = "--dd" in sys.argv
+if DD:
+    DATA = os.path.join(HERE, "data", "fid_dv_flam_linb_dd.npz")
+TAG = "_dd" if DD else ""
+
+
+def line(probe, model, K, fisher=True, extra="", data=None, out=None):
+    data = data or DATA
+    out = out or os.path.join(HERE, f"results{TAG}.json" if fisher else f"results{TAG}_min.json")
     return (f"--data {data}{extra} --fix-m --flamb1 --cmb --out {out} --probe {probe}"
             + (f" --gt {GT_3X2:g}" if probe == "3x2" else "") + " --w 0.2 --w8 0.15"
             + (" --fisher-only" if fisher else "") + f" {model} {K:g} {TRUTH}")
@@ -51,20 +61,20 @@ def line(probe, model, K, fisher=True, extra="", data=DATA, out=None):
 def main():
     if "--xs" in sys.argv:
         rows = [line(p, "TATT", K, extra=" --extra-starts") for p in ("3x2", "2x2", "cs") for K in K0]
-        name = "jobs_xs.txt"
+        name = f"jobs{TAG}_xs.txt"
     elif "--nobeta" in sys.argv:
         rows = [line(p, m, float(k), data=DATA_NOBETA, out=os.path.join(HERE, "results_nobeta.json"))
                 for p, m, k in (a.split(":") for a in sys.argv[sys.argv.index("--nobeta") + 1:])]
         name = "jobs_nobeta.txt"
     elif "--min" in sys.argv:
         rows = [line(p, m, float(k), fisher=False)
-                for p, m, k in (a.split(":") for a in sys.argv[sys.argv.index("--min") + 1:])]
-        name = "jobs_min.txt"
+                for p, m, k in (a.split(":") for a in sys.argv[sys.argv.index("--min") + 1:] if a != "--dd")]
+        name = f"jobs{TAG}_min.txt"
     else:
         # the slow per-bin TATT fits first, so the parallel slots finish together
         order = ["TATTzp", "TATTz", "NLAzp", "NLAz", "TATT", "NLA"]
         rows = [line(p, m, K) for m in order for p in ("3x2", "2x2", "cs") for K in K0]
-        name = "jobs.txt"
+        name = f"jobs{TAG}.txt"
     open(os.path.join(HERE, name), "w").write("\n".join(rows) + "\n")
     print(len(rows), "jobs in", name)
 
