@@ -92,7 +92,7 @@ baryon_pca/pcs.npz (build_pcs.py: 394 Antilles scenarios, whitened by the 3x2pt
 covariance, held at D3A), Q_j free in the symmetric flat box of
 baryon_pca/prior.json; the data have no feedback (Q = 0), the reference keeps
 Q = 0 (key suffix |bpca<N>). --extra-starts (TATT only, key suffix |xs) fits the
-reference from three more starts (TATT_STARTS, the basins seen in the earlier
+reference from four more starts (TATT_STARTS, the basins seen in the earlier
 runs), keeps the lowest chi2 and records every start as ref_restart.
 """
 import fcntl
@@ -148,17 +148,18 @@ STEP = dict(As_1e9=0.02, ns=0.004, H0=0.4, omegab=0.001, omegam=0.002,
 BOUNDS.update({p: (0.4, 4.0) for p in BB})
 BOUNDS.update({p: (-5.0, 5.0) for p in B2})
 STEP.update({p: 0.02 for p in B2})
+# flat priors (lo, hi, derivative step). b_TA is in [-2, 2] since 2026-12-11, in [0, 2] before
 IA = {
     "NLA":  dict(model=0, evo=3, free={"roman_A1_1": (-5, 5, 0.03), "roman_A1_2": (-5, 5, 0.02)}),
     "NLAz": dict(model=0, evo=2, free={f"roman_A1_{i}": (-5, 10, 0.03) for i in range(1, 9)}),
     "TATT": dict(model=1, evo=3, free={"roman_A1_1": (-5, 5, 0.03), "roman_A1_2": (-5, 5, 0.02),
                                        "roman_A2_1": (-5, 5, 0.05), "roman_A2_2": (-5, 5, 0.1),
-                                       "roman_BTA_1": (0, 2, 0.03)}),
+                                       "roman_BTA_1": (-2, 2, 0.03)}),
     # TATT with one A1 and one A2 per source bin (IA_REDSHIFT_BINNING) and one
     # b_TA shared by every bin: "roman_BTA" is written into roman_BTA_1..8 (TIES)
     "TATTz": dict(model=1, evo=2, free={**{f"roman_A1_{i}": (-5, 10, 0.03) for i in range(1, 9)},
                                         **{f"roman_A2_{i}": (-5, 5, 0.05) for i in range(1, 9)},
-                                        "roman_BTA": (0, 2, 0.03)}),
+                                        "roman_BTA": (-2, 2, 0.03)}),
 }
 # NLAzp and TATTzp: one amplitude per source bin times a power law in
 # (1+z)/1.62 shared by every bin (IA_REDSHIFT_BINNING_EVOLUTION, evo 4):
@@ -193,8 +194,9 @@ IA_START = {"NLA": [3.5, 0.7], "NLAz": [3.0]*8, "TATT": [3.4, 0.7, -1.0, -2.0, 0
             "NLAf": [3.5, 0.7], "NLAfT": [3.5, 0.7], "TATTf": [3.4, 0.7, -1.0, -2.0, 0.5],
             "NLAa": [3.5, 0.7, 0.5], "TATTa": [3.4, 0.7, -1.0, -2.0, 0.5, 0.5]}
 # more starts of the TATT reference (A1, eta1, A2, eta2, b_TA): eta2 at its lower
-# bound, A2 near 0 with eta2 > 0, and b_TA at its upper bound
-TATT_STARTS = [[3.4, 0.8, 0.4, -4.5, 0.1], [3.4, 0.8, -0.1, 3.5, 0.1], [3.4, 0.8, -2.4, 0.2, 1.8]]
+# bound, A2 near 0 with eta2 > 0, b_TA at its upper bound, and b_TA < 0
+TATT_STARTS = [[3.4, 0.8, 0.4, -4.5, 0.1], [3.4, 0.8, -0.1, 3.5, 0.1], [3.4, 0.8, -2.4, 0.2, 1.8],
+               [3.4, 0.8, 0.3, 0.5, -1.0]]
 # Freer redshift evolution, nested in the power law: both amplitudes take the same g(z),
 #   a1(z) = A1 ((1+z)/1.62)^eta1 g(z),   a2(z) = A2 ((1+z)/1.62)^eta2 g(z),   b_TA unchanged,
 # added to the native model through the per-term snapshot templates of tatt_templates.py

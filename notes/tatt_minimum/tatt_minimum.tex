@@ -1,0 +1,461 @@
+% Why TATT gains bias over NLA in Roman cosmic shear on the FLAMINGO truth:
+% the second TATT minimum is made by the NLA stitch of the truth.
+% Build with assets/build_note.sh of the summary-notes skill.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage{placeins}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\Om}{\Omega_{\rm m}}
+\newcommand{\bTA}{b_{\rm TA}}
+\newcommand{\KO}{K_0}
+\newcommand{\FoB}{{\rm FoB}}
+\newcommand{\PNL}{P_{\rm NL}}
+\newcommand{\hMpc}{\,h\,{\rm Mpc}^{-1}}
+\newcommand{\kt}{k_{\rm t}}
+\newcommand{\muOm}{\mu_{\Om}}
+
+% =====================================================================
+% Numbers
+% =====================================================================
+% Part 1: results. Files are under analysis/cut_validation/ unless noted.
+% FoB = max(|mu_Om|, |mu_S8|), Fisher-only shift, flat priors as Gaussians.
+% Statements resting on Part 1:
+%   - TATT exceeds NLA in cs from K0 0.4 because its global minimum switches
+%     to the low-z one (Summary, section "Two TATT minima").
+%   - FLAMINGO's measured IA at 0.05-0.3 prefers a2 > 0, b_TA < 0 (section "FLAMINGO is TATT-like").
+%   - TATT on the TATT-stitched truth stays below 0.3 at every cut; the
+%     a1-only control does not (section "A TATT stitch").
+\newif\ifnumbersfinal
+\numbersfinaltrue
+\newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
+% FoB on the NLA stitch (flam_linb_test/results_dd_bta.json TATT |xs|, results_dd.json NLA)
+\newcommand{\nsTATTfour}{\refresh{0.41}}     % TATT K0 0.4 (0.407)
+\newcommand{\nsTATTsix}{\refresh{0.47}}      % TATT K0 0.6 (0.468)
+\newcommand{\nsTATTeight}{\refresh{0.40}}    % TATT K0 0.8 (0.398)
+\newcommand{\nsTATTthreefive}{\refresh{0.23}} % TATT K0 0.35 (0.228)
+\newcommand{\nsNLAlo}{\refresh{0.24}}        % NLA K0 0.4 to 0.6: 0.253, 0.248, 0.243
+\newcommand{\nsNLAhi}{\refresh{0.25}}
+\newcommand{\nsNLAeight}{\refresh{0.14}}     % NLA K0 0.8 (0.143, mu_S8)
+% the two minima (tatt_minimum/data/basins_dd.json)
+\newcommand{\dchiFour}{\refresh{0.12}}       % chi2(NLA-like) - chi2(low-z), K0 0.4 (2.796 - 2.673)
+\newcommand{\dchiEight}{\refresh{0.67}}      % K0 0.8 (6.836 - 6.163)
+\newcommand{\dchiThreeFive}{\refresh{0.04}}  % K0 0.35: low-z higher (2.168 - 2.126)
+\newcommand{\lowzMuLo}{\refresh{\ensuremath{-0.40}}}    % mu_Om low-z minimum, K0 0.4 to 0.8: -0.407 ... -0.468
+\newcommand{\lowzMuHi}{\refresh{\ensuremath{-0.47}}}
+\newcommand{\nlaMuLo}{\refresh{\ensuremath{-0.21}}}     % mu_Om NLA-like minimum, K0 0.4 to 0.8: -0.208 ... -0.295
+\newcommand{\nlaMuHi}{\refresh{\ensuremath{-0.30}}}
+\newcommand{\dmuLo}{\refresh{\ensuremath{-0.16}}}       % mu_Om(low-z) - mu_Om(NLA), K0 0.4 (-0.155) to 0.8 (-0.289)
+\newcommand{\dmuHi}{\refresh{\ensuremath{-0.29}}}
+\newcommand{\commonII}{\refresh{\ensuremath{-0.35}}}    % mu_Om piece from II at z >= 1.5, every reference: -0.34 to -0.40
+\newcommand{\commonIIb}{\refresh{\ensuremath{-0.40}}}
+% the low-z minimum's amplitudes (results_dd_bta.json, K0 0.6)
+\newcommand{\lzAtwo}{\refresh{0.31}}         % A2
+\newcommand{\lzEtatwo}{\refresh{\ensuremath{-5.0}}}     % eta2 (at the bound)
+\newcommand{\lzBTA}{\refresh{\ensuremath{-0.06}}}       % b_TA
+\newcommand{\lzAtwoZzero}{\refresh{3.4}}     % a2(z = 0) = 0.311 x 1.62^5
+\newcommand{\lzAtwoZone}{\refresh{0.11}}     % a2(z = 1)
+% spectra at K0 0.6, z = 0.3 (tatt_minimum/data/spectra_dd.npz through plots/spectra_k0p6)
+\newcommand{\gidip}{\refresh{0.77}}          % truth GI over its k -> 0 value at k ~ 0.8, z = 0.3
+\newcommand{\iirise}{\refresh{1.5}}          % truth EE over its k -> 0 value at k ~ 0.5, z = 0.3
+\newcommand{\lzGIpeak}{\refresh{1.14}}       % low-z TATT GI at k ~ 0.3, z = 0.3
+\newcommand{\lzBB}{\refresh{0.1}}            % low-z TATT BB/EE_truth(k->0) at z = 0.3, k 0.2 to 1
+% TATT fits to FLAMINGO, k <= 0.3 (tatt_minimum/data/tatt_fits.json)
+\newcommand{\ftAtwoLo}{\refresh{0.5}}        % a2 at z = 0.3 to 1.5: 0.50 to 1.15
+\newcommand{\ftAtwoHi}{\refresh{1.2}}
+\newcommand{\ftSigLo}{\refresh{1.7}}         % a2 / sigma at z = 0.3 to 1.5: 1.7 to 4.8
+\newcommand{\ftSigHi}{\refresh{4.8}}
+\newcommand{\ftBTAlo}{\refresh{\ensuremath{-0.32}}}     % b_TA at z = 0.2 to 1.5: -0.32 to -0.18
+\newcommand{\ftBTAhi}{\refresh{\ensuremath{-0.18}}}
+\newcommand{\ftChiTlo}{\refresh{8}}          % TATT chi2 at z = 0.2 to 2, 14 dof: 8.3 to 14.3
+\newcommand{\ftChiThi}{\refresh{14}}
+\newcommand{\ftChiNlo}{\refresh{16}}         % NLA chi2 on the same points: 16.3 to 60.8
+\newcommand{\ftChiNhi}{\refresh{61}}
+% the TATT stitch (tatt_minimum/data/tatt_stitch_checks.json)
+\newcommand{\tsAmpLo}{\refresh{\ensuremath{-13}}}       % GI at k = 0.01, TS/S1D - 1 [percent], z = 2 (-13) to z = 0 (+17)
+\newcommand{\tsAmpHi}{\refresh{\ensuremath{+17}}}
+\newcommand{\tsChiLo}{\refresh{14}}          % chi2 of the data change inside the cut, K0 0.3 (14.2) to 0.8 (27.4)
+\newcommand{\tsChiHi}{\refresh{27}}
+\newcommand{\tsChiB}{\refresh{2.1}}          % chi2 of the B part alone, K0 0.5
+\newcommand{\closure}{\refresh{\ensuremath{1\times10^{-8}}}} % closure, NLA put back: max |diff|/sigma (1.4e-8)
+% FoB on the TATT stitch (tatt_minimum/results_ts.json)
+\newcommand{\tsMax}{\refresh{0.12}}          % largest TATT FoB, K0 0.05 to 0.8 (0.122 at 0.8)
+\newcommand{\tsSix}{\refresh{0.07}}          % K0 0.6 (0.071)
+\newcommand{\tsAtwoLo}{\refresh{0.41}}       % A2 of the reference, K0 0.15 to 0.8: 0.41 to 0.55
+\newcommand{\tsAtwoHi}{\refresh{0.55}}
+\newcommand{\tsEtaLo}{\refresh{1.5}}         % eta2: 1.48 to 2.50
+\newcommand{\tsEtaHi}{\refresh{2.5}}
+\newcommand{\tsBTA}{\refresh{\ensuremath{-0.2}}}        % b_TA, K0 0.2 to 0.8: -0.18 to -0.21
+\newcommand{\tsOtherSix}{\refresh{6.5}}      % chi2 of the other basin at K0 0.6 (6.513 vs 2.867)
+\newcommand{\tsRefSix}{\refresh{2.9}}
+% control: NLA stitch at TATT's a1 (tatt_minimum/results_ts_a1only.json)
+\newcommand{\aoFive}{\refresh{0.42}}         % K0 0.5
+\newcommand{\aoSix}{\refresh{0.45}}          % K0 0.6
+\newcommand{\aoEight}{\refresh{0.35}}        % K0 0.8
+\newcommand{\aoFour}{\refresh{0.35}}         % K0 0.4 (0.354; NLA-like minimum)
+\newcommand{\aoThreeFive}{\refresh{0.28}}    % K0 0.35 (0.278)
+\newcommand{\aoThree}{\refresh{0.29}}         % K0 0.3 (0.290)
+% template remainder (pieces_dd.json "remainder"): at most this in mu_Om
+\newcommand{\remMax}{\refresh{0.04}}
+\newcommand{\remSigma}{\refresh{0.024}}      % largest template - cosmolike difference inside a cut [sigma]
+
+\begin{document}
+
+\begin{center}
+  {\LARGE Why TATT is more biased than NLA in cosmic shear\par}
+  \vspace{0.6em}
+  {\large The second TATT minimum on the FLAMINGO truth, and a TATT-stitched truth\par}
+  \vspace{0.6em}
+  {\large December 2026\par}
+  \ifnumbersfinal\else
+    \vspace{0.6em}
+    {\color{red}Numbers in red are being refreshed.\par}
+  \fi
+\end{center}
+\vspace{1em}
+
+\section{Summary}
+\label{sec:summary}
+
+\paragraph{The question.}
+On the step-2 data (FLAMINGO IA, the dark-matter rerun), TATT's cosmic shear bias exceeds NLA's from
+$\KO = 0.4\hMpc$ on ($\FoB = \nsTATTfour$ to $\nsTATTsix$ against $\nsNLAlo$ to $\nsNLAhi$), although TATT
+contains NLA. What makes this happen?
+
+\paragraph{The answer.}
+The truth's NLA stitch. FLAMINGO's measured IA is TATT-like at $0.05 \le k \le 0.3\hMpc$ ($a_2 > 0$, $\bTA < 0$),
+but the truth is pure NLA below the stitch scale $\kt(z) = 0.16$ to $0.35\hMpc$. One TATT power law cannot follow
+a spectrum that is NLA on large scales and TATT-like on small scales. Its best compromise, a second minimum with
+$a_2$ large only at low $z$, fits better than NLA and shifts $\Om$ further. On a truth stitched with TATT
+instead (TATT fitted to the same FLAMINGO range), TATT's cosmic shear FoB stays at or below $\tsMax$ at every cut.
+
+\paragraph{Why.}
+\begin{itemize}
+  \item \emph{Two minima} (section ``Two TATT minima''). At every cut TATT has an NLA-like minimum ($a_2 \le 0$,
+    $\muOm = \nlaMuLo$ to $\nlaMuHi$, close to NLA) and a low-$z$ minimum ($A_2 = \lzAtwo$, $\eta_2 = \lzEtatwo$ at
+    its bound, so $a_2 = \lzAtwoZzero$ at $z = 0$ and $\lzAtwoZone$ at $z = 1$; $\muOm = \lowzMuLo$ to $\lowzMuHi$).
+    The low-$z$ one has the higher $\chi^2$ at $\KO = 0.35$ (by $\dchiThreeFive$) and the lower one from $0.4$ on (by
+    $\dchiFour$ at 0.4 to $\dchiEight$ at 0.8). The jump of TATT's FoB at $\KO = 0.4$ is this switch.
+  \item \emph{What the low-$z$ minimum fits} (sections ``The spectra'' and ``How well each fits''). At $z \approx 0.3$
+    the truth's $P_{\rm II}$ rises to $\iirise$ times its large-scale value and its $P_{\rm GI}$ falls to $\gidip$,
+    both above $\kt$. The low-$z$ minimum follows the $P_{\rm II}$ rise at the price of a GI overshoot (to
+    $\lzGIpeak$). Its residual moves $\Om$ by $\dmuLo$ to $\dmuHi\,\sigma$ more than NLA's, spread over $z \le 1$ and
+    over GI and II. A larger pull, $\commonII$ to $\commonIIb\,\sigma$ from II at $z \ge 1.5$, is common to all three
+    fits.
+  \item \emph{FLAMINGO is TATT-like} (section ``FLAMINGO is TATT-like''). Per snapshot, TATT fitted to the measured
+    $P_{hE}$, $P_{EE}$, $P_{BB}$ at $0.05 \le k \le 0.3$ gives $a_2 = \ftAtwoLo$ to $\ftAtwoHi$ ($\ftSigLo$ to
+    $\ftSigHi\,\sigma$) and $\bTA = \ftBTAlo$ to $\ftBTAhi$ at $z = 0.3$ to $1.5$, with $\chi^2 = \ftChiTlo$ to
+    $\ftChiThi$ for 14 degrees of freedom against $\ftChiNlo$ to $\ftChiNhi$ for NLA.
+  \item \emph{A TATT stitch removes the bias} (section ``A TATT stitch''). With these per-snapshot TATT fits in place
+    of NLA below $\kt$, cosmic shear TATT has a single minimum ($A_2 = \tsAtwoLo$ to $\tsAtwoHi$, $\eta_2 = \tsEtaLo$
+    to $\tsEtaHi$, $\bTA \approx \tsBTA$, matching the FLAMINGO fits) and FoB $\le \tsMax$. A control truth, the NLA
+    stitch at TATT's fitted $a_1$ (the amplitude change of the TATT stitch without its shape), keeps the bias
+    ($\FoB = \aoThreeFive$ to $\aoSix$ from $\KO = 0.3$, the low-$z$ minimum from 0.5): the shape of the
+    large-scale side matters, not its amplitude.
+\end{itemize}
+
+\paragraph{Limits.}
+Cosmic shear only, TATT only on the new truth (as asked), Fisher-only shifts from the reference fit. Which stitch
+is right is not decided by the data: FLAMINGO measures nothing below $k \approx 0.05\hMpc$, and the two stitches
+differ there by $\tsAmpLo$ to $\tsAmpHi$ percent in $P_{\rm GI}$. The truth's $P_{\rm II}$ rise above $\kt$, which
+the low-$z$ minimum chases, contains the close-pair white term that no model has (appendix ``Open issues'').
+
+\section{Setup and definitions}
+\label{sec:setup}
+
+\paragraph{Data.} Roman cosmic shear $\xi_\pm$ (1080 points, the example1 covariance), noise free, at the D3A
+cosmology: $\xi = {\rm GG} + \xi_{\rm IA}$ with the IA part of the step-2 rerun
+(\texttt{flam\_linb\_test/make\_fid\_dv\_dd.py}): truth S1D with its $P_{\rm GI}$ times the dark-matter factor
+$\beta_{\rm gm}$. S1D, per snapshot and in ratios $R_X = P_X/\PNL$ (Takahashi halofit),
+\begin{equation}
+  R_X(k) = [1 - w(k)]\,R_X^{\rm NLA} + w(k)\,R_X^{\rm meas}(k), \qquad
+  w = \left[1 + e^{-(\ln k - \ln \kt)/0.3}\right]^{-1},
+  \label{eq:stitch}
+\end{equation}
+with $R^{\rm meas}$ the smoothing spline of the measured FLAMINGO ratios ($P_{\rm II}$ minus the B-mode plateau at
+5 to 10$\hMpc$), $R^{\rm NLA} = (-C_1, C_1^2)$ the per-snapshot NLA amplitude fitted to $P_{hE}/b$ at
+$0.05 \le k \le 0.3\hMpc$, and $\kt(z) = 0.155$ ($z = 0$) to $0.345\hMpc$ ($z = 3$). S1D has no B mode.
+
+\paragraph{Models and fit.} cosmolike's NLA ($A_1$, $\eta_1$) and TATT ($A_1$, $\eta_1$, $A_2$, $\eta_2$, $\bTA$),
+$a_i(z) = A_i [(1+z)/1.62]^{\eta_i}$, flat priors $\pm 5$ on $A_i$, $\eta_i$ and $\bTA \in [-2, 2]$; five
+cosmological parameters, source $\Delta z$ with ${\cal N}(0, 0.002)$, $m = 0$, CMB priors on $n_s$, $H_0$,
+$\Omega_b h^2$. Cut $\KO$: $k_{\rm UV} = \KO/D(z)$ (masks\_n1).
+
+\paragraph{The statistic.} The reference $\theta_{\rm ref}$ fits the IA parameters at the D3A cosmology (TATT from
+five starts, the lowest $\chi^2_{\rm ref}$ kept). The shift is the Fisher-only linear step
+$\delta\theta = -F^{-1} J^{\sf T} r(\theta_{\rm ref})$ with the flat priors as Gaussians of the same variance
+(Kable, Addison \& Bennett 2019, arXiv:1908.01626), $\mu = \delta/\sigma$ and $\FoB = \max(|\muOm|, |\mu_{S_8}|)$.
+Since $\mu = A\,e$ is linear in the raw residual $e$ of the kept points, any split of $e$ splits $\mu$.
+
+\section{Two TATT minima}
+\label{sec:basins}
+
+TATT's excess over NLA is a switch between two minima of the reference fit. Figure~\ref{fig:basins} evaluates NLA
+and both TATT minima with cosmolike at the cuts around the jump. The NLA-like minimum ($A_2 \approx -0.1$,
+$\eta_2 \approx +2$, $\bTA \approx 0.07$) barely departs from NLA and shifts $\Om$ as NLA does. The low-$z$ minimum
+fits better from $\KO = 0.4$ on and shifts $\Om$ by $\dmuLo$ to $\dmuHi\,\sigma$ more than NLA. Its $\eta_2$ sits at
+the $-5$ bound, so the $a_2$ term is on only at low redshift; widening the $\eta_2$ prior to $\pm 15$ moved it to
+$-4.5$ in the earlier test, so the bound is not what makes this minimum.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=4.6in]{plots/basins/basins.pdf}
+  \caption{Cosmic shear on the NLA-stitched truth. Top: $\chi^2$ at the reference; middle: $\muOm$; color, width and
+  marker: NLA (orange) and TATT (blue), solid filled for the low-$z$ minimum, dashed open for the NLA-like one.
+  Bottom: $\muOm({\rm TATT,\ low}\ z) - \muOm({\rm NLA})$ (black) split by the residual of each snapshot group and
+  term; the pieces add up to the black line. Dotted: zero.}
+  \label{fig:basins}
+\end{figure}
+
+The bottom panel splits the difference. No single redshift or term dominates: GI and II at $z \le 0.75$ and both at
+$z = 1$ each contribute $-0.03$ to $-0.10\,\sigma$, and B modes and the template remainder are negligible. The
+largest single piece of every fit, $\commonII$ to $\commonIIb\,\sigma$ from II at $z \ge 1.5$, is the same for all
+three and is the power-law amplitude problem of the earlier notes (the truth's $a_1$ rises faster than a power law
+above $z = 1.5$); it is not what separates TATT from NLA.
+
+\section{The spectra}
+\label{sec:spectra}
+
+Figure~\ref{fig:spec6} shows the IA spectra of the truth and of the three fits at $\KO = 0.6$ (the other cuts are
+in appendix ``Spectra at the other cuts''), each divided by $\PNL$ and by the truth's value at $k = 0.01\hMpc$, so
+NLA is a horizontal line. The truth is flat up to $\kt$ by construction. Above it the measured FLAMINGO shape takes
+over: $P_{\rm GI}$ dips by 10 to 25 percent near $k \approx 1\hMpc$ at $z \le 1$, and $P_{\rm II}$ rises steadily
+(to $\iirise$ at $z = 0.3$ inside the cut). NLA can follow neither. The NLA-like TATT minimum adds a few percent of
+power above $k \approx 0.2$. The low-$z$ minimum bends both spectra at $z = 0.3$, where its $a_2$ is near 1: it tracks
+the $P_{\rm II}$ rise, and its GI rises to $\lzGIpeak$ where the truth falls. At $z \ge 0.6$ its spectra bend down
+by a few percent, the direction of the truth's GI dip.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/spectra_k0p6/spectra_k0p6.pdf}
+  \caption{Cosmic shear, $\KO = 0.6$: $P_{\rm GI}$ (left) and the E-mode $P_{\rm II}$ (right) over $\PNL$, divided by
+  the truth's value at $k = 0.01\hMpc$, at four redshifts. Black: the truth the data carry (NLA stitch); orange: NLA;
+  blue: TATT, solid filled in the low-$z$ minimum (the global one here), dashed open in the NLA-like one. Dotted
+  vertical line: the stitch scale $\kt$; gray band: $k > \KO/D(z)$.}
+  \label{fig:spec6}
+\end{figure}
+
+The low-$z$ minimum also carries a B mode, which the truth lacks: $P_{BB}$ is about $\lzBB$ of the truth's
+large-scale $P_{\rm II}$ at $z = 0.3$ and $k = 0.2$ to 1, and below 0.02 at $z \ge 0.6$.
+
+\section{How well each fits}
+\label{sec:fit}
+
+Figure~\ref{fig:resid} gives the fractional residuals $P^{\rm model}/P^{\rm truth} - 1$ at $\KO = 0.6$. Inside the
+cut, every fit is within 2 percent of the truth below $\kt$, apart from the amplitude offsets of the power law
+($-6$ percent in GI and $-11$ percent in II at $z = 0.3$, $+1$ to $+4$ percent at $z \ge 1$). Above $\kt$ all three
+miss the $P_{\rm II}$ rise by 20 to 45 percent at $z \ge 0.6$; at $z = 0.3$ the low-$z$ minimum alone follows it to
+within 10 percent, while its GI is 20 to 45 percent high there. In GI at $z = 0.6$ and $z = 1$ the three agree to a
+few percent inside the cut.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/resid_k0p6/resid_k0p6.pdf}
+  \caption{$P^{\rm model}/P^{\rm truth} - 1$ of the three fits of figure~\ref{fig:spec6} ($\KO = 0.6$); encodings
+  as there. Dotted horizontal: zero.}
+  \label{fig:resid}
+\end{figure}
+
+In the data the low-$z$ minimum fits best (figure~\ref{fig:basins}, top): $\chi^2_{\rm ref} = 3.96$ against 4.31
+(NLA-like) and 4.50 (NLA) at $\KO = 0.6$. Swapping one piece of the low-$z$ model for NLA's at a time (an
+indicative attribution, since the swaps do not add) shows where the gain comes from: at $\KO = 0.4$ and 0.6 from
+its B mode at $z \le 0.4$ ($+0.27$ and $+0.19$ in $\chi^2$ when removed) and its $P_{\rm II}$ at $z \ge 1.5$ ($+0.13$
+and $+0.22$), at $\KO = 0.8$ from its $P_{\rm II}$ at $z \le 0.4$ ($+0.89$); its GI at $z \le 0.4$ costs $0.07$ to
+$0.25$. The B mode enters $\xi_+$ like extra II power and so helps follow the truth's $P_{\rm II}$ rise. The gain is
+paid for by a residual that projects onto $\Om$. A better $\chi^2$ with a larger bias is possible because the extra
+freedom is used on a feature of the truth (the stitched
+transition) that no setting of TATT's parameters reproduces at every redshift.
+
+\section{FLAMINGO is TATT-like}
+\label{sec:flamingo}
+
+Figure~\ref{fig:fits} shows TATT fitted per snapshot to the measured FLAMINGO spectra at
+$0.05 \le k \le 0.3\hMpc$ (the range of the NLA stitch amplitude): $P_{hE} = b(k) P_{\rm dE}^{\rm TATT}$,
+$P_{EE} - N_s = P_{EE}^{\rm TATT} + N$, $P_{BB} - N_s = P_{BB}^{\rm TATT} + N$, free $a_1$, $a_2$, $\bTA$ and a white
+term $N$ (the close-pair term, equal in E and B), weighted by the mode-scatter errors, with nine starts in
+$(a_2, \bTA)$. From $z = 0.2$ to 2 the fits are good and the TATT terms significant: $a_2 = \ftAtwoLo$ to $\ftAtwoHi$
+at $z = 0.3$ to 1.5 and $2.1$ at $z = 2$, $\bTA = \ftBTAlo$ to $\ftBTAhi$, and NLA is rejected on the same points.
+None of the fits sits at a bound. The $z = 0$ snapshot differs ($a_2 = -1.0$, $\bTA = +0.27$; the sample's upper mass
+edge moves below $z = 0.4$), and $z = 3$ and 4 are poorly constrained.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=3.5in]{plots/tatt_fits/tatt_fits.pdf}
+  \caption{TATT fitted to FLAMINGO per snapshot at $0.05 \le k \le 0.3\hMpc$ (points, $1\sigma$ errors); top panel:
+  also the NLA amplitude of the stitch (open squares). Lines: the power laws of the cosmic shear TATT reference at
+  $\KO = 0.6$, on the NLA-stitched truth (solid, the low-$z$ minimum) and on the TATT-stitched truth (dashed).
+  Dotted: zero.}
+  \label{fig:fits}
+\end{figure}
+
+The cosmic shear fit on the NLA-stitched truth (solid lines) bears no resemblance to these values: its $a_2$ is 3.4 at
+$z = 0$ and below 0.1 above $z = 1$, and its $\bTA$ is near zero. The fit on the TATT-stitched truth (dashed) follows
+them: $a_2$ from 0.3 at $z = 0$ to 1.1 at $z = 1.5$, $\bTA = -0.2$.
+
+\section{A TATT stitch}
+\label{sec:stitch}
+
+\paragraph{The truth.} The TATT-stitched truth replaces $R^{\rm NLA}$ in equation~(\ref{eq:stitch}) by these
+per-snapshot TATT fits, with everything else unchanged (same $w$, measured side, GI correction and
+$\beta_{\rm gm}$):
+\begin{align}
+  P_{\rm GI}^{\rm TS} &= P_{\rm GI}^{\rm S1D} + (1 - w)\,[R^{\rm TATT}_{\rm dE} - R^{\rm NLA}_{\rm dE}]\,\bar C\,\PNL, \\
+  P_{\rm EE}^{\rm TS} &= P_{\rm EE}^{\rm S1D} + (1 - w)\,[R^{\rm TATT}_{\rm EE} - C_1^2]\,\PNL, \qquad
+  P_{\rm BB}^{\rm TS} = (1 - w)\,R^{\rm TATT}_{\rm BB}\,\PNL,
+\end{align}
+$\bar C$ the large-scale direct-$P_{\rm GI}$ correction of S1D, and the white term $N$ left out as on the NLA side.
+The data vector is built from the stored responses of $\xi_\pm$ to each snapshot and $\ln k$ tent of the truth
+tables, exactly (a B-mode table enters $\xi_+$ as an E table and $\xi_-$ with the opposite sign). Figure~\ref{fig:ts}
+compares the two truths. The TATT side starts its scale dependence below $\kt$ and joins the measured side smoothly,
+where the NLA side is flat and turns sharply at $\kt$. Its large-scale amplitude differs, because TATT's $a_1$
+absorbs less of the $0.05$ to $0.3$ range than NLA's: $P_{\rm GI}$ at $k = 0.01$ changes by $\tsAmpLo$ ($z = 2$) to
+$\tsAmpHi$ percent ($z = 0$). Inside the cuts the data change by $\Delta\chi^2 = \tsChiLo$ ($\KO = 0.3$) to $\tsChiHi$
+($\KO = 0.8$), of which the B mode is $\tsChiB$ at $\KO = 0.5$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/stitch_truths/stitch_truths.pdf}
+  \caption{The truth tables of the two stitches, $P_X/\PNL$ divided by the NLA stitch's value at $k = 0.01\hMpc$:
+  NLA stitch (S1D, black solid) and TATT stitch (purple dashed), $P_{\rm GI}$ and E-mode $P_{\rm II}$, four redshifts.
+  Dotted vertical: $\kt$. The TATT stitch's B mode is not drawn.}
+  \label{fig:ts}
+\end{figure}
+
+\paragraph{The result.} Figure~\ref{fig:fob} compares TATT's cosmic shear FoB on the two truths, with the same flags
+as the step-2 rerun. On the TATT stitch the FoB stays at or below $\tsMax$ at every cut ($\tsSix$ at $\KO = 0.6$,
+against $\nsTATTsix$ on the NLA stitch), and below the NLA-stitch value at every cut from $\KO = 0.25$. The
+reference is unique: from $\KO = 0.15$ on the five starts end in one
+minimum or in a second one with two to three times its $\chi^2$ ($\tsOtherSix$ against $\tsRefSix$ at $\KO = 0.6$),
+no parameter sits at a bound, and $A_2$, $\eta_2$, $\bTA$ barely move with the cut. Below $\KO = 0.15$ TATT's IA
+parameters are unconstrained on both truths and both FoB are near zero.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=3.5in]{plots/fob_ts/fob_ts.pdf}
+  \caption{Cosmic shear FoB of TATT against the cut: on the NLA-stitched truth (solid, filled) and on the
+  TATT-stitched truth (dashed, open); purple dotted diamonds: the control truth, the NLA stitch at TATT's fitted
+  $a_1$. Dotted horizontal: $\FoB = 0.3$.}
+  \label{fig:fob}
+\end{figure}
+
+\paragraph{The control.} The TATT stitch changes both the shape and the amplitude of the large-scale side. To
+separate them, the control truth keeps the NLA shape with TATT's fitted $a_1$,
+$R = (-C_1^{\rm T}, (C_1^{\rm T})^2, 0)$. On it TATT's FoB is $\aoThree$, $\aoThreeFive$, $\aoFour$, $\aoFive$,
+$\aoSix$, $\aoEight$ at $\KO = 0.3$, 0.35, 0.4, 0.5, 0.6, 0.8: from 0.5 on in the low-$z$ minimum ($\eta_2$ at
+$-5$), below it in an NLA-like one ($A_2 = -0.1$ to $-0.3$). The amplitude change alone does not remove the bias
+(at 0.3 and 0.35 it even raises it). The bias follows the shape of the large-scale side: a truth whose large scales
+are TATT-consistent with its small scales leaves TATT unbiased.
+
+\FloatBarrier
+\section{Decisions made for this note}
+\label{sec:decisions}
+
+Yijie asked for these tests overnight and left the choices to me; they are listed here.
+\begin{itemize}
+  \item \emph{Cuts.} The spectra are shown at $\KO = 0.4$, 0.5, 0.6, 0.8, where TATT's FoB exceeds NLA's on the step-2
+    rerun data with $\bTA \in [-2, 2]$; $\KO = 0.35$, the cut before the jump, is added to figure~\ref{fig:basins}.
+  \item \emph{Which fits.} The references of the Fisher runs (IA fitted at D3A), with both TATT minima taken from
+    the five starts; spectra in the ratio form $P_X/\PNL$, normalized to the truth at $k = 0.01\hMpc$.
+  \item \emph{The TATT stitch.} Per-snapshot TATT (and a white term) fitted to the measured $P_{hE}$, $P_{EE}$,
+    $P_{BB}$ at $0.05 \le k \le 0.3\hMpc$, the range of the NLA stitch amplitude, so that only the model changes.
+    Fits to $k \le 0.5$ were also good ($\chi^2 = 9$ to 23 for 17), but $z = 0.75$ changed basin; fits to $k \le 1$
+    fail ($\chi^2 = 48$ to 100 for 26). The per-snapshot values are used unsmoothed, as the NLA side uses its
+    per-snapshot $C_1$. The stitch keeps TATT's B mode and drops the white term. GI takes $\bar C$ and
+    $\beta_{\rm gm}$ as in S1D and the rerun.
+  \item \emph{Runs.} Cosmic shear TATT only on the new truth (NLA not needed, as asked), every cut of the step-2
+    figure, the same flags as the step-2 rerun (extra starts, $m = 0$, CMB priors, $\bTA \in [-2, 2]$), Fisher-only.
+  \item \emph{Added.} The control truth (NLA stitch at TATT's $a_1$), to rule out the amplitude change as the cause,
+    and the split of $\muOm$ into snapshot groups and terms.
+\end{itemize}
+
+\appendix
+
+\section{Spectra at the other cuts}
+\label{app:spectra}
+
+Figures~\ref{fig:spec4}, \ref{fig:spec5} and \ref{fig:spec8} repeat figure~\ref{fig:spec6} at $\KO = 0.4$, 0.5 and
+0.8. The low-$z$ minimum is strongest at 0.4 ($A_2 = 0.45$, $\bTA = -0.12$: $P_{\rm II}$ at $z = 0.3$ overshoots the
+truth by 40 percent at $k \approx 0.3$) and weakest at 0.8 ($A_2 = 0.24$, $\eta_2 = -3.5$).
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/spectra_k0p4/spectra_k0p4.pdf}
+  \caption{As figure~\ref{fig:spec6}, at $\KO = 0.4$.}
+  \label{fig:spec4}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/spectra_k0p5/spectra_k0p5.pdf}
+  \caption{As figure~\ref{fig:spec6}, at $\KO = 0.5$.}
+  \label{fig:spec5}
+\end{figure}
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/spectra_k0p8/spectra_k0p8.pdf}
+  \caption{As figure~\ref{fig:spec6}, at $\KO = 0.8$.}
+  \label{fig:spec8}
+\end{figure}
+
+\FloatBarrier
+\section{Numerical checks}
+\label{app:checks}
+
+\begin{itemize}
+  \item \emph{References reproduced.} For all 15 references (NLA and both TATT minima at five cuts), the $\chi^2$ and
+    $\mu$ recomputed with cosmolike equal the stored Fisher rows where the reference is the stored one.
+  \item \emph{Templates.} The per-snapshot TATT templates used for the spectra and the split rebuild from the stored responses to $10^{-16}$, and their sum differs from
+    cosmolike's IA vector by at most $\remSigma\,\sigma$ per point inside a cut; this difference is kept as the
+    ``template remainder'' piece of the split (at most $\remMax$ in $\muOm$ for any one fit, and below 0.01 in the
+    TATT minus NLA difference).
+  \item \emph{The stitch.} With NLA put back in place of TATT, the construction returns the step-2 rerun data to
+    $\closure\,\sigma$. The NLA amplitude refitted from the inputs reproduces S1's $C_1$ to $4\times10^{-5}$, and the
+    halofit $\PNL$ of the TATT model agrees with the stored one to 0.3 percent.
+  \item \emph{Data closure.} The truth pieces of the split add up to the data to $10^{-9}$ of the IA part.
+\end{itemize}
+
+\section{Where the code and results are}
+\label{app:code}
+
+All under \texttt{analysis/cut\_validation/tatt\_minimum/} unless noted.
+
+\begin{center}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    result & script $\rightarrow$ output \\
+    \midrule
+    TATT fits to FLAMINGO & \texttt{tatt\_fits.py} $\rightarrow$ \texttt{data/tatt\_fits.json} \\
+    TATT-stitched truth, control & \texttt{tatt\_stitch.py [-{}-a1only]} $\rightarrow$ \\ & \quad \texttt{data/fid\_dv\_tatt\_stitch[\_a1only].npz} \\
+    FoB on the stitches & \texttt{jobs\_ts[\_a1only].txt} $\rightarrow$ \texttt{results\_ts[\_a1only].json} \\
+    references, shift maps & \texttt{basins.py} $\rightarrow$ \texttt{data/basins\_dd.npz}, \texttt{.json} \\
+    spectra and shift split & \texttt{pieces.py} $\rightarrow$ \texttt{data/spectra\_dd.npz}, \texttt{data/pieces\_dd.json} \\
+    FoB on the NLA stitch & \texttt{flam\_linb\_test/jobs\_dd\_bta.txt} $\rightarrow$ \texttt{results\_dd\_bta.json} \\
+    figures & \texttt{notes/tatt\_minimum/plots/make\_figure\_data.py} \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\section{Open issues}
+\label{app:open}
+
+\begin{itemize}
+  \item Which large-scale extension is right is a modeling choice: FLAMINGO measures nothing below
+    $k \approx 0.05\hMpc$, and the NLA and TATT stitches are two extrapolations of the same measurement.
+  \item The truth's $P_{\rm II}$ above $\kt$ keeps the close-pair white term (S1 subtracts only the B plateau), which
+    no model has; the low-$z$ minimum partly chases it.
+  \item Only cosmic shear and only TATT were run on the TATT stitch; 2x2pt, 3x2pt and NLA on it are not done.
+  \item All shifts are Fisher-only; the minimizer was not run on the TATT stitch.
+  \item The per-snapshot TATT fit at $z = 0$ has the opposite signs of $a_2$ and $\bTA$ to the other snapshots and
+    enters the stitch unsmoothed.
+\end{itemize}
+
+\end{document}
