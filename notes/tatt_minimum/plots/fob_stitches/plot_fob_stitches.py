@@ -1,5 +1,5 @@
-"""FoB of NLA and TATT in cosmic shear against the cut, on three truths that
-differ only below the stitch scale (NLA stitch, TATT stitch, data stitch).
+"""FoB of NLA and TATT in cosmic shear against the cut, on the data stitch (fiducial) and
+on the NLA and TATT stitches (checks), which differ only below the stitch scale.
 Redraws from data.json alone: python plot_fob_stitches.py
 """
 import json
@@ -193,7 +193,10 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
 
 
 STY = {'NLA': line_style('NLA', 'base'), 'TATT': line_style('TATT', 'base')}
-LABEL = {'NLA stitch': 'truth: NLA stitch', 'TATT stitch': 'truth: TATT stitch', 'data stitch': 'truth: data stitch'}
+CTRL = {'color': '#CC79A7', 'lw': 1.1, 'ls': (0, (1.0, 1.3)), 'marker': 'D', 'ms': MARKER_SIZE - 0.5, 'mfc': 'white',
+        'mec': '#CC79A7'}
+LABEL = {'NLA stitch': 'truth: NLA stitch (check)', 'TATT stitch': 'truth: TATT stitch (check)',
+         'data stitch': 'truth: data stitch (fiducial)'}
 
 
 def draw(data):
@@ -205,6 +208,8 @@ def draw(data):
         ax.axhline(float(data['threshold']), **THRESHOLD_STYLE)
         for mdl, st in STY.items():
             ax.plot(x, as_array(lines[mdl]), clip_on=False, **st)
+        if truth == 'NLA stitch':
+            ax.plot(x, as_array(data['control_nla_stitch']['TATT']), clip_on=False, **CTRL)
         if truth == 'data stitch':
             for mdl, st in STY.items():
                 band = data['noise_band_data_stitch'][mdl]
@@ -221,8 +226,9 @@ def draw(data):
     fig.subplots_adjust(top=0.9)
     shared_ylabel(fig, axes, 'FoB')
     top = axes[0].get_position().y1
-    fig.legend([Line2D([], [], **st) for st in STY.values()], list(STY), loc='lower center',
-               bbox_to_anchor=(0.5, top + 0.005), ncol=2, frameon=False, fontsize=8)
+    fig.legend([Line2D([], [], **st) for st in STY.values()] + [Line2D([], [], **CTRL)],
+               list(STY) + ["TATT, NLA stitch at TATT's $a_1$"], loc='lower center',
+               bbox_to_anchor=(0.5, top + 0.005), ncol=3, frameon=False, fontsize=7.5, columnspacing=1.0)
     return fig
 
 

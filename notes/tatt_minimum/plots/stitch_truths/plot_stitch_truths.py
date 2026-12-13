@@ -1,6 +1,6 @@
-"""The two truths the cosmic-shear data carry, P_X/P_NL over the NLA stitch's value at
-k = 0.01 h/Mpc: the NLA stitch (S1D, black) and the TATT stitch (purple dashed), GI and E-mode II, four redshifts;
-dotted vertical line: the stitch scale k_t. Redraws from data.json.
+"""The truth tables of the data stitch (fiducial) and of the NLA and TATT stitches (checks),
+with FLAMINGO's measured ratios.
+Redraws from data.json alone: python plot_stitch_truths.py
 """
 import json
 import os
@@ -192,9 +192,10 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
 
 
 
-STY = {'NLA stitch': {'color': 'black', 'lw': 1.6, 'ls': '-'},
-       'TATT stitch': {'color': '#CC79A7', 'lw': 2.0, 'ls': (0, (4.5/2.0, 2.0/2.0))},
-       'data stitch': {'color': '#009E73', 'lw': 1.3, 'ls': (0, (5.0, 1.5, 1.0, 1.5))}}
+STY = {'data stitch': {'color': 'black', 'lw': 1.6, 'ls': '-'},
+       'NLA stitch': {'color': '#009E73', 'lw': 1.3, 'ls': (0, (5.0, 1.5, 1.0, 1.5))},
+       'TATT stitch': {'color': '#CC79A7', 'lw': 2.0, 'ls': (0, (4.5/2.0, 2.0/2.0))}}
+KS_STYLE = {'color': '0.2', 'ls': (0, (4.0, 2.0)), 'lw': 0.8}
 MEAS = {'fmt': 'o', 'ms': 2.6, 'color': '0.35', 'mfc': 'white', 'mec': '0.35', 'elinewidth': 0.7, 'capsize': 0,
         'lw': 0, 'zorder': 1}
 KT_STYLE = {'color': '0.45', 'ls': (0, (1.0, 1.5)), 'lw': 0.9}
@@ -212,6 +213,7 @@ def draw(data):
             ax = axes[r, c]
             ax.set_xscale('log')
             ax.axvline(row['k_t'], **KT_STYLE)
+            ax.axvline(float(data['k_s']), **KS_STYLE)
             m = row['meas']
             ax.errorbar(as_array(m['k']), as_array(m[q]), yerr=as_array(m[q + '_err']), **MEAS)
             for name, st in STY.items():
@@ -231,10 +233,10 @@ def draw(data):
     top = axes[0, 0].get_position().y1
     hm = Line2D([], [], marker='o', ls='none', ms=2.6, color='0.35', mfc='white')
     fig.legend([Line2D([], [], **st) for st in STY.values()] + [hm],
-               ['truth, NLA stitch (S1D)', 'truth, TATT stitch', 'truth, data stitch', 'FLAMINGO measured'],
+               ['truth, data stitch', 'NLA stitch (S1D)', 'TATT stitch', 'FLAMINGO measured'],
                loc='lower center', bbox_to_anchor=(0.5, top + 0.035), ncol=4, frameon=False, fontsize=7.5,
                handlelength=3.0, columnspacing=1.2)
-    fig.text(0.025, 0.5, r'$P_X/|P_X^{\rm NLA\ stitch}(k = 0.01)|$', rotation=90, ha='center', va='center',
+    fig.text(0.025, 0.5, r'$P_X/|P_X^{\rm truth}(k = 0.01)|$', rotation=90, ha='center', va='center',
              fontsize=11)
     return fig
 

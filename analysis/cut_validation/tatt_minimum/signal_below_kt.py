@@ -1,15 +1,17 @@
 #!/usr/bin/env python3
 """How much of the cosmic-shear IA signal inside the cuts comes from k below the stitch scale?
 
-The IA part of the step-2 rerun data is a sum over snapshots s and ln k tents j,
-    xi_IA = sum_{s,j} [R_GI[s,j] beta_gm[s,j] + R_II[s,j]],
+The IA part of the data is a sum over snapshots s and ln k tents j,
+    xi_IA = sum_{s,j} [R_GI[s,j] beta_gm[s,j] f_GI[s,j] + R_II[s,j] f_EE[s,j]],
 R the v9 responses of S1D (the contribution of tent j, since a response is per
-unit fractional change of the table). Split at k_t(z) (where S1's weight w = 0.5)
+unit fractional change of the table), f = 1 for the NLA-stitched truth (S1D) and
+f = P^DS/P^S1D for the data-stitched truth (data_stitch.py). Split at k_t(z) (where S1's weight w = 0.5)
 and at k = 0.05 (the data stitch), and whiten inside each cut with the example1
 covariance: S/N^2 = v^T C^-1 v of the whole IA vector and of each part.
 The parts below k_t can exceed the whole: the part above partly cancels it.
 
     python signal_below_kt.py
+out: truths -> S1D | DS -> K0 -> part -> S/N^2.
 writes data/signal_below_kt.json.
 """
 import json
@@ -32,17 +34,22 @@ def main():
     parts = {"all": np.ones((len(kt), fine.size), bool),
              "k < k_t": np.log(fine)[None, :] < np.log(kt)[:, None],
              "k < 0.05": np.broadcast_to(fine < 0.05, (len(kt), fine.size))}
-    contrib = base["R_GI"]*ts["beta_gm"][:, :, None] + base["R_II"]
-    out = dict(k_t=kt.tolist(), cuts={})
-    for K in (0.3, 0.35, 0.4, 0.5, 0.6, 0.8):
-        mk = masks[K]
-        L = np.linalg.inv(np.linalg.cholesky(cov[np.ix_(mk, mk)]))
-        sn = {}
-        for name, sel in parts.items():
-            v = L @ np.einsum("sj,sjn->n", sel*1.0, contrib)[mk]
-            sn[name] = float(v @ v)
-        out["cuts"][f"{K:g}"] = sn
-        print(f"K0 {K:g}: IA S/N^2 " + ", ".join(f"{n} {x:.0f}" for n, x in sn.items()))
+    ds = np.load(os.path.join(HERE, "data", "fid_dv_data_stitch.npz"))
+    contribs = {"S1D": base["R_GI"]*ts["beta_gm"][:, :, None] + base["R_II"],
+                "DS": (base["R_GI"]*(ds["beta_gm"]*ds["R_GI_DS"]/ds["R_GI_S1D"])[:, :, None]
+                       + base["R_II"]*(ds["R_EE_DS"]/ds["R_EE_S1D"])[:, :, None])}
+    out = dict(k_t=kt.tolist(), truths={})
+    for tname, contrib in contribs.items():
+        out["truths"][tname] = {}
+        for K in (0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6, 0.8):
+            mk = masks[K]
+            L = np.linalg.inv(np.linalg.cholesky(cov[np.ix_(mk, mk)]))
+            sn = {}
+            for name, sel in parts.items():
+                v = L @ np.einsum("sj,sjn->n", sel*1.0, contrib)[mk]
+                sn[name] = float(v @ v)
+            out["truths"][tname][f"{K:g}"] = sn
+            print(f"{tname} K0 {K:g}: IA S/N^2 " + ", ".join(f"{n} {x:.0f}" for n, x in sn.items()))
     json.dump(out, open(os.path.join(HERE, "data", "signal_below_kt.json"), "w"), indent=1)
 
 

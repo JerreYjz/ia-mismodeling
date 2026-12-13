@@ -1,7 +1,6 @@
-"""Cosmic shear on the NLA-stitched truth: chi2 at the reference and mu_Om of NLA and of
-TATT in its two minima against the cut (top two panels), and the difference mu_Om(TATT low-z) - mu_Om(NLA)
-split by the data-space residual of each snapshot group and term (bottom; the pieces add up to the total).
-Redraws from data.json.
+"""Cosmic shear on the data-stitched truth: chi2 and FoB of NLA and of each TATT minimum
+against the cut, and the FoB of NLA and of TATT's global minimum split by snapshot group, term and k.
+Redraws from data.json alone: python plot_basins.py
 """
 import json
 import os
@@ -193,45 +192,60 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
 
 
 
-REF_STYLE = {'NLA': ('NLA', 'base'), 'TATT_lowz': ('TATT', 'base'), 'TATT_nlalike': ('TATT', 'variant')}
+REF_STYLE = {'NLA': ('NLA', 'base'), 'TATT_highz': ('TATT', 'base'), 'TATT_nlalike': ('TATT', 'variant')}
 GROUP_STYLE = {
-    'GI, z <= 0.75': {'color': '#D55E00', 'marker': 'v', 'lw': 1.3, 'ls': '-'},
-    'II, z <= 0.75': {'color': '#56B4E9', 'marker': '^', 'lw': 1.3, 'ls': '-'},
+    'GI, z <= 0.75': {'color': '#D55E00', 'marker': 'v', 'lw': 1.2, 'ls': '-'},
+    'II, z <= 0.75': {'color': '#56B4E9', 'marker': '^', 'lw': 1.2, 'ls': '-'},
     'z = 1 (GI + II)': {'color': '#CC79A7', 'marker': 'D', 'lw': 1.1, 'ls': (0, (3.0, 1.5))},
-    'z >= 1.5 (GI + II)': {'color': '0.45', 'marker': 'x', 'lw': 1.1, 'ls': (0, (3.0, 1.5))},
+    'GI, z >= 1.5': {'color': '#E69F00', 'marker': 's', 'lw': 1.5, 'ls': (0, (5.0, 1.5))},
+    'II, z >= 1.5, k < 0.05': {'color': '#0072B2', 'marker': 'o', 'lw': 1.5, 'ls': (0, (5.0, 1.5))},
+    'II, z >= 1.5, k >= 0.05': {'color': '0.35', 'marker': 'h', 'lw': 1.5, 'ls': '-'},
     'B mode': {'color': '0.2', 'marker': '+', 'lw': 0.9, 'ls': (0, (1.0, 1.3))},
     'template remainder': {'color': '0.6', 'marker': '.', 'lw': 0.9, 'ls': (0, (1.0, 1.3))},
 }
 GROUP_LABEL = {'GI, z <= 0.75': r'GI, $z \leq 0.75$', 'II, z <= 0.75': r'II, $z \leq 0.75$',
-               'z = 1 (GI + II)': r'$z = 1$ (GI + II)', 'z >= 1.5 (GI + II)': r'$z \geq 1.5$ (GI + II)',
-               'B mode': 'B mode', 'template remainder': 'template remainder'}
+               'z = 1 (GI + II)': r'$z = 1$ (GI + II)', 'GI, z >= 1.5': r'GI, $z \geq 1.5$',
+               'II, z >= 1.5, k < 0.05': r'II, $z \geq 1.5$, $k < 0.05$',
+               'II, z >= 1.5, k >= 0.05': r'II, $z \geq 1.5$, $k \geq 0.05$', 'B mode': 'B mode', 'template remainder': 'template remainder'}
+OPEN = 'v^Ds'
+
+
+def series(values):
+    return np.array([np.nan if v is None else v for v in values], dtype=float)
 
 
 def draw(data):
     x = as_array(data['x'])
-    fig, axes = plt.subplots(3, 1, figsize=(WIDTH, 3*1.35), sharex=True, gridspec_kw={'hspace': 0.08})
-    for ax, key, lab in ((axes[0], 'chi2', r'$\chi^2_{\rm ref}$'), (axes[1], 'mu_om', r'$\mu_{\Omega_{\rm m}}$')):
+    fig, axes = plt.subplots(4, 1, figsize=(WIDTH, 4*1.3), sharex=True, gridspec_kw={'hspace': 0.08})
+    for ax, key, lab in ((axes[0], 'chi2', r'$\chi^2_{\rm ref}$'), (axes[1], 'fob', 'FoB')):
         for ref, (m, v) in REF_STYLE.items():
-            ax.plot(x, as_array(data[key][ref]), clip_on=False, **line_style(m, v))
+            ax.plot(x, series(data[key][ref]), clip_on=False, **line_style(m, v))
         ax.set_ylabel(lab)
         ax.grid(False)
-    ax = axes[2]
-    ax.axhline(0.0, **THRESHOLD_STYLE)
-    ax.plot(x, as_array(data['diff']), color='black', lw=1.8, marker='o', ms=MARKER_SIZE, clip_on=False)
-    for g, st in GROUP_STYLE.items():
-        ax.plot(x, as_array(data['split'][g]), ms=MARKER_SIZE + 0.6, mfc='none' if st['marker'] in 'v^D' else None,
-                mec=st['color'], clip_on=False, **st)
-    ax.set_ylabel(r'$\Delta\mu_{\Omega_{\rm m}}$')
-    ax.grid(False)
+    axes[1].axhline(0.3, **THRESHOLD_STYLE)
+    for ax, mdl in ((axes[2], 'NLA'), (axes[3], 'TATT')):
+        ax.axhline(0.0, **THRESHOLD_STYLE)
+        ax.plot(x, series(data['fob_total'][mdl]), color='black', lw=1.8, marker='o', ms=MARKER_SIZE, clip_on=False)
+        for g, st in GROUP_STYLE.items():
+            ax.plot(x, series(data['split'][mdl][g]), ms=MARKER_SIZE + 0.4,
+                    mfc='none' if st['marker'] in OPEN else None, mec=st['color'], clip_on=False, **st)
+        ax.set_ylabel('FoB split')
+        ax.text(0.03, 0.93, mdl if mdl == 'NLA' else 'TATT (global minimum)', transform=ax.transAxes,
+                ha='left', va='top', fontsize=8.5)
+        ax.grid(False)
+    lo = min(np.nanmin(series(data['split'][m][g])) for m in ('NLA', 'TATT') for g in GROUP_STYLE)
+    hi = max(np.nanmax(series(data['split'][m][g])) for m in ('NLA', 'TATT') for g in GROUP_STYLE)
+    for ax in axes[2:]:
+        ax.set_ylim(lo - 0.08, hi + 0.3)
     axes[-1].set_xlabel(r'$K_0$ [$h\,{\rm Mpc}^{-1}$]')
     h1 = [Line2D([], [], **line_style(m, v)) for m, v in REF_STYLE.values()]
     place_legend(fig, axes[0], h1, [data['labels'][r] for r in REF_STYLE], list(axes[:1]), fontsize=7.5,
                  above_ncol=2)
     h2 = [Line2D([], [], color='black', lw=1.8, marker='o', ms=MARKER_SIZE)] + [
-        Line2D([], [], ms=MARKER_SIZE + 0.6, mfc='none' if st['marker'] in 'v^D' else None, mec=st['color'], **st)
+        Line2D([], [], ms=MARKER_SIZE + 0.4, mfc='none' if st['marker'] in OPEN else None, mec=st['color'], **st)
         for st in GROUP_STYLE.values()]
-    l2 = ['total'] + [GROUP_LABEL[g] for g in GROUP_STYLE]
-    leg = axes[2].legend(h2, l2, loc='center left', bbox_to_anchor=(1.02, 0.5), frameon=False, fontsize=7.5)
+    l2 = ['total FoB'] + [GROUP_LABEL[g] for g in GROUP_STYLE]
+    axes[2].legend(h2, l2, loc='upper left', bbox_to_anchor=(1.02, 0.3), frameon=False, fontsize=7.5)
     return fig
 
 

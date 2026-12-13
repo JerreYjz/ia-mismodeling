@@ -14,7 +14,7 @@ reference (exact for the Fisher-only shift, which is linear in the data). The
     sigma(mu_i) = sqrt(sum over levels of (A delta d)_i^2),
 and FoB's spread is estimated by drawing 2000 level realizations and recomputing
 sqrt(mu C2^-1 mu) about the central shift, C2 the (Omega_m, S8) correlation of
-the Fisher posterior (stored as corr in the Fisher rows). The noise of the
+the Fisher posterior at each reference (basins.py "corr"). The noise of the
 spline above k_s is not included.
 
     python noise_ds.py      (cocoa environment not needed)
@@ -60,7 +60,7 @@ def main():
         A, mask = B[f"{tag}|A"], B[f"{tag}|mask"]
         dmu = dd[:, mask] @ A.T                                       # (26, 2)
         sig = np.sqrt((dmu**2).sum(0))
-        c = row["corr"][0][1] if np.ndim(row["corr"]) == 2 else float(row["corr"])
+        c = m["corr"]                                                 # (Omega_m, S8) correlation at this reference
         C2i = np.linalg.inv(np.array([[1, c], [c, 1]]))
         mu0 = np.array(m["mu"])
         draws = mu0 + rng.standard_normal((2000, dd.shape[0])) @ dmu

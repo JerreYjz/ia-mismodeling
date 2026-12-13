@@ -1,24 +1,32 @@
 #!/usr/bin/env python3
-"""Cosmic shear, step-2 rerun data: the NLA reference and the two TATT minima
-at the cuts where TATT's FoB exceeds NLA's, evaluated with cosmolike itself.
+"""Cosmic shear: the NLA reference and every TATT minimum of the Fisher runs,
+evaluated with cosmolike itself, on one truth (default: the step-2 rerun data,
+the NLA stitch; --label ds: the data stitch, the fiducial truth since 2026-12-12).
 
 For each cut K0 and each reference point theta_ref (IA fitted at the D3A
-cosmology, from the Fisher runs: NLA from flam_linb_test/results_dd.json, TATT
-from results_dd_bta.json, both basins of its five starts):
+cosmology, from the Fisher runs: by default NLA from flam_linb_test/results_dd.json,
+TATT from results_dd_bta.json; each basin its five starts reached):
     vec      the model vector at theta_ref and its IA part (the vector minus the
              one with every IA amplitude 0);
     A        the 2 x n_mask map from the raw residual e = (d - model)[mask] to
              the linear shift of (Omega_m, S8) in sigma, the Fisher-only shift of
              fisher_minimize.py (flat priors as Gaussians, CMB prior), so that
              mu = A e exactly and any split of e splits mu;
-    chi2, mu as recomputed here (checked against the stored rows).
+    chi2, mu as recomputed here (checked against the stored rows), and corr, the
+             (Omega_m, S8) correlation of the Fisher posterior (for the FoB).
 Also checks the per-snapshot TATT templates (tatt_templates_cs_S1.npz), used by
 analysis.py to split the residual by snapshot and by GI, II and B: their sum at
 theta_ref against cosmolike's IA vector.
 
-    bash ../gbias_ia_test/cocoa_python.sh $PWD/basins.py [--data FILE --results FILE [--results-nla FILE] --label NAME]
-writes data/basins_<label>.npz (default label dd: the step-2 rerun data). --results replaces the TATT
-results file; the NLA reference is then taken from --results-nla (skipped if not given).
+TATT minima are named by the sign of the a2 power law: TATT_lowz (A2 > 0, eta2 < 0: a2 large at low z),
+TATT_highz (A2 > 0, eta2 >= 0: a2 large at high z) and TATT_nlalike (A2 <= 0; on the NLA stitch this minimum
+is close to NLA, on the data stitch it has A2 near -0.5). The lowest chi2 of each kept, the stored reference
+included as a candidate.
+
+    bash ../gbias_ia_test/cocoa_python.sh $PWD/basins.py [--data FILE --results FILE [--results-nla FILE]
+                                                          --label NAME --cuts 0.2,0.3,...]
+writes data/basins_<label>.npz (default label dd: the step-2 rerun data; default cuts 0.35 to 0.8). --results
+replaces the TATT results file; the NLA reference is then taken from --results-nla (skipped if not given).
 """
 import json
 import os
@@ -71,7 +79,10 @@ def analyse(S, ia, cmb=True):
     A = -(G @ Fi @ J[:nd].T @ S.Lw)/sig[:, None]
     e = (S.d - v)[S.mask]
     mu_all = (-(G @ Fi @ J.T @ r))/sig
-    return dict(v=v, ia=v - v0, chi2=float(r @ r), A=A, e=e, mu=A @ e, mu_all=mu_all, sigma=sig, theta=th)
+    C = G @ Fi @ G.T
+    corr = float(C[0, 1]/np.sqrt(C[0, 0]*C[1, 1]))                   # (Omega_m, S8) correlation, for the FoB
+    return dict(v=v, ia=v - v0, chi2=float(r @ r), A=A, e=e, mu=A @ e, mu_all=mu_all, sigma=sig, theta=th,
+                corr=corr)
 
 
 def main():
@@ -87,6 +98,7 @@ def main():
         res_n = a[a.index("--results-nla") + 1] if "--results-nla" in a else None
     if "--label" in a:
         label = a[a.index("--label") + 1]
+    cuts = [float(x) for x in a[a.index("--cuts") + 1].split(",")] if "--cuts" in a else KS
     FM.MM, FM.PRIOR = [], {p: FM.PRIOR[p] for p in FM.DZ}       # --fix-m
     FM.B1_TRUE = list(FM.B1_FLAM)                               # --flamb1 (no effect in cs)
     FM.DATA = data
@@ -95,7 +107,7 @@ def main():
     tmpl = np.load(os.path.join(CV, "tatt_templates_cs_S1.npz"))
     out, meta = {}, {}
     S = {}
-    for K0 in KS:
+    for K0 in cuts:
         for mdl in ("NLA", "TATT"):
             src = rn if mdl == "NLA" else rt
             keys = [k for k in src if k.startswith(f"cs+cmb|{mdl}|{K0:g}|") and k.endswith("|fisher")]
@@ -107,11 +119,13 @@ def main():
             if mdl == "NLA":
                 refs["NLA"] = [row["ref"][q] for q in IA_NAMES["NLA"]]
             else:
-                # the two basins: A2 > 0 with eta2 < 0 ("lowz") and A2 <= 0 ("nla-like"); lowest chi2 of each
-                for st in row["ref_restart"]["starts"]:
-                    b = "TATT_lowz" if st["ia"][2] > 0 and st["ia"][3] < 0 else "TATT_nlalike"
-                    if b not in refs or st["chi2"] < refs[b][1]:
-                        refs[b] = (st["ia"], st["chi2"])
+                # the basins by the sign of the a2 power law; lowest chi2 of each (stored reference included)
+                cands = [(st["ia"], st["chi2"]) for st in row["ref_restart"]["starts"]]
+                cands.append(([row["ref"][q] for q in IA_NAMES["TATT"]], row["chi2_ref"]))
+                for ia_, c2 in cands:
+                    b = ("TATT_nlalike" if ia_[2] <= 0 else "TATT_lowz" if ia_[3] < 0 else "TATT_highz")
+                    if b not in refs or c2 < refs[b][1] - 1e-9:
+                        refs[b] = (ia_, c2)
                 refs = {b: v[0] for b, v in refs.items()}
             for name, ia in refs.items():
                 r = analyse(S[mdl], ia)
@@ -120,7 +134,7 @@ def main():
                     out[f"{tag}|{q}"] = r[q]
                 out[f"{tag}|mask"] = S[mdl].mask
                 p = dict(zip(S[mdl].names, r["theta"]))
-                m = dict(chi2=r["chi2"], mu=r["mu"].tolist(), mu_all=r["mu_all"].tolist(), sigma=r["sigma"].tolist(),
+                m = dict(chi2=r["chi2"], mu=r["mu"].tolist(), corr=r["corr"], mu_all=r["mu_all"].tolist(), sigma=r["sigma"].tolist(),
                          ia=dict(zip(IA_NAMES[mdl], ia)), npts=int(S[mdl].mask.sum()),
                          stored=dict(key=keys[0], chi2_ref=row["chi2_ref"], mu=row["mu"], fob=row["fob"],
                                      is_ref=bool(np.allclose([row["ref"][q] for q in IA_NAMES[mdl]], ia, atol=1e-4))))

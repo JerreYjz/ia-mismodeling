@@ -1,8 +1,6 @@
-"""Spectra of the cosmic-shear reference fits against the truth (folder name: spectra_k0pX for the
-cut K0 = 0.X, resid_k0pX for the fractional residuals). Rows: redshift; columns: GI and the E-mode II.
-Each spectrum is P_X/P_NL divided by the truth's value at k = 0.01 h/Mpc, so NLA is a horizontal line;
-black: the S1D truth the data carry (NLA below the stitch scale k_t, dotted vertical line); orange:
-NLA; blue: TATT in its low-z minimum (solid) and NLA-like minimum (dashed). Gray band: k > K0/D(z), beyond the cut. Redraws from data.json.
+"""Cosmic shear on the data-stitched truth, K0 = 0.6: P_model/P_truth - 1 of the NLA and
+TATT reference fits.
+Redraws from data.json alone: python plot_resid_k0p6.py
 """
 import json
 import os
@@ -203,10 +201,10 @@ COLS = (('GI', r'$P_{\rm GI}$'), ('EE', r'$P_{\rm II}$, E mode'))
 
 
 def ref_style(ref, i):
-    '''NLA: orange, squares; TATT minima: blue, the low-z one solid and filled, the NLA-like one dashed and open.'''
+    '''NLA: orange, squares; TATT minima: blue, the high-z one solid and filled, the A2 < 0 one dashed and open.'''
     if ref == 'NLA':
         st = line_style('NLA', 'base')
-    elif ref == 'TATT_lowz':
+    elif ref == 'TATT_highz':
         st = line_style('TATT', 'base')
     else:
         st = line_style('TATT', 'variant')
@@ -226,7 +224,7 @@ def draw(data):
             ax = axes[r, c]
             ax.set_xscale('log')
             ax.axvspan(row['k_uv'], k[-1], **SHADE)
-            ax.axvline(row['k_t'], **KT_STYLE)
+            ax.axvline(row['k_s'], **KT_STYLE)
             if resid:
                 ax.axhline(0.0, **THRESHOLD_STYLE)
             else:
@@ -247,7 +245,7 @@ def draw(data):
     labels = [data['refs'][ref]['label'] for ref in refs]
     if not resid:
         handles = [Line2D([], [], **TRUTH_STYLE)] + handles
-        labels = ['truth (NLA stitch)'] + labels
+        labels = ['truth (data stitch)'] + labels
     for h in handles:
         h.set_markevery(None)
     # y ranges: the data inside the cut set them (the truth rises steeply beyond it)
@@ -262,6 +260,19 @@ def draw(data):
             else r'$P_X/|P_X^{\rm truth}(k = 0.01)|$')
     fig.text(0.025, 0.5, ylab, rotation=90, ha='center', va='center', fontsize=11)
     return fig
+
+
+def main():
+    with open(os.path.join(HERE, 'data.json')) as f:
+        data = json.load(f)
+    fig = draw(data)
+    fig.savefig(os.path.join(HERE, NAME + '.pdf'))
+    fig.savefig(os.path.join(HERE, NAME + '.png'), dpi=300)
+    plt.close(fig)
+
+
+if __name__ == '__main__':
+    main()
 
 
 def main():

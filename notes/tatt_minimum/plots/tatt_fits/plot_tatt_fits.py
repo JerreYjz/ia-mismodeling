@@ -1,6 +1,6 @@
-"""TATT fitted per snapshot to the measured FLAMINGO spectra at 0.05 <= k <= 0.3 h/Mpc
-(points with 1-sigma errors; NLA a1 as open squares in the top panel), and the power laws of the cosmic shear
-TATT reference at K0 = 0.6 on the NLA-stitched (solid) and TATT-stitched (dashed) truth. Redraws from data.json.
+"""TATT fitted per snapshot to FLAMINGO at 0.05 <= k <= 0.3, with the power laws of the
+cosmic shear TATT reference at K0 = 0.6 on the data-stitched and TATT-stitched truths.
+Redraws from data.json alone: python plot_tatt_fits.py
 """
 import json
 import os
@@ -194,7 +194,7 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
 
 PT = {'color': 'black', 'marker': 'o', 'ms': MARKER_SIZE, 'ls': 'none', 'elinewidth': 0.9, 'capsize': 1.5}
 NLA_PT = {'color': MODEL_STYLE['NLA']['color'], 'marker': 's', 'ms': MARKER_SIZE, 'ls': 'none', 'mfc': 'white'}
-LAWS = {'law_nla_stitch': ('TATT', 'base', 'cosmic shear TATT, NLA-stitched truth'),
+LAWS = {'law_data_stitch': ('TATT', 'base', 'cosmic shear TATT, data-stitched truth'),
         'law_tatt_stitch': ('TATT', 'variant', 'cosmic shear TATT, TATT-stitched truth')}
 
 
