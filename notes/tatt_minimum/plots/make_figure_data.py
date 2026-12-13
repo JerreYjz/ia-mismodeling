@@ -7,11 +7,13 @@ the analysis outputs (the only script that knows where they are):
     analysis/cut_validation/tatt_minimum/data/basins_dd.json     chi2, mu of the references (basins.py)
     analysis/cut_validation/tatt_minimum/data/tatt_fits.json     TATT fits to FLAMINGO (tatt_fits.py)
     analysis/cut_validation/tatt_minimum/data/fid_dv_tatt_stitch.npz  TATT-stitched truth (tatt_stitch.py)
-    analysis/cut_validation/tatt_minimum/results_ts.json, results_ts_a1only.json   FoB on the stitches
+    analysis/cut_validation/tatt_minimum/data/fid_dv_data_stitch.npz, data_stitch_meas.npz  data-stitched truth
+    analysis/cut_validation/tatt_minimum/results_ts.json, results_ts_a1only.json, results_ts_nla.json,
+        results_ds.json   FoB on the TATT and data stitches
     analysis/cut_validation/flam_linb_test/results_dd_bta.json, results_dd.json   FoB on the NLA stitch
 
-FoB = max(|mu_Omega_m|, |mu_S8|), the Fisher-only linear shift (flat priors as
-Gaussians, CMB prior). Spectra are P_X/P_NL divided by the S1D truth's value at
+FoB = sqrt(dp C^-1 dp) in (Omega_m, S8), the "fob" of fisher_minimize.py: the
+Fisher-only linear shift (flat priors as Gaussians, CMB prior). Spectra are P_X/P_NL divided by the S1D truth's value at
 k = 0.01 h/Mpc (|P_GI| for GI, P_EE for II), so NLA is a horizontal line.
 
     python make_figure_data.py
@@ -66,6 +68,8 @@ def fob_rows(path, mdl, xs=None):
 def main():
     sp = np.load(os.path.join(TM, "data", "spectra_dd.npz"))
     ts = np.load(os.path.join(TM, "data", "fid_dv_tatt_stitch.npz"))
+    ds = np.load(os.path.join(TM, "data", "fid_dv_data_stitch.npz"))
+    dm = np.load(os.path.join(TM, "data", "data_stitch_meas.npz"))
     pieces = json.load(open(os.path.join(TM, "data", "pieces_dd.json")))
     fits = json.load(open(os.path.join(TM, "data", "tatt_fits.json")))
     zs, fine = sp["zs"], sp["fine"]
@@ -165,13 +169,27 @@ def main():
                          EE={"NLA stitch": (ts["R_EE_S1D"][s, sel]/nEE[s]).tolist(),
                              "TATT stitch": (ts["R_EE_TS"][s, sel]/nEE[s]).tolist()},
                          BB={"TATT stitch": (ts["R_BB_TS"][s, sel]/nEE[s]).tolist()}))
+        rows[-1]["GI"]["data stitch"] = (-ds["R_GI_DS"][s, sel]/nGI[s]).tolist()
+        rows[-1]["EE"]["data stitch"] = (ds["R_EE_DS"][s, sel]/nEE[s]).tolist()
+        # measured FLAMINGO ratios at 0.02 <= k <= 0.5, GI with the same factors as the truth (C(k), beta_gm)
+        kd = dm["k"]
+        pm = (kd >= 0.02) & (kd <= 0.5)
+        bkd = np.interp(np.log(kd), np.log(fine), ds["beta_gm"][s])
+        fgi = dm["C_k"][s]*bkd/nGI[s]
+        rows[-1]["meas"] = dict(k=kd[pm].tolist(),
+                                GI=(-dm["meas"][s, 0]*fgi)[pm].tolist(), GI_err=(dm["meas_err"][s, 0]*fgi)[pm].tolist(),
+                                EE=(dm["meas"][s, 1]/nEE[s])[pm].tolist(), EE_err=(dm["meas_err"][s, 1]/nEE[s])[pm].tolist())
     dump("stitch_truths", dict(
         about=("The truth tables the cosmic-shear data carry, P_X/P_NL divided by the NLA-stitched (S1D) truth's value "
                "at k = 0.01 h/Mpc: NLA stitch (S1D, GI times beta_gm) and TATT stitch (tatt_stitch.py: TATT fitted at "
                "0.05 to 0.3 h/Mpc in place of NLA below k_t, same weight w, GI times beta_gm); BB of the TATT stitch "
-               "(the NLA stitch has none). Written by notes/tatt_minimum/plots/make_figure_data.py from "
-               "analysis/cut_validation/tatt_minimum/data/fid_dv_tatt_stitch.npz."),
-        k=fine[sel].tolist(), rows=rows))
+               "(the NLA stitch has none); data stitch (data_stitch.py: FLAMINGO's spline down to k_s = 0.05, its "
+               "measured level at 0.02 to 0.07 below, GI times C(k) and beta_gm); meas: the measured FLAMINGO ratios "
+               "P_hE/(b P_NL) and (P_EE - N_s)/P_NL with mode-scatter errors, GI times C(k) beta_gm, same "
+               "normalization. Written by notes/tatt_minimum/plots/make_figure_data.py from "
+               "analysis/cut_validation/tatt_minimum/data/fid_dv_tatt_stitch.npz, fid_dv_data_stitch.npz and "
+               "data_stitch_meas.npz."),
+        k=fine[sel].tolist(), k_s=float(dm["ks"]), rows=rows))
 
     # 5. FoB against the cut: TATT on the NLA stitch, TATT on the TATT stitch (and the amplitude-only control)
     a1o = fob_rows(os.path.join(TM, "results_ts_a1only.json"), "TATT") \
@@ -180,9 +198,9 @@ def main():
     K = sorted(rdd)
 
     def fob(rows_, k):
-        return float(np.max(np.abs(rows_[k]["mu"]))) if k in rows_ else None
+        return float(rows_[k]["fob"]) if k in rows_ else None
     dump("fob_ts", dict(
-        about=("Cosmic shear FoB = max(|mu_Om|, |mu_S8|) of TATT (Fisher-only shift from the reference, extra starts, "
+        about=("Cosmic shear FoB (2D, (Omega_m, S8)) of TATT (Fisher-only shift from the reference, extra starts, "
                "b_TA in [-2, 2]) against the cut K0: on the NLA-stitched truth (step-2 rerun data, flam_linb_test/"
                "results_dd_bta.json) and on the TATT-stitched truth (tatt_minimum/results_ts.json); control: the NLA "
                "stitch at TATT's fitted a1 (results_ts_a1only.json). nla_on_nla_stitch: NLA on the NLA stitch "
@@ -200,6 +218,52 @@ def main():
         a1only={f"{k:g}": dict(fob=fob(a1o, k), ref=a1o[k]["ref"], chi2=a1o[k]["chi2_ref"],
                                starts=sorted({round(s["chi2"], 3) for s in a1o[k]["ref_restart"]["starts"]}))
                 for k in a1o}))
+
+    # 6. FoB of NLA and TATT on the three truths
+    rts_n = fob_rows(os.path.join(TM, "results_ts_nla.json"), "NLA")
+    rds_n = fob_rows(os.path.join(TM, "results_ds.json"), "NLA")
+    rds_t = fob_rows(os.path.join(TM, "results_ds.json"), "TATT")
+    truths = {"NLA stitch": (rn, rdd), "TATT stitch": (rts_n, rts), "data stitch": (rds_n, rds_t)}
+    dump("fob_stitches", dict(
+        about=("Cosmic shear FoB (2D, (Omega_m, S8), Fisher-only shift from the reference) of NLA and TATT (extra "
+               "starts, b_TA in [-2, 2]) against the cut K0, on three truths that differ only below the stitch scale: "
+               "NLA stitch (S1D, step-2 rerun data; flam_linb_test/results_dd.json, results_dd_bta.json), TATT stitch "
+               "(tatt_minimum/results_ts_nla.json, results_ts.json), data stitch (tatt_minimum/results_ds.json). "
+               "mu: (mu_Om, mu_S8). noise_band_data_stitch: 16th to 84th percentile of the data stitch's FoB over "
+               "FLAMINGO-noise draws of its large-scale level (noise_ds.py). zp_data_stitch: per-bin amplitudes "
+               "(NLAzp, TATTzp) on the data stitch (results_ds_zp.json), quoted in the text. Written by notes/tatt_minimum/plots/make_figure_data.py."),
+        x=K, threshold=0.3,
+        panels={t: {"NLA": [fob(a_, k) for k in K], "TATT": [fob(b_, k) for k in K]} for t, (a_, b_) in truths.items()},
+        mu={t: {"NLA": {f"{k:g}": a_[k]["mu"] for k in a_}, "TATT": {f"{k:g}": b_[k]["mu"] for k in b_}}
+            for t, (a_, b_) in truths.items()},
+        chi2={t: {"NLA": {f"{k:g}": a_[k]["chi2_ref"] for k in a_}, "TATT": {f"{k:g}": b_[k]["chi2_ref"] for k in b_}}
+              for t, (a_, b_) in truths.items()},
+        ref={t: {"NLA": {f"{k:g}": a_[k]["ref"] for k in a_}, "TATT": {f"{k:g}": b_[k]["ref"] for k in b_}}
+             for t, (a_, b_) in truths.items()},
+        at_bound={t: {"TATT": {f"{k:g}": b_[k]["at_bound_ref"] for k in b_}} for t, (a_, b_) in truths.items()},
+        starts_tatt={t: {f"{k:g}": sorted({round(q["chi2"], 3) for q in b_[k]["ref_restart"]["starts"]}) for k in b_}
+                     for t, (a_, b_) in truths.items()},
+        noise_band_data_stitch=noise_band(),
+        zp_data_stitch={m: {f"{k:g}": dict(fob=r["fob"], mu=r["mu"], chi2=r["chi2_ref"], at_bound=r["at_bound_ref"])
+                            for k, r in fob_rows(os.path.join(TM, "results_ds_zp.json"), m).items()}
+                        for m in ("NLAzp", "TATTzp")}))
+
+
+def noise_band():
+    """16th and 84th percentiles of the data stitch's FoB over FLAMINGO-noise draws of its large-scale level
+    (noise_ds.py), per model and cut; TATT: the lowest-chi2 TATT reference of basins_ds."""
+    nz = json.load(open(os.path.join(TM, "data", "noise_ds.json")))
+    bm = json.load(open(os.path.join(TM, "data", "basins_ds.json")))
+    out = {"NLA": {}, "TATT": {}}
+    for tag, r in nz.items():
+        k, name = tag.split("|")
+        mdl = r["model"]
+        if mdl == "TATT":
+            best = min((t for t in bm if t.startswith(k + "|TATT")), key=lambda t: bm[t]["chi2"])
+            if best != tag:
+                continue
+        out[mdl][k] = r["fob_p16_p84"]
+    return out
 
 
 if __name__ == "__main__":

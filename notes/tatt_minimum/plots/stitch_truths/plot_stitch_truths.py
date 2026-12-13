@@ -193,7 +193,10 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
 
 
 STY = {'NLA stitch': {'color': 'black', 'lw': 1.6, 'ls': '-'},
-       'TATT stitch': {'color': '#CC79A7', 'lw': 2.0, 'ls': (0, (4.5/2.0, 2.0/2.0))}}
+       'TATT stitch': {'color': '#CC79A7', 'lw': 2.0, 'ls': (0, (4.5/2.0, 2.0/2.0))},
+       'data stitch': {'color': '#009E73', 'lw': 1.3, 'ls': (0, (5.0, 1.5, 1.0, 1.5))}}
+MEAS = {'fmt': 'o', 'ms': 2.6, 'color': '0.35', 'mfc': 'white', 'mec': '0.35', 'elinewidth': 0.7, 'capsize': 0,
+        'lw': 0, 'zorder': 1}
 KT_STYLE = {'color': '0.45', 'ls': (0, (1.0, 1.5)), 'lw': 0.9}
 COLS = (('GI', r'$P_{\rm GI}$'), ('EE', r'$P_{\rm II}$, E mode'))
 YLIM = {'GI': (0.7, 1.25), 'EE': (0.7, 2.3)}
@@ -209,6 +212,8 @@ def draw(data):
             ax = axes[r, c]
             ax.set_xscale('log')
             ax.axvline(row['k_t'], **KT_STYLE)
+            m = row['meas']
+            ax.errorbar(as_array(m['k']), as_array(m[q]), yerr=as_array(m[q + '_err']), **MEAS)
             for name, st in STY.items():
                 ax.plot(k, as_array(row[q][name]), **st)
             ax.grid(False)
@@ -224,9 +229,11 @@ def draw(data):
         ax.set_xlabel(r'$k$ [$h\,{\rm Mpc}^{-1}$]')
     fig.subplots_adjust(top=0.9)
     top = axes[0, 0].get_position().y1
-    fig.legend([Line2D([], [], **st) for st in STY.values()], ['truth, NLA stitch (S1D)', 'truth, TATT stitch'],
-               loc='lower center', bbox_to_anchor=(0.5, top + 0.035), ncol=2, frameon=False, fontsize=8,
-               handlelength=3.0)
+    hm = Line2D([], [], marker='o', ls='none', ms=2.6, color='0.35', mfc='white')
+    fig.legend([Line2D([], [], **st) for st in STY.values()] + [hm],
+               ['truth, NLA stitch (S1D)', 'truth, TATT stitch', 'truth, data stitch', 'FLAMINGO measured'],
+               loc='lower center', bbox_to_anchor=(0.5, top + 0.035), ncol=4, frameon=False, fontsize=7.5,
+               handlelength=3.0, columnspacing=1.2)
     fig.text(0.025, 0.5, r'$P_X/|P_X^{\rm NLA\ stitch}(k = 0.01)|$', rotation=90, ha='center', va='center',
              fontsize=11)
     return fig

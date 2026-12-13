@@ -1,0 +1,10 @@
+K0 0.35 NLA           mu (-0.358, +0.140) +- (0.131, 0.061); FoB 0.436 (stored 0.436), 68% of draws 0.339 to 0.552; is_ref True
+K0 0.35 TATT_nlalike  mu (-0.297, +0.224) +- (0.116, 0.055); FoB 0.446 (stored 0.443), 68% of draws 0.365 to 0.543; is_ref True
+K0 0.4 NLA           mu (-0.304, +0.328) +- (0.144, 0.082); FoB 0.529 (stored 0.529), 68% of draws 0.463 to 0.632; is_ref True
+K0 0.4 TATT_nlalike  mu (-0.295, +0.351) +- (0.122, 0.070); FoB 0.563 (stored 0.559), 68% of draws 0.494 to 0.651; is_ref True
+K0 0.5 NLA           mu (-0.241, +0.267) +- (0.158, 0.077); FoB 0.430 (stored 0.430), 68% of draws 0.365 to 0.540; is_ref True
+K0 0.5 TATT_nlalike  mu (-0.408, +0.120) +- (0.126, 0.047); FoB 0.481 (stored 0.491), 68% of draws 0.376 to 0.605; is_ref True
+K0 0.6 NLA           mu (-0.162, +0.385) +- (0.175, 0.092); FoB 0.493 (stored 0.493), 68% of draws 0.457 to 0.588; is_ref True
+K0 0.6 TATT_nlalike  mu (-0.360, +0.155) +- (0.139, 0.056); FoB 0.465 (stored 0.477), 68% of draws 0.361 to 0.586; is_ref True
+K0 0.8 NLA           mu (+0.062, +0.658) +- (0.197, 0.105); FoB 0.682 (stored 0.682), 68% of draws 0.641 to 0.775; is_ref True
+K0 0.8 TATT_nlalike  mu (-0.249, +0.266) +- (0.139, 0.058); FoB 0.459 (stored 0.467), 68% of draws 0.391 to 0.552; is_ref False

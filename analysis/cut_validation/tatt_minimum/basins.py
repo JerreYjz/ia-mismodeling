@@ -16,8 +16,9 @@ Also checks the per-snapshot TATT templates (tatt_templates_cs_S1.npz), used by
 analysis.py to split the residual by snapshot and by GI, II and B: their sum at
 theta_ref against cosmolike's IA vector.
 
-    bash ../gbias_ia_test/cocoa_python.sh $PWD/basins.py [--data FILE --results FILE --label NAME]
-writes data/basins_<label>.npz (default label dd: the step-2 rerun data).
+    bash ../gbias_ia_test/cocoa_python.sh $PWD/basins.py [--data FILE --results FILE [--results-nla FILE] --label NAME]
+writes data/basins_<label>.npz (default label dd: the step-2 rerun data). --results replaces the TATT
+results file; the NLA reference is then taken from --results-nla (skipped if not given).
 """
 import json
 import os
@@ -83,7 +84,7 @@ def main():
         data = a[a.index("--data") + 1]
     if "--results" in a:
         res_t = a[a.index("--results") + 1]
-        res_n = None
+        res_n = a[a.index("--results-nla") + 1] if "--results-nla" in a else None
     if "--label" in a:
         label = a[a.index("--label") + 1]
     FM.MM, FM.PRIOR = [], {p: FM.PRIOR[p] for p in FM.DZ}       # --fix-m
