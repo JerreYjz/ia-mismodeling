@@ -1,16 +1,17 @@
 #!/usr/bin/env python3
-"""The data-stitched truth (DS): FLAMINGO down to k = 0.05, its own large-scale level below.
+"""The data-stitched truth (DS): FLAMINGO down to k_s = 0.1, its own large-scale level below.
 
 S1 (and S1D) take FLAMINGO only above k_t(z) = 0.155 to 0.447 h/Mpc and put the
 NLA fit of 0.05 <= k <= 0.3 below it, so the truth is a model (NLA) on the
 scales that carry most of the cosmic-shear IA signal. DS moves the stitch down
 to where FLAMINGO's measurement becomes noisy and uses no model above it:
     R_DS(k) = [1 - w'(k)] R_LA + w'(k) R_spl(k),
-    w' = logistic in ln k at k_s = 0.05 h/Mpc, width 0.30 (S1's width), every z,
+    w' = logistic in ln k at k_s = 0.1 h/Mpc, width 0.30 (S1's width), every z,
 with
     R_spl = the smoothing spline of the measured ratios that S1 uses above k_t
             (roman_dchi2/v2/fits.npz "T": P_hE/(b P_NL), (P_EE - N_s)/P_NL with
-            N_s the B plateau at 5 to 10 h/Mpc), held at its k = 0.05 value below;
+            N_s the B plateau at 5 to 10 h/Mpc), held below the first measured
+            k >= k_s (0.12 h/Mpc) at its value there;
     R_LA  = the measured large-scale level: the inverse-variance mean of the
             measured ratios ("y", mode-scatter errors "err") at
             0.02 <= k <= 0.07 h/Mpc (five grid points), separately for dE and EE.
@@ -33,6 +34,11 @@ The data vector, exact in the tables (as tatt_stitch.py):
     bash ../gbias_ia_test/cocoa_python.sh $PWD/data_stitch.py
 writes data/fid_dv_data_stitch.npz and data/data_stitch_checks.json, and data/data_stitch_meas.npz (the measured
 ratios, their errors and the GI factor C(k) on the 26-point grid, for the figures; --meas-only writes only this file).
+--ks X moves the stitch scale to X h/Mpc (everything else fixed, the large-scale level still from 0.02 to 0.07);
+for X != 0.1 the three files carry the suffix _ksX (the k_s scan, ks_scan/). --ks-growth X makes the stitch scale
+z dependent, k_s(z) = X/D(z) (D = 1 at z = 0, as the cut k_UV = K0/D(z)); suffix _ksDX.
+k_s = 0.1 is the fiducial since 2026-12-14 (0.05 before): the FoB is flat in k_s from 0.07 to 0.12 (ks_scan/),
+and 0.05 to 0.06 hold the spline at the k = 0.067 point, which sits about 5 percent low at every z.
 """
 import json
 import os
@@ -48,9 +54,27 @@ RD = os.path.join(AN, "roman_dchi2")
 sys.path.insert(0, os.path.join(CV, "flam_linb_test"))
 import make_fid_dv as MF                                  # noqa: E402
 
-KS, WIDTH = 0.05, 0.30          # stitch scale [h/Mpc] and logistic width in ln k
+KS, WIDTH = 0.10, 0.30          # stitch scale [h/Mpc] and logistic width in ln k
 LA_RANGE = (0.02, 0.07)         # measured points averaged for the large-scale level
 OUT = os.path.join(HERE, "data", "fid_dv_data_stitch.npz")
+
+
+def tag(ks, growth=False):
+    """File suffix of a stitch scale: none for the fiducial constant 0.1."""
+    if growth:
+        return f"_ksD{ks:g}"
+    return "" if abs(ks - KS) < 1e-12 else f"_ks{ks:g}"
+
+
+def growth_D(z, om=0.306):
+    """Linear growth factor of flat LCDM at the fiducial Omega_m (radiation neglected), D(0) = 1:
+    D(a) proportional to H(a) int_0^a da' / (a' H(a'))^3."""
+    from scipy.integrate import quad
+
+    def d_of(a):
+        E = lambda x: np.sqrt(om/x**3 + 1 - om)                       # noqa: E731
+        return E(a)*quad(lambda x: 1/(x*E(x))**3, 1e-8, a)[0]
+    return np.array([d_of(1/(1 + zz)) for zz in np.atleast_1d(z)])/d_of(1.0)
 
 
 def to_fine(kd, fine, y):
@@ -80,7 +104,8 @@ def at_z(z, arr):
     return np.tensordot(wz, arr, axes=1)
 
 
-def main():
+def main(ks=KS, growth=False):
+    out = OUT.replace(".npz", tag(ks, growth) + ".npz")
     fits = np.load(os.path.join(RD, "v2", "fits.npz"))
     st = np.load(os.path.join(RD, "v3", "stitched_truths.npz"))
     base = np.load(os.path.join(RD, "v9", "ia_base_S1D.npz"))
@@ -100,10 +125,10 @@ def main():
     assert c_check < 1e-8
 
     y, err, T, b, P, Ns = fits["y"], fits["err"], fits["T"], fits["b"], fits["PNL"], fits["Ns_true"]
-    w = 1/(1 + np.exp(-(np.log(kd) - np.log(KS))/WIDTH))
+    ks_z = ks/growth_D(zs) if growth else np.full(len(zs), ks)          # stitch scale at each snapshot
+    print("k_s(z):", " ".join(f"{z:g}:{q:.3f}" for z, q in zip(zs, ks_z)))
+    W = 1/(1 + np.exp(-(np.log(kd)[None, :] - np.log(ks_z)[:, None])/WIDTH))
     sel = (kd >= LA_RANGE[0]) & (kd <= LA_RANGE[1])
-    m05 = kd >= KS - 1e-9
-    j05 = int(np.argmax(m05))
     gi_f, ee_f, R_DS, R_LA, R_LA_err, MEAS, MERR, CK = [], [], [], [], [], [], [], []
     for s, z in enumerate(zs):
         meas = np.array([y[s, 0]/(b[s]*P[s]), (y[s, 1] - Ns[s])/P[s]])
@@ -112,7 +137,10 @@ def main():
         la = (meas[:, sel]*iv).sum(1)/iv.sum(1)
         la_e = 1/np.sqrt(iv.sum(1))
         spl = np.array([T[s, 0]/(b[s]*P[s]), (T[s, 1] - Ns[s])/P[s]])
-        spl = np.where(m05[None, :], spl, spl[:, j05:j05 + 1])          # held below 0.05
+        w = W[s]
+        m05 = kd >= ks_z[s] - 1e-9
+        j05 = int(np.argmax(m05))
+        spl = np.where(m05[None, :], spl, spl[:, j05:j05 + 1])          # held below the first grid k >= k_s
         r = (1 - w)[None, :]*la[:, None] + w[None, :]*spl
         R_DS.append(r)
         MEAS.append(meas)
@@ -125,8 +153,8 @@ def main():
         gi_f.append(to_fine(kd, fine, gi_ds/R1[s, 0])/corr["ratio"][s])  # P_GI^DS / P_GI^S1D
         ee_f.append(to_fine(kd[ok], fine, (r[1]/R1[s, 1])[ok]))
     gi_f, ee_f, R_DS, R_LA, R_LA_err = map(np.array, (gi_f, ee_f, R_DS, R_LA, R_LA_err))
-    np.savez(os.path.join(HERE, "data", "data_stitch_meas.npz"), k=kd, zs=zs, meas=np.array(MEAS), meas_err=np.array(MERR),
-             C_k=np.array(CK), C1=st["C1"], R_LA=R_LA, R_LA_err=R_LA_err, la_range=np.array(LA_RANGE), ks=KS)
+    np.savez(os.path.join(HERE, "data", f"data_stitch_meas{tag(ks, growth)}.npz"), k=kd, zs=zs, meas=np.array(MEAS), meas_err=np.array(MERR),
+             C_k=np.array(CK), C1=st["C1"], R_LA=R_LA, R_LA_err=R_LA_err, la_range=np.array(LA_RANGE), ks=ks_z if growth else ks)
     if "--meas-only" in sys.argv:
         return
     assert np.all(R_DS[:, 0, kd <= 10] < 0) and np.all(R_DS[:, 1, kd <= 10] > 0)
@@ -159,12 +187,15 @@ def main():
               f"EE {q['EE']:.3f} +- {q['EE_err']:.3f}")
     R1f = np.array([[to_fine(kd, fine, R1[s, i]) for i in (0, 1)] for s in range(len(zs))])
     gi_s1d = R1f[:, 0]*corr["ratio"]
-    np.savez(OUT, cs=d, gg=gg, zs=zs, fine=fine, beta_gm=beta, k_s1=kd, w=w, R_DS=R_DS, R_LA=R_LA, R_LA_err=R_LA_err,
+    np.savez(out, ks=ks_z if growth else ks, cs=d, gg=gg, zs=zs, fine=fine, beta_gm=beta, k_s1=kd, w=W if growth else W[0], R_DS=R_DS, R_LA=R_LA, R_LA_err=R_LA_err,
              R_GI_S1D=gi_s1d*beta, R_EE_S1D=R1f[:, 1], R_GI_DS=gi_s1d*gi_f*beta, R_EE_DS=R1f[:, 1]*ee_f,
              checks=json.dumps(checks), about=__doc__)
-    json.dump(checks, open(os.path.join(HERE, "data", "data_stitch_checks.json"), "w"), indent=1)
-    print("wrote", OUT)
+    json.dump(checks, open(os.path.join(HERE, "data", f"data_stitch_checks{tag(ks, growth)}.json"), "w"), indent=1)
+    print("wrote", out)
 
 
 if __name__ == "__main__":
-    main()
+    if "--ks-growth" in sys.argv:
+        main(float(sys.argv[sys.argv.index("--ks-growth") + 1]), growth=True)
+    else:
+        main(float(sys.argv[sys.argv.index("--ks") + 1]) if "--ks" in sys.argv else KS)

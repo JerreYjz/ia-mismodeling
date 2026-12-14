@@ -40,7 +40,8 @@ CV = os.path.join(HERE, "..")
 V9 = os.path.join(CV, "..", "roman_dchi2", "v9")
 X0 = 1.62
 NXI = 1080
-KSPLIT = 0.05            # k split of the residual: the data stitch's scale
+# k split of the residual: the data stitch's scale k_s (0.1 h/Mpc since 2026-12-14), keys "k < k_s", "k >= k_s"
+KSPLIT = float(np.load(os.path.join(HERE, "data", "data_stitch_meas.npz"))["ks"])
 GROUPS = {"z <= 0.4": (0.0, 0.45), "0.5 <= z <= 0.75": (0.45, 0.8), "z = 1": (0.8, 1.2), "z >= 1.5": (1.2, 9.0)}
 
 
@@ -117,7 +118,7 @@ def main():
     tii_t = s1d["R_II"]*fee_t[:, :, None]
     tgi_m = s1["R_GI"][None]*(t["term_GI"]/R1f[None, :, 0])[..., None]
     tee_m = s1["R_II"][None]*(t["term_II"]/R1f[None, :, 1])[..., None]   # E part (T_II = E part + T_B)
-    out = dict(about=__doc__, label=label, groups={g: [float(zs[s]) for s in v] for g, v in grp.items()},
+    out = dict(about=__doc__, label=label, k_s=KSPLIT, groups={g: [float(zs[s]) for s in v] for g, v in grp.items()},
                checks=dict(T_GI_rebuilt=chk_tgi, data_closure=clos), refs={})
     spectra = dict(zs=zs, fine=fine, truth_GI=RT["GI"], truth_EE=RT["EE"], truth_BB=RT["BB"])
     tags = sorted({k.rsplit("|", 1)[0] for k in B.files if k.count("|") == 2})
@@ -148,14 +149,14 @@ def main():
         # the same residual split further by k (tents below and above KSPLIT), GI and E-mode II only
         kp = {}
         for g, ss in grp.items():
-            for kname, ksel in (("k < 0.05", fine < KSPLIT), ("k >= 0.05", fine >= KSPLIT)):
+            for kname, ksel in (("k < k_s", fine < KSPLIT), ("k >= k_s", fine >= KSPLIT)):
                 kp[f"GI|{g}|{kname}"] = (tgi_t[ss][:, ksel] - np.einsum("ms,msjn->sjn", cg[:, ss],
                                                                        tgi_m[:, ss][:, :, ksel])).sum((0, 1))
                 kp[f"II|{g}|{kname}"] = (tii_t[ss][:, ksel] - np.einsum("ms,msjn->sjn", ci[:, ss],
                                                                        tee_m[:, ss][:, :, ksel])).sum((0, 1))
         for g in grp:
             for q in ("GI", "II"):
-                assert np.allclose(kp[f"{q}|{g}|k < 0.05"] + kp[f"{q}|{g}|k >= 0.05"], pieces[f"{q}|{g}"])
+                assert np.allclose(kp[f"{q}|{g}|k < k_s"] + kp[f"{q}|{g}|k >= k_s"], pieces[f"{q}|{g}"])
         mu_k = {k: (A @ v[mask]).tolist() for k, v in kp.items()}
         fob_pieces = None
         if "corr" in meta[tag]:

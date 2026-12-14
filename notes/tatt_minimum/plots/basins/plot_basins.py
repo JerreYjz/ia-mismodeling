@@ -198,15 +198,15 @@ GROUP_STYLE = {
     'II, z <= 0.75': {'color': '#56B4E9', 'marker': '^', 'lw': 1.2, 'ls': '-'},
     'z = 1 (GI + II)': {'color': '#CC79A7', 'marker': 'D', 'lw': 1.1, 'ls': (0, (3.0, 1.5))},
     'GI, z >= 1.5': {'color': '#E69F00', 'marker': 's', 'lw': 1.5, 'ls': (0, (5.0, 1.5))},
-    'II, z >= 1.5, k < 0.05': {'color': '#0072B2', 'marker': 'o', 'lw': 1.5, 'ls': (0, (5.0, 1.5))},
-    'II, z >= 1.5, k >= 0.05': {'color': '0.35', 'marker': 'h', 'lw': 1.5, 'ls': '-'},
+    'II, z >= 1.5, k < k_s': {'color': '#0072B2', 'marker': 'o', 'lw': 1.5, 'ls': (0, (5.0, 1.5))},
+    'II, z >= 1.5, k >= k_s': {'color': '0.35', 'marker': 'h', 'lw': 1.5, 'ls': '-'},
     'B mode': {'color': '0.2', 'marker': '+', 'lw': 0.9, 'ls': (0, (1.0, 1.3))},
     'template remainder': {'color': '0.6', 'marker': '.', 'lw': 0.9, 'ls': (0, (1.0, 1.3))},
 }
 GROUP_LABEL = {'GI, z <= 0.75': r'GI, $z \leq 0.75$', 'II, z <= 0.75': r'II, $z \leq 0.75$',
                'z = 1 (GI + II)': r'$z = 1$ (GI + II)', 'GI, z >= 1.5': r'GI, $z \geq 1.5$',
-               'II, z >= 1.5, k < 0.05': r'II, $z \geq 1.5$, $k < 0.05$',
-               'II, z >= 1.5, k >= 0.05': r'II, $z \geq 1.5$, $k \geq 0.05$', 'B mode': 'B mode', 'template remainder': 'template remainder'}
+               'II, z >= 1.5, k < k_s': r'II, $z \geq 1.5$, $k < k_{\rm s}$',
+               'II, z >= 1.5, k >= k_s': r'II, $z \geq 1.5$, $k \geq k_{\rm s}$', 'B mode': 'B mode', 'template remainder': 'template remainder'}
 OPEN = 'v^Ds'
 
 

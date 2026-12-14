@@ -31,9 +31,10 @@
 % FoB = sqrt(mu C2^-1 mu) in (Omega_m, S8), the stored "fob" of fisher_minimize.py: Fisher-only shift,
 % flat priors as Gaussians, C2 the (Omega_m, S8) correlation of the Fisher posterior.
 % Statements resting on these numbers:
-%   - on the data stitch both models pass FoB 0.3 near K0 0.2 to 0.25, beyond the noise band (Summary,
+%   - on the data stitch NLA passes FoB 0.3 at K0 0.25 and TATT at 0.3, within the noise band up to 0.35 (Summary,
 %     section "The bias on the data stitch");
-%   - the bias comes from II at z >= 1.5: its large-scale level at small K0, its k >= 0.05 rise at large
+%   - the stitch scale k_s = 0.1 sits on a plateau of the FoB in k_s (section "The stitch scale");
+%   - the bias comes from II at z >= 1.5: its large-scale level at small K0, its k >= k_s rise at large
 %     K0 (section "Where the bias comes from");
 %   - TATT's extra freedom goes into unphysical minima (sections "Where the bias comes from", "FLAMINGO is TATT-like");
 %   - each model stitch favors its own model (section "The model stitches as checks").
@@ -48,55 +49,66 @@
 \newcommand{\laErr}{\refresh{3}}             % error of the dE level at z = 0.2 to 3 [percent]: 2.7 to 3.3
 \newcommand{\laEElo}{\refresh{0.97}}         % EE/dE^2 at z = 0.2 to 2: 0.965 to 1.077
 \newcommand{\laEEhi}{\refresh{1.08}}
-\newcommand{\dsChiLo}{\refresh{7.5}}         % chi2 of DS - S1D data inside the cut, K0 0.3 (7.54) to 0.8 (20.88)
-\newcommand{\dsChiHi}{\refresh{21}}
-% FoB on the data stitch (results_ds.json)
-\newcommand{\dsNcross}{\refresh{0.32}}       % NLA K0 0.2 (0.323)
-\newcommand{\dsTtwo}{\refresh{0.29}}         % TATT K0 0.2 (0.294)
-\newcommand{\dsTcross}{\refresh{0.37}}       % TATT K0 0.25 (0.369)
-\newcommand{\dsLo}{\refresh{0.43}}           % both models, K0 0.3 to 0.8: 0.430 to 0.682
-\newcommand{\dsHi}{\refresh{0.68}}
-\newcommand{\dsNsix}{\refresh{0.49}}         % NLA K0 0.6 (0.493)
-\newcommand{\dsTsix}{\refresh{0.48}}         % TATT K0 0.6 (0.477)
-\newcommand{\dsNeight}{\refresh{0.68}}       % NLA K0 0.8 (0.682)
-\newcommand{\dsTeight}{\refresh{0.47}}       % TATT K0 0.8 (0.467)
+\newcommand{\dsChiLo}{\refresh{7.5}}         % chi2 of DS - S1D data inside the cut, K0 0.3 (7.46) to 0.8 (29.28)
+\newcommand{\dsChiHi}{\refresh{29}}
+% FoB on the data stitch at k_s = 0.1 (results_ds.json)
+\newcommand{\dsNtwo}{\refresh{0.28}}         % NLA K0 0.2 (0.275)
+\newcommand{\dsNcross}{\refresh{0.32}}       % NLA K0 0.25 (0.323)
+\newcommand{\dsTtwo}{\refresh{0.30}}         % TATT K0 0.25 (0.297)
+\newcommand{\dsTcross}{\refresh{0.33}}       % TATT K0 0.3 (0.331)
+\newcommand{\dsLo}{\refresh{0.33}}           % both models, K0 0.3 to 0.8: 0.331 to 0.626
+\newcommand{\dsHi}{\refresh{0.63}}
+\newcommand{\dsNfour}{\refresh{0.47}}        % NLA K0 0.4 (0.472)
+\newcommand{\dsTfour}{\refresh{0.43}}        % TATT K0 0.4 (0.429)
+\newcommand{\dsNsix}{\refresh{0.44}}         % NLA K0 0.6 (0.442)
+\newcommand{\dsTsix}{\refresh{0.35}}         % TATT K0 0.6 (0.354)
+\newcommand{\dsNeight}{\refresh{0.63}}       % NLA K0 0.8 (0.626)
+\newcommand{\dsTeight}{\refresh{0.39}}       % TATT K0 0.8 (0.385)
+% FoB against the stitch scale (ks_scan/results.json, results_ds_ks0.05.json; plots/fob_ks_scan)
+\newcommand{\ksStepLo}{\refresh{0.05}}       % FoB drop from k_s = 0.06 to 0.07 at K0 0.3 to 0.6: 0.045 (NLA) to 0.107 (TATT)
+\newcommand{\ksStepHi}{\refresh{0.11}}
+\newcommand{\ksPlat}{\refresh{0.05}}         % largest FoB change over k_s = 0.07 to 0.12 at any cut (TATT 0.052, NLA 0.042)
+\newcommand{\ksDip}{\refresh{5}}             % measured ratio at k = 0.067 below the large-scale level, every z [percent]
+\newcommand{\ksOldN}{\refresh{0.53}}         % at k_s = 0.05, K0 0.4: NLA 0.53, TATT 0.56
+\newcommand{\ksOldT}{\refresh{0.56}}
 % FLAMINGO-noise spread of the data stitch's FoB (data/noise_ds.json)
-\newcommand{\nzSigLo}{\refresh{0.09}}        % sigma(mu_Om), K0 0.2 to 0.8: 0.089 to 0.197
-\newcommand{\nzSigHi}{\refresh{0.20}}
-\newcommand{\nzBandNsix}{\refresh{0.45 to 0.59}} % NLA K0 0.6, 16th to 84th percentile
-\newcommand{\nzBandTsix}{\refresh{0.37 to 0.60}} % TATT K0 0.6
+\newcommand{\nzSigLo}{\refresh{0.10}}        % sigma(mu_Om) of NLA, K0 0.2 to 0.8: 0.095 to 0.149
+\newcommand{\nzSigHi}{\refresh{0.15}}
+\newcommand{\nzBandNsix}{\refresh{0.37 to 0.56}} % NLA K0 0.6, 16th to 84th percentile
+\newcommand{\nzBandTsix}{\refresh{0.26 to 0.49}} % TATT K0 0.6 (the high-z minimum)
 % per-bin amplitudes on the data stitch (results_ds_zp.json), K0 0.3, 0.4, 0.6, 0.8
-\newcommand{\zpN}{\refresh{0.29, 0.30, 0.19, 0.21}}
-\newcommand{\zpT}{\refresh{0.34, 0.42, 0.45, 0.46}}
+\newcommand{\zpN}{\refresh{0.14, 0.14, 0.06, 0.08}}
+\newcommand{\zpT}{\refresh{0.10, 0.16, 0.22, 0.30}}
 % TATT minima on the data stitch (data/basins_ds.json, results_ds.json)
-\newcommand{\negAtwoLo}{\refresh{\ensuremath{-2.1}}}   % A2 of the A2 < 0 minimum, K0 0.2 (-2.14) to 0.6 (-0.20)
-\newcommand{\negAtwoHi}{\refresh{\ensuremath{-0.2}}}
-\newcommand{\negBTAhi}{\refresh{0.64}}                 % its b_TA, K0 0.2 (0.64) to 0.6 (0.10)
-\newcommand{\negBTAlo}{\refresh{0.10}}
-\newcommand{\hzAtwo}{\refresh{0.03}}                   % A2 of the high-z minimum, K0 0.35 to 0.6 (0.06 at 0.8)
-\newcommand{\chiNsix}{\refresh{6.09}}                  % chi2_ref NLA K0 0.6
-\newcommand{\chiHsix}{\refresh{5.21}}                  % chi2_ref TATT high-z K0 0.6
-\newcommand{\chiAsix}{\refresh{5.96}}                  % chi2_ref TATT A2 < 0 K0 0.6
+\newcommand{\negAtwoLo}{\refresh{\ensuremath{-1.4}}}   % A2 of the A2 < 0 minimum, K0 0.2 (-1.37) to 0.6 (-0.06)
+\newcommand{\negAtwoHi}{\refresh{\ensuremath{-0.06}}}
+\newcommand{\negBTAhi}{\refresh{0.40}}                 % its b_TA, K0 0.2 (0.40) to 0.6 (0.03)
+\newcommand{\negBTAlo}{\refresh{0.03}}
+\newcommand{\hzAtwo}{\refresh{0.02}}                   % A2 of the high-z minimum, K0 0.2 to 0.6: 0.020 to 0.025 (0.04 at 0.8)
+\newcommand{\chiNsix}{\refresh{5.98}}                  % chi2_ref NLA K0 0.6
+\newcommand{\chiHsix}{\refresh{5.31}}                  % chi2_ref TATT high-z K0 0.6
+\newcommand{\chiAsix}{\refresh{5.97}}                  % chi2_ref TATT A2 < 0 K0 0.6
 % FoB split (data/pieces_ds.json, fob_pieces and fob_kpieces)
-\newcommand{\spLowk}{\refresh{0.28 to 0.33}}  % NLA: II at z >= 1.5 from k < 0.05, K0 0.2 to 0.35
-\newcommand{\spHikSix}{\refresh{0.62}}        % NLA: II at z >= 1.5 from k >= 0.05, K0 0.6
-\newcommand{\spHikEight}{\refresh{1.09}}      % ... K0 0.8
-\newcommand{\spGIhi}{\refresh{0.10 to 0.27}}  % NLA: GI at z >= 1.5 (opposite sign), K0 0.2 to 0.8
-\newcommand{\spTHikSix}{\refresh{0.21}}       % TATT high-z: II at z >= 1.5 from k >= 0.05, K0 0.6
-\newcommand{\spTHikEight}{\refresh{0.41}}     % ... K0 0.8
-\newcommand{\remFoB}{\refresh{0.024}}         % largest |template remainder| piece of any FoB
+\newcommand{\spLowk}{\refresh{0.34 to 0.38}}  % NLA: II at z >= 1.5 from k < k_s, K0 0.2 to 0.35
+\newcommand{\spHikSix}{\refresh{0.50}}        % NLA: II at z >= 1.5 from k >= k_s, K0 0.6
+\newcommand{\spHikEight}{\refresh{0.88}}      % ... K0 0.8
+\newcommand{\spGIhi}{\refresh{0.08 to 0.25}}  % NLA: GI at z >= 1.5 (opposite sign), K0 0.2 to 0.8
+\newcommand{\spTHikSix}{\refresh{0.27}}       % TATT high-z: II at z >= 1.5 from k >= k_s, K0 0.6
+\newcommand{\spTHikEight}{\refresh{0.41}}     % ... K0 0.8 (0.405)
+\newcommand{\spTB}{\refresh{0.18}}            % TATT high-z: B mode at z >= 1.5, K0 0.8
+\newcommand{\remFoB}{\refresh{0.018}}         % largest |template remainder| piece of any FoB
 \newcommand{\remSigma}{\refresh{0.15}}        % largest template - cosmolike difference inside a cut [sigma] (high-z, K0 0.8)
 % chi2 swap (data/chi2_swap_ds.json), K0 0.5, 0.6, 0.8
-\newcommand{\swII}{\refresh{1.0, 1.7, 3.1}}   % chi2 change when II at z >= 1.5 is swapped TATT high-z -> NLA
+\newcommand{\swII}{\refresh{0.9, 1.4, 2.9}}   % chi2 change when II at z >= 1.5 is swapped TATT high-z -> NLA
 \newcommand{\swB}{\refresh{0.4, 0.6, 1.1}}    % chi2 decrease when B at z >= 1.5 is swapped
 % spectra at K0 0.6 (plots/resid_k0p6), NLA
-\newcommand{\offEElo}{\refresh{\ensuremath{-12}}}    % NLA EE offset at k < 0.05 [percent], z = 0.3
-\newcommand{\offEEhi}{\refresh{\ensuremath{+5}}}     % z = 1.5
-\newcommand{\missEE}{\refresh{35 to 60}}              % P_II missed at the largest k inside the cut, z = 0.3 to 1.5 [percent]
+\newcommand{\offEElo}{\refresh{\ensuremath{-9}}}     % NLA EE offset at k = 0.01 [percent], z = 0.3
+\newcommand{\offEEhi}{\refresh{\ensuremath{+8}}}     % z = 1.5
+\newcommand{\missEE}{\refresh{32 to 61}}              % P_II missed at the largest k inside the cut, z = 0.3 to 1.5 [percent]
 % signal below the stitch scale, K0 0.6 (data/signal_below_kt.json, truth DS)
-\newcommand{\snAll}{\refresh{3700}}          % whole IA vector (3702)
-\newcommand{\snKt}{\refresh{4330}}           % k < k_t alone (4326)
-\newcommand{\snFive}{\refresh{1820}}         % k < 0.05 alone (1817)
+\newcommand{\snAll}{\refresh{3840}}          % whole IA vector (3837)
+\newcommand{\snKt}{\refresh{4470}}           % k < k_t alone (4467)
+\newcommand{\snKs}{\refresh{3950}}           % k < k_s alone (3950)
 % TATT fits to FLAMINGO, k <= 0.3 (data/tatt_fits.json)
 \newcommand{\ftAtwoLo}{\refresh{0.5}}        % a2 at z = 0.3 to 1.5: 0.50 to 1.15
 \newcommand{\ftAtwoHi}{\refresh{1.2}}
@@ -158,33 +170,34 @@ not with a model. On this truth, how biased are NLA and TATT in Roman cosmic she
 became of TATT's excess bias over NLA that the earlier NLA-stitched truth showed?
 
 \paragraph{The answer.}
-Both models are biased alike. NLA passes $\FoB = 0.3$ at $\KO = 0.2\hMpc$ and TATT at 0.25, and from
-$\KO = 0.3$ on both sit at $\FoB = \dsLo$ to $\dsHi$; the 3 percent noise of FLAMINGO's large-scale level moves
-the FoB by about $\pm 0.1$, so both stay above 0.3. The bias comes from $P_{\rm II}$ at $z \ge 1.5$: at small
-cuts from its large-scale level, whose redshift evolution one power law in $(1+z)$ cannot follow, at large cuts
-from its steep rise above $k = 0.05\hMpc$, which no model has. TATT spends its extra freedom in unphysical minima
-and is not less biased. TATT's excess on the NLA-stitched truth was made by that stitch: a TATT stitch reverses the
+Both models are biased by similar amounts. NLA passes $\FoB = 0.3$ at $\KO = 0.25\hMpc$ and TATT at 0.3, and from
+$\KO = 0.3$ on both sit at $\FoB = \dsLo$ to $\dsHi$, NLA at or above TATT; the 3 percent noise of FLAMINGO's
+large-scale level moves the FoB by about $\pm 0.1$, so up to $\KO = 0.35$ both are within the noise of 0.3. The bias
+comes from $P_{\rm II}$ at $z \ge 1.5$: at small cuts from its large-scale level, whose redshift evolution one power
+law in $(1+z)$ cannot follow, at large cuts from its steep rise above the stitch scale $\ks = 0.1\hMpc$, which no model
+has. TATT spends its extra freedom in unphysical minima; at $\KO = 0.8$ its high-$z$ minimum lowers the FoB to $\dsTeight$
+against NLA's $\dsNeight$. TATT's excess on the NLA-stitched truth was made by that stitch: a TATT stitch reverses the
 ranking.
 
 \paragraph{Why.}
 \begin{itemize}
   \item \emph{The data stitch} (section ``The data-stitched truth''). FLAMINGO measures $P_{hE}$ to $\laErr$
     percent at $0.02 \le k \le 0.07\hMpc$, below the old stitch scale $\kt = 0.16$ to $0.35\hMpc$. The data stitch
-    uses the measured spectra down to $\ks = 0.05\hMpc$ and their measured level below, with the linear-alignment
-    shape. That level is $\laLo$ to $\laHi$ percent above the NLA stitch's amplitude at $z \le 1$ and $\laDefLo$ to
+    uses the measured spectra down to $\ks = 0.1\hMpc$ and their measured level below, with the linear-alignment
+    shape; the FoB is flat in $\ks$ from 0.07 to 0.12 (section ``The stitch scale''). That level is $\laLo$ to $\laHi$ percent above the NLA stitch's amplitude at $z \le 1$ and $\laDefLo$ to
     $\laDefHi$ percent below it at $z = 2$ and 3.
   \item \emph{The bias} (section ``The bias on the data stitch''). $\FoB = \dsNsix$ (NLA) and $\dsTsix$ (TATT) at
-    $\KO = 0.6$, $\dsNeight$ and $\dsTeight$ at 0.8. One NLA amplitude per source bin lowers NLA's FoB to \zpN{} at
-    $\KO = 0.3$, 0.4, 0.6, 0.8; the same freedom does not help TATT (\zpT{}).
+    $\KO = 0.6$, $\dsNeight$ and $\dsTeight$ at 0.8. One amplitude per source bin lowers the FoB to \zpN{} (NLA) and
+    \zpT{} (TATT) at $\KO = 0.3$, 0.4, 0.6, 0.8.
   \item \emph{Where it comes from} (section ``Where the bias comes from''). Split by snapshot, term and $k$, the
     FoB is mostly $P_{\rm II}$ at $z \ge 1.5$, partly cancelled by $P_{\rm GI}$ there. For NLA the part from
-    $k < 0.05$ gives \spLowk{} at $\KO = 0.2$ to 0.35; the part from $k \ge 0.05$ grows to $\spHikSix$ at
+    $k < \ks$ gives \spLowk{} at $\KO = 0.2$ to 0.35; the part from $k \ge \ks$ grows to $\spHikSix$ at
     $\KO = 0.6$ and $\spHikEight$ at 0.8, where NLA misses \missEE{} percent of the truth's $P_{\rm II}$ at the
     largest $k$ inside the cut.
-  \item \emph{TATT's minima} (same section). Up to $\KO = 0.4$ TATT's best fit has $A_2 = \negAtwoLo$ to
-    $\negAtwoHi$ with $\bTA = +\negBTAhi$ to $+\negBTAlo$; from 0.5 it has $A_2 \approx \hzAtwo$ with $\eta_2$ at or
-    near its $+5$ bound, $a_2$ switched on only at $z \gtrsim 1.5$. That minimum follows part of the high-$z$
-    $P_{\rm II}$ rise, pays with a B mode, and lowers the FoB below NLA's at 0.8 only. Neither resembles TATT fitted
+  \item \emph{TATT's minima} (same section). Up to $\KO = 0.35$ TATT's best fit has $A_2 < 0$ with $\bTA > 0$;
+    from 0.4 it has $A_2 \approx \hzAtwo$ with $\eta_2$ at or near its $+5$ bound, $a_2$ switched on only at
+    $z \gtrsim 1.5$. That minimum follows part of the high-$z$ $P_{\rm II}$ rise, pays with a B mode, and keeps
+    TATT's FoB 0.02 to 0.24 below NLA's from $\KO = 0.4$. Neither resembles TATT fitted
     to FLAMINGO ($a_2 = \ftAtwoLo$ to $\ftAtwoHi$, $\bTA = \ftBTAlo$ to $\ftBTAhi$ at $z = 0.3$ to 1.5).
   \item \emph{The model stitches} (section ``The model stitches as checks''). Below $\kt$ lies more than the whole
     IA signal inside the cuts (IA $S/N^2 = \snKt$ from $k < \kt$ against $\snAll$ in total at $\KO = 0.6$), so the
@@ -194,10 +207,10 @@ ranking.
 \end{itemize}
 
 \paragraph{Limits.}
-Cosmic shear only, Fisher-only shifts from the reference fit. Below $k = 0.05\hMpc$ the truth is linear alignment
-at a measured level, and that range holds about half of the IA signal; its 3 percent noise is the $\pm 0.1$ of the
-FoB. Above 0.05 the truth is the measured spectrum, including FLAMINGO's close-pair white term in $P_{\rm II}$,
-which no model has and which the large-cut bias partly follows (appendix ``Open issues'').
+Cosmic shear only, Fisher-only shifts from the reference fit. Below $\ks = 0.1\hMpc$ the truth is linear alignment
+at a measured level, and that range alone holds as much IA signal as the whole vector; its 3 percent noise is the
+$\pm 0.1$ of the FoB. Above $\ks$ the truth is the measured spectrum, including FLAMINGO's close-pair white term in
+$P_{\rm II}$, which no model has and which the large-cut bias partly follows (appendix ``Open issues'').
 
 \section{Setup and definitions}
 \label{sec:setup}
@@ -245,14 +258,36 @@ $P_{hE}$ level to within its errors ($\laEElo$ to $\laEEhi$ of it at $z = 0.2$ t
 \paragraph{The construction.} The data stitch takes the measurement as far down as it has useful precision:
 \begin{equation}
   R_X^{\rm DS}(k) = [1 - w'(k)]\,R_X^{\rm LA} + w'(k)\,R_X^{\rm spl}(k), \qquad
-  w' = \left[1 + e^{-(\ln k - \ln \ks)/0.3}\right]^{-1}, \quad \ks = 0.05\hMpc,
+  w' = \left[1 + e^{-(\ln k - \ln \ks)/0.3}\right]^{-1}, \quad \ks = 0.1\hMpc,
 \end{equation}
-with $R^{\rm spl}$ the same spline S1 uses above $\kt$ (held at its $k = 0.05$ value below) and $R^{\rm LA}$
+with $R^{\rm spl}$ the same spline S1 uses above $\kt$ (held below the first measured $k \ge \ks$, $0.12\hMpc$, at its
+value there) and $R^{\rm LA}$
 separate for $P_{\rm dE}$ and $P_{\rm EE}$. Below $\ks$ the shape is linear alignment, the $k \to 0$ limit of both NLA
 and TATT, and only the amplitude is measured. GI takes $C(k)$ and $\beta_{\rm gm}$ as in S1D; there is no B mode. The
 data change from the NLA-stitched data by $\Delta\chi^2 = \dsChiLo$ ($\KO = 0.3$) to $\dsChiHi$ ($\KO = 0.8$) inside
 the cuts. Figure~\ref{fig:ts} compares it with the NLA stitch and with a TATT stitch (section ``The model stitches
 as checks'').
+
+\paragraph{The stitch scale.} Figure~\ref{fig:ksscan} gives the cosmic shear FoB at eight stitch scales from 0.03 to
+0.12, everything else fixed. It does not drift with $\ks$ but steps once: from $\ks = 0.03$ to 0.06 and from 0.07 to
+0.12 it changes by at most $\ksPlat$ at any cut, and between 0.06 and 0.07 it drops by $\ksStepLo$ to $\ksStepHi$ at
+$\KO = 0.3$ to 0.6. The step is one measured point: at $k = 0.067\hMpc$ both measured ratios lie about $\ksDip$ percent
+below their large-scale level at every redshift, a coherent fluctuation of the one simulation box, and the spline is
+held at that point for $\ks \le 0.06$. The step is the size of the FLAMINGO noise of the FoB (section ``The bias on
+the data stitch''). A stitch scale growing with redshift, $\ks(z) = k_{\rm s,0}/D(z)$, behaves the same way:
+$k_{\rm s,0} = 0.02$ to 0.04, which keep the 0.067 point at low redshift, give the FoB of $\ks \le 0.06$, and 0.05,
+which passes 0.067 from $z \approx 0.55$, comes close to that of $\ks \ge 0.07$. $\ks = 0.1$ sits in the middle of the
+plateau from 0.07 to 0.12; at the first choice, 0.05, the FoB was up to 0.15 higher at $\KO \ge 0.3$, with TATT
+above NLA at $\KO = 0.4$ ($\ksOldT$ against $\ksOldN$) and 0.5.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/fob_ks_scan/fob_ks_scan.pdf}
+  \caption{Cosmic shear FoB of NLA (orange squares) and TATT (blue circles) against the cut on the data stitch, one
+  panel per constant stitch scale $\ks$; $\ks = 0.1$ is the fiducial of this note, 0.05 the first choice. Dotted:
+  $\FoB = 0.3$.}
+  \label{fig:ksscan}
+\end{figure}
 
 \begin{figure}[tbp]
   \centering
@@ -260,7 +295,7 @@ as checks'').
   \caption{IA truth tables, $P_X/\PNL$ divided by the data stitch's value at $k = 0.01\hMpc$: the data stitch (black
   solid, the fiducial truth), the NLA stitch (green dash-dot) and the TATT stitch (purple dashed), $P_{\rm GI}$ and
   E-mode $P_{\rm II}$, four redshifts. Open circles: FLAMINGO's measured ratios at $0.02 \le k \le 0.5$ with
-  mode-scatter errors, GI with the same dark-matter factors as the truths. Dashed vertical: $\ks = 0.05$; dotted
+  mode-scatter errors, GI with the same dark-matter factors as the truths. Dashed vertical: $\ks = 0.1$; dotted
   vertical: $\kt$. The TATT stitch's B mode is not drawn.}
   \label{fig:ts}
 \end{figure}
@@ -269,15 +304,16 @@ as checks'').
 \label{sec:bias}
 
 Figure~\ref{fig:fobs} (top) gives the cosmic shear FoB of NLA and TATT against the cut. At $\KO \le 0.1$ both are
-zero. NLA passes 0.3 at $\KO = 0.2$ ($\dsNcross$), TATT at 0.25 ($\dsTcross$; $\dsTtwo$ at 0.2), and from 0.3 to 0.8
-both stay at $\dsLo$ to $\dsHi$. Up to 0.5 the two differ by at most 0.06; at 0.8 NLA's FoB ($\dsNeight$) exceeds
-TATT's ($\dsTeight$).
+zero. NLA passes 0.3 at $\KO = 0.25$ ($\dsNcross$; $\dsNtwo$ at 0.2), TATT at 0.3 ($\dsTcross$; $\dsTtwo$ at 0.25), and
+from 0.3 to 0.8 both stay at $\dsLo$ to $\dsHi$. Up to 0.35 the two differ by at most 0.03; from 0.4 NLA's FoB is
+the larger, by 0.02 at 0.5 to 0.24 at 0.8 ($\dsNeight$ against $\dsTeight$).
 
 \begin{figure}[tbp]
   \centering
   \includegraphics[width=3.5in]{plots/fob_stitches/fob_stitches.pdf}
   \caption{Cosmic shear FoB of NLA (orange squares) and TATT (blue circles) against the cut, on the data stitch
-  (top, the fiducial truth) and on the NLA and TATT stitches (checks), which differ from it only on large scales.
+  (top, the fiducial truth: an NLA stitch at $\ks = 0.1\hMpc$) and on the NLA stitch at $\kt$ and the TATT stitch
+  (checks), which differ from it only on large scales.
   Top, vertical bars: the 16th to 84th percentile of the FoB over FLAMINGO-noise draws of the large-scale level
   (bars offset slightly in $\KO$). Middle, purple dotted diamonds: TATT on the NLA stitch at TATT's fitted $a_1$.
   Dotted: $\FoB = 0.3$.}
@@ -287,19 +323,20 @@ TATT's ($\dsTeight$).
 \paragraph{Noise.} The 26 large-scale levels (13 snapshots, $P_{\rm dE}$ and $P_{\rm EE}$) carry independent
 measurement errors of about 3 percent. Propagated through the linear shift map, they move $\muOm$ by $\nzSigLo$
 ($\KO = 0.2$) to $\nzSigHi\,\sigma$ ($\KO = 0.8$). At $\KO = 0.6$, 68 percent of the FoB draws lie at \nzBandNsix{} for
-NLA and \nzBandTsix{} for TATT; from $\KO = 0.3$ on the band stays above 0.3 for both (figure~\ref{fig:fobs}, bars).
+NLA and \nzBandTsix{} for TATT. Up to $\KO = 0.35$ the band of both models straddles 0.3; from 0.4 NLA's band lies
+above 0.3 except at 0.5 (lower edge 0.29), and TATT's straddles it at 0.5 and 0.6 (figure~\ref{fig:fobs}, bars).
 
 \paragraph{Per-bin amplitudes.} With one NLA amplitude per source bin times a shared power law (NLAzp, IA mode 4)
-the FoB falls to \zpN{} at $\KO = 0.3$, 0.4, 0.6, 0.8. The same freedom for TATT (TATTzp) leaves its FoB at \zpT{},
-with the $a_2$ of the highest bin at its bound from $\KO = 0.4$. NLA's main failure on this truth is therefore in how
-its amplitude depends on redshift; the next section locates it at $z \ge 1.5$.
+the FoB falls to \zpN{} at $\KO = 0.3$, 0.4, 0.6, 0.8. The same freedom for TATT (TATTzp) gives \zpT{}, with the
+$A_2$ of the highest bin at its bound at every cut. Both models' main failure on this truth is therefore in how their
+amplitude depends on redshift; the next section locates it at $z \ge 1.5$.
 
 \section{Where the bias comes from}
 \label{sec:basins}
 
 Figure~\ref{fig:basins} evaluates NLA and every TATT minimum the five starts found, with cosmolike, at
 $\KO = 0.2$ to 0.8, and splits the FoB of NLA and of TATT's global minimum by the residual of each snapshot group and
-term, with $P_{\rm II}$ at $z \ge 1.5$ also split at $k = 0.05$.
+term, with $P_{\rm II}$ at $z \ge 1.5$ also split at $\ks$.
 
 \begin{figure}[tbp]
   \centering
@@ -312,24 +349,24 @@ term, with $P_{\rm II}$ at $z \ge 1.5$ also split at $k = 0.05$.
 \end{figure}
 
 \paragraph{NLA.} The FoB is mostly $P_{\rm II}$ at $z \ge 1.5$, with $P_{\rm GI}$ there pulling the other way by
-\spGIhi{}; each lower-redshift piece adds at most 0.1. At $\KO = 0.2$ to 0.35 the high-$z$ $P_{\rm II}$ part comes
-from $k < 0.05$ (\spLowk{}): the truth's large-scale amplitude grows with redshift more slowly than the power law the
-fit settles on, so NLA's $P_{\rm II}$ at $k < 0.05$ is $\offEElo$ percent off at $z = 0.3$ and $\offEEhi$ percent at
-$z = 1.5$ (figure~\ref{fig:resid}). From $\KO = 0.4$ the part from $k \ge 0.05$ takes over and grows to $\spHikSix$ at
+\spGIhi{}; each lower-redshift piece is at most 0.06 up to $\KO = 0.6$ (GI at $z \le 0.75$ reaches $-0.14$ at 0.8). At $\KO = 0.2$ to 0.35 the high-$z$ $P_{\rm II}$ part comes
+from $k < \ks$ (\spLowk{}): the truth's large-scale amplitude grows with redshift more slowly than the power law the
+fit settles on, so NLA's large-scale $P_{\rm II}$ is $\offEElo$ percent off at $z = 0.3$ and $\offEEhi$ percent at
+$z = 1.5$ (figure~\ref{fig:resid}). From $\KO = 0.4$ the part from $k \ge \ks$ grows, to $\spHikSix$ at
 0.6 and $\spHikEight$ at 0.8: the truth's $P_{\rm II}$ rises steeply above $k \approx 0.1$ (figure~\ref{fig:spec6}),
 most of all at high $z$, and the larger cuts keep more of it.
 
-\paragraph{TATT's two minima.} Up to $\KO = 0.4$ TATT's global minimum has $A_2 = \negAtwoLo$ ($\KO = 0.2$) to
-$\negAtwoHi$ ($\KO = 0.6$) with $\eta_2 \approx -2$ to $-3$ and $\bTA = +\negBTAhi$ to $+\negBTAlo$; it fits slightly
-better than NLA and shifts the cosmology as NLA does. From $\KO = 0.5$ a high-$z$ minimum takes over
-($\chi^2_{\rm ref} = \chiHsix$ against $\chiAsix$ and $\chiNsix$ for NLA at 0.6): $A_2 \approx \hzAtwo$ (0.06 at 0.8)
-with $\eta_2$ at its $+5$ bound (4.1 at 0.8) and $\bTA \approx 0$, so $a_2$ is about 0.1 at $z = 1$, 0.6 at $z = 2$
-and 2.5 at $z = 3$. Swapping one piece of its model for NLA's at a time (an indication, since the swaps do not add)
+\paragraph{TATT's two minima.} Up to $\KO = 0.35$ TATT's global minimum has $A_2 < 0$: $A_2 = \negAtwoLo$
+($\KO = 0.2$) to $\negAtwoHi$ ($\KO = 0.6$) with $\eta_2 \approx -1.5$ to $-3.6$ and $\bTA = +\negBTAhi$ to
+$+\negBTAlo$; it fits slightly better than NLA and shifts the cosmology as NLA does. From $\KO = 0.4$ a high-$z$
+minimum takes over ($\chi^2_{\rm ref} = \chiHsix$ against $\chiAsix$ and $\chiNsix$ for NLA at 0.6): $A_2 \approx
+\hzAtwo$ (0.04 at 0.8) with $\eta_2$ at its $+5$ bound (4.5 at 0.8) and $\bTA \approx 0$, so $a_2$ is about 0.07 at
+$z = 1$, 0.5 at $z = 2$ and 2.3 at $z = 3$. (At 0.6 the starts also reach a third, low-$z$ point, $A_2 = 0.002$ with
+$\eta_2$ at $-5$: NLA itself, $\chi^2$ within 0.01 of it, not drawn.) Swapping one piece of its model for NLA's at a time (an indication, since the swaps do not add)
 shows where its gain comes from: $P_{\rm II}$ at $z \ge 1.5$ ($\chi^2$ rises by \swII{} at $\KO = 0.5$, 0.6, 0.8 when
 it is replaced), against a cost from its B mode there ($\chi^2$ falls by \swB{} when the B mode is removed). It
 follows part of the high-$z$ rise, cutting that piece of the FoB from $\spHikSix$ to $\spTHikSix$ at 0.6 and from
-$\spHikEight$ to $\spTHikEight$ at 0.8, but its $P_{\rm II}$ at $k < 0.05$ and its B mode move the other way, so its
-FoB stays near 0.47. Both minima fail the physical check: $A_2 < 0$ with $\bTA > 0$ has the opposite signs to
+$\spHikEight$ to $\spTHikEight$ at 0.8, while its B mode adds up to $\spTB$, so its FoB stays at 0.34 to 0.43. Both minima fail the physical check: $A_2 < 0$ with $\bTA > 0$ has the opposite signs to
 FLAMINGO's, and the high-$z$ one sits at a prior bound with $a_2 \approx 0$ where FLAMINGO has $a_2 \approx 0.5$ to
 1.2 (section ``FLAMINGO is TATT-like'').
 
@@ -339,7 +376,7 @@ FLAMINGO's, and the high-$z$ one sits at a prior bound with $a_2 \approx 0$ wher
 Figure~\ref{fig:spec6} shows the IA spectra of the truth and of the fits at $\KO = 0.6$ (the other cuts are in
 appendix ``Spectra at the other cuts''), each over $\PNL$ and the truth's value at $k = 0.01\hMpc$, so NLA is a
 horizontal line. The truth is flat below $\ks$ by construction. Above it, $P_{\rm GI}$ dips by 15 to 30 percent near
-$k \approx 1\hMpc$ at $z \le 1$, and $P_{\rm II}$ rises, to about twice its large-scale value inside the cut at
+$k \approx 1\hMpc$ at $z \le 1$, and $P_{\rm II}$ rises, to more than twice its large-scale value inside the cut at
 $z = 1.5$. The high-$z$ TATT minimum is indistinguishable from NLA at $z \le 1$ and bends both spectra up by a few
 percent at $z = 1.5$; the $A_2 < 0$ minimum adds 5 to 15 percent of power above $k \approx 0.3$ at every redshift,
 in GI as well as II.
@@ -350,14 +387,14 @@ in GI as well as II.
   \caption{Cosmic shear on the data stitch, $\KO = 0.6$: $P_{\rm GI}$ (left) and the E-mode $P_{\rm II}$ (right) over
   $\PNL$, divided by the truth's value at $k = 0.01\hMpc$, at four redshifts. Black: the truth; orange: NLA; blue:
   TATT, solid filled in the high-$z$ minimum (the global one here), dashed open in the $A_2 < 0$ minimum. Dotted
-  vertical line: $\ks = 0.05$; gray band: $k > \KO/D(z)$.}
+  vertical line: $\ks = 0.1$; gray band: $k > \KO/D(z)$.}
   \label{fig:spec6}
 \end{figure}
 
 Figure~\ref{fig:resid} gives the fractional residuals. Below $\ks$ they are the power-law amplitude offsets: in
-$P_{\rm II}$ $\offEElo$ percent at $z = 0.3$, $-4$ at 0.6, $-2$ at 1 and $\offEEhi$ at 1.5, in $P_{\rm GI}$ $-4$ to
-$+2.5$ percent. Above $\ks$ all fits miss the $P_{\rm II}$ rise, by \missEE{} percent at the largest $k$ inside the
-cut from $z = 0.3$ to 1.5, and overshoot the GI dip by 25 to 35 percent at $z \le 0.6$.
+$P_{\rm II}$ $\offEElo$ percent at $z = 0.3$, $-1$ at 0.6, 0 at 1 and $\offEEhi$ at 1.5, in $P_{\rm GI}$ $-2$ to
+$+3$ percent. Above $\ks$ all fits miss the $P_{\rm II}$ rise, by \missEE{} percent at the largest $k$ inside the
+cut from $z = 0.3$ to 1.5, and overshoot the GI dip by about 30 percent at $z \le 0.6$.
 
 \begin{figure}[tbp]
   \centering
@@ -399,7 +436,7 @@ to 1.1 at $z = 1.5$, $\bTA = \tsBTA$). On the data stitch TATT's $a_2$ is spent 
 
 \paragraph{Why the stitch matters.} The tents below $\kt(z)$ give IA $S/N^2 = \snKt$ inside the $\KO = 0.6$ cut on
 the data stitch, more than the whole IA vector ($\snAll$; the part above $\kt$ partly cancels them), and the tents
-below $k = 0.05\hMpc$ give $\snFive$. A cut in $\KO$ removes small scales, but every $\xi_\pm$ it keeps integrates over
+below $\ks$ alone give $\snKs$. A cut in $\KO$ removes small scales, but every $\xi_\pm$ it keeps integrates over
 the large-scale power. A model used to extend the truth below $\kt$ therefore fixes most of the IA data vector, and
 the same model fitted to the data gets those scales for free. Two such truths bracket the data stitch.
 
@@ -421,9 +458,9 @@ without the shape), keeps TATT's bias ($\aoThreeFive$ to $\aoSix$ from $\KO = 0.
 the shape of the large-scale side decides, not its amplitude.
 
 \paragraph{Reading the checks.} Each model stitch makes its own model unbiased and the other one biased. The data
-stitch builds in only the linear-alignment shape at $k < 0.05$, where every IA model has it, and gives both models a
-bias of the same size. From $\KO = 0.4$ NLA's FoB on it lies between its values on the two model stitches, and TATT's
-lies above both at every cut from 0.3.
+stitch builds in only the linear-alignment shape at $k < \ks$, where every IA model has it, and gives both models a
+bias of similar size. From $\KO = 0.4$ NLA's FoB on it lies between its values on the two model stitches; TATT's lies
+above both at $\KO = 0.3$ to 0.4 and between them from 0.5.
 
 \FloatBarrier
 \section{Decisions made for this note}
@@ -434,8 +471,10 @@ lies above both at every cut from 0.3.
     the NLA and TATT stitches kept as checks. The first version of this note (commit d07621b) used the NLA stitch
     throughout; its figures of the TATT minima, the spectra and the residuals are redone here on the data stitch, and
     its figure of TATT on two stitches is folded into figure~\ref{fig:fobs}.
-  \item \emph{The data stitch.} Stitch scale $\ks = 0.05\hMpc$ at every redshift, the edge below which the measured
-    $P_{hE}$ errors pass 6 percent and the lowest $k$ of the spline S1 already uses; the S1 logistic width. The
+  \item \emph{The data stitch.} Stitch scale $\ks = 0.1\hMpc$ at every redshift, adopted by Yijie on 2026-12-14
+    from the scan of section ``The stitch scale'' (the middle of the plateau above the $k = 0.067$ point, with NLA's
+    FoB at or above TATT's); the first version used 0.05, the edge below which the measured $P_{hE}$ errors pass 6
+    percent. The S1 logistic width. The
     large-scale level averages the five measured points at 0.02 to 0.07 (inverse-variance weights), one level each
     for $P_{\rm dE}$ and $P_{\rm EE}$, not forced to $P_{EE} = P_{\rm dE}^2$ (they agree within errors). GI takes $C(k)$
     at all $k$ (held at its $k = 0.045$ value below). No smoothing of the levels in $z$.
@@ -445,7 +484,7 @@ lies above both at every cut from 0.3.
     starts reached, named by the sign of the $a_2$ power law; spectra in the ratio form $P_X/\PNL$, normalized to the
     truth at $k = 0.01\hMpc$.
   \item \emph{The split.} The FoB, not $\muOm$, is split (on the data stitch the shift is partly in $S_8$:
-    $\mu = (+0.06, +0.66)$ for NLA at $\KO = 0.8$), and $P_{\rm II}$ at $z \ge 1.5$ is split at $k = 0.05$, the data
+    $\mu = (+0.08, +0.61)$ for NLA at $\KO = 0.8$), and $P_{\rm II}$ at $z \ge 1.5$ is split at $\ks$, the data
     stitch's scale.
   \item \emph{The TATT stitch.} Per-snapshot TATT (and a white term) fitted to the measured $P_{hE}$, $P_{EE}$,
     $P_{BB}$ at $0.05 \le k \le 0.3\hMpc$, the range of the NLA stitch amplitude, so that only the model changes;
@@ -453,7 +492,7 @@ lies above both at every cut from 0.3.
     basin; fits to $k \le 1$ fail ($\chi^2 = 48$ to 100 for 26).
   \item \emph{Runs.} The same flags as the step-2 rerun (TATT extra starts, $m = 0$, CMB priors, $\bTA \in [-2, 2]$),
     Fisher-only; NLAzp and TATTzp at four cuts as a diagnostic; the noise spread from the large-scale level only (the
-    spline above 0.05 is common to all three truths and is not propagated).
+    spline above $\ks$ is common to all three truths and is not propagated).
   \item \emph{FoB.} The two-dimensional FoB that fisher\_minimize.py stores, with the $(\Om, S_8)$ correlation of each
     reference itself (the noise propagation and the split recompute the stored FoB exactly).
 \end{itemize}
@@ -505,8 +544,12 @@ Figures~\ref{fig:spec4}, \ref{fig:spec5} and \ref{fig:spec8} repeat figure~\ref{
     every factor 1 the data-stitch construction returns the step-2 rerun data to $\closure\,\sigma$, and with NLA put
     back the TATT-stitch construction does too. The NLA amplitude refitted from the inputs reproduces S1's $C_1$ to
     $4\times10^{-5}$.
-  \item \emph{Signal split.} The IA $S/N^2$ of the NLA-stitched data from the same script (3588, 4164 and 1719 at
-    $\KO = 0.6$ for the whole vector, $k < \kt$ and $k < 0.05$) matches the first version of the note.
+  \item \emph{Signal split.} The IA $S/N^2$ of the NLA-stitched data from the same script (3588 and 4164 at
+    $\KO = 0.6$ for the whole vector and $k < \kt$) matches the first version of the note.
+  \item \emph{Stitch-scale scan.} The fiducial data vector rebuilt at $\ks = 0.1$ equals the scan's to machine
+    precision, and its cosmic shear FoB equals the scan's at every cut and model. Every scan fit keeps TATT's
+    lowest-$\chi^2$ start. TATT's $\eta_2$ is at its $\pm 5$ bound at $\KO = 0.5$ and 0.6 for every $\ks$, and also at
+    0.15 and 0.4 for $\ks \ge 0.07$.
 \end{itemize}
 
 \section{Where the code and results are}
@@ -521,6 +564,7 @@ All under \texttt{analysis/cut\_validation/tatt\_minimum/} unless noted.
     result & script $\rightarrow$ output \\
     \midrule
     data-stitched truth & \texttt{data\_stitch.py} $\rightarrow$ \texttt{data/fid\_dv\_data\_stitch.npz} \\
+    stitch-scale scan & \texttt{data\_stitch.py -{}-ks[-growth]}, \texttt{ks\_scan/} $\rightarrow$ \texttt{ks\_scan/results.json} \\
     FoB on the data stitch & \texttt{jobs\_ds[\_zp].txt} $\rightarrow$ \texttt{results\_ds[\_zp].json} \\
     references, shift maps & \texttt{basins.py -{}-label ds} $\rightarrow$ \texttt{data/basins\_ds.npz} \\
     spectra, FoB split & \texttt{pieces.py ds} $\rightarrow$ \texttt{data/spectra\_ds.npz}, \texttt{pieces\_ds.json} \\
@@ -541,13 +585,14 @@ All under \texttt{analysis/cut\_validation/tatt\_minimum/} unless noted.
 \label{app:open}
 
 \begin{itemize}
-  \item The large-cut bias follows the truth's $P_{\rm II}$ rise above $k = 0.05$ at $z \ge 1.5$. S1's spline keeps
+  \item The large-cut bias follows the truth's $P_{\rm II}$ rise above $\ks$ at $z \ge 1.5$. S1's spline keeps
     FLAMINGO's close-pair white term in $P_{\rm II}$ (only the B plateau is subtracted), which no model has; how much
     of the rise it is, and whether a survey would see it, is not settled.
-  \item Below $k = 0.05\hMpc$ the 13 per-snapshot levels carry independent 3 percent noise. A smooth fit of the levels
+  \item Below $\ks$ the 13 per-snapshot levels carry independent 3 percent noise, and one measured point
+    ($k = 0.067$) moves the FoB by up to 0.1 depending on whether the stitch keeps it. A smooth fit of the levels
     in $z$ would reduce the $\pm 0.1$ FoB noise but adds a model of the redshift evolution.
-  \item TATTzp does not lower TATT's FoB, with the $a_2$ of the highest bin at its bound; why the per-bin freedom
-    helps NLA and not TATT is not analysed.
+  \item TATTzp lowers TATT's FoB with the $A_2$ of the highest bin at its bound at every cut, so part of its gain
+    rests on a parameter at a prior edge.
   \item Only cosmic shear was run on the data and TATT stitches; 2x2pt and 3x2pt on them are not done.
   \item All shifts are Fisher-only; the minimizer was not run on the data or TATT stitch.
   \item The per-snapshot TATT fit at $z = 0$ has the opposite signs of $a_2$ and $\bTA$ to the other snapshots and

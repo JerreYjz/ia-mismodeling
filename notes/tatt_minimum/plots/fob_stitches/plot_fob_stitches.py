@@ -195,8 +195,10 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
 STY = {'NLA': line_style('NLA', 'base'), 'TATT': line_style('TATT', 'base')}
 CTRL = {'color': '#CC79A7', 'lw': 1.1, 'ls': (0, (1.0, 1.3)), 'marker': 'D', 'ms': MARKER_SIZE - 0.5, 'mfc': 'white',
         'mec': '#CC79A7'}
-LABEL = {'NLA stitch': 'truth: NLA stitch (check)', 'TATT stitch': 'truth: TATT stitch (check)',
-         'data stitch': 'truth: data stitch (fiducial)'}
+# The data stitch is also an NLA stitch, at a lower scale: the labels give each one's stitch scale.
+LABEL = {'NLA stitch': r'truth: NLA stitch at $k_{\rm t}(z) = 0.16$ to $0.35\,h\,{\rm Mpc}^{-1}$',
+         'TATT stitch': 'truth: TATT stitch',
+         'data stitch': r'truth: NLA stitch at $k_{\rm s} = 0.1\,h\,{\rm Mpc}^{-1}$'}
 
 
 def draw(data):

@@ -3,7 +3,7 @@
 
 The data stitch (data_stitch.py) holds the measured large-scale level R_LA of
 each snapshot (dE and EE, inverse-variance means at 0.02 <= k <= 0.07 h/Mpc,
-errors sigma_LA of about 3 and 7 percent) below k_s = 0.05. A 1-sigma change of
+errors sigma_LA of about 3 and 7 percent) below k_s = 0.1. A 1-sigma change of
 one level changes the data by
     delta d = sum_j R_GI[s,j] beta_gm (1 - w'_j) sigma_LA,dE C_j / P_GI^S1D_j      (dE)
     delta d = sum_j R_II[s,j]        (1 - w'_j) sigma_LA,EE / P_EE^S1D_j          (EE)

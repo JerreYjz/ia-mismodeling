@@ -1,0 +1,16 @@
+S1D K0 0.2: IA S/N^2 all 621, k < k_t 678, k < k_s 933
+S1D K0 0.25: IA S/N^2 all 1235, k < k_t 1377, k < k_s 1657
+S1D K0 0.3: IA S/N^2 all 1675, k < k_t 1851, k < k_s 2124
+S1D K0 0.35: IA S/N^2 all 2058, k < k_t 2331, k < k_s 2547
+S1D K0 0.4: IA S/N^2 all 2411, k < k_t 2763, k < k_s 2896
+S1D K0 0.5: IA S/N^2 all 3011, k < k_t 3498, k < k_s 3382
+S1D K0 0.6: IA S/N^2 all 3588, k < k_t 4164, k < k_s 3643
+S1D K0 0.8: IA S/N^2 all 4534, k < k_t 5130, k < k_s 3930
+DS K0 0.2: IA S/N^2 all 596, k < k_t 654, k < k_s 922
+DS K0 0.25: IA S/N^2 all 1222, k < k_t 1366, k < k_s 1696
+DS K0 0.3: IA S/N^2 all 1706, k < k_t 1885, k < k_s 2231
+DS K0 0.35: IA S/N^2 all 2110, k < k_t 2392, k < k_s 2689
+DS K0 0.4: IA S/N^2 all 2525, k < k_t 2900, k < k_s 3104
+DS K0 0.5: IA S/N^2 all 3174, k < k_t 3698, k < k_s 3641
+DS K0 0.6: IA S/N^2 all 3837, k < k_t 4467, k < k_s 3950
+DS K0 0.8: IA S/N^2 all 4933, k < k_t 5591, k < k_s 4294

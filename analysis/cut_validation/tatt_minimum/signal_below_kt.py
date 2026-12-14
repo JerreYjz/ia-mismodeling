@@ -6,7 +6,7 @@ The IA part of the data is a sum over snapshots s and ln k tents j,
 R the v9 responses of S1D (the contribution of tent j, since a response is per
 unit fractional change of the table), f = 1 for the NLA-stitched truth (S1D) and
 f = P^DS/P^S1D for the data-stitched truth (data_stitch.py). Split at k_t(z) (where S1's weight w = 0.5)
-and at k = 0.05 (the data stitch), and whiten inside each cut with the example1
+and at k_s (the data stitch's scale, 0.1 h/Mpc), and whiten inside each cut with the example1
 covariance: S/N^2 = v^T C^-1 v of the whole IA vector and of each part.
 The parts below k_t can exceed the whole: the part above partly cancels it.
 
@@ -33,12 +33,14 @@ def main():
     kt = np.array([np.exp(np.interp(0.5, w, np.log(ts["k_s1"]))) for w in ts["w"]])
     parts = {"all": np.ones((len(kt), fine.size), bool),
              "k < k_t": np.log(fine)[None, :] < np.log(kt)[:, None],
-             "k < 0.05": np.broadcast_to(fine < 0.05, (len(kt), fine.size))}
+             "k < k_s": None}
     ds = np.load(os.path.join(HERE, "data", "fid_dv_data_stitch.npz"))
+    ks = float(ds["ks"])
+    parts["k < k_s"] = np.broadcast_to(fine < ks, (len(kt), fine.size))
     contribs = {"S1D": base["R_GI"]*ts["beta_gm"][:, :, None] + base["R_II"],
                 "DS": (base["R_GI"]*(ds["beta_gm"]*ds["R_GI_DS"]/ds["R_GI_S1D"])[:, :, None]
                        + base["R_II"]*(ds["R_EE_DS"]/ds["R_EE_S1D"])[:, :, None])}
-    out = dict(k_t=kt.tolist(), truths={})
+    out = dict(k_t=kt.tolist(), k_s=ks, truths={})
     for tname, contrib in contribs.items():
         out["truths"][tname] = {}
         for K in (0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6, 0.8):

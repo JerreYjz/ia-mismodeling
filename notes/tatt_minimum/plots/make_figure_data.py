@@ -37,8 +37,8 @@ GROUPS = {"GI, z <= 0.75": ["GI|z <= 0.4", "GI|0.5 <= z <= 0.75"],
           "II, z <= 0.75": ["II|z <= 0.4", "II|0.5 <= z <= 0.75"],
           "z = 1 (GI + II)": ["GI|z = 1", "II|z = 1"],
           "GI, z >= 1.5": ["GI|z >= 1.5"],
-          "II, z >= 1.5, k < 0.05": ["II|z >= 1.5|k < 0.05"],
-          "II, z >= 1.5, k >= 0.05": ["II|z >= 1.5|k >= 0.05"],
+          "II, z >= 1.5, k < k_s": ["II|z >= 1.5|k < k_s"],
+          "II, z >= 1.5, k >= k_s": ["II|z >= 1.5|k >= k_s"],
           "B mode": ["B|z <= 0.4", "B|0.5 <= z <= 0.75", "B|z = 1", "B|z >= 1.5"],
           "template remainder": ["remainder"]}
 
@@ -115,7 +115,7 @@ def main():
         about = (f"Cosmic shear on the data-stitched truth (data_stitch.py; GI times C(k) and beta_gm), cut K0 = {K0:g}: "
                  "P_X/P_NL of the truth and of the reference fits (IA fitted at D3A: NLA; TATT in each minimum its "
                  "five starts found, by the sign of the a2 power law: high-z A2 > 0, eta2 > 0; A2 < 0), divided by "
-                 "the truth's value at k = 0.01 h/Mpc (|P_GI| for GI, P_EE for EE and BB). k_uv = K0/D(z), k_s = 0.05 "
+                 "the truth's value at k = 0.01 h/Mpc (|P_GI| for GI, P_EE for EE and BB). k_uv = K0/D(z), k_s = 0.1 "
                  "the data stitch's scale (measured spline above, measured large-scale level below). resid: P_model/P_truth - 1. "
                  "Written by notes/tatt_minimum/plots/make_figure_data.py from analysis/cut_validation/tatt_minimum/"
                  "data/spectra_ds.npz and pieces_ds.json.")
@@ -143,7 +143,7 @@ def main():
         about=("Cosmic shear on the data-stitched truth: chi2 at the reference (IA fitted at D3A) and FoB of NLA and "
                "of TATT in each minimum its five starts found (high-z: A2 > 0, eta2 >= 0; A2 < 0), against the cut; "
                "split: the FoB of NLA and of TATT's lowest-chi2 minimum split by the data-space residual of each "
-               "snapshot group and term (II at z >= 1.5 also by k below and above 0.05), FoB = sum_p mu_p C2^-1 mu / FoB "
+               "snapshot group and term (II at z >= 1.5 also by k below and above k_s = 0.1), FoB = sum_p mu_p C2^-1 mu / FoB "
                "(pieces.py; the pieces add up to the FoB). "
                "Written by notes/tatt_minimum/plots/make_figure_data.py from analysis/cut_validation/tatt_minimum/"
                "data/pieces_ds.json."),
@@ -208,7 +208,7 @@ def main():
         about=("The truth tables the cosmic-shear data carry, P_X/P_NL divided by the data-stitched truth's value "
                "at k = 0.01 h/Mpc: NLA stitch (S1D, GI times beta_gm) and TATT stitch (tatt_stitch.py: TATT fitted at "
                "0.05 to 0.3 h/Mpc in place of NLA below k_t, same weight w, GI times beta_gm); BB of the TATT stitch "
-               "(the NLA stitch has none); data stitch (data_stitch.py: FLAMINGO's spline down to k_s = 0.05, its "
+               "(the NLA stitch has none); data stitch (data_stitch.py: FLAMINGO's spline down to k_s = 0.1, its "
                "measured level at 0.02 to 0.07 below, GI times C(k) and beta_gm); meas: the measured FLAMINGO ratios "
                "P_hE/(b P_NL) and (P_EE - N_s)/P_NL with mode-scatter errors, GI times C(k) beta_gm, same "
                "normalization. k_t: S1's stitch scale (NLA and TATT stitches); k_s: the data stitch's. Written by notes/tatt_minimum/plots/make_figure_data.py from "

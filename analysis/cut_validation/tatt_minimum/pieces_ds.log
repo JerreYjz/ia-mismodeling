@@ -1,0 +1,26 @@
+checks: T_GI rebuilt / stored - 1: 1.4e-16; data closure 2.3e-15
+0.25|NLA               chi2 1.591 mu_Om -0.256: II|z >= 1.5 -0.326, GI|z >= 1.5 +0.080, remainder +0.025, GI|0.5 <= z <= 0.75 -0.019; xi+ -0.192 xi- -0.064
+0.25|TATT_highz        chi2 1.545 mu_Om -0.288: II|z >= 1.5 -0.420, GI|z >= 1.5 +0.091, GI|z = 1 +0.017, remainder +0.017; xi+ -0.261 xi- -0.027
+0.25|TATT_nlalike      chi2 1.368 mu_Om -0.187: II|z >= 1.5 -0.343, GI|z >= 1.5 +0.078, remainder +0.026, II|0.5 <= z <= 0.75 +0.017; xi+ -0.120 xi- -0.067
+0.2|NLA                chi2 0.709 mu_Om -0.135: II|z >= 1.5 -0.216, GI|z >= 1.5 +0.077, remainder +0.016, II|z = 1 +0.013; xi+ -0.080 xi- -0.055
+0.2|TATT_highz         chi2 0.676 mu_Om -0.142: II|z >= 1.5 -0.272, GI|z >= 1.5 +0.088, B|z >= 1.5 +0.016, II|z = 1 +0.015; xi+ -0.161 xi- +0.019
+0.2|TATT_nlalike       chi2 0.556 mu_Om -0.118: II|z >= 1.5 -0.222, GI|z >= 1.5 +0.064, remainder +0.022, B|z = 1 +0.014; xi+ -0.099 xi- -0.020
+0.35|NLA               chi2 2.715 mu_Om -0.215: II|z >= 1.5 -0.292, GI|z >= 1.5 +0.090, GI|0.5 <= z <= 0.75 -0.032, remainder +0.027; xi+ -0.163 xi- -0.052
+0.35|TATT_highz        chi2 2.582 mu_Om -0.259: II|z >= 1.5 -0.408, GI|z >= 1.5 +0.101, GI|z = 1 +0.032, remainder +0.016; xi+ -0.251 xi- -0.008
+0.35|TATT_nlalike      chi2 2.541 mu_Om -0.129: II|z >= 1.5 -0.334, GI|z >= 1.5 +0.092, GI|z = 1 +0.041, remainder +0.026; xi+ -0.027 xi- -0.102
+0.3|NLA                chi2 2.250 mu_Om -0.247: II|z >= 1.5 -0.317, GI|z >= 1.5 +0.078, remainder +0.025, GI|0.5 <= z <= 0.75 -0.022; xi+ -0.193 xi- -0.054
+0.3|TATT_highz         chi2 2.174 mu_Om -0.280: II|z >= 1.5 -0.414, GI|z >= 1.5 +0.086, GI|z = 1 +0.034, remainder +0.016; xi+ -0.262 xi- -0.018
+0.3|TATT_nlalike       chi2 2.144 mu_Om -0.181: II|z >= 1.5 -0.352, GI|z >= 1.5 +0.081, GI|z = 1 +0.038, remainder +0.023; xi+ -0.077 xi- -0.104
+0.4|NLA                chi2 3.618 mu_Om -0.144: II|z >= 1.5 -0.277, GI|z >= 1.5 +0.088, GI|0.5 <= z <= 0.75 -0.032, GI|z = 1 +0.031; xi+ -0.134 xi- -0.010
+0.4|TATT_highz         chi2 3.467 mu_Om -0.209: II|z >= 1.5 -0.391, GI|z >= 1.5 +0.099, GI|z = 1 +0.054, remainder +0.017; xi+ -0.274 xi- +0.065
+0.4|TATT_nlalike       chi2 3.593 mu_Om -0.107: II|z >= 1.5 -0.329, GI|z >= 1.5 +0.096, GI|z = 1 +0.054, remainder +0.023; xi+ -0.007 xi- -0.100
+0.5|NLA                chi2 4.581 mu_Om -0.089: II|z >= 1.5 -0.219, GI|z >= 1.5 +0.104, GI|0.5 <= z <= 0.75 -0.046, remainder +0.030; xi+ -0.095 xi- +0.005
+0.5|TATT_highz         chi2 4.192 mu_Om -0.189: II|z >= 1.5 -0.375, GI|z >= 1.5 +0.106, GI|z = 1 +0.039, remainder +0.017; xi+ -0.255 xi- +0.066
+0.5|TATT_nlalike       chi2 4.535 mu_Om -0.023: II|z >= 1.5 -0.281, GI|z >= 1.5 +0.107, GI|z = 1 +0.049, remainder +0.027; xi+ +0.065 xi- -0.089
+0.6|NLA                chi2 5.976 mu_Om -0.041: II|z >= 1.5 -0.187, GI|z >= 1.5 +0.112, GI|0.5 <= z <= 0.75 -0.059, GI|z = 1 +0.034; xi+ -0.078 xi- +0.037
+0.6|TATT_highz         chi2 5.306 mu_Om -0.156: II|z >= 1.5 -0.357, GI|z >= 1.5 +0.106, GI|z = 1 +0.037, B|z >= 1.5 +0.021; xi+ -0.268 xi- +0.113
+0.6|TATT_lowz          chi2 5.972 mu_Om -0.043: II|z >= 1.5 -0.281, GI|z >= 1.5 +0.113, GI|0.5 <= z <= 0.75 +0.035, remainder +0.032; xi+ -0.010 xi- -0.033
+0.6|TATT_nlalike       chi2 5.966 mu_Om -0.004: II|z >= 1.5 -0.257, GI|z >= 1.5 +0.114, GI|0.5 <= z <= 0.75 +0.036, GI|z = 1 +0.034; xi+ +0.119 xi- -0.123
+0.8|NLA                chi2 10.000 mu_Om +0.075: GI|z >= 1.5 +0.129, II|z >= 1.5 -0.098, GI|0.5 <= z <= 0.75 -0.058, GI|z <= 0.4 -0.058; xi+ -0.006 xi- +0.081
+0.8|TATT_highz         chi2 8.326 mu_Om -0.067: II|z >= 1.5 -0.341, GI|z >= 1.5 +0.114, GI|z = 1 +0.060, GI|0.5 <= z <= 0.75 +0.035; xi+ -0.290 xi- +0.222
+wrote data/pieces_ds.json, data/spectra_ds.npz
