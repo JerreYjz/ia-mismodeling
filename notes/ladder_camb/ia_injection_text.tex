@@ -1,0 +1,124 @@
+% How the FLAMINGO IA power spectra are measured and injected into cosmolike.
+% Drop-in text for a paper or note section. Macros used: \hMpc (h\,{\rm Mpc}^{-1}).
+% Every statement is checked against: flamingo/extraction (particle_shapes.py, galaxy_ds_field.py,
+% ia_power.py, matter_cross.py), analysis/pgi_direct/measure_pgi.py,
+% analysis/cut_validation/ladder_camb/build_truth.py and eb/pairs_hist.py, and cosmolike's sim_IA.c and cosmo2D.c.
+
+\subsection{Measuring the IA power spectra in FLAMINGO}
+
+\paragraph{Simulation and galaxy sample.} We use the FLAMINGO hydrodynamical run L1\_m8 (box side
+$L = 1\,{\rm Gpc} = 681\,h^{-1}{\rm Mpc}$) at 13 snapshots, $z = 0$, 0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.75, 1, 1.5,
+2, 3 and 4. Galaxies are the SOAP subhalos with $10 < \log_{10}(M_*/M_\odot)$, up to the 97.5th percentile of the
+target sample, centrals and satellites together. Each galaxy sits at the position of its most bound particle.
+Its shape is the inertia tensor of all its bound star particles, $I_{ab} = \sum_n m_n x_{n,a} x_{n,b} / \sum_n m_n$,
+with $\boldsymbol{x}_n$ measured from the galaxy center. We project along the $z$ axis, which plays the role of the line
+of sight, and define the ellipticity (distortion) as
+\begin{equation}
+  e_1 = \frac{I_{xx} - I_{yy}}{I_{xx} + I_{yy}}, \qquad e_2 = \frac{2 I_{xy}}{I_{xx} + I_{yy}} .
+\end{equation}
+
+\paragraph{Fields and spectra.} The galaxy number density and the two ellipticity components, weighted per galaxy,
+are assigned to $1024^3$ meshes with nearest-grid-point (NGP) assignment. The dark-matter density comes from every
+dark-matter particle of the full snapshot, assigned to the same meshes. To reach small scales, positions are folded
+into boxes of side $L/n_{\rm f}$ with $n_{\rm f} = 1$, 4 and 16. In Fourier space the ellipticity field splits into E and B
+modes with respect to the transverse wavevector $\boldsymbol{k}_\perp = (k_x, k_y)$:
+\begin{equation}
+  \tilde E = \tilde e_1 \cos 2\phi_k + \tilde e_2 \sin 2\phi_k, \qquad
+  \tilde B = -\tilde e_1 \sin 2\phi_k + \tilde e_2 \cos 2\phi_k ,
+\end{equation}
+where $\phi_k$ is the angle of $\boldsymbol{k}_\perp$. We measure the monopoles of the dark-matter--E cross spectrum
+$P_{\rm dE}$ and of the E and B auto spectra $P_{EE}$ and $P_{BB}$ in logarithmic $k$ bins. Fold 1 gives
+$k < 1.2\hMpc$, fold 4 gives $1.2 \le k < 9\hMpc$, and fold 16 the auto spectra above that, up to $17.7\hMpc$
+(the cross spectrum uses folds 1 and 4, up to $18\hMpc$). The errors are the scatter of the modes in each bin.
+The self pairs of the auto spectra are removed analytically by subtracting the white noise
+$(V/N)\langle e_1^2 + e_2^2\rangle/2$. This is the only noise subtraction we make; the B power left after it
+comes from pairs of distinct galaxies that sit close together, not from noise.
+
+\paragraph{From the measurement to the shear spectra.} Three conversions turn the measured spectra into the spectra
+that enter the Limber integrals.
+(i) \emph{Shear.} A population with per-component rms ellipticity $e_{\rm rms}$ responds to a shear $\gamma$ as
+$\langle e\rangle = 2\mathcal{R}\gamma$, with $\mathcal{R} = 1 - e_{\rm rms}^2$. Each shape leg is divided by $2\mathcal{R}$,
+measured per snapshot ($\mathcal{R} = 0.80$ at $z = 0$ to 0.86 at $z = 3$).
+(ii) \emph{Transverse modes.} Limber uses only $k_\parallel = 0$. For a linear-alignment cross spectrum,
+$P_{\rm dE}(k,\mu) \propto 1 - \mu^2$, so the $\mu = 0$ value is $3/2$ times the monopole. We apply this factor to
+$P_{\rm dE}$ and use the E and B monopoles as measured.
+(iii) \emph{Mesh and matter.} We divide by the angle-averaged NGP window $\langle W^2_{\rm NGP}\rangle(k)$. The
+dark-matter cross spectrum becomes a total-matter one through the large-scale ratio of the dark-matter to the
+total-matter spectrum, $b_{\rm LS} = P_{\rm cdm}/P_{\rm m}$, with $\sqrt{b_{\rm LS}} = 1.006$ to 1.007: this is
+the neutrino offset of the dark-matter field.
+Together,
+\begin{equation}
+  P_{\rm GI}(k,z) = \frac{3}{2}\,\frac{1}{2\mathcal{R}}\,
+      \frac{P_{\rm dE}(k,z)}{\langle W^2_{\rm NGP}\rangle(k)\,\sqrt{b_{\rm LS}(z)}}, \qquad
+  P_{EE,BB}^{\rm II}(k,z) = \frac{1}{(2\mathcal{R})^2}\,\frac{P_{EE,BB}(k,z)}{\langle W^2_{\rm NGP}\rangle(k)} .
+\end{equation}
+In our sign convention, radial alignment toward overdensities gives $P_{\rm GI} < 0$.
+
+\subsection{Building smooth spectra}
+
+\paragraph{GI.} We smooth the ratio $y(k) = P_{\rm GI}(k)/P_{\rm NL}(k)$, where $P_{\rm NL}$ is the CAMB Halofit
+(Takahashi) matter power spectrum at the fiducial cosmology. Its large-scale level $\bar y$ is the
+inverse-variance mean of $y$ over $0.02 \le k \le 0.07\hMpc$, and $S(k)$ is a smoothing spline in $\ln k$ over
+$k \ge 0.05\hMpc$ (weights $1/\sigma$, with as much smoothing as the number of points). The two are joined by
+a logistic in $\ln k$,
+\begin{equation}
+  y_{\rm s}(k) = [1 - w(k)]\,\bar y + w(k)\,S(k), \qquad
+  w(k) = \bigl\{1 + \exp\bigl[-\ln(k/k_{\rm s})/\sigma_w\bigr]\bigr\}^{-1},
+\end{equation}
+with $k_{\rm s} = 0.1\hMpc$ and $\sigma_w = 0.3$. The smoothed GI spectrum is $y_{\rm s} P_{\rm NL}$: linear
+alignment on large scales and the measured shape on small scales.
+
+\paragraph{II.} Pairs of galaxies that sit close together carry structure on small scales that a smooth spectrum
+cannot follow, so we count them directly. For a set of pairs $(i,j)$ with projected separation $R_{ij}$ and angle
+$\phi_{ij}$ in the $x$-$y$ plane, their exact transverse ($\mu = 0$) power is
+\begin{equation}
+  P^{\rm pairs}_{E,B}(k) = \frac{V}{N^2 (2\mathcal{R})^2} \sum_{i \ne j}
+     \Bigl[ {\rm Re}(e_i e_j^*)\, J_0(k R_{ij}) \pm {\rm Re}\bigl(e_i e_j\, e^{-4{\rm i}\phi_{ij}}\bigr) J_4(k R_{ij}) \Bigr],
+\end{equation}
+where $e = e_1 + {\rm i}e_2$. We count two classes: same-host pairs at a 3D separation $r \ge 2\,h^{-1}{\rm Mpc}$
+($P^{\rm SW}$), and compact pairs with $r < 2\,h^{-1}{\rm Mpc}$ in the same or different hosts ($P^{\rm CP}$). What
+remains of the measured spectra is smooth, and we stitch it as GI, the E part as a ratio to $P_{\rm NL}$ and the B
+part in absolute units:
+\begin{align}
+  P_{EE}^{\rm II} &= P^{\rm SW}_E + P^{\rm CP}_E + \Delta_E\,P_{\rm NL},
+     & \Delta_E &= {\rm stitch}\bigl[(P_{EE}^{\rm II} - P^{\rm pairs}_E)/P_{\rm NL}\bigr], \\
+  P_{BB}^{\rm II} &= P^{\rm SW}_B + P^{\rm CP}_B + \Delta_B\,w_B(k),
+     & \Delta_B &= {\rm stitch}\bigl[P_{BB}^{\rm II} - P^{\rm pairs}_B\bigr],
+\end{align}
+with $w_B(k) = [1 + (k/0.2\hMpc)^{-1/0.3}]^{-1}$ tapering the smooth B remainder toward zero on large scales,
+where linear alignment predicts no B mode. At every snapshot the recombined spectra reproduce the measured ones with
+$\chi^2$ of 5 to 21 (E) and 9.5 to 23 (B) for 16 points.
+
+\paragraph{Redshift and wavenumber grids.} Each component is interpolated across the 13 snapshots with a monotone
+cubic (PCHIP: continuous first derivative, no overshoot) onto nodes spaced by $\Delta z = 0.025$ from 0 to 4. The
+components defined as ratios ($y_{\rm s}$, $\Delta_E$) are interpolated as ratios and multiplied by $P_{\rm NL}(k,z)$
+at each node. In $k$ the tables span $10^{-4}$ to $300\hMpc$. Outside the measured range the ratios, and the
+absolute smooth terms, are held at their edge values in $\ln k$; the pair terms are exact at every $k$.
+
+\subsection{Injecting the spectra into cosmolike}
+
+The tables $P_{\rm GI}(k,z)$ and $P^{\rm II}(k,z)$ enter cosmolike through a dedicated module that replaces the
+analytic IA power spectra (NLA or TATT) in the Limber integrals. The module interpolates bilinearly in $(z, \ln k)$,
+linearly in $P$, since IA spectra can change sign. For source bins $i$ and $j$ with redshift distributions $n_i$
+and lensing efficiencies $q_i$,
+\begin{align}
+  C^{\rm GI}_{ij}(\ell) &= \int {\rm d}\chi\, \frac{q_i(\chi)\,n_j(\chi) + n_i(\chi)\,q_j(\chi)}{\chi^2}\,
+                            P_{\rm GI}\!\left(\frac{\ell + 1/2}{\chi}, z(\chi)\right), \\
+  C^{\rm II, EE/BB}_{ij}(\ell) &= \int {\rm d}\chi\, \frac{n_i(\chi)\,n_j(\chi)}{\chi^2}\,
+                            P^{\rm II}_{EE/BB}\!\left(\frac{\ell + 1/2}{\chi}, z(\chi)\right),
+\end{align}
+and the shear correlation functions are
+\begin{equation}
+  \xi_\pm^{ij}(\theta) = \sum_\ell G^\pm_\ell(\theta)\,\bigl[C^{EE}_{ij}(\ell) \pm C^{BB}_{ij}(\ell)\bigr],
+\end{equation}
+where $C^{EE}$ holds lensing, GI and II E, and $C^{BB}$ holds II B. The B table is passed through the same E-mode
+path and the sign of its $\xi_-$ is flipped. Galaxy-galaxy lensing picks up the lens-side IA term
+$C^{\rm gI}_{ij} = \int {\rm d}\chi\, n^{\rm l}_i n_j \chi^{-2}\, b_i\, P_{\rm GI}$, with the linear bias $b_i$ of
+lens bin $i$. The compact-pair terms vary on small scales, so they are projected separately with
+$\ell_{\max} = 10^6$; at $10^5$ their $\xi_\pm$ ring. The IA part of the data vector is the difference between a
+projection with the tables and one with zero tables, so lensing and clustering come from the fitter's own theory
+at the fiducial cosmology.
+
+The TATT models the data are fitted with carry their own B mode in the same way:
+$C^{BB}$ from the tidal-alignment and tidal-torquing kernels enters $\xi_+$ with a plus sign and $\xi_-$ with a
+minus sign. NLA has no B mode.
