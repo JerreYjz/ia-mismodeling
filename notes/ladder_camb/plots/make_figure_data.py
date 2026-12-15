@@ -1,0 +1,108 @@
+#!/usr/bin/env python3
+"""data.json of the FoB figures of the CAMB rerun note (notes/ladder_camb), from the fits of
+analysis/cut_validation/ladder_camb (fisher_minimize --camb) and, for the differences, the earlier
+emulator runs:
+
+fob_step<n>/data.json    FoB of the models of step n against the cut K0 of the varied probe
+dfob_step<n>/data.json   FoB(CAMB rerun) - FoB(earlier run), same models, probes and cuts:
+                           step 1  tatt_fid_test/results.json      (emulator, same TATT data definition;
+                                                                    TATT's b_TA prior was [0, 2] there)
+                           step 2  ladder_ds/results_step2.json    (emulator, data-stitched truth)
+                           step 3  ladder_ds/results_step3.json
+FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift; TATT is the --extra-starts row when present.
+Missing fits are null (the figures are redrawn while the runs go on).
+
+    python make_figure_data.py
+"""
+import json
+import os
+
+import numpy as np
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+CV = os.path.join(HERE, "..", "..", "..", "analysis", "cut_validation")
+LC = os.path.join(CV, "ladder_camb")
+K = [0.05, 0.1, 0.15, 0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6, 0.8]
+NAMES = {"cs": "cosmic shear", "2x2": "2x2pt", "3x2": "3x2pt"}
+SIX = ["NLA", "NLAz", "NLAzp", "TATT", "TATTz", "TATTzp"]
+STEPS = {
+    1: dict(models=["NLA", "TATT"], probes=("cs", "2x2", "3x2"), new=("results_step1.json", "TATTfid"),
+            old=(os.path.join(CV, "tatt_fid_test", "results.json"), "TATTfid"),
+            what="cosmolike's TATT (A1 = 2, eta1 = 0.8, A2 = 1, eta2 = 0.8, b_TA = 1, its own E and B modes), "
+                 "linear bias B1_FLAM"),
+    2: dict(models=SIX, probes=("cs", "2x2", "3x2"), new=("results_step2.json", "FLAMlinbEB"),
+            old=(os.path.join(CV, "ladder_ds", "results_step2.json"), "FLAMlinbDS"),
+            what="the FLAMINGO IA truth of build_truth.py (GI from the direct P_dI at all 13 snapshots, II E and B "
+                 "of distinct galaxies with the B remainder tapered below 0.2 h/Mpc, data stitch at k_s = 0.1) "
+                 "with linear bias (gI = b1 P_GI, gm = b1 P_dd, gg = b1^2 P_dd + RSD)"),
+    3: dict(models=SIX, probes=("2x2", "3x2"), new=("results_step3.json", "FLAMnlbEB"),
+            old=(os.path.join(CV, "ladder_ds", "results_step3.json"), "FLAMnlbDS"),
+            what="step 2's truth with FLAMINGO's measured nonlinear galaxy bias (gm = b_gm P_dd, "
+                 "gg = b_gg^2 P_dd + RSD, gI = b_gI P_dI), fitted with one-loop bias (b2 free per lens bin)"),
+}
+
+
+def rows(path, truth, camb=None):
+    if not os.path.exists(path):
+        return []
+    out = []
+    for k, r in json.load(open(path))["runs"].items():
+        if r.get("truth") != truth or (camb is not None and ("|camb" in k) != camb):
+            continue
+        out.append(dict(r, key=k))
+    return out
+
+
+def table(rs, probe, model):
+    out = {}
+    for r in rs:
+        if r["probe"] != probe or r["model"] != model or "|fisher" not in r["key"]:
+            continue
+        if r["K0"] not in out or ("|xs" in r["key"] and "|xs" not in out[r["K0"]]["key"]):
+            out[r["K0"]] = r
+    return out
+
+
+def panel(rs, probe, models):
+    p = dict(name=NAMES[probe], probe=probe, fob={}, mu={}, chi2_ref={}, at_bound={}, ref={})
+    for m in models:
+        t = table(rs, probe, m)
+        get = lambda q: [t[k][q] if k in t else None for k in K]          # noqa: E731
+        p["fob"][m] = [float(np.max(np.abs(t[k]["mu"]))) if k in t else None for k in K]
+        p["mu"][m], p["chi2_ref"][m] = get("mu"), get("chi2_ref")
+        p["at_bound"][m], p["ref"][m] = get("at_bound_ref"), get("ref")
+    return p
+
+
+def diff(a, b):
+    return [None if x is None or y is None else x - y for x, y in zip(a, b)]
+
+
+def save(name, out, key):
+    os.makedirs(os.path.join(HERE, name), exist_ok=True)
+    json.dump(out, open(os.path.join(HERE, name, "data.json"), "w"), indent=1)
+    n = sum(v is not None for p in out["panels"] for m in out["models"] for v in p[key][m])
+    print(f"{name}: {n} values")
+
+
+def main():
+    for n, s in STEPS.items():
+        new = rows(os.path.join(LC, s["new"][0]), s["new"][1], camb=True)
+        old = rows(s["old"][0], s["old"][1], camb=False)
+        pn = [panel(new, p, s["models"]) for p in s["probes"]]
+        po = [panel(old, p, s["models"]) for p in s["probes"]]
+        base = dict(x=K, models=s["models"], threshold=0.3)
+        save(f"fob_step{n}", dict(base, panels=pn, about=(
+            f"Step {n} of the IA bias ladder, rerun with CAMB (AccuracyBoost 2, k_per_logint 15; cosmolike "
+            f"accuracyboost 2.5, integration_accuracy 4): FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift, "
+            f"of the models fitted to {s['what']}, against the cut K0 of the varied probe. Written by "
+            f"notes/ladder_camb/plots/make_figure_data.py from analysis/cut_validation/ladder_camb/{s['new'][0]}.")), "fob")
+        save(f"dfob_step{n}", dict(base, panels=[dict(name=a["name"], probe=a["probe"], dfob={
+            m: diff(a["fob"][m], b["fob"][m]) for m in s["models"]}) for a, b in zip(pn, po)], about=(
+            f"FoB(step {n}, CAMB rerun) - FoB(step {n}, earlier emulator run), same fits and cuts. Written by "
+            f"notes/ladder_camb/plots/make_figure_data.py from ladder_camb/{s['new'][0]} and "
+            f"{os.path.relpath(s['old'][0], CV)}.")), "dfob")
+
+
+if __name__ == "__main__":
+    main()

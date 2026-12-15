@@ -1,0 +1,188 @@
+% The IA bias ladder rerun with CAMB on the direct-P_dI FLAMINGO truth (E and B modes, data stitch at k_s = 0.1).
+% Build with assets/build_note.sh of the summary-notes skill. Updated after every step of the run.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\hMpc}{\,h\,{\rm Mpc}^{-1}}
+\newcommand{\Phf}{P_{\rm NL}}
+\newcommand{\PGI}{P_{\rm GI}}
+\newcommand{\PdI}{P_{\rm dI}}
+\newcommand{\ks}{k_{\rm s}}
+
+% =====================================================================
+% Numbers
+% =====================================================================
+% Part 1: results. Red while they come from the test truth (z = 4 GI stood in by the data-stitch GI);
+% \numbersfinaltrue once build_truth.py has run on the final direct P_dI.
+% Statements resting on Part 1: the truth is close to the data stitch (section "The truth"),
+% and the B mode and compact pairs are small inside the cuts (same section).
+\newif\ifnumbersfinal
+\numbersfinalfalse
+\newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
+% recombination and stitch chi2 ranges (ladder_camb/data/truth_tables.npz, checks; logs/build_truth.log)
+\newcommand{\chiEmin}{\refresh{5}}
+\newcommand{\chiEmax}{\refresh{21}}
+\newcommand{\chiBmin}{\refresh{9.5}}
+\newcommand{\chiBmax}{\refresh{23}}
+\newcommand{\chiGImin}{\refresh{14.6}}
+\newcommand{\chiGImax}{\refresh{30.6}}
+% Delta chi2 in the cosmic-shear cut (plots/truth_dv/data.json)
+\newcommand{\DchiNewThree}{\refresh{0.72}}
+\newcommand{\DchiNewEight}{\refresh{4.0}}
+\newcommand{\DchiBThree}{\refresh{0.03}}
+\newcommand{\DchiBEight}{\refresh{0.75}}
+\newcommand{\DchiInterpThree}{\refresh{0.05}}
+\newcommand{\DchiInterpEight}{\refresh{0.12}}
+\newcommand{\DchiCPEight}{\refresh{0.002}}
+\newcommand{\DchiRingEight}{\refresh{0.19}}
+% GI new / data stitch (plots/truth_gi/data.json)
+\newcommand{\GIlowHigh}{\refresh{+5 to +10\%}}
+% Part 2: inputs and checks a truth rebuild does not change.
+% CAMB vs emulator (logs/time_camb.log, logs/make_data_test.log)
+\newcommand{\SeightCAMB}{0.81514}
+\newcommand{\SeightEmu}{0.81576}
+\newcommand{\tCAMBcs}{8.9}
+\newcommand{\tCAMBthree}{10.5}
+% step-1 data, CAMB - emulator Delta chi2 in the cs cut (scratch check, logged in the session)
+\newcommand{\DchiStepOneThree}{0.03}
+\newcommand{\DchiStepOneEight}{0.09}
+% one step-1 fit, cs NLA K0 0.3: CAMB vs emulator FoB (results_test.json, tatt_fid_test/results.json)
+\newcommand{\FoBtestCAMB}{0.674}
+\newcommand{\FoBtestEmu}{0.676}
+% shear conversion 1.5/(2R) of the direct P_dI at z = 0 and 3
+\newcommand{\convZzero}{0.800}
+\newcommand{\convZthree}{0.860}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE The IA bias ladder with CAMB on the direct-$\PdI$ truth\par}
+  \vspace{4pt}
+  {\large Roman cosmic shear, 2x2pt and 3x2pt; FLAMINGO GI from the direct dark-matter $\PdI$, II with E and B modes\par}
+  \vspace{4pt}
+  {Yijie Zhu (with Claude), started 2026-12-14; updated after every step\par}
+\end{center}
+
+\section*{Summary}
+
+\textbf{Question.} Does the figure of bias (FoB) of the three-step IA bias ladder change when it is rerun with
+the final FLAMINGO truth (GI from the direct $\PdI$ at all 13 snapshots, II with its E and B modes, data stitch
+at $\ks = 0.1\hMpc$) and with CAMB in place of the emulator, at the accuracy of a final analysis?
+
+\textbf{Status.} The truth pipeline, the CAMB fitter and the job lists are built and tested on a test truth in
+which the $z = 4$ GI is the data-stitch value; the direct $z = 4$ $\PdI$ is being measured. Step 1 needs no
+FLAMINGO term and runs first. The numbers in red come from the test truth.
+
+\textbf{Method.} Same ladder, models, cuts and flags as the earlier runs (notes \texttt{ia\_bias\_ladder},
+\texttt{tatt\_minimum}). Changes: (i) the truth (section ``The truth''); (ii) CAMB with \texttt{AccuracyBoost} 2,
+\texttt{k\_per\_logint} 15, and cosmolike \texttt{accuracyboost} 2.5, \texttt{integration\_accuracy} 4, in the data
+and in every model evaluation; (iii) the TATT models carry their own B mode, as cosmolike always did.
+Fisher shifts only; a few bounded minimizer fits check them.
+
+\textbf{Result so far.} The new truth differs from the data stitch by $\Delta\chi^2 = \DchiNewThree$ inside the
+cosmic-shear cut at $K_0 = 0.3$ (\DchiNewEight\ at 0.8). The II B mode adds \DchiBThree\ (\DchiBEight). CAMB changes
+the step-1 data by $\Delta\chi^2 = \DchiStepOneThree$ at $K_0 = 0.3$ and one step-1 FoB from \FoBtestEmu\ to \FoBtestCAMB.
+
+\section{Fiducial setup}
+
+\begin{itemize}
+\item Cosmology: the earlier fiducial; $S_8 = \SeightCAMB$ with CAMB (\SeightEmu\ with the emulator). CAMB: Takahashi
+Halofit, PPF dark energy, \texttt{lens\_potential\_accuracy} 1, $k_{\max} = 7.5\hMpc$, $\tau = 0.0697$; $\sigma_8$
+and $S_8$ derived. One CAMB call takes \tCAMBcs\,s (cosmic shear) and \tCAMBthree\,s (3x2pt) on 2 threads.
+\item Data vectors and covariance: Roman, 8 source and 8 lens bins, $\xi_\pm$, $\gamma_t$, $w$ in 15 angular bins
+(2.5 to 250 arcmin); the example1 Gaussian covariance; CMB prior (\texttt{--cmb}).
+\item Cuts: $\xi_\pm$ at $K_0$ (cosmic shear, 3x2pt), $\gamma_t$ at $K_0$ (2x2pt) or 0.2 (3x2pt), $w$ at 0.2, lens bin 8
+at 0.15; $K_0 = 0.05$ to 0.8.
+\item Nuisance: $m = 0$ fixed; source photo-$z$ shifts $\Delta z^i_{\rm s}$ free with $\mathcal N(0, 0.002)$ priors (lens
+shifts equal to the source ones); $b_1$ free in $[0.4, 4]$ from FLAMINGO's large-scale bias; $b_{\rm TA}$ in $[-2, 2]$;
+step 3 adds $b_2$ per lens bin in $[-5, 5]$.
+\item FoB $= \max(|\mu_{\Omega_m}|, |\mu_{S_8}|)$, the linear Fisher shift in units of the posterior $\sigma$; reference 0.3.
+\end{itemize}
+
+\section{The truth}
+
+\paragraph{GI.} $\PGI$ is the direct cross spectrum of the dark matter with the galaxy shapes, $\PdI$, measured at all
+13 snapshots ($z = 0$ to 4). The measured monopole becomes a shear spectrum with the factor $1.5/(2R)$,
+$R = 1 - e_{\rm rms}^2$ (\convZzero\ at $z = 0$, \convZthree\ at $z = 3$), as in the production spectra. Its ratio to
+$\Phf$ is stitched: below $\ks = 0.1\hMpc$ it is the inverse-variance level over $0.02 \le k \le 0.07$, above it a
+smoothing spline, joined by a logistic in $\ln k$ of width 0.3. Stitch $\chi^2$: \chiGImin\ to \chiGImax\ for 22 points.
+
+\paragraph{II.} E and B modes of distinct galaxies. Close same-host pairs are counted directly (catalog terms), the
+remainder is smooth: $E = P^{\rm SW}_E + P^{\rm CP}_E + \Delta_E\,\Phf$ and $B = P^{\rm SW}_B + P^{\rm CP}_B + \Delta_B w_B$,
+with $w_B = [1 + (k/0.2)^{-1/0.3}]^{-1}$ tapering the B remainder below $0.2\hMpc$ (note \texttt{ii\_truth\_choice}).
+Recombination $\chi^2$: E \chiEmin\ to \chiEmax, B \chiBmin\ to \chiBmax, for 16 points.
+
+\paragraph{Redshift.} Each component is interpolated with PCHIP in $z$ onto nodes 0.025 apart, which cosmolike reads
+linearly. Figure~\ref{fig:truthz} shows no kink. The same-host term zig-zags by about 10\% between $z = 0.1$ and 0.6;
+it is the smallest term. At $z = 4$ the E and B remainders are noisy, where $n(z)$ has almost no weight.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{plots/truth_z/truth_z.pdf}
+\caption{Truth components against $z$ at four $k$. Markers: the 13 snapshots; lines: PCHIP on the nodes cosmolike reads.
+From top: $\PGI/\Phf$, the smooth E remainder over $\Phf$, the tapered smooth B remainder, the same-host term at
+$r \ge 2\,{\rm Mpc}/h$.}
+\label{fig:truthz}
+\end{figure}
+
+\paragraph{Against the data stitch.} The earlier truth used the pipeline $P_{\rm hE}/b$ times a direct-matter correction
+measured at $z = 1.5$, 2, 3 and held below 1.5. Above $z = 1.5$ the two GI agree within 1.5\% for $k < 2\hMpc$; below,
+the held correction misses the low-$z$ shape by \GIlowHigh\ at 2 to $8\hMpc$ and by up to $-6$\% at 0.2 to $0.5\hMpc$ at $z = 0$ (Figure~\ref{fig:truthgi}).
+Figure~\ref{fig:truthdv} gives the size of every change inside the cosmic-shear cut. The PCHIP nodes differ from
+cosmolike's linear interpolation between snapshots by $\Delta\chi^2 = \DchiInterpThree$ at $K_0 = 0.3$
+(\DchiInterpEight\ at 0.8). Compact pairs need $\ell_{\max} = 10^6$ (at $10^5$ they ring, \DchiRingEight\ at 0.8),
+and once converged they contribute \DchiCPEight\ at 0.8.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{plots/truth_gi/truth_gi.pdf}
+\caption{New GI over the data-stitch GI, minus 1. Top: $z < 1.5$, where the old truth held the $z = 1.5$ correction;
+bottom: $z \ge 1.5$. Dotted vertical line: $\ks$.}
+\label{fig:truthgi}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.55\textwidth]{plots/truth_dv/truth_dv.pdf}
+\caption{$\Delta\chi^2$ inside the cosmic-shear cut of each change of the IA data. Values below $10^{-3}$ are drawn at $10^{-3}$.}
+\label{fig:truthdv}
+\end{figure}
+
+\section{The forward model}
+
+TATT's B mode enters the models as in the data: cosmolike sums $\xi_+ = \sum_\ell G^+_\ell (C^{EE}_\ell + C^{BB}_\ell)$ and
+$\xi_- = \sum_\ell G^-_\ell (C^{EE}_\ell - C^{BB}_\ell)$, with $C^{BB}$ from TATT's tidal-alignment and tidal-torquing
+kernels (\texttt{cosmo2D.c}). NLA has no B mode. The truth's B mode enters $\xi_\pm$ the same way, through the E path with
+the sign of $\xi_-$ flipped.
+
+\appendix
+\section{Numerical checks}
+\begin{itemize}
+\item $\ell_{\max}$: the II pieces change by $\Delta\chi^2 < 10^{-3}$ between $\ell_{\max} = 10^5$ and $10^6$; only the
+compact pairs need $10^6$.
+\item CAMB against the emulator: the step-1 data differ by $\Delta\chi^2 = \DchiStepOneThree$ ($K_0 = 0.3$) and
+\DchiStepOneEight\ (0.8); the IA part by at most 0.01.
+\item Galaxy terms rebuilt at the new accuracy: median change $6\times10^{-4}$ (step 2) and $2\times10^{-3}$ (step 3)
+against the stored ones.
+\end{itemize}
+
+\section{Where the code is}
+\texttt{analysis/cut\_validation/ladder\_camb}: \texttt{eb/pairs\_hist.py} (catalog pair histograms),
+\texttt{build\_truth.py} (components, tables, projection), \texttt{make\_galaxy.py}, \texttt{make\_data.py},
+\texttt{make\_jobs.py}, \texttt{run\_truth.sh}, \texttt{run\_ladder.sh}; \texttt{fisher\_minimize.py --camb}.
+Figures: \texttt{notes/ladder\_camb/plots}.
+
+\section{Open issues}
+\begin{itemize}
+\item The $z = 4$ GI of the red numbers is the data-stitch value; the direct one replaces it when measured.
+\end{itemize}
+
+\end{document}

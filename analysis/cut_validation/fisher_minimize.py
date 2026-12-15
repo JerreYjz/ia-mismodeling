@@ -94,6 +94,10 @@ baryon_pca/prior.json; the data have no feedback (Q = 0), the reference keeps
 Q = 0 (key suffix |bpca<N>). --extra-starts (TATT only, key suffix |xs) fits the
 reference from four more starts (TATT_STARTS, the basins seen in the earlier
 runs), keeps the lowest chi2 and records every start as ref_restart.
+--camb replaces the emulators by CAMB (key suffix |camb; Yijie, 2026-12-14): theory camb
+(Takahashi Halofit, AccuracyBoost 2, k_per_logint 15, kmax 7.5, ppf), cosmolike
+accuracyboost 2.5 and integration_accuracy 4 (use_emulator 0); sigma8 from CAMB and
+S8 = sigma8 (Omega_m/0.3)^0.5 derived in the yaml (CAMB_SETTINGS).
 """
 import fcntl
 import json
@@ -133,6 +137,9 @@ CMB = [("ns", lambda p: p["ns"], 0.967, 0.0042),
        ("H0", lambda p: p["H0"], 68.1, 0.54),
        ("ombh2", lambda p: p["omegab"]*(p["H0"]/100)**2, OBH2_FID, 0.00015)]
 OUT = os.path.join(HERE, "fisher_minimize.json")
+# --camb: the theory and accuracy of every run since 2026-12-14 (ladder_camb)
+CAMB = False
+CAMB_SETTINGS = dict(AccuracyBoost=2.0, k_per_logint=15, kmax=7.5, accuracyboost=2.5, integration_accuracy=4)
 
 FID = dict(As_1e9=2.099, ns=0.967, H0=68.1, omegab=0.0486, omegam=0.306)
 COSMO = list(FID)
@@ -379,7 +386,29 @@ class Setup:
             L["bias_model"] = [0, 0, 1, 1, 0, 0]
             for p in B2:
                 pr[p] = {"prior": {"min": -5.0, "max": 5.0}, "ref": 0.0, "proposal": 0.03}
+        if CAMB:
+            Setup.use_camb(info, L)
         return info
+
+    @staticmethod
+    def use_camb(info, L):
+        """Replace the emulators (emulmps, emulbaosn, emulrdrag, sigma8_from_pk) by CAMB."""
+        c = CAMB_SETTINGS
+        L.update(use_emulator=0, accuracyboost=c["accuracyboost"], integration_accuracy=c["integration_accuracy"],
+                 kmax_boltzmann=c["kmax"])
+        L.pop("non_linear_emul", None)
+        info["theory"] = {"camb": {
+            "path": "./external_modules/code/CAMB", "stop_at_error": False, "use_renames": True,
+            "extra_args": {"halofit_version": "takahashi", "AccuracyBoost": c["AccuracyBoost"],
+                           "lens_potential_accuracy": 1.0, "dark_energy_model": "ppf",
+                           "accurate_massive_neutrino_transfers": False,
+                           "k_per_logint": c["k_per_logint"], "kmax": c["kmax"]}}}
+        pr = info["params"]
+        for q in ("As_1e9", "omegab", "omegam"):  # CAMB takes As, ombh2, omch2 (the yaml's lambdas)
+            pr[q]["drop"] = True
+        pr["tau"] = {"value": 0.0697186, "latex": "\\tau_\\mathrm{reio}"}   # as Cocoa's CAMB examples
+        pr["S8"] = {"derived": "lambda sigma8, omegam: sigma8*(omegam/0.3)**0.5", "latex": "S_8"}
+        pr["sigma8"] = {"latex": "\\sigma_8"}
 
     @staticmethod
     def check_yaml(info, mdl, probe, oneloop):
@@ -649,7 +678,7 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
     key = f"{probe}{'+cmb' if cmb else ''}|{mdl}|{K0:g}|{truth}" + (f"|gt{gt:g}" if gt != 0.3 and probe != "2x2" else "")
     key += (f"|w{wc:g}" if abs(wc - 0.2) > 1e-9 else "") + (f"|w8:{w8:g}" if w8 is not None else "") + (f"|gb{gb}" if gb else "") + ("|fb1" if B1_TRUE != B1_FID else "") + ("|ol" if oneloop else "") + ("|xs" if extra else "")
     key += f"|bpca{bpca}" if bpca else ""
-    key += "" if MM else "|fixm"
+    key += ("" if MM else "|fixm") + ("|camb" if CAMB else "")
     key += {"plus": "|xip", "minus": "|xim"}.get(xi, "")
     if fisher_only:
         # Fisher only (Kable, Addison & Bennett 2019, arXiv:1908.01626, Eq. 6):
@@ -852,7 +881,10 @@ def main():
     if "--xi" in a:
         xi = a.pop(a.index("--xi") + 1)
         a.remove("--xi")
-    global MM, PRIOR, DATA
+    global MM, PRIOR, DATA, CAMB
+    if "--camb" in a:       # CAMB instead of the emulators (CAMB_SETTINGS); key suffix |camb
+        a.remove("--camb")
+        CAMB = True
     if "--fix-m" in a:      # shear calibration not varied: m = 0, not a parameter
         a.remove("--fix-m")
         MM = []

@@ -1,0 +1,5 @@
+tables/
+eb/data/
+*_test.npz
+results_test.json
+jobs_test.txt

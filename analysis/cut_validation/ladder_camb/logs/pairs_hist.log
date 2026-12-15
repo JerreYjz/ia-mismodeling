@@ -1,0 +1,13 @@
+sn 48 (z 1.5): N 4808380, rms 0.3229, same-host pairs 3,685,934, different-host r<2 pairs 7,418,829, max projected R 8.344 Mpc/h, |table - pilot| max 4.9e-17
+sn 14 (z 4): N 533335, rms 0.3715, same-host pairs 74,694, different-host r<2 pairs 240,810, max projected R 2.836 Mpc/h, |table - pilot| max 5.6e-16
+sn 58 (z 1): N 5657613, rms 0.3049, same-host pairs 7,217,825, different-host r<2 pairs 9,667,236, max projected R 7.859 Mpc/h, |table - pilot| max nan
+sn 63 (z 0.75): N 5883782, rms 0.2933, same-host pairs 10,337,605, different-host r<2 pairs 10,424,763, max projected R 9.432 Mpc/h, |table - pilot| max nan
+sn 66 (z 0.6): N 5934007, rms 0.2853, same-host pairs 12,855,312, different-host r<2 pairs 10,710,665, max projected R 8.610 Mpc/h, |table - pilot| max nan
+sn 68 (z 0.5): N 5933593, rms 0.2797, same-host pairs 14,904,628, different-host r<2 pairs 10,828,356, max projected R 9.918 Mpc/h, |table - pilot| max nan
+sn 70 (z 0.4): N 5854842, rms 0.2739, same-host pairs 16,908,604, different-host r<2 pairs 10,689,806, max projected R 10.776 Mpc/h, |table - pilot| max nan
+sn 72 (z 0.3): N 5771587, rms 0.2677, same-host pairs 19,260,681, different-host r<2 pairs 10,619,111, max projected R 12.254 Mpc/h, |table - pilot| max nan
+sn 74 (z 0.2): N 5532432, rms 0.2615, same-host pairs 21,020,543, different-host r<2 pairs 9,992,477, max projected R 12.753 Mpc/h, |table - pilot| max nan
+sn 76 (z 0.1): N 3686178, rms 0.2543, same-host pairs 10,762,860, different-host r<2 pairs 4,589,235, max projected R 14.442 Mpc/h, |table - pilot| max nan
+sn 78 (z 0): N 2031304, rms 0.2501, same-host pairs 3,561,158, different-host r<2 pairs 1,453,703, max projected R 12.933 Mpc/h, |table - pilot| max nan
+sn 38 (z 2): N 3661123, rms 0.3354, same-host pairs 1,916,655, different-host r<2 pairs 4,846,593, max projected R 7.190 Mpc/h, |table - pilot| max 9.7e-17
+sn 18 (z 3): N 1613396, rms 0.3577, same-host pairs 447,399, different-host r<2 pairs 1,349,750, max projected R 4.000 Mpc/h, |table - pilot| max 1.9e-16

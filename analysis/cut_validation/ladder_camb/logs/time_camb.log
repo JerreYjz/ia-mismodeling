@@ -1,0 +1,52 @@
+EmulatorWarning: [emulmps] t_comp_scaler not in bundle — assuming raw t-components.
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.cosmic_shear] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-14 19:27:24.772] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-14 19:27:24.773] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-14 19:27:24.773] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+camb=False cs: setup 11.1 s, first vector 0.0 s, new cosmology 0.1 s, IA-only step 0.1 s, S8 0.81576
+[parameterization] *WARNING* There are repeated parameter labels: {'\\Delta z_\\mathrm{l,Roman}^1': ['roman_DZ_L1', 'roman_DZ_L2', 'roman_DZ_L3', 'roman_DZ_L4', 'roman_DZ_L5', 'roman_DZ_L6', 'roman_DZ_L7', 'roman_DZ_L8'], 'b_\\mathrm{BMAG-Roman}^1': ['roman_BMAG_1', 'roman_B3NL_1', 'roman_BK_1'], 'b_\\mathrm{BMAG-Roman}^2': ['roman_BMAG_2', 'roman_B3NL_2', 'roman_BK_2'], 'b_\\mathrm{BMAG-Roman}^3': ['roman_BMAG_3', 'roman_B3NL_3', 'roman_BK_3'], 'b_\\mathrm{BMAG-Roman}^4': ['roman_BMAG_4', 'roman_B3NL_4', 'roman_BK_4'], 'b_\\mathrm{BMAG-Roman}^5': ['roman_BMAG_5', 'roman_B3NL_5', 'roman_BK_5'], 'b_\\mathrm{BMAG-Roman}^6': ['roman_BMAG_6', 'roman_B3NL_6', 'roman_BK_6'], 'b_\\mathrm{BMAG-Roman}^7': ['roman_BMAG_7', 'roman_B3NL_7', 'roman_BK_7'], 'b_\\mathrm{BMAG-Roman}^8': ['roman_BMAG_8', 'roman_B3NL_8', 'roman_BK_8']}
+EmulatorWarning: [emulmps] Nonlinear boost model loaded from external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+[emulmps] Nonlinear boost: emulated (boost neural network loaded).
+[emulmps] PkEmulator loaded (model_file=external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras, metadata_file=external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib)
+[emulmps] emulmps emulator initialized with w0waCDM cosmology
+[emulmps] Parameter order: ['As_1e9', 'ns', 'H0', 'omegab', 'omegam', 'w', 'wa']
+[roman_real.combo_3x2pt] Halo P_cb uses P_lin/(1 - f_nu)^2 because the emulators have no cb spectrum (an approximation; see get_neutrino_inputs)
+[2026-12-14 19:27:28.262] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-14 19:27:28.262] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-14 19:27:28.262] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.combo_3x2pt] use_baryon_pca = False
+camb=False 3x2: setup 2.6 s, first vector 0.1 s, new cosmology 0.2 s, IA-only step 0.1 s, S8 0.81576
+[camb] `camb` module loaded successfully from /Users/yijiezhu/cocoa/Cocoa/external_modules/code/CAMB/camb
+[2026-12-14 19:27:31.177] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-14 19:27:31.177] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-14 19:27:31.177] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.cosmic_shear] use_baryon_pca = False
+camb=True cs: setup 12.1 s, first vector 0.2 s, new cosmology 8.9 s, IA-only step 0.4 s, S8 0.81514
+[parameterization] *WARNING* There are repeated parameter labels: {'\\Delta z_\\mathrm{l,Roman}^1': ['roman_DZ_L1', 'roman_DZ_L2', 'roman_DZ_L3', 'roman_DZ_L4', 'roman_DZ_L5', 'roman_DZ_L6', 'roman_DZ_L7', 'roman_DZ_L8'], 'b_\\mathrm{BMAG-Roman}^1': ['roman_BMAG_1', 'roman_B3NL_1', 'roman_BK_1'], 'b_\\mathrm{BMAG-Roman}^2': ['roman_BMAG_2', 'roman_B3NL_2', 'roman_BK_2'], 'b_\\mathrm{BMAG-Roman}^3': ['roman_BMAG_3', 'roman_B3NL_3', 'roman_BK_3'], 'b_\\mathrm{BMAG-Roman}^4': ['roman_BMAG_4', 'roman_B3NL_4', 'roman_BK_4'], 'b_\\mathrm{BMAG-Roman}^5': ['roman_BMAG_5', 'roman_B3NL_5', 'roman_BK_5'], 'b_\\mathrm{BMAG-Roman}^6': ['roman_BMAG_6', 'roman_B3NL_6', 'roman_BK_6'], 'b_\\mathrm{BMAG-Roman}^7': ['roman_BMAG_7', 'roman_B3NL_7', 'roman_BK_7'], 'b_\\mathrm{BMAG-Roman}^8': ['roman_BMAG_8', 'roman_B3NL_8', 'roman_BK_8']}
+[camb] `camb` module loaded successfully from /Users/yijiezhu/cocoa/Cocoa/external_modules/code/CAMB/camb
+[2026-12-14 19:27:52.673] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-14 19:27:52.673] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-14 19:27:52.673] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.combo_3x2pt] use_baryon_pca = False
+camb=True 3x2: setup 12.6 s, first vector 1.0 s, new cosmology 10.5 s, IA-only step 1.9 s, S8 0.81514
+cs: CAMB / emulator - 1: median 1.76e-03, max 8.44e-02
+3x2: CAMB / emulator - 1: median 1.72e-03, max 1.35e-01
