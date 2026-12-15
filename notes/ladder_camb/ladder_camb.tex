@@ -46,6 +46,13 @@
 % GI new / data stitch (plots/truth_gi/data.json)
 \newcommand{\GIlowHigh}{\refresh{+5 to +10\%}}
 % Part 2: inputs and checks a truth rebuild does not change.
+% step 1 (plots/fob_step1/data.json, dfob_step1/data.json; ladder_camb/results_step1.json)
+\newcommand{\SoneNLAcsTwo}{0.23}
+\newcommand{\SoneNLAcsTwoFive}{0.41}
+\newcommand{\SoneNLAtwoThree}{0.41}
+\newcommand{\SoneNLAthreeTwoFive}{0.45}
+\newcommand{\SoneNLAcsEight}{2.80}
+\newcommand{\SonedFoBmax}{0.045}
 % CAMB vs emulator (logs/time_camb.log, logs/make_data_test.log)
 \newcommand{\SeightCAMB}{0.81514}
 \newcommand{\SeightEmu}{0.81576}
@@ -79,7 +86,7 @@ at $\ks = 0.1\hMpc$) and with CAMB in place of the emulator, at the accuracy of 
 
 \textbf{Status.} The truth pipeline, the CAMB fitter and the job lists are built and tested on a test truth in
 which the $z = 4$ GI is the data-stitch value; the direct $z = 4$ $\PdI$ is being measured. Step 1 needs no
-FLAMINGO term and runs first. The numbers in red come from the test truth.
+FLAMINGO term and is done (66 Fisher fits). The numbers in red come from the test truth.
 
 \textbf{Method.} Same ladder, models, cuts and flags as the earlier runs (notes \texttt{ia\_bias\_ladder},
 \texttt{tatt\_minimum}). Changes: (i) the truth (section ``The truth''); (ii) CAMB with \texttt{AccuracyBoost} 2,
@@ -89,7 +96,8 @@ Fisher shifts only; a few bounded minimizer fits check them.
 
 \textbf{Result so far.} The new truth differs from the data stitch by $\Delta\chi^2 = \DchiNewThree$ inside the
 cosmic-shear cut at $K_0 = 0.3$ (\DchiNewEight\ at 0.8). The II B mode adds \DchiBThree\ (\DchiBEight). CAMB changes
-the step-1 data by $\Delta\chi^2 = \DchiStepOneThree$ at $K_0 = 0.3$ and one step-1 FoB from \FoBtestEmu\ to \FoBtestCAMB.
+the step-1 data by $\Delta\chi^2 = \DchiStepOneThree$ at $K_0 = 0.3$ and the step-1 FoB by at most \SonedFoBmax. In step 1
+TATT recovers its own data and NLA crosses 0.3 at $K_0 = 0.25$ (cosmic shear, 3x2pt) and 0.3 (2x2pt).
 
 \section{Fiducial setup}
 
@@ -162,6 +170,25 @@ TATT's B mode enters the models as in the data: cosmolike sums $\xi_+ = \sum_\el
 $\xi_- = \sum_\ell G^-_\ell (C^{EE}_\ell - C^{BB}_\ell)$, with $C^{BB}$ from TATT's tidal-alignment and tidal-torquing
 kernels (\texttt{cosmo2D.c}). NLA has no B mode. The truth's B mode enters $\xi_\pm$ the same way, through the E path with
 the sign of $\xi_-$ flipped.
+
+\section{Step 1: TATT data}
+
+The data are cosmolike's TATT ($A_1 = 2$, $\eta_1 = 0.8$, $A_2 = 1$, $\eta_2 = 0.8$, $b_{\rm TA} = 1$, with its own E and B
+modes) and linear bias; the fits start at the injected values. TATT recovers its own data, FoB $< 10^{-3}$ at every cut,
+the control of the ladder. NLA crosses 0.3 between $K_0 = 0.2$ (\SoneNLAcsTwo) and 0.25 (\SoneNLAcsTwoFive) in cosmic
+shear, at 0.3 in 2x2pt (\SoneNLAtwoThree) and at 0.25 in 3x2pt (\SoneNLAthreeTwoFive), and reaches \SoneNLAcsEight\ in
+cosmic shear at 0.8 (Figure~\ref{fig:fobone}). The NLA FoB of 2x2pt and 3x2pt is not monotonic in $K_0$ above 0.3: the
+shift turns between $\Omega_m$ and $S_8$ as the cut opens, as in the emulator run. CAMB changes every FoB by at most
+\SonedFoBmax\ (Figure~\ref{fig:dfobone}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{plots/fob_step1/fob_step1.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{plots/dfob_step1/dfob_step1.pdf}
+\caption{Step 1. Left: FoB of NLA and TATT on the TATT data against the cut $K_0$ of the varied probe. Right: FoB of the
+CAMB rerun minus FoB of the emulator run (\texttt{tatt\_fid\_test}). Dotted: 0.3 (left) and 0 (right).}
+\label{fig:fobone}\label{fig:dfobone}
+\end{figure}
 
 \appendix
 \section{Numerical checks}

@@ -1,14 +1,15 @@
-"""Change of FoB = max(|mu_Om|, |mu_S8|) when the FLAMINGO IA truth of step 2
-goes from S1D (NLA below k_t) to the data stitch (FLAMINGO's own measurement
-down to k = 0.05, its large-scale level below), for the six models with linear
-bias, cosmic shear, 2x2pt and 3x2pt, same fits and cuts (b_TA in [-2, 2] in
-both). Fisher linear shift. Same layout as dfob_step3.
+"""Redraw dfob_step3.pdf and .png from data.json alone.
+
+FoB(step 3, CAMB rerun) - FoB(step 3, earlier emulator run), same models, cuts and probes,
+against the cut K0 of the varied probe. Lines are the models present in data.json.
+
 Run from any folder: python plot_dfob_step3.py
 """
 import json
 import os
 
 import matplotlib
+import matplotlib.ticker
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
@@ -200,7 +201,7 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
                     fontsize=fontsize)
 
 
-YLIM = (-0.3, 0.7)   # data stitch - S1D spans -0.23 to +0.59 (k_s = 0.1)
+YSTEP = 0.05   # the y range: the largest |Delta FoB| rounded up to this step, at least 0.1
 NAMES = {'cs': 'cosmic shear', '2x2': '2x2pt', '3x2': '3x2pt'}
 LINES = [('NLA', 'base', 'NLA'), ('NLA', 'z', 'NLAz'), ('NLA', 'zp', 'NLAzp'),
          ('TATT', 'base', 'TATT'), ('TATT', 'z', 'TATTz'), ('TATT', 'zp', 'TATTzp')]
@@ -209,26 +210,29 @@ LINES = [('NLA', 'base', 'NLA'), ('NLA', 'z', 'NLAz'), ('NLA', 'zp', 'NLAzp'),
 def draw(data):
     x = as_array(data['x'])
     panels = data['panels']
+    lines = [l for l in LINES if l[2] in data['models']]
     fig, axes = plt.subplots(len(panels), 1, figsize=(WIDTH, 1.45*len(panels)),
                              sharex=True, sharey=True, gridspec_kw={'hspace': 0.08})
     for ax, panel in zip(axes, panels):
         ax.axhline(0.0, **THRESHOLD_STYLE)
-        for fam, var, name in LINES:
+        for fam, var, name in lines:
             y = as_array(panel['dfob'][name])
-            assert np.nanmax(np.abs(y)) < YLIM[1], (panel['probe'], name)
             ax.plot(x, y, zorder=3 if fam == 'TATT' else 2, **line_style(fam, var))
         ax.grid(False, axis='x')
         ax.yaxis.set_label_position('right')
         ax.set_ylabel(NAMES[panel['probe']], rotation=90, fontsize=9, labelpad=5)
-    axes[0].set_ylim(*YLIM)
-    axes[0].set_yticks([-0.2, 0.0, 0.2, 0.4, 0.6])
+    big = np.nanmax(np.abs([as_array(p["dfob"][m]) for p in panels for m in data["models"]]))
+    lim = max(0.1, YSTEP*np.ceil(1.05*big/YSTEP))
+    axes[0].set_ylim(-lim, lim)
+    axes[0].yaxis.set_major_locator(matplotlib.ticker.MaxNLocator(5, symmetric=True))
+    trim_top_tick(list(axes))
     axes[-1].set_xlim(0, 0.84)
     axes[-1].set_xlabel(r'$K_0$ of the varied cut [$h\,\mathrm{Mpc}^{-1}$]')
-    handles = [Line2D([], [], **line_style(f, v)) for f, v, _ in LINES]
-    labels = [n for _, _, n in LINES]
+    handles = [Line2D([], [], **line_style(f, v)) for f, v, _ in lines]
+    labels = [n for _, _, n in lines]
     leg = place_legend(fig, axes[0], handles, labels, list(axes), fontsize=7.5, above_ncol=3, max_headroom=0)
     check_clear(fig, list(axes), [leg])
-    shared_ylabel(fig, list(axes), r'$\Delta$FoB (data stitch $-$ S1D)')
+    shared_ylabel(fig, list(axes), r'$\Delta$FoB (CAMB rerun $-$ earlier)')
     return fig
 
 

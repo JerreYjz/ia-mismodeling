@@ -1,12 +1,11 @@
-"""FoB = max(|mu_Om|, |mu_S8|) of NLA, TATT and their z (one amplitude per
-source bin) and zp (per bin times a shared power law) variants, step 2 of the
-IA bias ladder on the data-stitched FLAMINGO truth: linear bias on the dark
-matter (GI = P_dI^DS, gI = b1 P_dI^DS, gm = b1 P_dd, gg = b1^2 P_dd + RSD;
-analysis/cut_validation/ladder_ds/make_fid_dv_ds.py), linear-bias models.
-Against the cut K0 of the varied probe: cosmic shear (xi_+- cut), 2x2pt
-(gamma_t cut, w at 0.2) and 3x2pt (xi_+- cut, gamma_t at 0.2). Fisher linear
-shift. Same layout as fob_step3. Values above the y range are drawn at its top
-and written in the panel.
+"""Redraw fob_step3.pdf and .png from data.json alone.
+
+FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift, of the models of step 3 of the IA bias ladder
+rerun with CAMB (analysis/cut_validation/ladder_camb), against the cut K0 of the varied probe:
+cosmic shear (xi_+- cut), 2x2pt (gamma_t cut, w at 0.2) and 3x2pt (xi_+- cut, gamma_t at 0.2).
+Lines are the models present in data.json; values above the y range are drawn at its top and
+written in the panel. Dotted: the 0.3 reference.
+
 Run from any folder: python plot_fob_step3.py
 """
 import json
@@ -214,13 +213,14 @@ LINES = [('NLA', 'base', 'NLA'), ('NLA', 'z', 'NLAz'), ('NLA', 'zp', 'NLAzp'),
 def draw(data):
     x = as_array(data['x'])
     panels = data['panels']
+    lines = [l for l in LINES if l[2] in data['models']]
     fig, axes = plt.subplots(len(panels), 1, figsize=(WIDTH, 1.45*len(panels)),
                              sharex=True, sharey=True, gridspec_kw={'hspace': 0.08})
     texts = []
     for ax, panel in zip(axes, panels):
         ax.axhline(float(data['threshold']), **THRESHOLD_STYLE)
         off = []
-        for fam, var, name in LINES:
+        for fam, var, name in lines:
             y = as_array(panel['fob'][name])
             ax.plot(x, np.minimum(y, YMAX), clip_on=False, zorder=3 if fam == 'TATT' else 2,
                     **line_style(fam, var))
@@ -237,8 +237,8 @@ def draw(data):
     axes[0].set_yticks(YTICKS)
     axes[-1].set_xlim(0, 0.84)
     axes[-1].set_xlabel(r'$K_0$ of the varied cut [$h\,\mathrm{Mpc}^{-1}$]')
-    handles = [Line2D([], [], **line_style(f, v)) for f, v, _ in LINES]
-    labels = [n for _, _, n in LINES]
+    handles = [Line2D([], [], **line_style(f, v)) for f, v, _ in lines]
+    labels = [n for _, _, n in lines]
     leg = place_legend(fig, axes[0], handles, labels, list(axes), others=texts, fontsize=7.5,
                        above_ncol=3, max_headroom=0)
     check_clear(fig, list(axes), [leg, *texts])
