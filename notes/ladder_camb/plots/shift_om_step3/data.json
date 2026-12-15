@@ -1,0 +1,195 @@
+{
+ "x": [
+  0.05,
+  0.1,
+  0.15,
+  0.2,
+  0.25,
+  0.3,
+  0.35,
+  0.4,
+  0.5,
+  0.6,
+  0.8
+ ],
+ "models": [
+  "NLA",
+  "NLAz",
+  "NLAzp",
+  "TATT",
+  "TATTz",
+  "TATTzp"
+ ],
+ "threshold": 0.3,
+ "panels": [
+  {
+   "name": "2x2pt",
+   "probe": "2x2",
+   "value": {
+    "NLA": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "NLAz": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "NLAzp": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "TATT": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "TATTz": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "TATTzp": [
+     -0.13039571732112623,
+     -0.12011112744032912,
+     -0.10318724406148444,
+     -0.09690833902583415,
+     -0.0915281128353864,
+     -0.08559519987872653,
+     -0.09528808305397139,
+     -0.10604546065653164,
+     null,
+     null,
+     null
+    ]
+   }
+  },
+  {
+   "name": "3x2pt",
+   "probe": "3x2",
+   "value": {
+    "NLA": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "NLAz": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "NLAzp": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "TATT": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "TATTz": [
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null,
+     null
+    ],
+    "TATTzp": [
+     -0.09643265673949232,
+     -0.09597494103023223,
+     -0.1739113398906527,
+     -0.1808838860378389,
+     -0.1698211497211896,
+     -0.14444524848529205,
+     -0.1289707524766746,
+     -0.11608187616578841,
+     -0.10089341006465766,
+     -0.10300694138487194,
+     -0.057969743063063905
+    ]
+   }
+  }
+ ],
+ "about": "Step 3 of the IA bias ladder with CAMB, the fits of fob_step3: mu_Om, the signed shift of Omega_m in posterior sigma, linear Fisher shift, against the cut K0 of the varied probe. Written by notes/ladder_camb/plots/make_figure_data.py from analysis/cut_validation/ladder_camb/results_step3.json."
+}

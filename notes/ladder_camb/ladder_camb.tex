@@ -137,6 +137,9 @@ at 0.15; $K_0 = 0.05$ to 0.8.
 shifts equal to the source ones); $b_1$ free in $[0.4, 4]$ from FLAMINGO's large-scale bias; $b_{\rm TA}$ in $[-2, 2]$;
 step 3 adds $b_2$ per lens bin in $[-5, 5]$.
 \item FoB $= \max(|\mu_{\Omega_m}|, |\mu_{S_8}|)$, the linear Fisher shift in units of the posterior $\sigma$; reference 0.3.
+\item 2D distance: $d_{\rm 2D} = \sqrt{\boldsymbol\delta^{\rm T} \mathsf C^{-1} \boldsymbol\delta}$, with $\boldsymbol\delta$ the shift of
+($\Omega_m$, $S_8$) and $\mathsf C$ their posterior covariance. It is never below the FoB. At 0.3 it encloses 4\% of a 2D Gaussian,
+where a 1D shift of $0.3\sigma$ encloses 24\%, so 0.3 is a stricter reference for it.
 \end{itemize}
 
 \section{The truth}
@@ -217,6 +220,19 @@ CAMB rerun minus FoB of the emulator run (\texttt{tatt\_fid\_test}). Dotted: 0.3
 \label{fig:fobone}\label{fig:dfobone}
 \end{figure}
 
+In cosmic shear the NLA shift is mostly $\Omega_m$, upward; in 2x2pt and 3x2pt it is mostly $S_8$, downward
+(Figure~\ref{fig:shiftsone}).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.325\textwidth]{plots/shift_om_step1/shift_om_step1.pdf}\hfill
+\includegraphics[width=0.325\textwidth]{plots/shift_s8_step1/shift_s8_step1.pdf}\hfill
+\includegraphics[width=0.325\textwidth]{plots/fob2d_step1/fob2d_step1.pdf}
+\caption{Step 1, the shifts behind the FoB. Left and middle: signed shifts of $\Omega_m$ and $S_8$ in units of the
+posterior $\sigma$. Right: their 2D distance $d_{\rm 2D}$. Dotted: 0.3, and $-0.3$ for the signed shifts. Values beyond $\pm1.2$ are drawn at the edge.}
+\label{fig:shiftsone}
+\end{figure}
+
 \section{Step 2: FLAMINGO IA with linear bias}
 
 The data are the final FLAMINGO IA truth with linear galaxy bias, fitted with six models. Figure~\ref{fig:fobtwo} gives
@@ -230,6 +246,24 @@ at 0.6 and TATTz reaches it at 0.8. NLAzp, TATT (at most \StwoTATTcsMax) and TAT
 \paragraph{3x2pt.} NLAz is the first to cross, at $K_0 = 0.2$ (\StwoNLAzthreeTwo), then NLA at 0.3 (\StwoNLAthreeThree),
 TATTz and TATTzp at 0.35 (\StwoTATTzpthreeThreeFive\ for TATTzp), and NLAzp and TATT at 0.4
 (\StwoNLAzpthreeThreeFive\ and \StwoTATTthreeThreeFive\ at 0.35). Above 0.35 no model stays below 0.3.
+
+\paragraph{Which parameter moves.} In 3x2pt $S_8$ sets the cut for every model except NLAz: all six shifts are upward and pass 0.3
+between $K_0 = 0.3$ and 0.4 (Figure~\ref{fig:shiftstwo}). NLAz fails first in $\Omega_m$, downward, from $K_0 = 0.2$. The
+$\Omega_m$ shift of NLA, TATT and TATTz stays near $-0.3$ from $K_0 = 0.25$; with a free amplitude per bin and a power law (NLAzp,
+TATTzp) it stays within 0.09 up to $K_0 = 0.5$.
+
+\paragraph{2D distance.} It lowers the last cut below 0.3 where both parameters move. Cosmic shear: NLA and TATT to 0.2, TATTzp
+to 0.6. 3x2pt: NLA and TATT to 0.15, NLAz to 0.1, TATTz to 0.2. NLAzp (0.8 and 0.35) and 2x2pt do not change.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.325\textwidth]{plots/shift_om_step2/shift_om_step2.pdf}\hfill
+\includegraphics[width=0.325\textwidth]{plots/shift_s8_step2/shift_s8_step2.pdf}\hfill
+\includegraphics[width=0.325\textwidth]{plots/fob2d_step2/fob2d_step2.pdf}
+\caption{Step 2, the shifts behind the FoB. Left and middle: signed shifts of $\Omega_m$ and $S_8$ in units of the
+posterior $\sigma$. Right: their 2D distance $d_{\rm 2D}$. Dotted: 0.3, and $-0.3$ for the signed shifts.}
+\label{fig:shiftstwo}
+\end{figure}
 
 \paragraph{Against the earlier run.} The FoB changes by at most \StwodLow\ for $K_0 \le 0.3$ and by at most \StwodHigh\
 at any cut (TATT, 3x2pt, 0.8). The first cut above 0.3 moves by one grid step for NLA, TATTz and TATTzp in 3x2pt, and
@@ -272,8 +306,7 @@ Figures: \texttt{notes/ladder\_camb/plots}.
 \section{Open issues}
 \begin{itemize}
 \item The step-2 Fisher shifts have no minimizer check yet.
-\item The 2D distance in the ($\Omega_m$, $S_8$) plane is larger than the FoB used here where both parameters shift. With it
-TATT crosses 0.3 in cosmic shear at $K_0 = 0.25$, and in 3x2pt at 0.2.
+\item Which definition sets the scale cuts, the FoB or $d_{\rm 2D}$, is not decided.
 \item The smooth E and B remainders at $z = 4$ are noisy; $n(z)$ gives them almost no weight.
 \end{itemize}
 

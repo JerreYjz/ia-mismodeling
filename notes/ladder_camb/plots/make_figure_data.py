@@ -9,6 +9,9 @@ dfob_step<n>/data.json   FoB(CAMB rerun) - FoB(earlier run), same models, probes
                                                                     TATT's b_TA prior was [0, 2] there)
                            step 2  ladder_ds/results_step2.json    (emulator, data-stitched truth)
                            step 3  ladder_ds/results_step3.json
+shift_om_step<n>, shift_s8_step<n>/data.json   the signed shifts mu_Om and mu_S8 behind fob_step<n>
+fob2d_step<n>/data.json  the 2D distance sqrt(d^T C^-1 d) of the same shift d in the (Om, S8) plane, C its
+                         2x2 posterior covariance (the "fob" of the fits' logs and json files)
 FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift; TATT is the --extra-starts row when present.
 Missing fits are null (the figures are redrawn while the runs go on).
 
@@ -97,6 +100,21 @@ def main():
             f"accuracyboost 2.5, integration_accuracy 4): FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift, "
             f"of the models fitted to {s['what']}, against the cut K0 of the varied probe. Written by "
             f"notes/ladder_camb/plots/make_figure_data.py from analysis/cut_validation/ladder_camb/{s['new'][0]}.")), "fob")
+        for name, what, q in (("shift_om", "mu_Om, the signed shift of Omega_m in posterior sigma",
+                               lambda r: r["mu"][0]),
+                              ("shift_s8", "mu_S8, the signed shift of S_8 in posterior sigma",
+                               lambda r: r["mu"][1]),
+                              ("fob2d", "the 2D distance sqrt(d^T C^-1 d) of the shift in the (Omega_m, S_8) plane",
+                               lambda r: r["fob"])):
+            ps = []
+            for probe in s["probes"]:
+                t = {m: table(new, probe, m) for m in s["models"]}
+                ps.append(dict(name=NAMES[probe], probe=probe, value={
+                    m: [float(q(t[m][k])) if k in t[m] else None for k in K] for m in s["models"]}))
+            save(f"{name}_step{n}", dict(base, panels=ps, about=(
+                f"Step {n} of the IA bias ladder with CAMB, the fits of fob_step{n}: {what}, linear Fisher shift, "
+                f"against the cut K0 of the varied probe. Written by notes/ladder_camb/plots/make_figure_data.py "
+                f"from analysis/cut_validation/ladder_camb/{s['new'][0]}.")), "value")
         save(f"dfob_step{n}", dict(base, panels=[dict(name=a["name"], probe=a["probe"], dfob={
             m: diff(a["fob"][m], b["fob"][m]) for m in s["models"]}) for a, b in zip(pn, po)], about=(
             f"FoB(step {n}, CAMB rerun) - FoB(step {n}, earlier emulator run), same fits and cuts. Written by "
