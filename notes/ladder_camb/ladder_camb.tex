@@ -53,6 +53,10 @@
 \newcommand{\SoneNLAthreeTwoFive}{0.45}
 \newcommand{\SoneNLAcsEight}{2.80}
 \newcommand{\SonedFoBmax}{0.045}
+% step-1 minimizer checks, NLA at K0 = 0.3 (ladder_camb/results_step1_min.json): MAP FoB / Fisher FoB
+\newcommand{\MinCs}{0.710}\newcommand{\FisCs}{0.674}
+\newcommand{\MinTwo}{0.424}\newcommand{\FisTwo}{0.410}
+\newcommand{\MinThree}{0.570}\newcommand{\FisThree}{0.558}
 % CAMB vs emulator (logs/time_camb.log, logs/make_data_test.log)
 \newcommand{\SeightCAMB}{0.81514}
 \newcommand{\SeightEmu}{0.81576}
@@ -197,6 +201,9 @@ CAMB rerun minus FoB of the emulator run (\texttt{tatt\_fid\_test}). Dotted: 0.3
 compact pairs need $10^6$.
 \item CAMB against the emulator: the step-1 data differ by $\Delta\chi^2 = \DchiStepOneThree$ ($K_0 = 0.3$) and
 \DchiStepOneEight\ (0.8); the IA part by at most 0.01.
+\item Minimizer against Fisher, step 1, NLA at $K_0 = 0.3$: the bounded minimizer (three starts, all within
+$\Delta\chi^2 = 0.01$) gives the MAP FoB \MinCs, \MinTwo, \MinThree\ for cosmic shear, 2x2pt, 3x2pt against the
+Fisher \FisCs, \FisTwo, \FisThree. The linear shift is low by at most 0.04.
 \item Galaxy terms rebuilt at the new accuracy: median change $6\times10^{-4}$ (step 2) and $2\times10^{-3}$ (step 3)
 against the stored ones.
 \end{itemize}
