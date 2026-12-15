@@ -217,7 +217,7 @@ def draw(data):
         ax.axhline(0.0, **THRESHOLD_STYLE)
         ax.axvline(0.1, **THRESHOLD_STYLE)
         ax.grid(False, axis='x')
-        ax.set_ylim(-12, 20)
+        ax.set_ylim(-18, 20)
         place_legend(fig, ax, hs, ls, [ax], fontsize=7, above_ncol=4)
     axes[-1].set_xlabel(r'$k$ [$h\,{\rm Mpc}^{-1}$]')
     shared_ylabel(fig, axes, r'$P_{\rm GI}^{\rm new}/P_{\rm GI}^{\rm DS} - 1$ [%]')

@@ -20,12 +20,12 @@
 % =====================================================================
 % Numbers
 % =====================================================================
-% Part 1: results. Red while they come from the test truth (z = 4 GI stood in by the data-stitch GI);
-% \numbersfinaltrue once build_truth.py has run on the final direct P_dI.
+% Part 1: results from the final truth (build_truth.py on the direct P_dI at all 13 snapshots, 2026-12-15).
+% They print in red when the switch below is set to false (a test truth).
 % Statements resting on Part 1: the truth is close to the data stitch (section "The truth"),
 % and the B mode and compact pairs are small inside the cuts (same section).
 \newif\ifnumbersfinal
-\numbersfinalfalse
+\numbersfinaltrue
 \newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
 % recombination and stitch chi2 ranges (ladder_camb/data/truth_tables.npz, checks; logs/build_truth.log)
 \newcommand{\chiEmin}{\refresh{5}}
@@ -45,6 +45,10 @@
 \newcommand{\DchiRingEight}{\refresh{0.19}}
 % GI new / data stitch (plots/truth_gi/data.json)
 \newcommand{\GIlowHigh}{\refresh{+5 to +10\%}}
+\newcommand{\GIfourLarge}{\refresh{+2\%}}
+\newcommand{\GIfourMin}{\refresh{$-16$\%}}
+% final truth vs test truth (z = 4 GI only): max relative change of a 3x2 data-vector element (data/fid_dv_step2.npz vs _test)
+\newcommand{\DVfinalTest}{\refresh{0.3\%}}
 % Part 2: inputs and checks a truth rebuild does not change.
 % step 1 (plots/fob_step1/data.json, dfob_step1/data.json; ladder_camb/results_step1.json)
 \newcommand{\SoneNLAcsTwo}{0.23}
@@ -88,9 +92,8 @@
 the final FLAMINGO truth (GI from the direct $\PdI$ at all 13 snapshots, II with its E and B modes, data stitch
 at $\ks = 0.1\hMpc$) and with CAMB in place of the emulator, at the accuracy of a final analysis?
 
-\textbf{Status.} The truth pipeline, the CAMB fitter and the job lists are built and tested on a test truth in
-which the $z = 4$ GI is the data-stitch value; the direct $z = 4$ $\PdI$ is being measured. Step 1 needs no
-FLAMINGO term and is done (66 Fisher fits). The numbers in red come from the test truth.
+\textbf{Status.} The final truth is built from the direct $\PdI$ at all 13 snapshots. Step 1 needs no
+FLAMINGO term and is done (66 Fisher fits); steps 2 and 3 run on the final truth.
 
 \textbf{Method.} Same ladder, models, cuts and flags as the earlier runs (notes \texttt{ia\_bias\_ladder},
 \texttt{tatt\_minimum}). Changes: (i) the truth (section ``The truth''); (ii) CAMB with \texttt{AccuracyBoost} 2,
@@ -125,7 +128,8 @@ step 3 adds $b_2$ per lens bin in $[-5, 5]$.
 13 snapshots ($z = 0$ to 4). The measured monopole becomes a shear spectrum with the factor $1.5/(2R)$,
 $R = 1 - e_{\rm rms}^2$ (\convZzero\ at $z = 0$, \convZthree\ at $z = 3$), as in the production spectra. Its ratio to
 $\Phf$ is stitched: below $\ks = 0.1\hMpc$ it is the inverse-variance level over $0.02 \le k \le 0.07$, above it a
-smoothing spline, joined by a logistic in $\ln k$ of width 0.3. Stitch $\chi^2$: \chiGImin\ to \chiGImax\ for 22 points.
+smoothing spline, joined by a logistic in $\ln k$ of width 0.3. Stitch $\chi^2$: \chiGImin\ to \chiGImax\ for 22 points. Replacing a test stand-in for the $z = 4$ GI by the measured one
+changes no element of the 3x2pt data vector by more than \DVfinalTest.
 
 \paragraph{II.} E and B modes of distinct galaxies. Close same-host pairs are counted directly (catalog terms), the
 remainder is smooth: $E = P^{\rm SW}_E + P^{\rm CP}_E + \Delta_E\,\Phf$ and $B = P^{\rm SW}_B + P^{\rm CP}_B + \Delta_B w_B$,
@@ -146,8 +150,10 @@ $r \ge 2\,{\rm Mpc}/h$.}
 \end{figure}
 
 \paragraph{Against the data stitch.} The earlier truth used the pipeline $P_{\rm hE}/b$ times a direct-matter correction
-measured at $z = 1.5$, 2, 3 and held below 1.5. Above $z = 1.5$ the two GI agree within 1.5\% for $k < 2\hMpc$; below,
-the held correction misses the low-$z$ shape by \GIlowHigh\ at 2 to $8\hMpc$ and by up to $-6$\% at 0.2 to $0.5\hMpc$ at $z = 0$ (Figure~\ref{fig:truthgi}).
+measured at $z = 1.5$, 2, 3 and held below 1.5. At $z = 1.5$ to 3 the two GI agree within 1.5\% for $k < 2\hMpc$; below,
+the held correction misses the low-$z$ shape by \GIlowHigh\ at 2 to $8\hMpc$ and by up to $-6$\% at 0.2 to $0.5\hMpc$ at $z = 0$ (Figure~\ref{fig:truthgi}). At $z = 4$ the direct GI is \GIfourLarge\ above
+the data stitch on large scales and down to \GIfourMin\ at 2 to $5\hMpc$: there the data stitch had no direct-matter
+measurement, and $P_{\rm hE}/b$ with a linear $b$ is the poorest stand-in for $\PdI$.
 Figure~\ref{fig:truthdv} gives the size of every change inside the cosmic-shear cut. The PCHIP nodes differ from
 cosmolike's linear interpolation between snapshots by $\Delta\chi^2 = \DchiInterpThree$ at $K_0 = 0.3$
 (\DchiInterpEight\ at 0.8). Compact pairs need $\ell_{\max} = 10^6$ (at $10^5$ they ring, \DchiRingEight\ at 0.8),
@@ -216,7 +222,7 @@ Figures: \texttt{notes/ladder\_camb/plots}.
 
 \section{Open issues}
 \begin{itemize}
-\item The $z = 4$ GI of the red numbers is the data-stitch value; the direct one replaces it when measured.
+\item The smooth E and B remainders at $z = 4$ are noisy; $n(z)$ gives them almost no weight.
 \end{itemize}
 
 \end{document}

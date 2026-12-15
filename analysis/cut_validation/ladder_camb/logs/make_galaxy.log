@@ -1,13 +1,13 @@
 Using kmax=10.0 with Halofit non-linear models may give inaccurate results
-[2026-12-14 19:37:39.167] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
-[2026-12-14 19:37:39.167] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
-[2026-12-14 19:37:39.167] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[2026-12-15 01:27:40.336] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-15 01:27:40.336] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-15 01:27:40.336] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
 check: P_NL x 1.1 -> gamma_t and w change by 0.10000 to 0.10000 (0.1 expected)
 step 2: new / stored galaxy piece - 1: median 5.88e-04, 95th pct 2.70e-02; rows [1080 2114]
 Using kmax=10.0 with Halofit non-linear models may give inaccurate results
-[2026-12-14 19:37:42.588] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
-[2026-12-14 19:37:42.588] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
-[2026-12-14 19:37:42.588] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[2026-12-15 01:27:43.337] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-15 01:27:43.337] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-15 01:27:43.337] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
 check: P_NL x 1.1 -> gamma_t and w change by 0.10000 to 0.10000 (0.1 expected)
 step 3: new / stored galaxy piece - 1: median 1.66e-03, 95th pct 2.99e-02; rows [1080 2114]
 wrote /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/galaxy_terms.npz

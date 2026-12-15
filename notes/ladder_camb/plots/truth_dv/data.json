@@ -12,15 +12,15 @@
  ],
  "chi2": {
   "new - data stitch": [
-   0.12114421655060811,
-   0.2895767405917573,
-   0.5066697603061979,
-   0.7196372391886448,
-   0.9312445722331872,
-   1.3482196141182223,
-   1.6796013122378397,
-   2.4398681521873313,
-   3.996186906559308
+   0.11956373667969673,
+   0.2864926933528412,
+   0.5027292669264294,
+   0.7162391893724789,
+   0.9278222851972869,
+   1.3470363950918813,
+   1.678431645425336,
+   2.4397771011246556,
+   3.993828297558918
   ],
   "II B mode": [
    0.0024782856604303027,
@@ -56,16 +56,16 @@
    0.1920513590580754
   ],
   "PCHIP - linear in z": [
-   0.01222843952265378,
-   0.02518885065929972,
-   0.041210136868498067,
-   0.05040524296632839,
-   0.061264004526092826,
-   0.06777022005444647,
-   0.08232426975900389,
-   0.09208142814650948,
-   0.11594877655586167
+   0.011955470966876646,
+   0.024586464605090317,
+   0.04017431439212826,
+   0.049178466969785846,
+   0.05979655169740828,
+   0.06613255003161837,
+   0.08030500789300049,
+   0.08967279636980603,
+   0.11321169011783985
   ]
  },
- "about": "Delta chi2 inside the cosmic-shear cut K0 (example1 covariance) of each change of the IA part of the data: the new truth minus the data stitch, the II B mode alone, the compact pairs (ell_max 1e6), the compact pairs' ell_max 1e5 - 1e6 difference, and PCHIP-in-z nodes minus cosmolike's linear interpolation between the 13 snapshots. Written by notes/ladder_camb/plots/make_truth_data.py from ladder_camb/data/truth_ia_test.npz and fid_dv_data_stitch.npz."
+ "about": "Delta chi2 inside the cosmic-shear cut K0 (example1 covariance) of each change of the IA part of the data: the new truth minus the data stitch, the II B mode alone, the compact pairs (ell_max 1e6), the compact pairs' ell_max 1e5 - 1e6 difference, and PCHIP-in-z nodes minus cosmolike's linear interpolation between the 13 snapshots. Written by notes/ladder_camb/plots/make_truth_data.py from ladder_camb/data/truth_ia.npz and fid_dv_data_stitch.npz."
 }

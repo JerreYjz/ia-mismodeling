@@ -1,0 +1,29 @@
+2026-12-14 19:40:43 waiting for /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/../../pgi_direct/data/pgi_sn14_f4.json and run_z4.sh to exit
+2026-12-15 01:26:51 z = 4 P_dI present: 2026-12-15 01:25:38 all snapshots finished run_z4.sh: line 63: 94966 Terminated: 15          guard  (wd: ~/cocoa/Cocoa) 
+2026-12-15 01:26:51 build_truth.py
+z 0.00 (sn 78): recombination chi2 E 5.1, B 9.5 for 16 points; GI stitch vs data chi2 21.0/22; P_NL fits vs model 1.8e-03; GI level -0.0083
+z 0.10 (sn 76): recombination chi2 E 9.7, B 9.7 for 16 points; GI stitch vs data chi2 20.4/22; P_NL fits vs model 2.4e-03; GI level -0.0100
+z 0.20 (sn 74): recombination chi2 E 14.4, B 19.7 for 16 points; GI stitch vs data chi2 20.1/22; P_NL fits vs model 2.1e-03; GI level -0.0147
+z 0.30 (sn 72): recombination chi2 E 8.0, B 23.0 for 16 points; GI stitch vs data chi2 14.6/22; P_NL fits vs model 1.2e-03; GI level -0.0165
+z 0.40 (sn 70): recombination chi2 E 11.7, B 16.3 for 16 points; GI stitch vs data chi2 18.1/22; P_NL fits vs model 8.2e-04; GI level -0.0184
+z 0.50 (sn 68): recombination chi2 E 20.9, B 12.3 for 16 points; GI stitch vs data chi2 28.6/22; P_NL fits vs model 1.4e-03; GI level -0.0204
+z 0.60 (sn 66): recombination chi2 E 17.4, B 13.8 for 16 points; GI stitch vs data chi2 30.6/22; P_NL fits vs model 2.1e-03; GI level -0.0215
+z 0.75 (sn 63): recombination chi2 E 14.7, B 15.5 for 16 points; GI stitch vs data chi2 27.1/22; P_NL fits vs model 8.7e-04; GI level -0.0240
+z 1.00 (sn 58): recombination chi2 E 11.7, B 18.4 for 16 points; GI stitch vs data chi2 20.9/22; P_NL fits vs model 1.9e-03; GI level -0.0289
+z 1.50 (sn 48): recombination chi2 E 16.3, B 20.4 for 16 points; GI stitch vs data chi2 21.8/22; P_NL fits vs model 2.7e-03; GI level -0.0401
+z 2.00 (sn 38): recombination chi2 E 19.4, B 20.0 for 16 points; GI stitch vs data chi2 19.3/22; P_NL fits vs model 3.1e-03; GI level -0.0551
+z 3.00 (sn 18): recombination chi2 E 16.6, B 15.0 for 16 points; GI stitch vs data chi2 23.4/22; P_NL fits vs model 1.6e-03; GI level -0.0977
+z 4.00 (sn 14): recombination chi2 E 7.3, B 13.0 for 16 points; GI stitch vs data chi2 25.1/22; P_NL fits vs model 2.3e-03; GI level -0.1416
+wrote /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/truth_tables.npz /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/truth_ia.npz
+2026-12-15 01:27:33 make_galaxy.py
+step 2: new / stored galaxy piece - 1: median 5.88e-04, 95th pct 2.70e-02; rows [1080 2114]
+step 3: new / stored galaxy piece - 1: median 1.66e-03, 95th pct 2.99e-02; rows [1080 2114]
+wrote /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/galaxy_terms.npz
+2026-12-15 01:27:45 make_data.py
+cs: S8 0.81514; TATT IA / total on xi_+ up to 91.077
+3x2: S8 0.81514; TATT IA / total on xi_+ up to 91.057
+xi_+- of the 3x2 and cs likelihoods (lmax 1e5 vs 75000): max rel diff 1.87e-04
+kept /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/fid_dv_step1.npz: max rel diff to a fresh build 0.0e+00
+wrote /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/fid_dv_step2.npz
+wrote /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/fid_dv_step3.npz
+2026-12-15 01:28:14 TRUTH DONE

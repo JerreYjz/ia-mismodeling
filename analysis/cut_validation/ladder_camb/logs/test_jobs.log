@@ -1,1 +1,7 @@
 [--camb --data /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/fid_dv_step1_test.npz --fix-m --flamb1 --cmb --out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/results_test.json --probe cs --w 0.2 --w8 0.15 --ia-start 2,0.8 --fisher-only NLA 0.3 TATTfid] cs+cmb|NLA|0.3|TATTfid|w8:0.15|fb1|fixm|camb|fisher: 281 pts, chi2 ref 7.888; flat-prior sigma (0.0110, 0.0070); Fisher mu (+0.668, +0.165) FoB 0.674; ref A1_1 +2.07, A1_2 +0.77  [68s, 57 evals]
+[--camb --data /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/fid_dv_step2_test.npz --fix-m --flamb1 --cmb --out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/results_test.json --probe 3x2 --gt 0.2 --w 0.2 --w8 0.15 --extra-starts --fisher-only TATT 0.3 FLAMlinbEB] 3x2+cmb|TATT|0.3|FLAMlinbEB|gt0.2|w8:0.15|fb1|xs|fixm|camb|fisher: 478 pts, chi2 ref 2.648; flat-prior sigma (0.0062, 0.0046); Fisher mu (-0.262, +0.239) FoB 0.401; ref A1_1 +3.66, A1_2 +0.59, A2_1 +0.04, A2_2 +5.00, BTA_1 -0.07  REF AT BOUND ['roman_A2_2']  STARTS 2.648 3.142 2.648 3.142 2.648  [846s, 903 evals]
+ALL DONE
+
+real	14m8.087s
+user	25m41.275s
+sys	0m41.456s
