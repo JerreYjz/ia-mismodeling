@@ -385,7 +385,7 @@ class Setup:
         if oneloop:              # b_s2 and b3 from b1 (coevolution); b2 free
             L["bias_model"] = [0, 0, 1, 1, 0, 0]
             for p in B2:
-                pr[p] = {"prior": {"min": -5.0, "max": 5.0}, "ref": 0.0, "proposal": 0.03}
+                pr[p] = {"prior": {"min": BOUNDS[p][0], "max": BOUNDS[p][1]}, "ref": 0.0, "proposal": 0.03}
         if CAMB:
             Setup.use_camb(info, L)
         return info

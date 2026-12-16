@@ -88,6 +88,10 @@
 \newcommand{\SthreedHigh}{0.28}
 \newcommand{\SthreeNboundTATT}{19}
 \newcommand{\SthreeSigBtwo}{10}
+% b2 bounds widened to +-20, 3x2pt: NLA 0.15, NLAzp 0.35, TATTz 0.2 (ladder_camb/results_step3_wideb2.json vs results_step3.json)
+\newcommand{\WideBtwo}{5.6}
+\newcommand{\WideDmu}{0.02}
+\newcommand{\WideDchi}{0.02}
 % step-1 minimizer checks, NLA at K0 = 0.3 (ladder_camb/logs/run_step1_min.log, results_step1.json): max |mu| of
 % the flat-prior MAP / of the linear Fisher shift (the logs' own "FoB" is the 2D distance, not used in this note)
 \newcommand{\MinCs}{0.701}\newcommand{\FisCs}{0.668}
@@ -309,7 +313,10 @@ bin. Figure~\ref{fig:fobthree} gives the FoB and its change from the earlier run
 
 \paragraph{Failed check, $b_2$.} $b_2$ of lens bin 8 sits at its upper prior bound, $+5$, in all 132 fits, as in the earlier
 run; the coevolution value at that $b_1$ is 2.4. The data hardly constrain it ($\sigma \approx \SthreeSigBtwo$ from the data
-alone, twice the half width of the prior).
+alone, twice the half width of the prior). With the $b_2$ bounds widened to $\pm20$ it settles at \WideBtwo\ in three 3x2pt fits (NLA at
+$K_0 = 0.15$, NLAzp at 0.35, TATTz at 0.2): $\chi^2$ falls by \WideDchi, no shift of $\Omega_m$ or $S_8$ moves by more than
+\WideDmu$\sigma$, and no FoB crosses 0.3. The bound does not set the step-3 limits; $b_2$ itself is still not physical, and absorbs a
+scale dependence of FLAMINGO's bias that one-loop bias with coevolution $b_{s2}$ and $b_3$ does not have.
 
 \paragraph{2x2pt.} Every model stays below 0.3 at every cut (at most \SthreeTwoMax; 2D distance at most \SthreeTwoMaxD).
 
