@@ -651,9 +651,13 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
     try:
         Finv = np.linalg.inv(F)
     except np.linalg.LinAlgError:
-        if not fisher_only:
-            raise
         Finv = None
+    singular = Finv is None
+    if singular and not fisher_only:
+        # the minimizer: leave the parameters the data do not see out of F (they stay at their start)
+        see = np.array([p not in no_info for p in S.names])
+        Finv = np.zeros_like(F)
+        Finv[np.ix_(see, see)] = np.linalg.inv(F[np.ix_(see, see)])
     # the flat priors as Gaussians of the same variance (width^2/12): for the
     # starts of the minimizer, and quoted as a second sigma
     wflat = np.where(np.isfinite(S.lo), (S.hi - S.lo)**2/12, np.inf)
@@ -758,7 +762,7 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
                               fob_mean_linear=float(np.sqrt(dlinP @ np.linalg.solve(C2P, dlinP)))),
                sigma_all=dict(zip(names, np.sqrt(np.diag(Finv)).tolist())),
                sigma_flatprior=np.sqrt(np.diag(G @ Fflat_inv @ G.T)).tolist(),
-               at_bound=at_bound, neval=S.neval, seconds=time.time() - t0)
+               at_bound=at_bound, no_info=no_info, F_singular=singular, neval=S.neval, seconds=time.time() - t0)
     with open(OUT + ".lock", "w") as lk:
         fcntl.flock(lk, fcntl.LOCK_EX)
         out = json.load(open(OUT)) if os.path.exists(OUT) else dict(about=__doc__, runs={})

@@ -92,6 +92,16 @@
 \newcommand{\WideBtwo}{5.6}
 \newcommand{\WideDmu}{0.02}
 \newcommand{\WideDchi}{0.02}
+% minimizer against Fisher near 0.3, steps 2 and 3 (plots/min_check/data.json; ladder_camb/results_step{2,3}_min.json)
+\newcommand{\MinN}{8}
+\newcommand{\MinDiffMax}{0.04}
+\newcommand{\MinNLAOneFive}{0.33}
+\newcommand{\MinTATTzTwo}{0.36}
+\newcommand{\MinTATTzpFour}{0.29}
+\newcommand{\MinBtwoLow}{1.2}
+\newcommand{\MinBtwoHigh}{2.9}
+\newcommand{\MinDchiStarts}{0.005}
+\newcommand{\MinAtwoTwo}{4.7}
 % step-1 minimizer checks, NLA at K0 = 0.3 (ladder_camb/logs/run_step1_min.log, results_step1.json): max |mu| of
 % the flat-prior MAP / of the linear Fisher shift (the logs' own "FoB" is the 2D distance, not used in this note)
 \newcommand{\MinCs}{0.701}\newcommand{\FisCs}{0.668}
@@ -135,7 +145,7 @@ FLAMINGO term and is done (66 Fisher fits); steps 2 (198 fits) and 3 (132 fits) 
 \texttt{tatt\_minimum}). Changes: (i) the truth (section ``The truth''); (ii) CAMB with \texttt{AccuracyBoost} 2,
 \texttt{k\_per\_logint} 15, and cosmolike \texttt{accuracyboost} 2.5, \texttt{integration\_accuracy} 4, in the data
 and in every model evaluation; (iii) the TATT models carry their own B mode, as cosmolike always did.
-Fisher shifts only; a few bounded minimizer fits check them.
+Fisher shifts; \MinN\ bounded minimizer fits near 0.3 check them in steps 2 and 3, and three in step 1.
 
 \textbf{Result so far.} The new truth differs from the data stitch by $\Delta\chi^2 = \DchiNewThree$ inside the
 cosmic-shear cut at $K_0 = 0.3$ (\DchiNewEight\ at 0.8). The II B mode adds \DchiBThree\ (\DchiBEight). CAMB changes
@@ -143,8 +153,9 @@ the step-1 data by $\Delta\chi^2 = \DchiStepOneThree$ at $K_0 = 0.3$ and the ste
 TATT recovers its own data and NLA crosses 0.3 at $K_0 = 0.25$ (cosmic shear, 3x2pt) and 0.3 (2x2pt). In step 2,
 3x2pt stays below 0.3 up to $K_0 = 0.35$ with NLAzp or TATT, 0.3 with TATTz or TATTzp, 0.25 with NLA and 0.15 with NLAz;
 2x2pt stays below 0.3 at every cut. In step 3, 3x2pt stays below 0.3 up to $K_0 = 0.4$ with TATTzp, 0.35 with NLAzp, 0.15
-with NLA, TATT and TATTz, and 0.1 with NLAz; 2x2pt again at every cut. Two parameters are not physical: TATT's $\eta_2$
-sits at its prior bound in most of its fits, and $b_2$ of lens bin 8 in every step-3 fit.
+with TATT and TATTz, and 0.1 with NLA and NLAz; 2x2pt again at every cut. NLA's 0.1 comes from the minimizer (Fisher alone
+gives 0.15); the minimizer changes no other limit it checked. TATT's $\eta_2$ sits at its prior bound in most of its fits and is
+not physical.
 
 \section{Fiducial setup}
 
@@ -315,14 +326,16 @@ bin. Figure~\ref{fig:fobthree} gives the FoB and its change from the earlier run
 run; the coevolution value at that $b_1$ is 2.4. The data hardly constrain it ($\sigma \approx \SthreeSigBtwo$ from the data
 alone, twice the half width of the prior). With the $b_2$ bounds widened to $\pm20$ it settles at \WideBtwo\ in three 3x2pt fits (NLA at
 $K_0 = 0.15$, NLAzp at 0.35, TATTz at 0.2): $\chi^2$ falls by \WideDchi, no shift of $\Omega_m$ or $S_8$ moves by more than
-\WideDmu$\sigma$, and no FoB crosses 0.3. The bound does not set the step-3 limits; $b_2$ itself is still not physical, and absorbs a
-scale dependence of FLAMINGO's bias that one-loop bias with coevolution $b_{s2}$ and $b_3$ does not have.
+\WideDmu$\sigma$, and no FoB crosses 0.3. The bound does not set the step-3 limits. The value $+5$ belongs to the Fisher reference, where the cosmology
+is held at the truth: the four step-3 minimizers start from it, free the cosmology, and end at $b_2 = \MinBtwoLow$ to \MinBtwoHigh, inside the bounds.
 
 \paragraph{2x2pt.} Every model stays below 0.3 at every cut (at most \SthreeTwoMax; 2D distance at most \SthreeTwoMaxD).
 
 \paragraph{3x2pt.} NLAz crosses 0.3 at $K_0 = 0.15$ (\SthreeNLAzOneFive). NLA, TATT and TATTz cross at 0.2 (\SthreeNLATwo,
 \SthreeTATTTwo, \SthreeTATTzTwo) and stay above it at every larger cut. NLAzp crosses at 0.4 (\SthreeNLAzpFour, after
 \SthreeNLAzpThreeFive\ at 0.35) and TATTzp at 0.5 (\SthreeTATTzpFive, after \SthreeTATTzpFour\ at 0.4, at the limit).
+These are Fisher shifts. The minimizer (Figure~\ref{fig:mincheck}) moves NLA at $K_0 = 0.15$ from \SthreeNLAOneFive\ to \MinNLAOneFive, above 0.3, so
+NLA's last cut below 0.3 is 0.1. TATTzp at 0.4 stays below (\MinTATTzpFour) and TATTz at 0.2 above (\MinTATTzTwo).
 
 \paragraph{Which parameter moves.} From $K_0 = 0.15$ up, the $S_8$ shift is lower than in step 2 for every model and cut, and the $\Omega_m$
 shift is more negative in 44 of 54 fits (Figure~\ref{fig:shiftsthree}). For NLA, TATT, NLAz and TATTz $\Omega_m$ sets the cut: it lies near $-0.3$ over a wide range of
@@ -366,19 +379,35 @@ compact pairs need $10^6$.
 \item Minimizer against Fisher, step 1, NLA at $K_0 = 0.3$: the bounded minimizer (three starts, all within
 $\Delta\chi^2 = 0.01$) gives the MAP FoB \MinCs, \MinTwo, \MinThree\ for cosmic shear, 2x2pt, 3x2pt against the
 Fisher \FisCs, \FisTwo, \FisThree. The linear shift is low by at most 0.03.
+\item Minimizer against Fisher, steps 2 and 3 (Figure~\ref{fig:mincheck}): \MinN\ fits near 0.3, three starts each, all within
+$\Delta\chi^2 = \MinDchiStarts$. The FoB changes by at most \MinDiffMax. It grows most where $\Omega_m$ sets it (NLA and TATTz in step 3) and falls or stays
+where $S_8$ does. At a prior bound: $\eta_2$ of TATTzp at 0.4 ($+5$) and $A_2$ of source bin 1 of TATTz at 0.2 ($-5$), both as in the Fisher
+fits. TATT at 0.35 in step 2 has $\eta_2 = \MinAtwoTwo$, close to its bound of 5.
 \item Galaxy terms rebuilt at the new accuracy: median change $6\times10^{-4}$ (step 2) and $2\times10^{-3}$ (step 3)
 against the stored ones.
 \end{itemize}
 
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.6\textwidth]{plots/min_check/min_check.pdf}
+\caption{FoB of the bounded minimizer against the linear Fisher shift for the checked fits of steps 2 and 3. Each row gives
+the step, the probe, the model and $K_0$. Dotted: 0.3.}
+\label{fig:mincheck}
+\end{figure}
+
 \section{Where the code is}
-\texttt{analysis/cut\_validation/ladder\_camb}: \texttt{eb/pairs\_hist.py} (catalog pair histograms),
-\texttt{build\_truth.py} (components, tables, projection), \texttt{make\_galaxy.py}, \texttt{make\_data.py},
-\texttt{make\_jobs.py}, \texttt{run\_truth.sh}, \texttt{run\_ladder.sh}, \texttt{run\_checks.sh}, \texttt{wide\_b2.py}; \texttt{fisher\_minimize.py --camb}.
+In \texttt{analysis/cut\_validation/ladder\_camb}:
+\begin{itemize}
+\item truth and data: \texttt{eb/pairs\_hist.py} (catalog pair histograms), \texttt{build\_truth.py} (components, tables,
+projection), \texttt{make\_galaxy.py}, \texttt{make\_data.py}, \texttt{run\_truth.sh};
+\item fits: \texttt{make\_jobs.py}, \texttt{run\_ladder.sh}, and the fitter \texttt{../fisher\_minimize.py --camb};
+\item checks: \texttt{run\_checks.sh} (minimizers), \texttt{run\_wide\_b2.sh} with \texttt{wide\_b2.py} ($b_2$ bounds).
+\end{itemize}
 Figures: \texttt{notes/ladder\_camb/plots}.
 
 \section{Open issues}
 \begin{itemize}
-\item The Fisher shifts of steps 2 and 3 have no minimizer check yet.
+\item The step-3 limit of TATT (0.15) rests on the Fisher shift alone, and so does that of TATTz (0.15).
 \item Which definition sets the scale cuts, the FoB or $d_{\rm 2D}$, is not decided.
 \item The smooth E and B remainders at $z = 4$ are noisy; $n(z)$ gives them almost no weight.
 \end{itemize}

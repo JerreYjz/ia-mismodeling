@@ -13,6 +13,7 @@ shift_om_step<n>, shift_s8_step<n>/data.json   the signed shifts mu_Om and mu_S8
 fob2d_step<n>/data.json  the 2D distance sqrt(d^T C^-1 d) of the same shift d in the (Om, S8) plane, C its
                          2x2 posterior covariance (the "fob" of the fits' logs and json files)
 FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift; TATT is the --extra-starts row when present.
+min_check/data.json   FoB of the minimizer against Fisher, for the fits checked
 Missing fits are null (the figures are redrawn while the runs go on).
 
     python make_figure_data.py
@@ -88,7 +89,31 @@ def save(name, out, key):
     print(f"{name}: {n} values")
 
 
+def min_check():
+    """min_check/data.json: FoB of the bounded minimizer against the linear Fisher shift, steps 2 and 3."""
+    out = []
+    for n in (2, 3):
+        path = os.path.join(LC, f"results_step{n}_min.json")
+        if not os.path.exists(path):
+            continue
+        for r in json.load(open(path))["runs"].values():
+            f = r["flatprior"]
+            out.append(dict(step=n, probe=r["probe"], model=r["model"], K0=r["K0"], mu_fisher=f["mu_mean_linear"],
+                            mu_min=f["mu_map"], fob_fisher=float(np.max(np.abs(f["mu_mean_linear"]))),
+                            fob_min=float(np.max(np.abs(f["mu_map"]))), chi2_min=r["chi2_min"],
+                            chi2_starts=[q["chi2"] for q in r["starts"]], at_bound=r["at_bound"]))
+    out.sort(key=lambda q: (q["step"], q["probe"] != "cs", SIX.index(q["model"]), q["K0"]))
+    os.makedirs(os.path.join(HERE, "min_check"), exist_ok=True)
+    json.dump(dict(threshold=0.3, fits=out, about=(
+        "FoB = max(|mu_Om|, |mu_S8|) of the bounded minimizer (the MAP in flat-prior posterior sigma, three starts) and "
+        "of the linear Fisher shift, for the fits near 0.3 of steps 2 and 3. Written by "
+        "notes/ladder_camb/plots/make_figure_data.py from analysis/cut_validation/ladder_camb/results_step{2,3}_min.json.")),
+        open(os.path.join(HERE, "min_check", "data.json"), "w"), indent=1)
+    print(f"min_check: {len(out)} fits")
+
+
 def main():
+    min_check()
     for n, s in STEPS.items():
         new = rows(os.path.join(LC, s["new"][0]), s["new"][1], camb=True)
         old = rows(s["old"][0], s["old"][1], camb=False)

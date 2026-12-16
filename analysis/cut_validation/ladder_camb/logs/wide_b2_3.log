@@ -1,0 +1,20 @@
+
+Classy could not be found in your system.
+Here are some suggestions:
+
+	 -Download the Class from class-code.net and install it
+	  together with its wrapper classy (type 'make' instead of
+	  'make class'
+	 -If you know that Class is installed on your system
+	  and yet classy could not be installed, try re-compiling
+	  Class with just ''make'' instead of ''make class''
+NOTICE: Even without classy you can still use EuclidEmulator2
+        to emulate boost factors. You won't be able to compute
+        full power spectra, though.
+[parameterization] *WARNING* There are repeated parameter labels: {'\\Delta z_\\mathrm{l,Roman}^1': ['roman_DZ_L1', 'roman_DZ_L2', 'roman_DZ_L3', 'roman_DZ_L4', 'roman_DZ_L5', 'roman_DZ_L6', 'roman_DZ_L7', 'roman_DZ_L8'], 'b_\\mathrm{BMAG-Roman}^1': ['roman_BMAG_1', 'roman_B3NL_1', 'roman_BK_1'], 'b_\\mathrm{BMAG-Roman}^2': ['roman_BMAG_2', 'roman_B3NL_2', 'roman_BK_2'], 'b_\\mathrm{BMAG-Roman}^3': ['roman_BMAG_3', 'roman_B3NL_3', 'roman_BK_3'], 'b_\\mathrm{BMAG-Roman}^4': ['roman_BMAG_4', 'roman_B3NL_4', 'roman_BK_4'], 'b_\\mathrm{BMAG-Roman}^5': ['roman_BMAG_5', 'roman_B3NL_5', 'roman_BK_5'], 'b_\\mathrm{BMAG-Roman}^6': ['roman_BMAG_6', 'roman_B3NL_6', 'roman_BK_6'], 'b_\\mathrm{BMAG-Roman}^7': ['roman_BMAG_7', 'roman_B3NL_7', 'roman_BK_7'], 'b_\\mathrm{BMAG-Roman}^8': ['roman_BMAG_8', 'roman_B3NL_8', 'roman_BK_8']}
+[camb] `camb` module loaded successfully from /Users/yijiezhu/cocoa/Cocoa/external_modules/code/CAMB/camb
+[2026-12-16 07:13:38.345] [info] init_ntomo_powerspectra: GGL pair L6-S0 is excluded
+[2026-12-16 07:13:38.345] [info] init_ntomo_powerspectra: GGL pair L7-S0 is excluded
+[2026-12-16 07:13:38.345] [info] init_ntomo_powerspectra: GGL pair L7-S1 is excluded
+[roman_real.combo_3x2pt] use_baryon_pca = False
+3x2+cmb|TATTz|0.2|FLAMnlbEB|gt0.2|w8:0.15|fb1|ol|fixm|camb|fisher: 389 pts, chi2 ref 1.474; flat-prior sigma (0.0070, 0.0067); Fisher mu (-0.310, +0.031) FoB 0.330; ref A1_1 +2.32, A1_2 +3.68, A1_3 +3.81, A1_4 +4.06, A1_5 +4.29, A1_6 +4.56, A1_7 +5.11, A1_8 +7.19, A2_1 -4.97, A2_2 +0.23, A2_3 -0.00, A2_4 -0.00, A2_5 -0.00, A2_6 +0.18, A2_7 -0.41, A2_8 -1.81, BTA -0.43; b2 -0.17 -0.15 -0.08 -0.01 +0.01 +0.15 +2.67 +5.61  REF AT BOUND ['roman_A2_1']  [6214s, 2604 evals]
