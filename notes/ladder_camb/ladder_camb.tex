@@ -7,6 +7,7 @@
 \usepackage{amssymb}
 \usepackage{graphicx}
 \usepackage{booktabs}
+\usepackage[section]{placeins}
 \usepackage{xcolor}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[hidelinks]{hyperref}
@@ -71,6 +72,22 @@
 \newcommand{\StwodHigh}{0.27}
 \newcommand{\StwoNbound}{52}
 \newcommand{\StwoNboundTATT}{21}
+% step 3 (plots/fob_step3/data.json, dfob_step3/data.json; ladder_camb/results_step3.json, logs/run_step3.log)
+\newcommand{\SthreeTwoMax}{0.27}
+\newcommand{\SthreeTwoMaxD}{0.29}
+\newcommand{\SthreeNLAzOneFive}{0.38}
+\newcommand{\SthreeNLAOneFive}{0.29}
+\newcommand{\SthreeNLATwo}{0.31}
+\newcommand{\SthreeTATTTwo}{0.32}
+\newcommand{\SthreeTATTzTwo}{0.32}
+\newcommand{\SthreeNLAzpThreeFive}{0.17}
+\newcommand{\SthreeNLAzpFour}{0.32}
+\newcommand{\SthreeTATTzpFour}{0.299}
+\newcommand{\SthreeTATTzpFive}{0.35}
+\newcommand{\SthreedLow}{0.04}
+\newcommand{\SthreedHigh}{0.28}
+\newcommand{\SthreeNboundTATT}{19}
+\newcommand{\SthreeSigBtwo}{10}
 % step-1 minimizer checks, NLA at K0 = 0.3 (ladder_camb/logs/run_step1_min.log, results_step1.json): max |mu| of
 % the flat-prior MAP / of the linear Fisher shift (the logs' own "FoB" is the 2D distance, not used in this note)
 \newcommand{\MinCs}{0.701}\newcommand{\FisCs}{0.668}
@@ -108,7 +125,7 @@ the final FLAMINGO truth (GI from the direct $\PdI$ at all 13 snapshots, II with
 at $\ks = 0.1\hMpc$) and with CAMB in place of the emulator, at the accuracy of a final analysis?
 
 \textbf{Status.} The final truth is built from the direct $\PdI$ at all 13 snapshots. Step 1 needs no
-FLAMINGO term and is done (66 Fisher fits); step 2 is done on the final truth (198 fits); step 3 is running.
+FLAMINGO term and is done (66 Fisher fits); steps 2 (198 fits) and 3 (132 fits) are done on the final truth.
 
 \textbf{Method.} Same ladder, models, cuts and flags as the earlier runs (notes \texttt{ia\_bias\_ladder},
 \texttt{tatt\_minimum}). Changes: (i) the truth (section ``The truth''); (ii) CAMB with \texttt{AccuracyBoost} 2,
@@ -121,7 +138,9 @@ cosmic-shear cut at $K_0 = 0.3$ (\DchiNewEight\ at 0.8). The II B mode adds \Dch
 the step-1 data by $\Delta\chi^2 = \DchiStepOneThree$ at $K_0 = 0.3$ and the step-1 FoB by at most \SonedFoBmax. In step 1
 TATT recovers its own data and NLA crosses 0.3 at $K_0 = 0.25$ (cosmic shear, 3x2pt) and 0.3 (2x2pt). In step 2,
 3x2pt stays below 0.3 up to $K_0 = 0.35$ with NLAzp or TATT, 0.3 with TATTz or TATTzp, 0.25 with NLA and 0.15 with NLAz;
-2x2pt stays below 0.3 at every cut. TATT's $\eta_2$ sits at its prior bound in most of its fits.
+2x2pt stays below 0.3 at every cut. In step 3, 3x2pt stays below 0.3 up to $K_0 = 0.4$ with TATTzp, 0.35 with NLAzp, 0.15
+with NLA, TATT and TATTz, and 0.1 with NLAz; 2x2pt again at every cut. Two parameters are not physical: TATT's $\eta_2$
+sits at its prior bound in most of its fits, and $b_2$ of lens bin 8 in every step-3 fit.
 
 \section{Fiducial setup}
 
@@ -283,6 +302,53 @@ varied probe. Right: FoB of the CAMB rerun minus FoB of the earlier run (\texttt
 \label{fig:fobtwo}
 \end{figure}
 
+\section{Step 3: FLAMINGO IA with nonlinear galaxy bias}
+
+The data add FLAMINGO's measured scale-dependent galaxy bias, and the models fit one-loop galaxy bias with $b_2$ free per lens
+bin. Figure~\ref{fig:fobthree} gives the FoB and its change from the earlier run.
+
+\paragraph{Failed check, $b_2$.} $b_2$ of lens bin 8 sits at its upper prior bound, $+5$, in all 132 fits, as in the earlier
+run; the coevolution value at that $b_1$ is 2.4. The data hardly constrain it ($\sigma \approx \SthreeSigBtwo$ from the data
+alone, twice the half width of the prior).
+
+\paragraph{2x2pt.} Every model stays below 0.3 at every cut (at most \SthreeTwoMax; 2D distance at most \SthreeTwoMaxD).
+
+\paragraph{3x2pt.} NLAz crosses 0.3 at $K_0 = 0.15$ (\SthreeNLAzOneFive). NLA, TATT and TATTz cross at 0.2 (\SthreeNLATwo,
+\SthreeTATTTwo, \SthreeTATTzTwo) and stay above it at every larger cut. NLAzp crosses at 0.4 (\SthreeNLAzpFour, after
+\SthreeNLAzpThreeFive\ at 0.35) and TATTzp at 0.5 (\SthreeTATTzpFive, after \SthreeTATTzpFour\ at 0.4, at the limit).
+
+\paragraph{Which parameter moves.} From $K_0 = 0.15$ up, the $S_8$ shift is lower than in step 2 for every model and cut, and the $\Omega_m$
+shift is more negative in 44 of 54 fits (Figure~\ref{fig:shiftsthree}). For NLA, TATT, NLAz and TATTz $\Omega_m$ sets the cut: it lies near $-0.3$ over a wide range of
+$K_0$, so a small change of the data moves their limit by several grid steps. With a free amplitude per bin and a power law
+(NLAzp, TATTzp) $\Omega_m$ stays within 0.19, and $S_8$ sets the cut.
+
+\paragraph{2D distance.} The last cut below 0.3 is 0.35 for NLAzp and TATTzp, 0.15 for TATT and TATTz, and 0.1 for NLA and NLAz.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.48\textwidth]{plots/fob_step3/fob_step3.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{plots/dfob_step3/dfob_step3.pdf}
+\caption{Step 3. Left: FoB of the six models on the FLAMINGO IA data with nonlinear galaxy bias against the cut $K_0$ of the
+varied probe. Right: FoB of the CAMB rerun minus FoB of the earlier run (\texttt{ladder\_ds}). Dotted: 0.3 (left) and 0 (right).}
+\label{fig:fobthree}
+\end{figure}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.325\textwidth]{plots/shift_om_step3/shift_om_step3.pdf}\hfill
+\includegraphics[width=0.325\textwidth]{plots/shift_s8_step3/shift_s8_step3.pdf}\hfill
+\includegraphics[width=0.325\textwidth]{plots/fob2d_step3/fob2d_step3.pdf}
+\caption{Step 3, the shifts behind the FoB. Left and middle: signed shifts of $\Omega_m$ and $S_8$ in units of the
+posterior $\sigma$. Right: their 2D distance $d_{\rm 2D}$. Dotted: 0.3, and $-0.3$ for the signed shifts.}
+\label{fig:shiftsthree}
+\end{figure}
+
+\paragraph{Against the earlier run.} The FoB changes by at most \SthreedLow\ for $K_0 \le 0.3$ and by at most \SthreedHigh\ at any
+cut (TATT, 3x2pt, 0.8). In 3x2pt the first cut above 0.3 moves from 0.25 to 0.2 for NLA and from 0.6 to 0.4 for NLAzp.
+
+\paragraph{Other checks.} No model has a larger $\chi^2$ than a model nested in it. TATT's $\eta_2$ is at $+5$ in
+\SthreeNboundTATT\ of 22 fits, as in step 2.
+
 \appendix
 \section{Numerical checks}
 \begin{itemize}
@@ -300,12 +366,12 @@ against the stored ones.
 \section{Where the code is}
 \texttt{analysis/cut\_validation/ladder\_camb}: \texttt{eb/pairs\_hist.py} (catalog pair histograms),
 \texttt{build\_truth.py} (components, tables, projection), \texttt{make\_galaxy.py}, \texttt{make\_data.py},
-\texttt{make\_jobs.py}, \texttt{run\_truth.sh}, \texttt{run\_ladder.sh}; \texttt{fisher\_minimize.py --camb}.
+\texttt{make\_jobs.py}, \texttt{run\_truth.sh}, \texttt{run\_ladder.sh}, \texttt{run\_checks.sh}, \texttt{wide\_b2.py}; \texttt{fisher\_minimize.py --camb}.
 Figures: \texttt{notes/ladder\_camb/plots}.
 
 \section{Open issues}
 \begin{itemize}
-\item The step-2 Fisher shifts have no minimizer check yet.
+\item The Fisher shifts of steps 2 and 3 have no minimizer check yet.
 \item Which definition sets the scale cuts, the FoB or $d_{\rm 2D}$, is not decided.
 \item The smooth E and B remainders at $z = 4$ are noisy; $n(z)$ gives them almost no weight.
 \end{itemize}
