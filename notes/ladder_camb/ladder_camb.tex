@@ -58,6 +58,11 @@
 \newcommand{\SoneNLAthreeTwoFive}{0.45}
 \newcommand{\SoneNLAcsEight}{2.80}
 \newcommand{\SonedFoBmax}{0.045}
+% chi2_ref of NLA, results_step1.json (= chi2 of plots/shifts_step1/data.json): cs 0.2; 2x2pt 0.25; 3x2pt 0.15, 0.2
+\newcommand{\SoneChiCsTwo}{1.15}
+\newcommand{\SoneChiTwoTwoFive}{1.98}
+\newcommand{\SoneChiThreeOneFive}{0.93}
+\newcommand{\SoneChiThreeTwo}{3.1}
 % step 2 (plots/fob_step2/data.json, dfob_step2/data.json; ladder_camb/results_step2.json, logs/run_step2.log)
 \newcommand{\StwoTwoMax}{0.20}
 \newcommand{\StwoNLAcsThreeFive}{0.26}
@@ -253,7 +258,7 @@ cosmic shear at 0.8 (Figure~\ref{fig:fobone}). The NLA FoB of 2x2pt and 3x2pt is
 shift turns between $\Omega_m$ and $S_8$ as the cut opens, as in the emulator run. CAMB changes every FoB by at most
 \SonedFoBmax\ (Figure~\ref{fig:dfobone}).
 
-\begin{figure}[t]
+\begin{figure}[!htb]
 \centering
 \includegraphics[width=0.48\textwidth]{plots/fob_step1/fob_step1.pdf}\hfill
 \includegraphics[width=0.48\textwidth]{plots/dfob_step1/dfob_step1.pdf}
@@ -263,15 +268,17 @@ CAMB rerun minus FoB of the emulator run (\texttt{tatt\_fid\_test}). Dotted: 0.3
 \end{figure}
 
 In cosmic shear the NLA shift is mostly $\Omega_m$, upward; in 2x2pt and 3x2pt it is mostly $S_8$, downward
-(Figure~\ref{fig:shiftsone}).
+(Figure~\ref{fig:shiftsone}). The $\chi^2$ of NLA, with the cosmology at the truth and the IA parameters fitted, stays
+below 2 up to $K_0 = 0.2$ in cosmic shear (\SoneChiCsTwo), 0.25 in 2x2pt (\SoneChiTwoTwoFive) and 0.15 in 3x2pt
+(\SoneChiThreeOneFive, then \SoneChiThreeTwo\ at 0.2). The data have no noise, so a perfect model has $\chi^2 = 0$.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.325\textwidth]{plots/shift_om_step1/shift_om_step1.pdf}\hfill
-\includegraphics[width=0.325\textwidth]{plots/shift_s8_step1/shift_s8_step1.pdf}\hfill
-\includegraphics[width=0.325\textwidth]{plots/fob2d_step1/fob2d_step1.pdf}
-\caption{Step 1, the shifts behind the FoB. Left and middle: signed shifts of $\Omega_m$ and $S_8$ in units of the
-posterior $\sigma$. Right: their 2D distance $d_{\rm 2D}$. Dotted: 0.3, and $-0.3$ for the signed shifts. Values beyond $\pm1.2$ are drawn at the edge.}
+\includegraphics[width=0.85\textwidth]{plots/shifts_step1/shifts_step1.pdf}
+\caption{Step 1, the shifts behind the FoB and the $\chi^2$, for $K_0 \le 0.6$. Top: signed shifts of $\Omega_m$ and $S_8$ in
+units of the posterior $\sigma$. Bottom left: their 2D distance $d_{\rm 2D}$. Bottom right: $\chi^2$ with the cosmology at
+the truth and the IA parameters fitted; the axis stops at 5, and NLA lies above it at every larger $K_0$. Dashed: $\pm0.3$
+for the shifts and 0.3 for $d_{\rm 2D}$ (edges of the gray band), 0.2 and 2 for $\chi^2$.}
 \label{fig:shiftsone}
 \end{figure}
 

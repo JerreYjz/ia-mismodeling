@@ -13,6 +13,7 @@ shift_om_step<n>, shift_s8_step<n>/data.json   the signed shifts mu_Om and mu_S8
 fob2d_step<n>/data.json  the 2D distance sqrt(d^T C^-1 d) of the same shift d in the (Om, S8) plane, C its
                          2x2 posterior covariance (the "fob" of the fits' logs and json files)
 FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift; TATT is the --extra-starts row when present.
+shifts_step1/data.json   the signed shifts, the 2D distance and the chi2 of step 1 in one file, K0 <= 0.6
 min_check/data.json   FoB of the minimizer against Fisher, for the fits checked
 Missing fits are null (the figures are redrawn while the runs go on).
 
@@ -112,8 +113,30 @@ def min_check():
     print(f"min_check: {len(out)} fits")
 
 
+def shifts(n, kmax=0.6):
+    """shifts_step<n>/data.json: mu_Om, mu_S8, the 2D distance and chi2 of step n's fits for K0 <= kmax."""
+    s = STEPS[n]
+    new = rows(os.path.join(LC, s["new"][0]), s["new"][1], camb=True)
+    ks = [k for k in K if k <= kmax]
+    get = dict(mu_om=lambda r: r["mu"][0], mu_s8=lambda r: r["mu"][1], d2d=lambda r: r["fob"],
+               chi2=lambda r: r["chi2_ref"])
+    ps = []
+    for probe in s["probes"]:
+        t = {m: table(new, probe, m) for m in s["models"]}
+        ps.append(dict(name=NAMES[probe], probe=probe, **{
+            q: {m: [float(f(t[m][k])) if k in t[m] else None for k in ks] for m in s["models"]}
+            for q, f in get.items()}))
+    save(f"shifts_step{n}", dict(x=ks, models=s["models"], threshold=0.3, panels=ps, about=(
+        f"Step {n} of the IA bias ladder with CAMB, the fits of fob_step{n}: mu_om and mu_s8, the signed linear "
+        f"Fisher shifts of Omega_m and S_8 in posterior sigma; d2d, their 2D distance sqrt(d^T C^-1 d); chi2, the "
+        f"lowest chi2 to the noise-free data with the cosmology at the truth and the IA parameters fitted "
+        f"(chi2_ref). Against the cut K0 of the varied probe. Written by notes/ladder_camb/plots/make_figure_data.py "
+        f"from analysis/cut_validation/ladder_camb/{s['new'][0]}.")), "chi2")
+
+
 def main():
     min_check()
+    shifts(1)
     for n, s in STEPS.items():
         new = rows(os.path.join(LC, s["new"][0]), s["new"][1], camb=True)
         old = rows(s["old"][0], s["old"][1], camb=False)
