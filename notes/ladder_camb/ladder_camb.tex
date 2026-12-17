@@ -93,7 +93,12 @@
 \newcommand{\WideDmu}{0.02}
 \newcommand{\WideDchi}{0.02}
 % minimizer against Fisher near 0.3, steps 2 and 3 (plots/min_check/data.json; ladder_camb/results_step{2,3}_min.json)
-\newcommand{\MinN}{9}
+\newcommand{\MinN}{10}
+\newcommand{\MinTATTOneFive}{0.28}
+\newcommand{\FisTATTOneFive}{0.26}
+\newcommand{\MinTATTOneFiveD}{0.32}
+\newcommand{\MinTATTzOneFiveD}{0.35}
+\newcommand{\MinDchiTATT}{0.03}
 \newcommand{\MinDiffMax}{0.06}
 \newcommand{\MinTATTzOneFive}{0.34}
 \newcommand{\FisTATTzOneFive}{0.29}
@@ -330,7 +335,7 @@ run; the coevolution value at that $b_1$ is 2.4. The data hardly constrain it ($
 alone, twice the half width of the prior). With the $b_2$ bounds widened to $\pm20$ it settles at \WideBtwo\ in three 3x2pt fits (NLA at
 $K_0 = 0.15$, NLAzp at 0.35, TATTz at 0.2): $\chi^2$ falls by \WideDchi, no shift of $\Omega_m$ or $S_8$ moves by more than
 \WideDmu$\sigma$, and no FoB crosses 0.3. The bound does not set the step-3 limits. The value $+5$ belongs to the Fisher reference, where the cosmology
-is held at the truth: the five step-3 minimizers start from it, free the cosmology, and end at $b_2 = \MinBtwoLow$ to \MinBtwoHigh, inside the bounds.
+is held at the truth: the six step-3 minimizers start from it, free the cosmology, and end at $b_2 = \MinBtwoLow$ to \MinBtwoHigh, inside the bounds.
 
 \paragraph{2x2pt.} Every model stays below 0.3 at every cut (at most \SthreeTwoMax; 2D distance at most \SthreeTwoMaxD).
 
@@ -338,14 +343,16 @@ is held at the truth: the five step-3 minimizers start from it, free the cosmolo
 \SthreeTATTTwo, \SthreeTATTzTwo) and stay above it at every larger cut. NLAzp crosses at 0.4 (\SthreeNLAzpFour, after
 \SthreeNLAzpThreeFive\ at 0.35) and TATTzp at 0.5 (\SthreeTATTzpFive, after \SthreeTATTzpFour\ at 0.4, at the limit).
 These are Fisher shifts. The minimizer (Figure~\ref{fig:mincheck}) moves NLA at $K_0 = 0.15$ from \SthreeNLAOneFive\ to \MinNLAOneFive\ and TATTz at 0.15
-from \FisTATTzOneFive\ to \MinTATTzOneFive: both are above 0.3 there, and their last cut below it is 0.1, where no model exceeds \SthreeMaxOne. TATTzp at 0.4 stays below (\MinTATTzpFour) and TATTz at 0.2 above (\MinTATTzTwo).
+from \FisTATTzOneFive\ to \MinTATTzOneFive: both are above 0.3 there, and their last cut below it is 0.1, where no model exceeds \SthreeMaxOne. TATT at 0.15 stays below
+(\MinTATTOneFive\ from \FisTATTOneFive), as does TATTzp at 0.4 (\MinTATTzpFour); TATTz at 0.2 stays above (\MinTATTzTwo).
 
 \paragraph{Which parameter moves.} From $K_0 = 0.15$ up, the $S_8$ shift is lower than in step 2 for every model and cut, and the $\Omega_m$
 shift is more negative in 44 of 54 fits (Figure~\ref{fig:shiftsthree}). For NLA, TATT, NLAz and TATTz $\Omega_m$ sets the cut: it lies near $-0.3$ over a wide range of
 $K_0$, so a small change of the data moves their limit by several grid steps. With a free amplitude per bin and a power law
 (NLAzp, TATTzp) $\Omega_m$ stays within 0.19, and $S_8$ sets the cut.
 
-\paragraph{2D distance.} The last cut below 0.3 is 0.35 for NLAzp and TATTzp, 0.15 for TATT and TATTz, and 0.1 for NLA and NLAz.
+\paragraph{2D distance.} The last cut below 0.3 is 0.35 for NLAzp and TATTzp, 0.15 for TATT and TATTz, and 0.1 for NLA and NLAz with
+the Fisher shifts. The minimizer puts TATT and TATTz above 0.3 at 0.15 (\MinTATTOneFiveD\ and \MinTATTzOneFiveD), so both drop to 0.1.
 
 \begin{figure}[t]
 \centering
@@ -383,9 +390,9 @@ compact pairs need $10^6$.
 $\Delta\chi^2 = 0.01$) gives the MAP FoB \MinCs, \MinTwo, \MinThree\ for cosmic shear, 2x2pt, 3x2pt against the
 Fisher \FisCs, \FisTwo, \FisThree. The linear shift is low by at most 0.03.
 \item Minimizer against Fisher, steps 2 and 3 (Figure~\ref{fig:mincheck}): \MinN\ fits near 0.3, three starts each, all within
-$\Delta\chi^2 = \MinDchiStarts$ except one start of TATTz at 0.15, which ran out of iterations at a $\chi^2$ higher by 0.12 (the other two agree to
-$10^{-4}$). The FoB changes by at most \MinDiffMax. It grows most where $\Omega_m$ sets it (NLA and TATTz in step 3) and falls or stays
-where $S_8$ does. At a prior bound: $\eta_2$ of TATTzp at 0.4 ($+5$) and $A_2$ of source bin 1 of TATTz at 0.2 ($-5$), both as in the Fisher
+$\Delta\chi^2 = \MinDchiStarts$ except one start of TATTz at 0.15, which ran out of iterations at a $\chi^2$ higher by 0.12, and one of TATT at 0.15, which
+converged to a second minimum higher by \MinDchiTATT. In both the other two agree to $10^{-4}$. The FoB changes by at most \MinDiffMax. It grows most where $\Omega_m$ sets it (NLA, TATT and TATTz in step 3) and falls or stays
+where $S_8$ does. At a prior bound: $\eta_2$ of TATT at 0.15 and of TATTzp at 0.4 ($+5$) and $A_2$ of source bin 1 of TATTz at 0.2 ($-5$), all as in the Fisher
 fits. TATTz at 0.15 has no data on $A_1$ and $A_2$ of source bin 1, so their values there mean nothing. TATT at 0.35 in step 2 has $\eta_2 = \MinAtwoTwo$, close to its bound of 5.
 \item Galaxy terms rebuilt at the new accuracy: median change $6\times10^{-4}$ (step 2) and $2\times10^{-3}$ (step 3)
 against the stored ones.
@@ -411,7 +418,6 @@ Figures: \texttt{notes/ladder\_camb/plots}.
 
 \section{Open issues}
 \begin{itemize}
-\item The step-3 limit of TATT (0.15) rests on the Fisher shift alone (0.26, in $\Omega_m$); the minimizer raised the two other models checked there above 0.3.
 \item Which definition sets the scale cuts, the FoB or $d_{\rm 2D}$, is not decided.
 \item The smooth E and B remainders at $z = 4$ are noisy; $n(z)$ gives them almost no weight.
 \end{itemize}
