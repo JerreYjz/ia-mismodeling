@@ -1,0 +1,144 @@
+% Per-bin and power-law IA models in steps 2 and 3 of the IA bias ladder with CAMB (notes/ladder_camb).
+% Build with assets/build_note.sh of the summary-notes skill.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage[section]{placeins}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\hMpc}{\,h\,{\rm Mpc}^{-1}}
+
+% =====================================================================
+% Numbers: FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift, from plots/fob_variants_step{2,3}/data.json
+% (key fob), unless marked as minimizer (ladder_camb/results_step{2,3}_min.json, flatprior.mu_map)
+% =====================================================================
+% 3x2pt at K0 = 0.2: step 2 and step 3
+\newcommand{\TwoNLAzTwo}{0.36}\newcommand{\TwoNLAzpTwo}{0.12}\newcommand{\TwoTATTzTwo}{0.19}\newcommand{\TwoTATTzpTwo}{0.10}
+\newcommand{\ThrNLAzTwo}{0.42}\newcommand{\ThrNLAzpTwo}{0.18}\newcommand{\ThrTATTzTwo}{0.32}\newcommand{\ThrTATTzpTwo}{0.18}
+% 3x2pt, step 3, largest FoB for K0 = 0.15 to 0.35: per-bin and power-law models
+\newcommand{\ThrZmin}{0.29}\newcommand{\ThrZmax}{0.42}\newcommand{\ThrZpMax}{0.21}
+% 3x2pt at K0 = 0.8
+\newcommand{\TwoNLAzEight}{0.82}\newcommand{\TwoTATTzEight}{0.70}\newcommand{\TwoNLAzpEight}{0.65}\newcommand{\TwoTATTzpEight}{0.62}
+\newcommand{\ThrNLAzEight}{0.73}\newcommand{\ThrTATTzEight}{0.65}\newcommand{\ThrNLAzpEight}{0.60}\newcommand{\ThrTATTzpEight}{0.49}
+% 2x2pt range, both steps
+\newcommand{\TwoxTwoMax}{0.23}
+% cosmic shear (step 2 = step 3): NLAz at 0.6 and 0.8; the others at most
+\newcommand{\CsNLAzSix}{0.34}\newcommand{\CsNLAzEight}{0.47}\newcommand{\CsOtherMax}{0.27}
+% minimizer at the 3x2pt limits (ladder_camb note): step 2 TATTz 0.3, TATTzp 0.35; step 3 TATTz 0.15
+\newcommand{\MinTwoTATTzThree}{0.317}\newcommand{\MinTwoTATTzpThreeFive}{0.291}\newcommand{\MinThrTATTzOneFive}{0.343}
+% step-3 cosmic-shear check: NLAz at 0.5 on fid_dv_step3.npz (results_step3_cscheck.json) against step 2
+\newcommand{\CsCheck}{0.239}
+
+\title{Per-bin and power-law IA models in steps 2 and 3 of the IA bias ladder}
+\author{Yijie Zhu (with Claude), 2026-12-18}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section*{Summary}
+
+\textbf{Question.} How far in $K_0$ do the IA models with one amplitude per source bin (NLAz, TATTz) and those with a
+power law in redshift on top (NLAzp, TATTzp) stay below a figure of bias (FoB) of 0.3, with linear galaxy bias
+(step 2) and with FLAMINGO's nonlinear galaxy bias (step 3)?
+
+\textbf{Answer.} The power law matters most in 3x2pt, and more in step 3 than in step 2. In step 3 3x2pt the
+per-bin models reach 0.3 at $K_0 = 0.15$ (FoB \ThrZmin\ to \ThrZmax\ from 0.15 to 0.35), while the power-law models stay
+at or below \ThrZpMax\ up to 0.35 and reach 0.3 at 0.4. The last cut below 0.3 moves from 0.1 to 0.35 for NLA and
+from 0.1 to 0.4 for TATT; in step 2 it moves from 0.15 to 0.35 (NLA) and from 0.25 to 0.35 (TATT). In 2x2pt
+every model stays below \TwoxTwoMax\ at every cut in both steps. In cosmic shear, the same in both steps, only
+NLAz crosses 0.3 (at 0.6).
+
+\textbf{Method.} The fits of the IA bias ladder rerun with CAMB (note \texttt{ladder\_camb}); this note takes its
+Fisher shifts for four of its six models and shows them per step. Section ``Setup'' gives the models and the data.
+
+\section{Setup}
+
+\begin{itemize}
+\item Data, as in \texttt{ladder\_camb}: step 2 is the final FLAMINGO IA truth (GI from the direct $P_{\rm dI}$ at
+all 13 snapshots, II with its E and B modes) with linear galaxy bias; step 3 is the same truth with FLAMINGO's
+measured nonlinear galaxy bias. Roman, 8 source and 8 lens bins, Gaussian covariance, CMB prior.
+\item Models: NLAz has one $A_1$ per source bin; TATTz one $A_1$ and one $A_2$ per bin and one $b_{\rm TA}$.
+NLAzp and TATTzp multiply each amplitude by $[(1+z)/1.62]^{\eta}$ inside the bin, with one $\eta_1$ (and
+$\eta_2$) for all bins. Galaxy bias: $b_1$ per lens bin in $[0.4, 4]$; in step 3 also $b_2$ per lens bin in
+$[-5, 5]$ (one-loop bias). Shear calibration held at 0; photo-$z$ shifts with $\mathcal{N}(0, 0.002)$ priors.
+\item Cuts: $\xi_\pm$ at $K_0$ in cosmic shear and 3x2pt; $\gamma_t$ at $K_0$ in 2x2pt and at $0.2\hMpc$ in
+3x2pt; $w$ at $0.2\hMpc$, lens bin 8 at 0.15.
+\item FoB: $\max(|\mu_{\Omega_m}|, |\mu_{S_8}|)$, the linear Fisher shift of $\Omega_m$ and $S_8$ in units of
+their posterior $\sigma$, from a reference fit with the cosmology at the truth and the nuisance parameters fitted.
+\item Step 3 has no cosmic-shear fits of its own. Its cosmic-shear data are those of step 2 bit for bit, since
+galaxy bias does not enter $\xi_\pm$, so its cosmic-shear panel is step 2's. A step-3 fit (NLAz, $K_0 = 0.5$, on
+the step-3 data file) gives \CsCheck, as in step 2.
+\end{itemize}
+
+\section{Step 2: linear galaxy bias}
+
+Figure~\ref{fig:two}. In 3x2pt NLAz crosses first, at $K_0 = 0.2$ (\TwoNLAzTwo; NLAzp \TwoNLAzpTwo), then
+TATTz and TATTzp at 0.35, and NLAzp at 0.4. The bounded minimizer moves TATTz at 0.3 above 0.3
+(\MinTwoTATTzThree) and TATTzp at 0.35 below it (\MinTwoTATTzpThreeFive), so their last cuts below 0.3 are 0.25
+and 0.35. At 0.8 the FoB reaches \TwoNLAzEight\ (NLAz), \TwoTATTzEight\ (TATTz), \TwoNLAzpEight\ (NLAzp) and
+\TwoTATTzpEight\ (TATTzp). In cosmic shear NLAz crosses at 0.6 (\CsNLAzSix, \CsNLAzEight\ at 0.8) and the other
+three stay at or below \CsOtherMax.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\textwidth]{plots/fob_variants_step2/fob_variants_step2.pdf}
+\caption{Step 2 (linear galaxy bias): FoB of the per-bin (dashed, open squares) and power-law (dash-dot, open
+triangles) IA models against the cut $K_0$ of the varied probe. Orange and thin: NLA; blue and thick: TATT.
+Dotted: 0.3. Cosmic shear TATTz at 0.8 uses the refitted reference fit of \texttt{ladder\_camb}.}
+\label{fig:two}
+\end{figure}
+
+\section{Step 3: nonlinear galaxy bias}
+
+Figure~\ref{fig:three}. In 3x2pt the per-bin models jump to 0.3 at $K_0 = 0.15$ (NLAz 0.38, TATTz 0.29) and stay between
+\ThrZmin\ and \ThrZmax\ up to 0.35 (at 0.2: NLAz \ThrNLAzTwo, TATTz \ThrTATTzTwo). The power-law models stay at or below
+\ThrZpMax\ there (at 0.2: \ThrNLAzpTwo\ and \ThrTATTzpTwo) and reach 0.3 at 0.4. With the minimizer TATTz at
+0.15 rises to \MinThrTATTzOneFive, so its last cut below 0.3 is 0.1, as for NLAz. At 0.8 the FoB reaches
+\ThrNLAzEight\ (NLAz), \ThrTATTzEight\ (TATTz), \ThrNLAzpEight\ (NLAzp) and \ThrTATTzpEight\ (TATTzp), each lower
+than in step 2. The 2x2pt FoB of the four models differ by at most 0.03 at each cut.
+
+\begin{figure}[h]
+\centering
+\includegraphics[width=0.55\textwidth]{plots/fob_variants_step3/fob_variants_step3.pdf}
+\caption{Step 3 (FLAMINGO's nonlinear galaxy bias, one-loop bias model), as Figure~\ref{fig:two}. The
+cosmic-shear panel is step 2's: the cosmic-shear data are the same in both steps.}
+\label{fig:three}
+\end{figure}
+
+\section{Checks}
+\begin{itemize}
+\item Nesting: the power-law model has a reference $\chi^2$ no larger than its per-bin model, within 0.01. NLAzp
+is above NLAz by up to 0.009 in 2x2pt of step 2 ($K_0 \ge 0.15$, where $\chi^2 = 0.03$ to 1.4) and by 0.005 in
+cosmic shear at 0.15: the convergence of the reference fit, not a model difference. In 3x2pt the power law
+lowers $\chi^2$ by 0.3 to 3.5 from $K_0 = 0.15$.
+\item Prior bounds: $b_2$ of lens bin 8 sits at $+5$ in every step-3 reference fit, the failed check of
+\texttt{ladder\_camb} (the minimizers end at $b_2 = 1$ to 3, inside the bounds). Among the IA parameters, $A_2$
+of source bin 1 is at a bound in TATTz in 3x2pt up to $K_0 = 0.2$ (step 3; 0.05 and 0.2 in step 2), $A_2$ of
+source bin 8 in TATTzp in 3x2pt at 0.2 to 0.3 and 0.8 (step 2), and the power-law index of $A_2$ in TATTzp in
+3x2pt at 0.35 to 0.6 (step 2) and from 0.4 (step 3), and in cosmic shear at 0.4, 0.6 and 0.8. Amplitudes of source bins 1 and 8 are
+also at bounds in some 2x2pt fits, and many amplitudes at $K_0 = 0.05$, where the data do not constrain them.
+\end{itemize}
+
+\section{Where the code is}
+\begin{itemize}
+\item folder of the fits: \texttt{analysis/cut\_validation/ladder\_camb};
+\item Fisher fits: \texttt{results\_step2.json} and \texttt{results\_step3.json};
+\item minimizers: \texttt{results\_step2\_min.json} and \texttt{results\_step3\_min.json};
+\item the step-3 cosmic-shear check: \texttt{results\_step3\_cscheck.json};
+\item figure data: \texttt{fob\_variants} in \texttt{notes/ladder\_camb/plots/make\_figure\_data.py};
+\item figures: \texttt{notes/ladder\_variants/plots}.
+\end{itemize}
+
+\section{Open issues}
+\begin{itemize}
+\item In 3x2pt of step 3 the per-bin FoB falls from \ThrNLAzTwo\ at $K_0 = 0.2$ to 0.30 at 0.35 (NLAz) before
+rising again; the limits sit on this flat stretch, so a small change of the data moves them by several grid steps.
+\item In cosmic shear TATTz's FoB falls from 0.25 at 0.6 to 0.15 at 0.8, all in $S_8$; not traced.
+\end{itemize}
+
+\end{document}

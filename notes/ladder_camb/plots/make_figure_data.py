@@ -154,6 +154,33 @@ def shifts(n, models=("NLA", "TATT"), kmax=0.6):
         f"from analysis/cut_validation/ladder_camb/{s['new'][0]}.")), "chi2")
 
 
+VARIANTS = os.path.join(HERE, "..", "..", "ladder_variants", "plots")
+
+
+def fob_variants(n=2, models=("NLAz", "NLAzp", "TATTz", "TATTzp")):
+    """notes/ladder_variants/plots/fob_variants_step<n>/data.json: fob_step<n> restricted to the per-bin (z) and
+    power-law (zp) variants. Step 3 has no cosmic-shear fits: its cosmic-shear data are those of step 2 bit for bit
+    (fid_dv_step3.npz "cs" = fid_dv_step2.npz "cs"; galaxy bias does not enter xi_+-), so its cosmic-shear panel is
+    step 2's."""
+    d = json.load(open(os.path.join(HERE, f"fob_step{n}", "data.json")))
+    if n == 3:
+        cs = [p for p in json.load(open(os.path.join(HERE, "fob_step2", "data.json")))["panels"] if p["probe"] == "cs"]
+        d["panels"] = cs + d["panels"]
+    d["models"] = list(models)
+    for p in d["panels"]:
+        for q in ("fob", "mu", "chi2_ref", "at_bound", "ref"):
+            p[q] = {m: p[q][m] for m in models}
+    d["about"] = (f"FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift, of the per-bin (NLAz, TATTz) and power-law "
+                  f"(NLAzp, TATTzp) IA models of step {n}: the fob_step{n} numbers for these four models"
+                  + ("; the cosmic-shear panel is step 2's (same cosmic-shear data, galaxy bias does not enter)"
+                     if n == 3 else "")
+                  + f". Written by notes/ladder_camb/plots/make_figure_data.py from fob_step{n}/data.json.")
+    out = os.path.join(VARIANTS, f"fob_variants_step{n}")
+    os.makedirs(out, exist_ok=True)
+    json.dump(d, open(os.path.join(out, "data.json"), "w"), indent=1)
+    print(f"fob_variants_step{n}: {sum(v is not None for p in d['panels'] for m in models for v in p['fob'][m])} values")
+
+
 def main():
     min_check()
     for n in STEPS:
@@ -189,6 +216,8 @@ def main():
             f"FoB(step {n}, CAMB rerun) - FoB(step {n}, earlier emulator run), same fits and cuts. Written by "
             f"notes/ladder_camb/plots/make_figure_data.py from ladder_camb/{s['new'][0]} and "
             f"{os.path.relpath(s['old'][0], CV)}.")), "dfob")
+    fob_variants(2)
+    fob_variants(3)
 
 
 if __name__ == "__main__":

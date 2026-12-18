@@ -1,0 +1,3 @@
+[--camb --data /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/fid_dv_step3.npz --fix-m --flamb1 --cmb --out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/results_step3_cscheck.json --probe cs --w 0.2 --w8 0.15 --fisher-only NLAz 0.5 FLAMnlbEB] cs+cmb|NLAz|0.5|FLAMnlbEB|w8:0.15|fb1|fixm|camb|fisher: 385 pts, chi2 ref 1.897; flat-prior sigma (0.0078, 0.0056); Fisher mu (+0.239, +0.176) FoB 0.272; ref A1_1 +3.30, A1_2 +3.67, A1_3 +3.79, A1_4 +4.04, A1_5 +4.29, A1_6 +4.62, A1_7 +5.26, A1_8 +7.35  RESTART roman_A1_8 -0.05 -> +7.35, chi2 2.766 -> 1.897 used  [122s, 265 evals]
+ALL DONE
+FINISHED

@@ -1,0 +1,1 @@
+--camb --data /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/data/fid_dv_step3.npz --fix-m --flamb1 --cmb --out /Users/yijiezhu/cocoa/ia_mismodeling/analysis/cut_validation/ladder_camb/results_step3_cscheck.json --probe cs --w 0.2 --w8 0.15 --fisher-only NLAz 0.5 FLAMnlbEB
