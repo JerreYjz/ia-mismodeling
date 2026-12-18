@@ -1,0 +1,1010 @@
+{
+ "K0": 0.2,
+ "amplitudes": {
+  "NLAz A1": [
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 3.014318696267008,
+     "sigma": 1.294491257632355,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 3.0,
+     "sigma": 4.330127018922194,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 3.038570445803388,
+     "sigma": 0.9898492472868382,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 9.376328128554775,
+     "sigma": 4.330127018922194,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 3.0201202483209735,
+     "sigma": 0.9961970158448605,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 3.7165124866951134,
+     "sigma": 0.5468815183688363,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 3.58347335324852,
+     "sigma": 0.802433762466826,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 3.663555076701998,
+     "sigma": 0.5076278901318749,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 3.598449269128591,
+     "sigma": 0.8395144926681513,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 3.6954219613589445,
+     "sigma": 0.5524997573043441,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 3.8283689216991936,
+     "sigma": 0.5395629021465431,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 3.752132988291769,
+     "sigma": 0.5686707432712914,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 3.7907599954488718,
+     "sigma": 0.4038331252809455,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 3.7532784599429223,
+     "sigma": 0.5829864940480302,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 3.7857430801897256,
+     "sigma": 0.4235581864278804,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 4.062880372405985,
+     "sigma": 0.3824826060116968,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 3.9482694680304222,
+     "sigma": 0.4794567648001415,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 4.028792189587263,
+     "sigma": 0.3023308305917684,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 3.9502598962434865,
+     "sigma": 0.49227602826197353,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 4.0237004632615205,
+     "sigma": 0.31371463754962486,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 4.306629306961493,
+     "sigma": 0.29886365597259723,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 4.19486846730982,
+     "sigma": 0.5463068274124655,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 4.285322003612677,
+     "sigma": 0.3034494675471483,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 4.193387703610221,
+     "sigma": 0.5587820746728224,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 4.278553067317482,
+     "sigma": 0.3129803672258178,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 4.576526996766672,
+     "sigma": 0.2871126229710022,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 4.461472004541368,
+     "sigma": 0.6029777971464074,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 4.598236860104566,
+     "sigma": 0.27839646183541444,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 4.451745536444107,
+     "sigma": 0.6114269622483572,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 4.570051621397042,
+     "sigma": 0.2801803966566259,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 5.189574132171658,
+     "sigma": 0.25406893309884,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 4.878681790317315,
+     "sigma": 0.7603987067250646,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 5.120735492127528,
+     "sigma": 0.2819184408891507,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 4.875584324771068,
+     "sigma": 0.7775312099065412,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 5.112525499094687,
+     "sigma": 0.2853319378227242,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 7.222478327876482,
+     "sigma": 2.31335041197595,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 5.695392640834813,
+     "sigma": 1.8365750145179274,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 6.85771093194775,
+     "sigma": 1.0051079667282938,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 5.816659466970495,
+     "sigma": 2.2911354773423027,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 7.196123636071565,
+     "sigma": 1.0596834505451183,
+     "at_bound": false
+    }
+   ]
+  ],
+  "TATTz A1": [
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 2.4266074224707377,
+     "sigma": 6.631689433104822,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 3.0,
+     "sigma": 4.330127018922194,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 2.317897800056685,
+     "sigma": 10.797710120312571,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": -4.999893548073877,
+     "sigma": 4.330127018922194,
+     "at_bound": true
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 2.3160297474111164,
+     "sigma": 10.631906067900177,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 3.7686638797662666,
+     "sigma": 1.9830923201833575,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 3.5852177828091554,
+     "sigma": 0.9241978949424844,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 3.6480336909079516,
+     "sigma": 0.5318038855439864,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 3.604624906696251,
+     "sigma": 0.9373180539273127,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 3.680183735866344,
+     "sigma": 0.5811101209417233,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 3.918193145369948,
+     "sigma": 1.403658217399628,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 3.782298503962904,
+     "sigma": 0.6801370308069842,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 3.8167204716531073,
+     "sigma": 0.42047169697919984,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 3.7816629124323846,
+     "sigma": 0.6817076216067752,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 3.8074188573895844,
+     "sigma": 0.44971801501280073,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 4.06292309158851,
+     "sigma": 0.3916991513394476,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 3.9800284584918995,
+     "sigma": 0.5913243781689607,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 4.070682140687648,
+     "sigma": 0.3466032091580824,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 3.994865275292297,
+     "sigma": 0.5958971881963606,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 4.061128682530674,
+     "sigma": 0.36435627226976125,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 4.308163898358506,
+     "sigma": 0.3081114853604934,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 4.222184776185281,
+     "sigma": 0.6060028755889829,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 4.295692465841135,
+     "sigma": 0.33033851157899813,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 4.221691686727453,
+     "sigma": 0.6119944159159516,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 4.28906083346811,
+     "sigma": 0.3461508325573932,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 4.5830849655535815,
+     "sigma": 0.3047724236737742,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 4.490526382040521,
+     "sigma": 0.6727830138370309,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 4.568804714110693,
+     "sigma": 0.3360056424968722,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 4.475592074207909,
+     "sigma": 0.6746223396242522,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 4.556433598193007,
+     "sigma": 0.34603581957153023,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 5.199090047601455,
+     "sigma": 0.2794076190445555,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 4.880300411069599,
+     "sigma": 0.8345187044561744,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 5.119096104685756,
+     "sigma": 0.3320826981783009,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 4.856166580405713,
+     "sigma": 0.843341171161187,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 5.11403597042875,
+     "sigma": 0.33877437429043744,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 7.219400142379539,
+     "sigma": 2.6225885594314717,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 5.56597949475839,
+     "sigma": 1.9441968002560588,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 6.971139623908837,
+     "sigma": 1.1094168162847344,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 5.369443572898221,
+     "sigma": 2.2989978676854594,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 7.188078378287111,
+     "sigma": 1.1830605887007033,
+     "at_bound": false
+    }
+   ]
+  ],
+  "TATTz A2": [
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": -4.999999162910596,
+     "sigma": 51.005932045361064,
+     "at_bound": true
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": -4.999442534032819,
+     "sigma": 2.886751345948129,
+     "at_bound": true
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": -4.940950474846956,
+     "sigma": 88.87763011552933,
+     "at_bound": true
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": -2.1435190006024243,
+     "sigma": 2.886751345948129,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": -4.996507399310295,
+     "sigma": 86.89531507758885,
+     "at_bound": true
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 0.08177926469422545,
+     "sigma": 14.080364023976449,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 1.0453730672466592,
+     "sigma": 2.7845867306950702,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 0.05560073396098304,
+     "sigma": 4.329249792598209,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 0.41976365270323235,
+     "sigma": 2.7912323939384573,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 0.22760039292311743,
+     "sigma": 4.917416346022578,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 0.5051692738743755,
+     "sigma": 12.671859672130417,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 0.7207513163779455,
+     "sigma": 2.7221424542927988,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": -0.03220701099012622,
+     "sigma": 4.239991954846613,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 0.17343518218217846,
+     "sigma": 2.729270970849097,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 0.0008729405386784309,
+     "sigma": 4.676062214866801,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": -0.43890082146163156,
+     "sigma": 5.092833361778982,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 0.7174749921133956,
+     "sigma": 2.648968471190665,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 0.014618621552933564,
+     "sigma": 4.0963177889944005,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 0.0416695151854311,
+     "sigma": 2.6605496183120967,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": -0.00037238315374889415,
+     "sigma": 4.577691336025926,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": -0.27873325052165254,
+     "sigma": 5.1275710627878155,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 0.5348858127858511,
+     "sigma": 2.783988623396559,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": -0.010673663708361864,
+     "sigma": 4.662389313474902,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 0.010392760900074656,
+     "sigma": 2.7874411499079588,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": -0.0011872926985467191,
+     "sigma": 5.190887952733991,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 0.04666233774395247,
+     "sigma": 5.205797265315794,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 0.6132517977400074,
+     "sigma": 2.7649131167072265,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": 0.1772929048848911,
+     "sigma": 4.657390054377522,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 0.14849796781515992,
+     "sigma": 2.768491786759196,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": 0.18490108484596304,
+     "sigma": 5.068183414276521,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 0.22256757328981072,
+     "sigma": 6.97357780506087,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 0.9596366200535847,
+     "sigma": 2.8017241753594493,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": -0.5914856393705755,
+     "sigma": 5.604775888103313,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 0.5984936827675679,
+     "sigma": 2.8046427212190674,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": -0.41274814535402266,
+     "sigma": 5.78069648936594,
+     "at_bound": false
+    }
+   ],
+   [
+    {
+     "step": 2,
+     "probe": "cs",
+     "value": 0.20981139215912062,
+     "sigma": 28.25331045686912,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "2x2",
+     "value": 1.9321320654577703,
+     "sigma": 2.8402092811882453,
+     "at_bound": false
+    },
+    {
+     "step": 2,
+     "probe": "3x2",
+     "value": -2.8420124322949776,
+     "sigma": 5.286529207035104,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "2x2",
+     "value": 3.986029864323996,
+     "sigma": 2.8554378592461567,
+     "at_bound": false
+    },
+    {
+     "step": 3,
+     "probe": "3x2",
+     "value": -1.8150678941832055,
+     "sigma": 10.47809927890377,
+     "at_bound": false
+    }
+   ]
+  ]
+ },
+ "cost": [
+  {
+   "step": 2,
+   "model": "NLA",
+   "chi2_cs": 0.6988315272964607,
+   "chi2_2x2": 0.13242774730864917,
+   "chi2_3x2": 1.6616618386175488,
+   "cost": 0.830402564012439,
+   "fob_3x2": 0.28146969328396265
+  },
+  {
+   "step": 2,
+   "model": "NLAz",
+   "chi2_cs": 0.15379191179136642,
+   "chi2_2x2": 0.04292544475679472,
+   "chi2_3x2": 2.0978689366239243,
+   "cost": 1.901151580075763,
+   "fob_3x2": 0.36201991713972276
+  },
+  {
+   "step": 2,
+   "model": "NLAzp",
+   "chi2_cs": 0.1418169178609296,
+   "chi2_2x2": 0.04371328940598055,
+   "chi2_3x2": 0.5467045931614305,
+   "cost": 0.36117438589452033,
+   "fob_3x2": 0.12243376040849895
+  },
+  {
+   "step": 2,
+   "model": "TATT",
+   "chi2_cs": 0.5597759046046857,
+   "chi2_2x2": 0.0741123927917767,
+   "chi2_3x2": 1.4587044620230996,
+   "cost": 0.8248161646266371,
+   "fob_3x2": 0.2207379007643617
+  },
+  {
+   "step": 2,
+   "model": "TATTz",
+   "chi2_cs": 0.11432721693741815,
+   "chi2_2x2": 0.027461495382650504,
+   "chi2_3x2": 1.1115195610325446,
+   "cost": 0.969730848712476,
+   "fob_3x2": 0.194162325662828
+  },
+  {
+   "step": 2,
+   "model": "TATTzp",
+   "chi2_cs": 0.11054334222170006,
+   "chi2_2x2": 0.02631977726728879,
+   "chi2_3x2": 0.4643972401833126,
+   "cost": 0.3275341206943237,
+   "fob_3x2": 0.09721672936572504
+  },
+  {
+   "step": 3,
+   "model": "NLA",
+   "chi2_cs": 0.6988315272964607,
+   "chi2_2x2": 0.6534097069577872,
+   "chi2_3x2": 2.2563602304866883,
+   "cost": 0.9041189962324404,
+   "fob_3x2": 0.3130333951235955
+  },
+  {
+   "step": 3,
+   "model": "NLAz",
+   "chi2_cs": 0.15379191179136642,
+   "chi2_2x2": 0.5586968590382005,
+   "chi2_3x2": 1.9031297967127307,
+   "cost": 1.190641025883164,
+   "fob_3x2": 0.4237905737335667
+  },
+  {
+   "step": 3,
+   "model": "NLAzp",
+   "chi2_cs": 0.1418169178609296,
+   "chi2_2x2": 0.5586960540409047,
+   "chi2_3x2": 0.9008872119187292,
+   "cost": 0.20037424001689486,
+   "fob_3x2": 0.18225272840040402
+  },
+  {
+   "step": 3,
+   "model": "TATT",
+   "chi2_cs": 0.5597759046046857,
+   "chi2_2x2": 0.5736317103429986,
+   "chi2_3x2": 2.054380741329884,
+   "cost": 0.9209731263821994,
+   "fob_3x2": 0.319537806536459
+  },
+  {
+   "step": 3,
+   "model": "TATTz",
+   "chi2_cs": 0.11432721693741815,
+   "chi2_2x2": 0.5272928111414985,
+   "chi2_3x2": 1.4947646095406641,
+   "cost": 0.8531445814617475,
+   "fob_3x2": 0.31837128597425485
+  },
+  {
+   "step": 3,
+   "model": "TATTzp",
+   "chi2_cs": 0.11054334222170006,
+   "chi2_2x2": 0.5270541377832338,
+   "chi2_3x2": 0.8730516934987537,
+   "cost": 0.2354542134938198,
+   "fob_3x2": 0.1808838860378389
+  }
+ ],
+ "about": "ia_tables.tex and ia_tables.json: the per-bin IA amplitudes of NLAz and TATTz fitted to cosmic shear, 2x2pt\nand 3x2pt, and the chi2 cost of fitting the two probes with one set of amplitudes. Written by notes/ladder_variants/make_ia_tables.py from analysis/cut_validation/ladder_camb/results_step2.json and results_step3.json."
+}

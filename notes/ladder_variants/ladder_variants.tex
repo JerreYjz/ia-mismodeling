@@ -6,6 +6,7 @@
 \usepackage{amsmath}
 \usepackage{amssymb}
 \usepackage{graphicx}
+\usepackage{booktabs}
 \usepackage[section]{placeins}
 \usepackage[font=small,labelfont=bf,labelsep=period]{caption}
 \usepackage[hidelinks]{hyperref}
@@ -30,6 +31,13 @@
 \newcommand{\CsNLAzSix}{0.34}\newcommand{\CsNLAzEight}{0.47}\newcommand{\CsOtherMax}{0.27}
 % minimizer at the 3x2pt limits (ladder_camb note): step 2 TATTz 0.3, TATTzp 0.35; step 3 TATTz 0.15
 \newcommand{\MinTwoTATTzThree}{0.317}\newcommand{\MinTwoTATTzpThreeFive}{0.291}\newcommand{\MinThrTATTzOneFive}{0.343}
+% tension of the per-bin amplitudes at K0 = 0.2 (ia_tables.json, make_ia_tables.py): A1(cs) - A1(2x2pt) in
+% source bins 2 to 7 and 8 (NLAz and TATTz, steps 2 and 3), largest in marginal sigma; chi2 cost of one set of
+% amplitudes (cost): NLAz and TATTz in steps 2 and 3, the power-law models' range
+\newcommand{\DAlo}{0.07}\newcommand{\DAhi}{0.34}\newcommand{\DAeightlo}{1.4}\newcommand{\DAeighthi}{1.9}
+\newcommand{\DAsig}{0.53}
+\newcommand{\CostNLAzTwo}{1.90}\newcommand{\CostTATTzTwo}{0.97}\newcommand{\CostNLAzThr}{1.19}\newcommand{\CostTATTzThr}{0.85}
+\newcommand{\CostZpLo}{0.20}\newcommand{\CostZpHi}{0.36}
 % step-3 cosmic-shear check: NLAz at 0.5 on fid_dv_step3.npz (results_step3_cscheck.json) against step 2
 \newcommand{\CsCheck}{0.239}
 
@@ -51,7 +59,9 @@ per-bin models reach 0.3 at $K_0 = 0.15$ (FoB \ThrZmin\ to \ThrZmax\ from 0.15 t
 at or below \ThrZpMax\ up to 0.35 and reach 0.3 at 0.4. The last cut below 0.3 moves from 0.1 to 0.35 for NLA and
 from 0.1 to 0.4 for TATT; in step 2 it moves from 0.15 to 0.35 (NLA) and from 0.25 to 0.35 (TATT). In 2x2pt
 every model stays below \TwoxTwoMax\ at every cut in both steps. In cosmic shear, the same in both steps, only
-NLAz crosses 0.3 (at 0.6).
+NLAz crosses 0.3 (at 0.6). The per-bin amplitudes that cosmic shear and 2x2pt prefer at the truth cosmology
+disagree: fitting both with one set costs $\Delta\chi^2 = \CostNLAzTwo$ (NLAz) and \CostTATTzTwo\ (TATTz) in step 2
+at $K_0 = 0.2$, and the power law brings the cost down to \CostZpLo\ to \CostZpHi\ (section ``Internal tension'').
 
 \textbf{Method.} The fits of the IA bias ladder rerun with CAMB (note \texttt{ladder\_camb}); this note takes its
 Fisher shifts for four of its six models and shows them per step. Section ``Setup'' gives the models and the data.
@@ -110,6 +120,22 @@ cosmic-shear panel is step 2's: the cosmic-shear data are the same in both steps
 \label{fig:three}
 \end{figure}
 
+\section{Internal tension of the per-bin amplitudes}
+
+Tables~\ref{tab:a1nlaz} to \ref{tab:a2tattz} give the amplitudes each probe prefers at $K_0 = 0.2$, with the
+cosmology held at the truth. In every source bin the data constrain (2 to 8) cosmic shear prefers a larger $A_1$
+than 2x2pt, in both models and both steps: by \DAlo\ to \DAhi\ in bins 2 to 7 and by \DAeightlo\ to \DAeighthi\ in
+bin 8. 3x2pt stays close to cosmic shear, which constrains $A_1$ more. Each difference is below \DAsig$\sigma$ of
+the marginal errors, which let the cosmology move; $A_2$ of TATTz is barely constrained ($\sigma \ge 2.6$) and shows
+nothing. The tension shows at the truth cosmology, in $\chi^2$ (Table~\ref{tab:cost}): each probe alone is fitted
+to $\chi^2 \le 0.15$ (cosmic shear) and 0.04 (2x2pt, step 2), while one set of per-bin amplitudes for both costs
+$\Delta\chi^2 = \CostNLAzTwo$ (NLAz) and \CostTATTzTwo\ (TATTz) in step 2, \CostNLAzThr\ and \CostTATTzThr\ in step
+3. With the cosmology free, part of this cost goes into the cosmology: that is the 3x2pt shift. A power law in
+redshift across the bins removes most of it, \CostZpLo\ to \CostZpHi\ for NLAzp and TATTzp, and the 3x2pt FoB
+falls from 0.19 to 0.42 (per-bin) to 0.10 to 0.18 (power law).
+
+\input{ia_tables}
+
 \section{Checks}
 \begin{itemize}
 \item Nesting: the power-law model has a reference $\chi^2$ no larger than its per-bin model, within 0.01. NLAzp
@@ -131,6 +157,8 @@ also at bounds in some 2x2pt fits, and many amplitudes at $K_0 = 0.05$, where th
 \item minimizers: \texttt{results\_step2\_min.json} and \texttt{results\_step3\_min.json};
 \item the step-3 cosmic-shear check: \texttt{results\_step3\_cscheck.json};
 \item figure data: \texttt{fob\_variants} in \texttt{notes/ladder\_camb/plots/make\_figure\_data.py};
+\item tables: \texttt{make\_ia\_tables.py} in this folder, which writes \texttt{ia\_tables.tex} and
+\texttt{ia\_tables.json};
 \item figures: \texttt{notes/ladder\_variants/plots}.
 \end{itemize}
 
