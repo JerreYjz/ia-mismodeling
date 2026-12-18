@@ -113,6 +113,13 @@
 \newcommand{\MinTATTzpFour}{0.29}
 \newcommand{\MinBtwoLow}{1.0}
 \newcommand{\MinBtwoHigh}{3.0}
+% b2 start test, 3x2pt NLA K0 0.15: Fisher Omega_m shift with b2 held at the minimizer's values in the reference fit
+% (ladder_camb/results_step3_b2start_b2_{8,all}.json, flatprior.mu_mean_linear; minimizer results_step3_min.json mu_map)
+\newcommand{\BstartMinBeight}{1.2}
+\newcommand{\BstartFis}{$-0.292$}
+\newcommand{\BstartEight}{$-0.304$}
+\newcommand{\BstartAll}{$-0.320$}
+\newcommand{\BstartMin}{$-0.326$}
 \newcommand{\MinDchiStarts}{0.006}
 \newcommand{\MinAtwoTwo}{4.7}
 % added 2026-12-17 (logs/run_min_rest.log, run_min_rest17.log): step 2 3x2pt TATTz at 0.3 (MAP, Fisher), and Fisher at 0.25
@@ -357,6 +364,10 @@ alone, twice the half width of the prior). With the $b_2$ bounds widened to $\pm
 $K_0 = 0.15$, NLAzp at 0.35, TATTz at 0.2): $\chi^2$ falls by \WideDchi, no shift of $\Omega_m$ or $S_8$ moves by more than
 \WideDmu$\sigma$, and no FoB crosses 0.3. The bound does not set the step-3 limits. The value $+5$ belongs to the Fisher reference, where the cosmology
 is held at the truth: the twelve step-3 minimizers start from it, free the cosmology, and end at $b_2 = \MinBtwoLow$ to \MinBtwoHigh, inside the bounds.
+Where the Fisher step starts in $b_2$ explains most of the gap between Fisher and minimizer for NLA at $K_0 = 0.15$ in 3x2pt. Holding
+$b_2$ of bin 8 at the minimizer's \BstartMinBeight\ in the reference fit (every $b_2$ stays free in the Fisher step) moves the Fisher
+$\Omega_m$ shift from \BstartFis\ to \BstartEight; holding all eight $b_2$ at the minimizer's values moves it to \BstartAll, against
+\BstartMin\ from the minimizer. The $S_8$ shift and the flat-prior $\sigma$ do not change by more than 0.01.
 
 \paragraph{2x2pt.} Every model stays below 0.3 at every cut (at most \SthreeTwoMax; 2D distance at most \SthreeTwoMaxD).
 The minimizer at 0.8 gives at most \MinSthreeTwoMax\ (2D distance at most \MinSthreeTwoMaxD).
@@ -440,7 +451,8 @@ In \texttt{analysis/cut\_validation/ladder\_camb}:
 \item truth and data: \texttt{eb/pairs\_hist.py} (catalog pair histograms), \texttt{build\_truth.py} (components, tables,
 projection), \texttt{make\_galaxy.py}, \texttt{make\_data.py}, \texttt{run\_truth.sh};
 \item fits: \texttt{make\_jobs.py}, \texttt{run\_ladder.sh}, and the fitter \texttt{../fisher\_minimize.py --camb};
-\item checks: \texttt{run\_checks.sh} (minimizers), \texttt{run\_wide\_b2.sh} with \texttt{wide\_b2.py} ($b_2$ bounds).
+\item checks: \texttt{run\_checks.sh} (minimizers), \texttt{run\_wide\_b2.sh} with \texttt{wide\_b2.py} ($b_2$ bounds);
+\item last checks: \texttt{run\_last.sh}, with \texttt{b2\_start.py} (where the Fisher step starts in $b_2$).
 \end{itemize}
 Figures: \texttt{notes/ladder\_camb/plots}.
 
