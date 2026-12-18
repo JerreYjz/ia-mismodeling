@@ -1,7 +1,7 @@
 """Redraw min_check.pdf and .png from data.json alone.
 
 FoB = max(|mu_Om|, |mu_S8|) of the bounded minimizer (filled) against the linear Fisher shift (open)
-for the fits of steps 2 and 3 of the IA bias ladder that lie near the 0.3 reference (dotted).
+for the fits of steps 1 to 3 of the IA bias ladder checked with it. Dotted: the 0.3 reference.
 
 Run from any folder: python plot_min_check.py
 """
@@ -37,7 +37,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 NAME = os.path.basename(HERE)
 
 NAMES = {'cs': 'cosmic shear', '2x2': '2x2pt', '3x2': '3x2pt'}
-WIDTH, ROW = 3.5, 0.215          # one column [in]; height of one row [in]
+WIDTH, ROW = 3.5, 0.16          # one column [in]; height of one row [in]
 
 
 def main():
@@ -61,7 +61,8 @@ def main():
     ax.set_yticks(y)
     ax.set_yticklabels([f"step {q['step']}, {NAMES[q['probe']]}, {q['model']}, {q['K0']:g}" for q in fits], fontsize=8)
     ax.set_ylim(pos - 0.3, -0.7)
-    ax.set_xlim(0.1, 0.4)
+    v = [q[k] for q in fits for k in ('fob_fisher', 'fob_min')]
+    ax.set_xlim(min(0.1, min(v) - 0.03), max(0.4, max(v) + 0.04))
     ax.grid(False, axis='y')
     ax.set_xlabel('figure of bias')
     # above the panel, outside the data

@@ -1,0 +1,44 @@
+% Requires \usepackage{booktabs,amsmath,amssymb}. Written by make_scale_cut_table.py
+\begin{table*}
+\centering
+\begin{tabular}{lcccccc}
+\toprule
+Probe & $K_0\,[h\,{\rm Mpc}^{-1}]$ & $\chi^2$
+  & $\Delta S_8/\sigma$ & $\Delta\Omega_{\rm m}/\sigma$
+  & 2D shift $[\sigma]$ & $\sigma(S_8)$ \\
+\midrule
+Cosmic shear & $\mathbf{0.20}$ & 1.15 & $+0.06$ & $+0.23$ & $\mathbf{0.23}$ \checkmark & 0.0096 \\
+ & 0.25 & 3.82 & $+0.02$ & $+0.41$ & 0.43 $\times$ & 0.0085 \\
+ & 0.30 & 7.89 & $+0.17$ & $+0.67$ & 0.67 $\times$ & 0.0070 \\
+ & 0.35 & 11.90 & $+0.14$ & $+0.82$ & 0.84 $\times$ & 0.0067 \\
+ & 0.40 & 16.67 & $+0.47$ & $+1.09$ & 1.09 $\times$ & 0.0060 \\
+ & 0.50 & 27.13 & $+0.49$ & $+1.43$ & 1.43 $\times$ & 0.0056 \\
+\hline
+2$\times$2pt & 0.20 & 0.37 & $-0.15$ & $0.00$ & 0.15 \checkmark & 0.0135 \\
+($\gamma_{\rm t}+w$) & $\mathbf{0.25}$ & 1.98 & $-0.22$ & $0.00$ & $\mathbf{0.22}$ \checkmark & 0.0118 \\
+ & 0.30 & 6.94 & $-0.41$ & $+0.04$ & 0.41 $\times$ & 0.0109 \\
+ & 0.35 & 7.67 & $-0.33$ & $+0.05$ & 0.33 $\times$ & 0.0102 \\
+ & 0.40 & 14.98 & $-0.40$ & $+0.10$ & 0.40 $\times$ & 0.0100 \\
+ & 0.50 & 16.15 & $-0.32$ & $+0.07$ & 0.32 $\times$ & 0.0090 \\
+ & 0.60 & 35.09 & $-0.73$ & $+0.18$ & 0.74 $\times$ & 0.0083 \\
+\hline
+3$\times$2pt & $\mathbf{0.20/0.20}$ & 3.10 & $-0.16$ & $+0.01$ & $\mathbf{0.17}$ \checkmark & 0.0062 \\
+(shear / $\gamma_{\rm t}$) & 0.25/0.20 & 6.40 & $-0.44$ & $-0.11$ & 0.44 $\times$ & 0.0054 \\
+ & 0.30/0.20 & 9.87 & $-0.55$ & $-0.24$ & 0.56 $\times$ & 0.0045 \\
+ & 0.35/0.20 & 14.84 & $-0.80$ & $-0.31$ & 0.81 $\times$ & 0.0043 \\
+ & 0.40/0.20 & 18.58 & $-0.67$ & $-0.41$ & 0.72 $\times$ & 0.0038 \\
+ & 0.50/0.20 & 30.75 & $-1.21$ & $-0.55$ & 1.24 $\times$ & 0.0034 \\
+\bottomrule
+\end{tabular}
+\caption{Scale-cut validation for an NLA fit to a TATT data vector. For each probe we list the UV cut $K_0$, with
+$k_{\rm UV}(z)=K_0/D(z)$ and $\alpha=0.05$; the $\chi^2$ of the best-fit NLA model at the true cosmology; the shifts of
+$S_8$ and $\Omega_{\rm m}$ from the truth in units of their marginalized $1\sigma$ errors, from the Fisher
+matrix; the shift in the $(S_8,\Omega_{\rm m})$ plane, $d_{\rm 2D}=(\boldsymbol\delta^{\rm T}\mathsf{C}^{-1}\boldsymbol\delta)^{1/2}$ with $\boldsymbol\delta$ the shift of the two parameters and $\mathsf{C}$ their marginalized covariance; and the $1\sigma$ error on $S_8$. A cut passes if the
+2D shift is below $0.3\sigma$; the largest $K_0$ up to which every listed cut passes is in bold. $K_0$ applies to
+$\xi_\pm$ in cosmic shear and to $\gamma_{\rm t}$ in 2$\times$2pt; in 3$\times$2pt it applies to $\xi_\pm$, with $\gamma_{\rm t}$ at
+0.20. $w$ is cut at 0.20 (0.15 for the eighth lens bin) throughout. $n_{\rm s}$, $H_0$ and $\Omega_{\rm b}h^2$ have Gaussian
+priors of \textit{Planck} 2018 width centred on the truth; photo-$z$ shifts and linear galaxy bias are free, and the shear
+calibration is fixed. The matched TATT fit recovers the truth ($\chi^2\ll1$) in every case. In the joint fits the
+shift is mainly in $S_8$, and in cosmic shear it is mainly in $\Omega_{\rm m}$.}
+\label{tab:scale_cuts}
+\end{table*}
