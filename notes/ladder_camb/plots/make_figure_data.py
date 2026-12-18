@@ -15,6 +15,9 @@ fob2d_step<n>/data.json  the 2D distance sqrt(d^T C^-1 d) of the same shift d in
 FoB = max(|mu_Om|, |mu_S8|), linear Fisher shift; TATT is the --extra-starts row when present.
 shifts_step<n>/data.json the signed shifts, the 2D distance and the chi2 of NLA and TATT in one file, K0 <= 0.6
 min_check/data.json   FoB of the minimizer against Fisher, for the fits checked
+REFITS[n] lists files with Fisher fits of step n redone from another start of the reference fit (--ia-start);
+an entry there replaces the one of the same key when its reference chi2 is lower (step 2: cosmic shear TATTz at
+K0 = 0.8, whose first reference fit stopped in a second minimum with A2_8 = -1.83).
 Missing fits are null (the figures are redrawn while the runs go on).
 
     python make_figure_data.py
@@ -47,11 +50,28 @@ STEPS = {
 }
 
 
+REFITS = {2: ["results_step2_iastart.json"]}
+
+
+def runs(path):
+    """The fits of path; for a CAMB results file, refits of the same key with a lower reference chi2 replace them."""
+    d = json.load(open(path))["runs"]
+    for n, files in REFITS.items():
+        if os.path.abspath(path) != os.path.abspath(os.path.join(LC, STEPS[n]["new"][0])):
+            continue
+        for f in files:
+            for k, r in json.load(open(os.path.join(LC, f)))["runs"].items():
+                if k in d and r["chi2_ref"] < d[k]["chi2_ref"]:
+                    print(f"refit {k}: chi2_ref {d[k]['chi2_ref']:.3f} -> {r['chi2_ref']:.3f}")
+                    d[k] = r
+    return d
+
+
 def rows(path, truth, camb=None):
     if not os.path.exists(path):
         return []
     out = []
-    for k, r in json.load(open(path))["runs"].items():
+    for k, r in runs(path).items():
         if r.get("truth") != truth or (camb is not None and ("|camb" in k) != camb):
             continue
         out.append(dict(r, key=k))
