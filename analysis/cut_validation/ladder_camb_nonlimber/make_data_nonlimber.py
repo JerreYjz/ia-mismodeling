@@ -3,7 +3,7 @@
 without the Limber approximation below l = 150 (cosmolike adopt_limber_gs = adopt_limber_gg = 0).
 
     step 1   cosmolike's TATT (A1 = 2, eta1 = 0.8, A2 = 1, eta2 = 0.8, b_TA = 1), non-Limber: exact.
-    step 2   base (IA off) non-Limber + galaxy term + FLAMINGO IA truth + IA correction
+    step 2   base (IA off) non-Limber + galaxy term + FLAMINGO IA truth (as projected, Limber gamma_t)
     step 3   the same with step 3's galaxy term and gamma_t IA
 
 How each piece becomes non-Limber:
@@ -17,11 +17,12 @@ How each piece becomes non-Limber:
             (its source kernel has IA only through the NLA amplitude C1). The truth's xi_+- are exact
             (xi_+- are Limber in both). Its gamma_t lacks the non-Limber part of the IA term, which the
             models (NLA, TATT and the per-bin variants, whose C1 enters the FFTLog kernel) do get.
-  IA correction   that missing part: [NL - L] of (NLA IA on - IA off) in gamma_t, NLA at the truth's
+            Yijie's choice (2026-12-19): the truth's IA is used exactly as projected, without a correction.
+  IA correction   (off by default; --ia-correction adds it) that missing part: [NL - L] of (NLA IA on - IA off) in gamma_t, NLA at the truth's
             large-scale amplitude (the step's own 3x2pt NLA reference fit at K0 = 0.2 of the Limber ladder,
             A1 3.64, eta1 0.63). It acts only at l < 150, i.e. linear scales, where the truth's GI is an
             NLA term of that amplitude. Size: chi2 0.04 inside the 3x2pt cuts at K0 = 0.2, at most 8% of
-            the gamma_t IA. --no-ia-correction leaves it out (key "ia_corr" is then zero).
+            the gamma_t IA. Without --ia-correction the key "ia_corr" holds zeros.
 
     bash ../gbias_ia_test/cocoa_python.sh $PWD/make_data_nonlimber.py --nla-limber   (the Limber half)
     bash ../gbias_ia_test/cocoa_python.sh $PWD/make_data_nonlimber.py               (everything else)
@@ -82,7 +83,7 @@ def main():
         print("wrote data/nla_ia_limber.npz", amps)
         return
     setup_globals(True)
-    use_corr = "--no-ia-correction" not in sys.argv
+    use_corr = "--ia-correction" in sys.argv
     lim = np.load(os.path.join(HERE, "data", "nla_ia_limber.npz"))
     assert json.loads(str(lim["amps"])) == {str(s): list(a) for s, a in amps.items()}, "rerun --nla-limber"
     ia_nl = nla_ia(amps)
@@ -93,7 +94,7 @@ def main():
         corr[s] = d if use_corr else np.zeros_like(d)
         print(f"step {s}: NLA (A1 {amps[s][0]:.3f}, eta1 {amps[s][1]:.3f}) gamma_t IA, non-Limber part up to "
               f"{np.abs(d).max()/np.abs(lim[f'step{s}'][FM.NXI:FM.NXI + NGT]).max():.3f} of the largest IA row"
-              + ("" if use_corr else " (left out: --no-ia-correction)"), flush=True)
+              + (" (added: --ia-correction)" if use_corr else " (not added)"), flush=True)
     truth = np.load(os.path.join(LIMBER, "data", "truth_ia.npz"))
     gal = np.load(os.path.join(HERE, "data", "galaxy_terms_nonlimber.npz"))
     assert np.allclose(truth["B1"], FM.B1_FLAM)

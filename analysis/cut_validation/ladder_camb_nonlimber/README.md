@@ -27,7 +27,7 @@ they equal the Limber ones bit for bit (88 Fisher and 9 minimizer fits in `../la
 | base of steps 2 and 3 (IA off) | recomputed non-Limber: exact |
 | galaxy terms D(P_NL beta) - D(P_NL) | recomputed non-Limber (`test_nonlimber.py galaxy`); equal to the Limber ones to 2e-7, since the non-Limber part uses only P_lin |
 | FLAMINGO IA truth, xi_+- | Limber in both: unchanged |
-| FLAMINGO IA truth, gamma_t | cosmolike projects the sim_IA tables only with Limber gamma_t (C_gs_tomo refuses IA_code = sim). The missing non-Limber part is added: that of NLA at the truth's large-scale amplitude (the step's 3x2pt NLA reference fit at K0 = 0.2, A1 3.64, eta1 0.63), key `ia_corr`. It acts only at l < 150 (linear scales): at most 0.1% of the largest gamma_t IA row, chi2 0.04 inside the cuts |
+| FLAMINGO IA truth, gamma_t | used exactly as projected, with Limber gamma_t: cosmolike projects the sim_IA tables only with Limber gamma_t (C_gs_tomo refuses IA_code = sim), and Yijie chose (2026-12-19) not to add a correction. The models' IA does get a non-Limber part; for NLA at the truth's large-scale amplitude (A1 3.64, eta1 0.63) it is at most 0.1% of the largest gamma_t IA row, chi2 0.018 inside the 3x2pt cuts at K0 = 0.2. `make_data_nonlimber.py --ia-correction` would add it (key `ia_corr`, zeros now) |
 
 Changes against the Limber data, inside the 3x2pt cuts at K0 = 0.2: xi_+- 0; gamma_t at most 1.5%
 (chi2 of the difference 0.003); w by 1% to 140% at the largest angles of each lens bin, where w passes
