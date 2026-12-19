@@ -9,3 +9,4 @@ analysis/cut_validation/ladder_camb_nonlimber/data/fid_dv_step2.npz
 analysis/cut_validation/ladder_camb_nonlimber/data/fid_dv_step3.npz
 analysis/cut_validation/ladder_camb_nonlimber/jobs/
 analysis/cut_validation/ladder_camb_nonlimber/hpc/
+analysis/roman_dchi2/cocoa/analysis/cov_example1_xi.npy

@@ -28,10 +28,17 @@ while [ $# -gt 0 ]; do
   esac
 done
 mkdir -p "$RUN_ROOT/logs/slurm"
+# one job per run tag at a time, unless FORCE=1 (to add a node to a running run on purpose:
+# the claims keep two jobs from running the same fit)
+JOBNAME="nl_$RUN_TAG"
+if [ -z "${FORCE:-}" ] && [ -n "$(squeue -u "$USER" -h -n "$JOBNAME" -o %i 2>/dev/null)" ]; then
+  echo "a job named $JOBNAME is already queued or running:"; squeue -u "$USER" -n "$JOBNAME"
+  echo "not submitting (FORCE=1 bash submit.sh ... adds another one)"; exit 1
+fi
 ARRAY=""
 [ "$NODES" -gt 1 ] && ARRAY="--array=1-$NODES"
 echo "submitting $LISTS: $NODES node(s) x $CPUS cores, $TIME, results in $RUN_ROOT"
-sbatch --account="$SLURM_ACCOUNT" --partition="$SLURM_PARTITION" --qos="$SLURM_QOS" \
+sbatch --job-name="$JOBNAME" --account="$SLURM_ACCOUNT" --partition="$SLURM_PARTITION" --qos="$SLURM_QOS" \
        --cpus-per-task="$CPUS" --mem-per-cpu="$MEM_PER_CPU" --time="$TIME" $ARRAY \
        --output="$RUN_ROOT/logs/slurm/%x_%A_%a.out" \
        --export=ALL,HPC_DIR="$HPC_DIR",LISTS="$LISTS",RUN_TAG="$RUN_TAG",RUN_ROOT="$RUN_ROOT",CV="$CV",COCOA_DIR="$COCOA_DIR" \

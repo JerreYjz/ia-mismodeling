@@ -61,6 +61,8 @@ def main():
     FM.CAMB, FM.NONLIMBER = True, True
     FM.MM, FM.PRIOR = [], {p: FM.PRIOR[p] for p in FM.DZ}
     FM.B1_TRUE = list(FM.B1_FLAM)
+    # as every job (--data): the data vector from the file, so no other truth file is read
+    FM.DATA = os.path.join(DATA, "fid_dv_step1.npz")
     t0 = time.time()
     S = FM.Setup("TATT", 0.3, "S1D", "3x2")
     t_init = time.time() - t0

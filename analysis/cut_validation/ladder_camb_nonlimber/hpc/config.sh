@@ -47,6 +47,11 @@ activate_cocoa() {
   [ "$_nounset" = 1 ] && set -u
   # one OpenMP pool per fit; BLAS single threaded (the fits' matrices are small)
   export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
+  # no thread binding: Cocoa's set_installation_options.sh exports OMP_PROC_BIND=close, which on
+  # Linux pins the threads of every fit to the first cores of the allocation (all workers on the
+  # same 2 cores: 4 test fits ran 3.7 times slow on Puma, 2026-12-19); macOS ignores it
+  export OMP_PROC_BIND=false
+  unset OMP_PLACES GOMP_CPU_AFFINITY
   # OpenMPI on Puma fails on UCX/InfiniBand without these (no MPI is used, but cobaya imports mpi4py)
   export OMPI_MCA_pml=ob1 OMPI_MCA_btl=vader,tcp,self
 }
@@ -58,7 +63,7 @@ THREADS_PER_FIT=${THREADS_PER_FIT:-2}       # OpenMP threads of one fit (the Lim
 SLURM_ACCOUNT=${SLURM_ACCOUNT:-timeifler}
 SLURM_PARTITION=${SLURM_PARTITION:-high_priority}
 SLURM_QOS=${SLURM_QOS:-user_qos_timeifler}
-NODE_CPUS=${NODE_CPUS:-94}                  # cores of one Puma node
+NODE_CPUS=${NODE_CPUS:-96}                  # cores of one Puma node (AMD EPYC, 515 GB; checked 2026-12-19)
 MEM_PER_CPU=${MEM_PER_CPU:-4gb}
 WALLTIME=${WALLTIME:-24:00:00}
 # non-Limber time / Limber time of one fit (test_nonlimber.py: 1.2 per model evaluation on the Mac),
