@@ -50,13 +50,13 @@ Everything goes through `hpc/` (edit only `hpc/config.sh`):
 
 ```bash
 bash hpc/submit.sh --test        # 4 fits, 8 cores, 1 h: checks the cluster set-up
-bash hpc/submit.sh               # every fit (fisher + min) on one 96-core node, 24 h
+bash hpc/submit.sh               # every fit (fisher + min) on one Puma node (94 usable cores), 24 h
 bash hpc/submit.sh --status      # progress: merged results and status table
 ```
 
-On one node: 48 fits at a time (2 threads each, about 1.3 GB each). On Puma a non-Limber fit takes 1.2 to
+On one node: 47 fits at a time (2 threads each, about 1.3 GB each). On Puma a non-Limber fit takes 1.2 to
 1.6 times its Limber time from the job list (the clean test), so the longest fit (a step-3 minimizer, 6 h
-Limber on the Mac) sets about 10 to 14 h; the whole list is about 270 fit-hours, 6 h for 48 workers.
+Limber on the Mac) sets about 10 to 14 h; the whole list is about 270 fit-hours, 6 h for 47 workers.
 `submit.sh` refuses a second job of the same run tag while one is queued or running (`FORCE=1` overrides). A stopped run is resumed by submitting again (finished
 fits are skipped, claims of dead jobs released); `RETRY_FAILED=1` reruns failed fits. A fit is not
 started when it cannot finish before the time limit (`SLOWDOWN` in config.sh). Each node first runs

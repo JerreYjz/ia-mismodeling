@@ -63,7 +63,7 @@ THREADS_PER_FIT=${THREADS_PER_FIT:-2}       # OpenMP threads of one fit (the Lim
 SLURM_ACCOUNT=${SLURM_ACCOUNT:-timeifler}
 SLURM_PARTITION=${SLURM_PARTITION:-high_priority}
 SLURM_QOS=${SLURM_QOS:-user_qos_timeifler}
-NODE_CPUS=${NODE_CPUS:-96}                  # cores of one Puma node (AMD EPYC, 515 GB; checked 2026-12-19)
+NODE_CPUS=${NODE_CPUS:-94}                  # cores a job can get on one Puma node: 96 minus 2 kept for the system (CoreSpecCount 2), 515 GB
 MEM_PER_CPU=${MEM_PER_CPU:-4gb}
 WALLTIME=${WALLTIME:-24:00:00}
 # non-Limber time / Limber time of one fit (test_nonlimber.py: 1.2 per model evaluation on the Mac),
