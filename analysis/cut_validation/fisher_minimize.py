@@ -98,6 +98,9 @@ runs), keeps the lowest chi2 and records every start as ref_restart.
 (Takahashi Halofit, AccuracyBoost 2, k_per_logint 15, kmax 7.5, ppf), cosmolike
 accuracyboost 2.5 and integration_accuracy 4 (use_emulator 0); sigma8 from CAMB and
 S8 = sigma8 (Omega_m/0.3)^0.5 derived in the yaml (CAMB_SETTINGS).
+--nonlimber (3x2 and 2x2) computes gamma_t and w without the Limber approximation below
+l = 150 (cosmolike adopt_limber_gs = adopt_limber_gg = 0, FFTLog with the Limber high-l part);
+xi_+- has no non-Limber option in cosmolike and is unchanged. Key suffix |nl (Yijie, 2026-12-19).
 """
 import fcntl
 import json
@@ -139,6 +142,7 @@ CMB = [("ns", lambda p: p["ns"], 0.967, 0.0042),
 OUT = os.path.join(HERE, "fisher_minimize.json")
 # --camb: the theory and accuracy of every run since 2026-12-14 (ladder_camb)
 CAMB = False
+NONLIMBER = False   # --nonlimber: gamma_t and w without Limber (key suffix |nl)
 CAMB_SETTINGS = dict(AccuracyBoost=2.0, k_per_logint=15, kmax=7.5, accuracyboost=2.5, integration_accuracy=4)
 
 FID = dict(As_1e9=2.099, ns=0.967, H0=68.1, omegab=0.0486, omegam=0.306)
@@ -366,7 +370,8 @@ class Setup:
         # example1_cov is not positive definite and cosmolike refuses it)
         L["data_file"] = "ones.dataset" if probe == "cs" else "cutval_3x2_ones.dataset"
         if probe == "3x2":
-            L.update(lmax=100000, ggl_exclude=[[6, 0], [7, 0], [7, 1]], adopt_limber_gs=1, adopt_limber_gg=1)
+            limber = 0 if NONLIMBER else 1      # 1: Limber at every l; 0: non-Limber below l = 150
+            L.update(lmax=100000, ggl_exclude=[[6, 0], [7, 0], [7, 1]], adopt_limber_gs=limber, adopt_limber_gg=limber)
         L["IA_model"], L["IA_redshift_evolution"] = IA[mdl]["model"], IA[mdl]["evo"]
         pr = info["params"]
         for p in ALL_IA:
@@ -682,7 +687,7 @@ def run(mdl, K0, truth, probe="cs", cmb=False, gt=0.3, wc=0.2, gb=None, fisher_o
     key = f"{probe}{'+cmb' if cmb else ''}|{mdl}|{K0:g}|{truth}" + (f"|gt{gt:g}" if gt != 0.3 and probe != "2x2" else "")
     key += (f"|w{wc:g}" if abs(wc - 0.2) > 1e-9 else "") + (f"|w8:{w8:g}" if w8 is not None else "") + (f"|gb{gb}" if gb else "") + ("|fb1" if B1_TRUE != B1_FID else "") + ("|ol" if oneloop else "") + ("|xs" if extra else "")
     key += f"|bpca{bpca}" if bpca else ""
-    key += ("" if MM else "|fixm") + ("|camb" if CAMB else "")
+    key += ("" if MM else "|fixm") + ("|camb" if CAMB else "") + ("|nl" if NONLIMBER else "")
     key += {"plus": "|xip", "minus": "|xim"}.get(xi, "")
     if fisher_only:
         # Fisher only (Kable, Addison & Bennett 2019, arXiv:1908.01626, Eq. 6):
@@ -885,7 +890,10 @@ def main():
     if "--xi" in a:
         xi = a.pop(a.index("--xi") + 1)
         a.remove("--xi")
-    global MM, PRIOR, DATA, CAMB
+    global MM, PRIOR, DATA, CAMB, NONLIMBER
+    if "--nonlimber" in a:  # gamma_t and w without the Limber approximation; key suffix |nl
+        a.remove("--nonlimber")
+        NONLIMBER = True
     if "--camb" in a:       # CAMB instead of the emulators (CAMB_SETTINGS); key suffix |camb
         a.remove("--camb")
         CAMB = True

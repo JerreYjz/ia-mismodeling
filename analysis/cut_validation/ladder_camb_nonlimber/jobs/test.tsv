@@ -1,0 +1,4 @@
+s3_3x2_NLA_K0.2	429	--camb --nonlimber --data {CV}/ladder_camb_nonlimber/data/fid_dv_step3.npz --oneloop --fix-m --flamb1 --cmb --out {OUT}/test/s3_3x2_NLA_K0.2.json --probe 3x2 --gt 0.2 --w 0.2 --w8 0.15 --fisher-only NLA 0.2 FLAMnlbEB
+s2_3x2_NLAzp_K0.2	257	--camb --nonlimber --data {CV}/ladder_camb_nonlimber/data/fid_dv_step2.npz --fix-m --flamb1 --cmb --out {OUT}/test/s2_3x2_NLAzp_K0.2.json --probe 3x2 --gt 0.2 --w 0.2 --w8 0.15 --fisher-only NLAzp 0.2 FLAMlinbEB
+s2_3x2_NLA_K0.2	220	--camb --nonlimber --data {CV}/ladder_camb_nonlimber/data/fid_dv_step2.npz --fix-m --flamb1 --cmb --out {OUT}/test/s2_3x2_NLA_K0.2.json --probe 3x2 --gt 0.2 --w 0.2 --w8 0.15 --fisher-only NLA 0.2 FLAMlinbEB
+s1_2x2_NLA_K0.2	194	--camb --nonlimber --data {CV}/ladder_camb_nonlimber/data/fid_dv_step1.npz --fix-m --flamb1 --cmb --out {OUT}/test/s1_2x2_NLA_K0.2.json --probe 2x2 --w 0.2 --w8 0.15 --ia-start 2,0.8 --fisher-only NLA 0.2 TATTfid
