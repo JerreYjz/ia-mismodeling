@@ -3,11 +3,12 @@
 # Submitted by submit.sh (which sets account, partition, QOS, cores, time, log path and the array);
 # every array element is one more node on the same queue. Resubmitting resumes: finished fits are skipped.
 #
-# Needs in the environment (submit.sh exports them): HPC_DIR (this folder), LISTS (e.g. fisher,min).
+# Needs in the environment (submit.sh exports them): HPC_DIR (this folder), LISTS (e.g. fisher+min).
 #SBATCH --job-name=ladder_nl
 #SBATCH --nodes=1
 #SBATCH --ntasks=1
 set -u
+LISTS=$(echo "$LISTS" | tr '+' ',')     # submit.sh sends fisher+min (sbatch --export splits on commas)
 echo "$(date '+%F %T') job ${SLURM_JOB_ID} task ${SLURM_ARRAY_TASK_ID:-0} on $(hostname), ${SLURM_CPUS_PER_TASK} cores, lists ${LISTS}"
 source "$HPC_DIR/config.sh"
 echo "CV=$CV"

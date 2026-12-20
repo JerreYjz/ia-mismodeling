@@ -62,6 +62,12 @@ fits are skipped, claims of dead jobs released); `RETRY_FAILED=1` reruns failed 
 started when it cannot finish before the time limit (`SLOWDOWN` in config.sh). Each node first runs
 `hpc/preflight.py`, which recomputes two of the shipped data vectors and stops if they differ.
 
+The first full run (job 25096387, 2026-12-19) ran only the 308 Fisher fits: `sbatch --export` splits on commas,
+so `LISTS=fisher,min` arrived as `fisher` (fixed since: submit.sh sends `fisher+min`). The 32 minimizers have their
+own job, `sbatch hpc/ladder_nonlimber_min.slurm`: list `min` only (it stops if `jobs/min.tsv` holds a Fisher line),
+64 cores (32 fits at once), 72 h (the Fisher fits took 1.55 times their Limber time on Puma, up to 3.8 times for
+step-3 2x2pt TATT/TATTzp, so the longest minimizer may take about 23 h), the same run tag `nonlimber_v1`.
+
 Locally the same runner works without Slurm: `bash hpc/run_queue.sh --workers 4 test`.
 
 ## Results layout (`$RUN_ROOT`, per run tag)
