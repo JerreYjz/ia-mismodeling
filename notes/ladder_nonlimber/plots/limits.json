@@ -1,0 +1,257 @@
+{
+ "limits": [
+  {
+   "step": 1,
+   "probe": "2x2",
+   "model": "NLA",
+   "fisher_nl": 0.25,
+   "fisher_limber": 0.25,
+   "min_nl": 0.25,
+   "min_limber": 0.25
+  },
+  {
+   "step": 1,
+   "probe": "2x2",
+   "model": "TATT",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 1,
+   "probe": "3x2",
+   "model": "NLA",
+   "fisher_nl": 0.2,
+   "fisher_limber": 0.2,
+   "min_nl": 0.2,
+   "min_limber": 0.2
+  },
+  {
+   "step": 1,
+   "probe": "3x2",
+   "model": "TATT",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 2,
+   "probe": "2x2",
+   "model": "NLA",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 2,
+   "probe": "2x2",
+   "model": "NLAz",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 2,
+   "probe": "2x2",
+   "model": "NLAzp",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 2,
+   "probe": "2x2",
+   "model": "TATT",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 2,
+   "probe": "2x2",
+   "model": "TATTz",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 2,
+   "probe": "2x2",
+   "model": "TATTzp",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 2,
+   "probe": "3x2",
+   "model": "NLA",
+   "fisher_nl": 0.25,
+   "fisher_limber": 0.25,
+   "min_nl": 0.3,
+   "min_limber": 0.3
+  },
+  {
+   "step": 2,
+   "probe": "3x2",
+   "model": "NLAz",
+   "fisher_nl": 0.15,
+   "fisher_limber": 0.15,
+   "min_nl": 0.15,
+   "min_limber": 0.15
+  },
+  {
+   "step": 2,
+   "probe": "3x2",
+   "model": "NLAzp",
+   "fisher_nl": 0.35,
+   "fisher_limber": 0.35,
+   "min_nl": 0.35,
+   "min_limber": 0.35
+  },
+  {
+   "step": 2,
+   "probe": "3x2",
+   "model": "TATT",
+   "fisher_nl": 0.35,
+   "fisher_limber": 0.35,
+   "min_nl": 0.35,
+   "min_limber": 0.35
+  },
+  {
+   "step": 2,
+   "probe": "3x2",
+   "model": "TATTz",
+   "fisher_nl": 0.25,
+   "fisher_limber": 0.3,
+   "min_nl": 0.25,
+   "min_limber": 0.25
+  },
+  {
+   "step": 2,
+   "probe": "3x2",
+   "model": "TATTzp",
+   "fisher_nl": 0.3,
+   "fisher_limber": 0.3,
+   "min_nl": 0.35,
+   "min_limber": 0.35
+  },
+  {
+   "step": 3,
+   "probe": "2x2",
+   "model": "NLA",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 3,
+   "probe": "2x2",
+   "model": "NLAz",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 3,
+   "probe": "2x2",
+   "model": "NLAzp",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 3,
+   "probe": "2x2",
+   "model": "TATT",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 3,
+   "probe": "2x2",
+   "model": "TATTz",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 3,
+   "probe": "2x2",
+   "model": "TATTzp",
+   "fisher_nl": 0.8,
+   "fisher_limber": 0.8,
+   "min_nl": 0.8,
+   "min_limber": 0.8
+  },
+  {
+   "step": 3,
+   "probe": "3x2",
+   "model": "NLA",
+   "fisher_nl": 0.1,
+   "fisher_limber": 0.15,
+   "min_nl": 0.1,
+   "min_limber": 0.1
+  },
+  {
+   "step": 3,
+   "probe": "3x2",
+   "model": "NLAz",
+   "fisher_nl": 0.1,
+   "fisher_limber": 0.1,
+   "min_nl": 0.1,
+   "min_limber": 0.1
+  },
+  {
+   "step": 3,
+   "probe": "3x2",
+   "model": "NLAzp",
+   "fisher_nl": 0.35,
+   "fisher_limber": 0.35,
+   "min_nl": 0.35,
+   "min_limber": 0.35
+  },
+  {
+   "step": 3,
+   "probe": "3x2",
+   "model": "TATT",
+   "fisher_nl": 0.15,
+   "fisher_limber": 0.15,
+   "min_nl": 0.1,
+   "min_limber": 0.15
+  },
+  {
+   "step": 3,
+   "probe": "3x2",
+   "model": "TATTz",
+   "fisher_nl": 0.15,
+   "fisher_limber": 0.15,
+   "min_nl": 0.1,
+   "min_limber": 0.1
+  },
+  {
+   "step": 3,
+   "probe": "3x2",
+   "model": "TATTzp",
+   "fisher_nl": 0.4,
+   "fisher_limber": 0.4,
+   "min_nl": 0.4,
+   "min_limber": 0.4
+  }
+ ],
+ "about": "Last cut K0 with every FoB below 0.3 up to it, per step, probe and model: Fisher alone, and with the minimizer's FoB in place where a fit was checked; non-Limber (nl) and Limber. Written by notes/ladder_nonlimber/plots/make_figure_data.py."
+}

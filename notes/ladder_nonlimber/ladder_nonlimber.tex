@@ -1,0 +1,278 @@
+% The CAMB IA bias ladder rerun with non-Limber gamma_t and w (UA HPC Puma, run nonlimber_v1, 2026-12-19 and 20).
+% Build with assets/build_note.sh of the summary-notes skill.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage[section]{placeins}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+
+\newcommand{\hMpc}{\,h\,{\rm Mpc}^{-1}}
+
+% =====================================================================
+% Numbers
+% =====================================================================
+% Every number below comes from the merged results of the run, analysis/cut_validation/ladder_camb_nonlimber/
+% results/nonlimber_v1/merged/results_step{1,2,3}[_min].json (non-Limber, "nl"), against the Limber CAMB ladder,
+% analysis/cut_validation/ladder_camb/results_step{1,2,3}[_min].json ("L"), through the figure data in plots/.
+\newif\ifnumbersfinal
+\numbersfinaltrue
+\newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
+% fits and cost (merged/status.txt, logs/slurm/*.out; time ratio from state/fisher/done against jobs/fisher.tsv)
+\newcommand{\Nfisher}{308}
+\newcommand{\Nmin}{32}
+\newcommand{\CoreHfisher}{323}
+\newcommand{\CoreHmin}{227}
+\newcommand{\SlowMedian}{1.55}
+\newcommand{\SlowMax}{3.9}
+% data change against the Limber data, inside the 3x2pt cuts at K0 = 0.2 (ladder_camb_nonlimber/README.md)
+\newcommand{\DgtMax}{1.5\%}
+\newcommand{\DchiGt}{0.003}
+\newcommand{\DchiW}{5.8}
+\newcommand{\DchiIAgt}{0.018}
+% step 1 (plots/fob_step1, dfob_step1)
+\newcommand{\SoneTwoTwoFive}{0.22}
+\newcommand{\SoneTwoThree}{0.41}
+\newcommand{\SoneThreeTwo}{0.16}
+\newcommand{\SoneThreeTwoFive}{0.44}
+\newcommand{\SonedMax}{0.004}
+% step 2 (plots/fob_step2, dfob_step2)
+\newcommand{\StwoTwoMax}{0.22}
+\newcommand{\StwodTwo}{0.016}
+\newcommand{\StwodThree}{0.009}
+\newcommand{\StwoTATTzThree}{0.300}
+\newcommand{\StwoTATTzThreeL}{0.297}
+% step 3 (plots/fob_step3, dfob_step3)
+\newcommand{\SthreeTwoMax}{0.27}
+\newcommand{\SthreedThreeMax}{0.015}
+\newcommand{\SthreedThreeLow}{0.008}
+\newcommand{\SthreedTwoMax}{0.032}
+\newcommand{\SthreeNLAOneFive}{0.306}
+\newcommand{\SthreeNLAOneFiveL}{0.292}
+% minimizer (plots/min_check/data.json): MAP FoB nl, Fisher FoB nl, MAP FoB L
+\newcommand{\MinTATTOneFive}{0.307}\newcommand{\FisTATTOneFive}{0.278}\newcommand{\MinTATTOneFiveL}{0.282}
+\newcommand{\MinNLAOneFive}{0.352}\newcommand{\MinNLAOneFiveL}{0.326}
+\newcommand{\MinTATTzOneFive}{0.358}\newcommand{\FisTATTzOneFive}{0.297}\newcommand{\MinTATTzOneFiveL}{0.343}
+\newcommand{\MinTATTzTwo}{0.373}\newcommand{\MinTATTzTwoL}{0.356}
+\newcommand{\MinTATTzpFour}{0.290}\newcommand{\FisTATTzpFour}{0.299}
+\newcommand{\MinStwoTATTzThree}{0.320}\newcommand{\MinStwoTATTzThreeL}{0.317}
+\newcommand{\MinStwoNLAThree}{0.280}\newcommand{\FisStwoNLAThree}{0.304}
+\newcommand{\MinStwoTATTzpThreeFive}{0.280}\newcommand{\FisStwoTATTzpThreeFive}{0.303}
+\newcommand{\MinDiffLow}{$-0.028$}\newcommand{\MinDiffHigh}{0.061}
+\newcommand{\MinNLLlow}{$-0.014$}\newcommand{\MinNLLhigh}{0.026}
+\newcommand{\MinStartsOK}{27}
+\newcommand{\MinStartsWorst}{0.25}
+\newcommand{\MinChiNLL}{0.03}
+% checks of the Fisher fits (scratch check of the merged results against ladder_camb, logged in the session)
+\newcommand{\SigOmMedian}{2.4\%}\newcommand{\SigOmMax}{3.8\%}
+\newcommand{\DchiRefMax}{0.06}
+\newcommand{\NetaTwo}{17}\newcommand{\NetaTwoL}{19}
+\newcommand{\NetaThree}{18}\newcommand{\NetaThreeL}{19}
+\newcommand{\NestTwo}{0.012}
+\newcommand{\NestSixA}{1.676}\newcommand{\NestSixB}{1.590}\newcommand{\NestSixL}{1.581}
+\newcommand{\NestEightA}{2.375}\newcommand{\NestEightB}{2.279}\newcommand{\NestEightL}{2.267}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE The IA bias ladder with non-Limber $\gamma_t$ and $w$\par}
+  \vspace{4pt}
+  {\large Roman 2x2pt and 3x2pt, CAMB, FLAMINGO truth with E and B modes\par}
+  \vspace{4pt}
+  {Yijie Zhu (with Claude), 2026-12-20\par}
+\end{center}
+
+\section*{Summary}
+
+\textbf{Question.} Do the scale cuts of the CAMB IA bias ladder (note \texttt{ladder\_camb}) change when
+galaxy-galaxy lensing $\gamma_t$ and clustering $w$ are computed without the Limber approximation?
+
+\textbf{Answer.} One limit changes. With the minimizer, step-3 3x2pt TATT drops from $K_0 = 0.15$ to 0.1: its FoB at 0.15
+becomes \MinTATTOneFive\ (Limber \MinTATTOneFiveL). Every other limit, Fisher with the minimizer checks, is unchanged
+(Table~\ref{tab:limits}). Non-Limber moves the Fisher FoB by at most \SonedMax\ in step 1, \StwodTwo\ in step 2 and
+\SthreedTwoMax\ in step 3. In step-3 3x2pt it raises the FoB of every model by about 0.01 at every cut from 0.15 to 0.3.
+
+\textbf{Method.} Each of the \Nfisher\ Fisher fits and \Nmin\ minimizer fits of the ladder that use $\gamma_t$ or $w$ is
+rerun with \texttt{fisher\_minimize.py --nonlimber}. Every other model, cut, prior, start and flag is unchanged. The data
+are recomputed with non-Limber galaxy terms. Cosmic shear has no non-Limber option in cosmolike, so its fits are the
+Limber ones and are not repeated here. The runs used one Puma node of the UA HPC: \CoreHfisher\ core-hours for the Fisher
+fits and \CoreHmin\ for the minimizers.
+
+\textbf{Checks.} All \Nfisher\ Fisher and \Nmin\ minimizer fits finished. The parameters at a prior bound are the ones
+of the Limber run (TATT's $\eta_2$, $b_2$ of lens bin 8 in step 3). One check fails: in step-3 2x2pt, the reference fit of
+NLAzp at $K_0 = 0.6$ and 0.8 stops 0.1 above NLAz, the model nested in it. That raises the NLAzp FoB by up to
+\SthreedTwoMax, far below 0.3.
+
+\section{Fiducial setup}
+
+\begin{itemize}
+\item Everything as in note \texttt{ladder\_camb}: Roman, 8 source and 8 lens bins, CAMB (accuracy boost 2) and
+cosmolike (accuracy boost 2.5), the example1 Gaussian covariance, CMB prior, $m = 0$ fixed, source photo-$z$ shifts
+with $\mathcal N(0, 0.002)$ priors, $b_1$ free in $[0.4, 4]$, step 3 with $b_2$ free per lens bin in $[-5, 5]$.
+\item Cuts: $\gamma_t$ at $K_0$ (2x2pt) or 0.2 (3x2pt), $\xi_\pm$ at $K_0$ (3x2pt), $w$ at 0.2, lens bin 8 at 0.15;
+$K_0 = 0.05$ to 0.8.
+\item Non-Limber: cosmolike's \texttt{adopt\_limber\_gs} $=$ \texttt{adopt\_limber\_gg} $= 0$. Below $\ell = 150$ the
+angular spectra of $\gamma_t$ and $w$ are $C^{\rm FFTLog}(P_{\rm lin}) + C^{\rm Limber}(P_{\rm NL}) - C^{\rm Limber}(P_{\rm lin})$;
+above, Limber. $\xi_\pm$ stays Limber. This applies in the data and in every model evaluation.
+\item Data: step 1 (cosmolike's TATT) and the galaxy part of steps 2 and 3 are recomputed non-Limber. The FLAMINGO IA part
+of $\gamma_t$ stays as projected with Limber, because cosmolike projects the simulation's IA tables only with Limber.
+For NLA at the truth's amplitude the non-Limber IA term is $\Delta\chi^2 = \DchiIAgt$ inside the 3x2pt cuts at $K_0 = 0.2$.
+Against the Limber data, inside the same cuts, $\gamma_t$ changes by at most \DgtMax\ ($\Delta\chi^2 = \DchiGt$) and $w$ by
+$\Delta\chi^2 = \DchiW$, almost all from its largest angles, where $w$ passes through zero.
+\item B modes enter only $\xi_\pm$, so the II B mode of the truth and TATT's own B mode are the same as in the Limber run.
+\item FoB $= \max(|\mu_{\Omega_m}|, |\mu_{S_8}|)$, the shift in units of the posterior $\sigma$; reference 0.3.
+TATT uses the fit with extra reference starts (\texttt{--extra-starts}), as in note \texttt{ladder\_camb}.
+\end{itemize}
+
+\section{The scale cuts}
+
+\begin{table}[!htb]
+\centering
+\caption{Last $K_0$ [$h\,{\rm Mpc}^{-1}$] below FoB $= 0.3$ in 3x2pt, Fisher with the minimizer's FoB wherever a fit was checked;
+Fisher alone in parentheses where it differs. 2x2pt stays below 0.3 at every cut in steps 2 and 3. Bold: the one change.}
+\label{tab:limits}
+\begin{tabular}{lcccc}
+\toprule
+ & \multicolumn{2}{c}{step 2} & \multicolumn{2}{c}{step 3} \\
+model & Limber & non-Limber & Limber & non-Limber \\
+\midrule
+NLA    & 0.3 (0.25) & 0.3 (0.25) & 0.1 (0.15) & 0.1 \\
+NLAz   & 0.15       & 0.15       & 0.1        & 0.1 \\
+NLAzp  & 0.35       & 0.35       & 0.35       & 0.35 \\
+TATT   & 0.35       & 0.35       & 0.15       & \textbf{0.1} (0.15) \\
+TATTz  & 0.25 (0.3) & 0.25       & 0.1 (0.15) & 0.1 (0.15) \\
+TATTzp & 0.35 (0.3) & 0.35 (0.3) & 0.4        & 0.4 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Two Fisher limits move by one grid step without changing the final limit: step-2 TATTz, whose FoB at $K_0 = 0.3$ goes from
+\StwoTATTzThreeL\ to \StwoTATTzThree, and step-3 NLA, from \SthreeNLAOneFiveL\ to \SthreeNLAOneFive\ at 0.15. The
+minimizer had already put both above 0.3 in the Limber run. Every first cut above a limit with a Fisher FoB below 0.31 has
+a minimizer check.
+
+\section{Step 1: TATT data}
+
+TATT recovers its own data: FoB $< 10^{-6}$ at every cut. NLA crosses 0.3 between $K_0 = 0.25$ (\SoneTwoTwoFive) and 0.3
+(\SoneTwoThree) in 2x2pt, and between 0.2 (\SoneThreeTwo) and 0.25 (\SoneThreeTwoFive) in 3x2pt, as with Limber
+(Figure~\ref{fig:fobone}). Non-Limber changes every FoB by at most \SonedMax: data and model change together, and the
+TATT data carry no simulated IA part.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.48\textwidth]{plots/fob_step1/fob_step1.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{plots/dfob_step1/dfob_step1.pdf}
+\caption{Step 1. Left: FoB of NLA and TATT on the TATT data with non-Limber $\gamma_t$ and $w$, against the cut $K_0$ of the
+varied probe. Right: FoB with non-Limber minus FoB with Limber (note \texttt{ladder\_camb}). Dotted: 0.3 (left) and 0 (right).}
+\label{fig:fobone}
+\end{figure}
+
+\section{Step 2: FLAMINGO IA with linear bias}
+
+In 2x2pt every model stays below 0.3 at every cut (at most \StwoTwoMax). In 3x2pt the limits are those of the Limber run
+(Table~\ref{tab:limits}). Non-Limber moves the FoB by at most \StwodTwo\ in 2x2pt (TATT at $K_0 = 0.15$, downward) and
+\StwodThree\ in 3x2pt, with no common sign (Figure~\ref{fig:fobtwo}).
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.48\textwidth]{plots/fob_step2/fob_step2.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{plots/dfob_step2/dfob_step2.pdf}
+\caption{Step 2. Left: FoB of the six models on the FLAMINGO IA data with linear bias, non-Limber $\gamma_t$ and $w$, against
+the cut $K_0$ of the varied probe. Right: FoB with non-Limber minus FoB with Limber. Dotted: 0.3 (left) and 0 (right).}
+\label{fig:fobtwo}
+\end{figure}
+
+\section{Step 3: FLAMINGO IA with nonlinear galaxy bias}
+
+In 2x2pt every model stays below 0.3 at every cut (at most \SthreeTwoMax). In 3x2pt non-Limber raises the FoB of every
+model by \SthreedThreeLow\ to \SthreedThreeMax\ at every cut from $K_0 = 0.15$ to 0.3 (to 0.35 for all but NLAzp and TATTzp) and
+changes it by at most 0.004 at the larger cuts (Figure~\ref{fig:fobthree}).
+That moves NLA's Fisher limit from 0.15 to 0.1 (\SthreeNLAOneFive\ at 0.15). With the minimizer three models are above
+0.3 at $K_0 = 0.15$: NLA (\MinNLAOneFive, Limber \MinNLAOneFiveL), TATTz (\MinTATTzOneFive, Limber \MinTATTzOneFiveL) and now
+TATT (\MinTATTOneFive\ against a Fisher \FisTATTOneFive; Limber \MinTATTOneFiveL). NLA, NLAz, TATT and TATTz therefore stop at
+0.1, NLAzp at 0.35 and TATTzp at 0.4 (minimizer \MinTATTzpFour, Fisher \FisTATTzpFour).
+
+The 2x2pt increase of NLAzp at $K_0 = 0.6$ (\SthreedTwoMax) is the failed reference fit described in
+the appendix ``Checks of the fits''. It is not an effect of non-Limber.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.48\textwidth]{plots/fob_step3/fob_step3.pdf}\hfill
+\includegraphics[width=0.48\textwidth]{plots/dfob_step3/dfob_step3.pdf}
+\caption{Step 3. Left: FoB of the six models on the FLAMINGO IA data with nonlinear galaxy bias, non-Limber $\gamma_t$ and
+$w$, against the cut $K_0$ of the varied probe. Right: FoB with non-Limber minus FoB with Limber. Dotted: 0.3 (left) and 0 (right).}
+\label{fig:fobthree}
+\end{figure}
+
+\section{Minimizer against Fisher}
+
+The \Nmin\ minimizer fits are the non-cosmic-shear fits the Limber ladder checked: the limits and the first cuts above
+them. The minimizer FoB differs from the Fisher FoB by \MinDiffLow\ to +\MinDiffHigh, with the largest gaps in step-3
+3x2pt at $K_0 = 0.15$ and 0.2 (Figure~\ref{fig:mincheck}), as with Limber. It differs from the Limber minimizer FoB of
+the same fit by \MinNLLlow\ to +\MinNLLhigh. Three verdicts differ from Fisher alone, all three as with Limber: the
+minimizer lowers step-2 NLA at 0.3 (\FisStwoNLAThree\ to \MinStwoNLAThree) and TATTzp at 0.35 (\FisStwoTATTzpThreeFive\ to
+\MinStwoTATTzpThreeFive) below 0.3, and raises step-3 TATTz at 0.15 (\FisTATTzOneFive\ to \MinTATTzOneFive) above it.
+Step-3 TATT at 0.15 is the fourth, new with non-Limber.
+
+\begin{figure}[!htb]
+\centering
+\includegraphics[width=0.6\textwidth]{plots/min_check/min_check.pdf}
+\caption{FoB of the bounded minimizer (filled) against the linear Fisher shift (open), non-Limber, for the \Nmin\ checked
+fits. Each row gives the step, the probe, the model and $K_0$. Dotted: 0.3.}
+\label{fig:mincheck}
+\end{figure}
+
+\appendix
+\section{Checks of the fits}
+\begin{itemize}
+\item \textbf{Failed: nesting in step-3 2x2pt.} NLAz is NLAzp with its power law held flat, so NLAzp's reference
+$\chi^2$ cannot be higher. At $K_0 = 0.6$ and 0.8 it is: \NestSixA\ against \NestSixB, and \NestEightA\ against
+\NestEightB. The Limber reference of NLAzp reached \NestSixL\ and \NestEightL. The reference fit stopped early, and the
+Fisher step is taken from that point. The minimizer at 0.8 starts there too and ends at the Limber minimizer's $\chi^2$,
+with FoB 0.21 against the Fisher 0.21. In step-2 2x2pt at 0.6 NLAzp is \NestTwo\ above NLAz. Every other nested pair
+(NLA in NLAzp, NLAzp in TATTzp, NLA in TATT, NLAz in TATTz, TATTz in TATTzp, TATT in TATTzp) is in order.
+\item Reference $\chi^2$: within \DchiRefMax\ of the Limber fit everywhere except the two NLAzp fits above. The data
+change, so the two need not agree exactly.
+\item Posterior width: $\sigma(\Omega_m)$ falls by \SigOmMedian\ (median, at most \SigOmMax); $\sigma(S_8)$ is unchanged
+(median within 0.6\%).
+\item Prior bounds, the same parameters as with Limber. TATT's $\eta_2$ is at $+5$ in \NetaTwo\ of 22 fits in step 2
+(\NetaTwoL\ with Limber) and \NetaThree\ of 22 in step 3 (\NetaThreeL). $b_2$ of lens bin 8 is at $+5$ in all 132
+step-3 reference fits. The minimizers free the cosmology and end inside its bounds. TATTzp's power-law index of $A_2$
+and $A_2$ of source bin 1 of TATTz sit at their bounds in a few fits, as with Limber. In 2x2pt, source bin 1 lies in front
+of every lens and its IA parameters are unconstrained, so their values there mean nothing.
+\item Minimizer starts: in \MinStartsOK\ of 32 fits the three starts agree within $\Delta\chi^2 = 0.01$. In the other five
+one start stops higher, by up to \MinStartsWorst; the best start then agrees with the Limber minimizer's $\chi^2$ within
+\MinChiNLL. One best start (step-3 2x2pt TATTzp at 0.8) hit the cap of 60 evaluations, and the other two reach its
+$\chi^2$ within 0.002. The cosmology at every minimum stays within $\Omega_m = 0.303$ to 0.307.
+\item Within each minimizer fit, the linear Fisher shift equals the separate Fisher run exactly.
+\item Run time: a non-Limber Fisher fit took \SlowMedian\ times its Limber time (median; at most \SlowMax, step-3 2x2pt TATT and TATTzp).
+\end{itemize}
+
+\section{Where the code is}
+In \texttt{analysis/cut\_validation/ladder\_camb\_nonlimber} (see its \texttt{README.md}):
+\begin{itemize}
+\item data: \texttt{make\_data\_nonlimber.py}, tests \texttt{test\_nonlimber.py};
+\item jobs: \texttt{make\_jobs\_nonlimber.py}, the lists \texttt{jobs/fisher.tsv} and \texttt{jobs/min.tsv};
+\item cluster: \texttt{hpc/} (\texttt{config.sh}, \texttt{submit.sh}, \texttt{run\_queue.sh}, \texttt{merge\_results.py},
+\texttt{preflight.py}, \texttt{ladder\_nonlimber\_min.slurm});
+\item the fitter: \texttt{../fisher\_minimize.py --camb --nonlimber}.
+\end{itemize}
+Results copied from Puma to \texttt{results/nonlimber\_v1/}; figures in \texttt{notes/ladder\_nonlimber/plots}
+(\texttt{make\_figure\_data.py}, which also writes \texttt{limits.json}).
+
+\section{Open issues}
+\begin{itemize}
+\item The FLAMINGO IA part of the data's $\gamma_t$ is Limber, while the models' IA is non-Limber. For NLA the difference
+is $\Delta\chi^2 = \DchiIAgt$ inside the 3x2pt cuts at $K_0 = 0.2$; it is not added to the data.
+\item The step-3 2x2pt NLAzp reference fits at $K_0 = 0.6$ and 0.8 stop above NLAz. They are not refitted.
+\item Why non-Limber raises the step-3 3x2pt FoB by about 0.01 from $K_0 = 0.15$ to 0.3, but not the step-2 one, is not traced.
+\item Step-3 3x2pt TATT at $K_0 = 0.15$ sits close to 0.3 in both runs (\MinTATTOneFive\ and \MinTATTOneFiveL). Which side of 0.3 it falls on depends on this
+choice of projection, so its limit is not robust.
+\end{itemize}
+
+\end{document}
