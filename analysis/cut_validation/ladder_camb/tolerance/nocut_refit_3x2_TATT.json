@@ -1,0 +1,41 @@
+{
+ "about": "Does the no-cut budget (tol_nocut_band.py) hold in a real fit? The data are the fit's own model at its\nno-cut reference plus an IA error drawn from the budget (nocut_draws.npz), so the only bias is that\nerror. All parameters are refitted by Gauss-Newton, the Jacobian recomputed at every step, and the shift\nis compared with the linear one, M err. Also the rms shift of 400 draws through a map rebuilt with half\nthe derivative steps (\"half\").\nWrites tolerance/nocut_refit_<probe>_<model>.json.\n\n    bash ../gbias_ia_test/cocoa_python.sh $PWD/tol_nocut_refit.py probe model ndraws [half]\n",
+ "rms": [
+  0.12507529935518563,
+  0.2819934216377645
+ ],
+ "refits": [
+  {
+   "mu": [
+    -0.14671686927628177,
+    -0.30291073023945886
+   ],
+   "lin": [
+    -0.12717459381014828,
+    -0.12737576446364207
+   ],
+   "step": 0.16675868306829453,
+   "chi2": 51.56282489682569
+  },
+  {
+   "mu": [
+    0.11043566396442081,
+    0.2012117162007252
+   ],
+   "lin": [
+    0.07187751450691221,
+    0.2747380731996802
+   ],
+   "step": 0.06852403278199898,
+   "chi2": 212.73794498313055
+  }
+ ],
+ "rms_half": [
+  0.13096441434078118,
+  0.2741201997477294
+ ],
+ "half_diff": [
+  0.01670188977126703,
+  0.02039652212138448
+ ]
+}

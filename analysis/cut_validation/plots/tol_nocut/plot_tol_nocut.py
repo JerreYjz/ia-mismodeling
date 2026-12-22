@@ -1,22 +1,18 @@
-"""Redraw ks01_spline_band.pdf and .png from data.json alone.
+"""Redraw tol_nocut.pdf and .png from data.json alone.
 
-The spline error band of spline_band (error-budget note) on the step-2 ladder
-setup: the data-stitch truth (k_s = 0.1, direct P_dI, E+B II with the Cm
-taper), CAMB, every parameter free with the Delta z and CMB priors (the NLA
-fit's Fisher), cosmic shear with no scale cut. Cardinal spline basis, nodes
-0.2 to 2 h/Mpc, drawn as in Figure 1 of Miranda, Hu & Dvorkin (2015): every
-spline coefficient wrong at once, independently, each with an rms
-proportional to its own one-node tolerance, all scaled until the rms shift
-of Omega_m or S8 is 0.3 sigma; the bands hold 68% (light) and 95% (dark) of
-the resulting errors delta(k), 3 nodes per decade (dots on the zero line); a
-II error acts on E and B together. Lines: the error of NLA (orange squares)
-and TATT (blue circles) fitted to the truth at the fiducial cosmology without
-a cut, mean over 0.2 <= z <= 2 (line with markers) and range (thin lines);
-II: the E mode against the whole II truth, compact pairs included (they
-exceed the distinct-pair E above k ~ 0.4, and neither model has them).
-Panels: GI and II. Errors beyond 30% run off.
+The error budget of P_dI and P_II inside the production cuts (K0 = 0.35
+h/Mpc; step-2 ladder truth, CAMB, every parameter refitted). Both spectra are
+wrong at every k and z at once, by random errors with this rms that are an
+amplitude at each z on linear scales: light, the larger rms shift of Omega_m
+and S8 is 0.3 sigma; dark, both shifts stay below 0.3 sigma in 95% of draws.
+The mean of the NLA and TATT bands is drawn, above k = 0.2 h/Mpc its lower
+envelope (the sharp angular cuts make it ring there). Lines: the errors of the fitted
+NLA (orange squares) and TATT (blue circles), mean over z weighted by the
+sensitivity (thick) and range over 0.6 <= z <= 3 (thin). Rows: P_dI, P_II (E
+mode, distinct pairs). Columns: cosmic shear, 3x2pt. Errors beyond 45% run
+off.
 
-Run from any folder: python plot_ks01_spline_band.py
+Run from any folder: python plot_tol_nocut.py
 """
 import json
 import os
@@ -25,7 +21,6 @@ import matplotlib
 matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 import numpy as np
-from matplotlib.legend_handler import HandlerTuple
 from matplotlib.lines import Line2D
 from matplotlib.patches import Patch
 
@@ -209,57 +204,51 @@ def shared_ylabel(fig, axes, text, pad_pt=4.0, fontsize=11):
                     fontsize=fontsize)
 
 
-TRUTH = 'DS'
-PANELS = (('GI', 'GI'), ('II', 'II'))
 C68, C95 = '0.80', '0.55'
-YMAX = 30.0
-# opacity of the shaded redshift range of each model
-RANGE_ALPHA = 0.18
+YMAX = 40.0
+PROBES = (('cs', 'cosmic shear, no cut'), ('3x2', r'3$\times$2pt, no cut'))
+ROWS = (('P_dI', r'$P_{\delta\rm I}$'), ('P_II', r'$P_{\rm II}$'))
 
 
 def draw(data):
-    k = as_array(data['k'])
-    km = as_array(data['k_models'])
-    T = data['truths'][TRUTH]['none']
-    M = data['models'][TRUTH]
-    fig, axes = plt.subplots(len(PANELS), 1, figsize=(WIDTH, 1.55*len(PANELS)), sharex=True, sharey=True,
-                             gridspec_kw={'hspace': 0.06})
-    for ax, (X, name) in zip(axes, PANELS):
-        b3 = 100*as_array(T['3'][X]['b68'])
-        ax.fill_between(k, -1.96*b3, 1.96*b3, color=C95, lw=0, zorder=1)
-        ax.fill_between(k, -b3, b3, color=C68, lw=0, zorder=2)
-        ax.axhline(0.0, **THRESHOLD_STYLE)
-        ax.plot(data['nodes']['3'], [0.0]*len(data['nodes']['3']), ls='none', marker='o', ms=3.0,
-                color='0.0', zorder=6)
-        for m in ('NLA', 'TATT'):
-            st = MODEL_STYLE[m]
-            e = M[m][X]
-            ax.plot(km, 100*as_array(e['mean']), color=st['color'], lw=st['lw'], marker=st['marker'],
-                    ms=MARKER_SIZE, markevery=6, zorder=5)
-            for edge in ('lo', 'hi'):      # the range over z: thin lines in the model's color
-                ax.plot(km, 100*as_array(e[edge]), color=st['color'], lw=0.6, zorder=4)
-        ax.set_xscale('log')
-        ax.set_xlim(0.1, 4)
-        ax.set_ylim(-YMAX, YMAX)
-        ax.set_yticks([-20, -10, 0, 10, 20])
-        ax.set_yticklabels(['-20%', '-10%', '0', '10%', '20%'], fontsize=9)
-        ax.grid(False, axis='x')
-        ax.yaxis.set_label_position('right')
-        ax.set_ylabel(name, rotation=0, fontsize=10, labelpad=10, va='center')
-    axes[-1].set_xlabel(r'$k\ [h\,{\rm Mpc}^{-1}]$')
-    axes[-1].set_xticks([0.1, 0.2, 0.5, 1, 2])
-    axes[-1].set_xticklabels(['0.1', '0.2', '0.5', '1', '2'])
-    handles = [Patch(color=C68), Patch(color=C95)]
-    for m in ('NLA', 'TATT'):
-        st = MODEL_STYLE[m]
-        handles.append(Line2D([], [], color=st['color'], lw=st['lw'], marker=st['marker'], ms=MARKER_SIZE))
-    labels = ['budget 68%', 'budget 95%', 'NLA error (mean, range over $z$)',
-              'TATT error (mean, range over $z$)']
-    leg = axes[0].legend(handles, labels, loc='lower left', bbox_to_anchor=(-0.02, 1.02), ncol=2,
-                         frameon=False, borderaxespad=0.0, fontsize=7.5, columnspacing=1.0,
-                         handler_map={tuple: HandlerTuple(ndivide=None, pad=0.0)})
-    check_clear(fig, list(axes), [leg])
-    shared_ylabel(fig, list(axes), r'fractional error')
+    k, ke = as_array(data['k']), as_array(data['k_err'])
+    probes = [q for q in PROBES if q[0] in data['probes']]
+    n = len(probes)
+    fig, axes = plt.subplots(2, n, figsize=(6.4 if n == 2 else 3.7, 3.7), sharex=True, sharey=True, squeeze=False,
+                             gridspec_kw={'hspace': 0.06, 'wspace': 0.05})
+    for j, (p, title) in enumerate(probes):
+        d = data['probes'][p]
+        for i, (X, name) in enumerate(ROWS):
+            ax = axes[i, j]
+            b = 100*as_array(d['band'][X])
+            ax.fill_between(k, -1.96*b, 1.96*b, color=C95, lw=0, zorder=1)
+            ax.fill_between(k, -b, b, color=C68, lw=0, zorder=2)
+            ax.axhline(0.0, **THRESHOLD_STYLE)
+            for m in ('NLA', 'TATT'):
+                st, e = MODEL_STYLE[m], d['errors'][m][X]
+                ax.plot(ke, 100*as_array(e['mean']), color=st['color'], lw=st['lw'], marker=st['marker'],
+                        ms=MARKER_SIZE, markevery=2, zorder=5)
+                for edge in ('lo', 'hi'):
+                    ax.plot(ke, 100*as_array(e[edge]), color=st['color'], lw=0.6, zorder=4)
+            ax.set_xscale('log')
+            ax.set_xlim(0.01, 10)
+            ax.set_ylim(-YMAX, YMAX)
+            ax.set_yticks([-30, -15, 0, 15, 30])
+            ax.set_yticklabels(['-30%', '-15%', '0', '15%', '30%'], fontsize=9)
+            ax.grid(False, axis='x')
+            if j == n - 1:
+                ax.yaxis.set_label_position('right')
+                ax.set_ylabel(name, fontsize=12, labelpad=12, rotation=0, va='center')
+        axes[0, j].text(0.03, 0.95, title, transform=axes[0, j].transAxes, ha='left', va='top', fontsize=10)
+        axes[1, j].set_xlabel(r'$k\ [h\,{\rm Mpc}^{-1}]$')
+    axes[1, 0].set_xticks([0.01, 0.1, 1])
+    axes[1, 0].set_xticklabels(['0.01', '0.1', '1'])
+    handles = [Patch(color=C68), Patch(color=C95)] + [Line2D([], [], color=MODEL_STYLE[m]['color'], lw=MODEL_STYLE[m]['lw'],
+                                                             marker=MODEL_STYLE[m]['marker'], ms=MARKER_SIZE) for m in ('NLA', 'TATT')]
+    leg = axes[0, 0].legend(handles, ['budget 68%', 'budget 95%', 'NLA error', 'TATT error'], loc='lower left',
+                            bbox_to_anchor=(0.0, 1.03), ncol=2*n, frameon=False, borderaxespad=0.0, fontsize=9, columnspacing=1.4)
+    check_clear(fig, list(axes.ravel()), [leg])
+    shared_ylabel(fig, list(axes[:, 0]), 'fractional error')
     return fig
 
 

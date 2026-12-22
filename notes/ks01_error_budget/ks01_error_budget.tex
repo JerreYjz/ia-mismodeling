@@ -15,7 +15,8 @@
 \newcommand{\hMpc}{\,h\,{\rm Mpc}^{-1}}
 \newcommand{\Mpch}{\,{\rm Mpc}/h}
 \newcommand{\Om}{\Omega_{\rm m}}
-\newcommand{\PEE}{P_{EE}}
+\newcommand{\PdI}{P_{\delta{\rm I}}}
+\newcommand{\PII}{P_{\rm II}}
 
 % =====================================================================
 % Numbers
@@ -27,7 +28,9 @@
 %   - the compact pairs shift no fit by more than \CPsumMax and carry most of each large II piece.
 %   - without them the largest II piece of any fit is \RestMax (NLA, cosmic shear, K0 = 0.4).
 %   - cosmic shear: NLA above 0.3 from K0 = 0.4, TATT at no cut; 3x2pt: NLA from 0.3, TATT from 0.4.
-%   - the mean GI and II errors of both models are outside the 95% band at k = 0.2 and 1.
+%   - the mean II errors of both models are outside the 95% band at k = 0.1, 0.3 and 1, in both probes;
+%     the mean GI errors in cosmic shear are outside it for both models at 0.32 and 1.
+%   - NLA's mean GI error in 3x2pt stays inside the 95% band up to k = 1.
 %   - the no-cut fits are not acceptable fits.
 \newif\ifnumbersfinal
 \numbersfinaltrue
@@ -69,19 +72,36 @@
 % 1/(1 + cp_ratio) - 1: the II error of a model equal to the E mode without compact pairs
 \newcommand{\Idealtwo}{\refresh{$-22$ to $-26$\%}}
 \newcommand{\Idealone}{\refresh{$-79$ to $-82$\%}}
-% band.n3: band_sigma_i at the nodes 0.2, 0.43, 0.93, 2.0
-\newcommand{\BandGI}{\refresh{1.9, 2.4, 5.0 and 2.3\%}}
-\newcommand{\BandII}{\refresh{2.0, 12, 4.9 and 19\%}}
-% band.errors, mean over z, k = 0.2 and 1
-\newcommand{\GINtwo}{\refresh{$+5.6$\%}}  \newcommand{\GINone}{\refresh{$+28$\%}}
-\newcommand{\GITtwo}{\refresh{$-8.7$\%}}  \newcommand{\GITone}{\refresh{$+23$\%}}
-\newcommand{\IINtwo}{\refresh{$-21$\%}}   \newcommand{\IINone}{\refresh{$-65$\%}}
-\newcommand{\IITtwo}{\refresh{$-22$\%}}   \newcommand{\IITone}{\refresh{$-53$\%}}
-% nocut: chi2 of the reference fits and the linear shifts (Omega_m, S8)
+% budget.<probe>.band: rms error in percent at k = 0.1, 0.3, 1, 3; min to max over 0.01 <= k <= 3
+\newcommand{\BcsGI}{\refresh{1.6 to 2.2\%}}
+\newcommand{\BcsIIlow}{\refresh{1.9 to 2.4\%}}   \newcommand{\BcsIIone}{\refresh{4.2\%}}  \newcommand{\BcsIIthree}{\refresh{7.5\%}}
+\newcommand{\BthGI}{\refresh{2.4 to 3.4\%}}
+\newcommand{\BthIIlow}{\refresh{3.9 to 4.4\%}}   \newcommand{\BthIIone}{\refresh{8.4\%}}  \newcommand{\BthIIthree}{\refresh{22\%}}
+% budget.<probe>.range: the band over the other error models divided by the band
+\newcommand{\RanCs}{\refresh{$-18$ to $+33$\%}}   \newcommand{\RanTh}{\refresh{$-32$ to $+48$\%}}
+% budget.<probe>.pass: fraction of draws with both shifts below 0.3
+\newcommand{\PassAll}{\refresh{64 to 69\%}}
+% budget.measured: correlations of the model errors
+\newcommand{\KNL}{\refresh{0.037}}  \newcommand{\LuV}{\refresh{0.41}}  \newcommand{\aV}{\refresh{0.33}}  \newcommand{\rhoV}{\refresh{0.69}}
+\newcommand{\LzV}{\refresh{0.23}}   \newcommand{\LzM}{\refresh{0.11}}
+% budget.errors.<probe>.<model>, mean over z, nodes k = 0.316 and 1
+\newcommand{\GINcst}{\refresh{$+7.5$\%}}  \newcommand{\GINcso}{\refresh{$+23$\%}}
+\newcommand{\GITcst}{\refresh{$-5.8$\%}}  \newcommand{\GITcso}{\refresh{$+21$\%}}
+\newcommand{\IINcst}{\refresh{$-34$\%}}   \newcommand{\IINcso}{\refresh{$-67$\%}}
+\newcommand{\IITcst}{\refresh{$-32$\%}}   \newcommand{\IITcso}{\refresh{$-56$\%}}
+\newcommand{\GINthrange}{\refresh{$-50$ to $+32$\%}}
+% budget.<probe>.refits: largest |refit - linear|, last iteration; rms_half against rms, half_diff
+\newcommand{\RefitCs}{\refresh{0.04}}  \newcommand{\RefitTh}{\refresh{0.18}}
+\newcommand{\HalfBand}{\refresh{3\%}}  \newcommand{\HalfOne}{\refresh{0.02}}
+% nocut: chi2 of the reference fits and the linear shifts (Omega_m, S8), cosmic shear, then 3x2pt
 \newcommand{\ChiN}{\refresh{1030}}
 \newcommand{\ChiT}{\refresh{803}}
+\newcommand{\ChiNth}{\refresh{1387}}
+\newcommand{\ChiTth}{\refresh{986}}
 \newcommand{\MuN}{\refresh{(3.5, 0.6)}}
 \newcommand{\MuT}{\refresh{(8.5, 4.1)}}
+\newcommand{\MuNth}{\refresh{(0.2, 2.2)}}
+\newcommand{\MuTth}{\refresh{(1.2, 0.9)}}
 % nocut.ref: IA parameters
 \newcommand{\RefN}{\refresh{$A_1 = 3.82$, $\eta_1 = 0.50$}}
 \newcommand{\RefT}{\refresh{$A_1 = 3.97$, $\eta_1 = 0.46$, $A_2 = -1.27$, $\eta_2 = -1.27$, $b_{\rm TA} = 0.12$}}
@@ -107,15 +127,17 @@
 \label{sec:summary}
 
 \paragraph{The questions.}
-How accurate must the GI and II power spectra be, scale by scale, to keep $\Om$ and $S_8$ within
-$0.3\sigma$? And when a fit does stay within $0.3\sigma$, is that because the IA model is accurate, or
+Before any scale cut, how accurate must the GI spectrum $\PdI$ and the II spectrum $\PII$ be, scale by scale,
+to keep $\Om$ and $S_8$ within $0.3\sigma$? And when a fit does stay within $0.3\sigma$, is that because the IA model is accurate, or
 because errors from different scales cancel?
 
 \paragraph{The answers.}
 \begin{itemize}
-  \item \emph{Budget} (Figure~\ref{fig:band}). With no scale cut, the spectra must be known to about 2\%
-  near $k = 0.2\hMpc$, and GI to 5\% or better up to $2\hMpc$. At $k = 0.2$ and $1\hMpc$ the mean
-  errors of NLA and TATT are at least about three times larger than this in GI, and ten times in II.
+  \item \emph{Budget} (Figure~\ref{fig:band}). In cosmic shear with no scale cut, $\PdI$ must be known to
+  about 2\% rms at every $k$ from 0.01 to $3\hMpc$. $\PII$ must be known to about 2\% up to $0.3\hMpc$ and to
+  \BcsIIone{} at $1\hMpc$. In 3x2pt the numbers are \BthGI{} for $\PdI$, and about 4\% and \BthIIone{} for $\PII$.
+  NLA and TATT miss $\PII$ by 30\% or more from $0.3\hMpc$, and in cosmic shear they miss $\PdI$ by about 20\% at
+  $1\hMpc$. This is why the fits need scale cuts.
   \item \emph{Cancellation} (Figure~\ref{fig:cancel}). Split by $k$, the II error shows pieces of up to
   $\MaxAllNcs\sigma$ in cosmic shear that largely cancel. Most of this is not a cancellation of model
   errors. It comes from the compact pairs (galaxies closer than $2\Mpch$), which have almost no
@@ -124,17 +146,20 @@ because errors from different scales cancel?
 \end{itemize}
 
 \paragraph{Limits.}
-The budget describes cosmic shear with no cut, where neither model is an acceptable fit
-($\chi^2 = \ChiN$ for NLA and $\ChiT$ for TATT, against noise-free data). Its band is a local, linear
-tolerance around the NLA fit, not the expected bias of either model. All shifts in this memo are
-linear (Fisher) shifts.
+The budget is computed with every data point, where neither model is an acceptable fit ($\chi^2 = \ChiN$ for
+NLA and $\ChiT$ for TATT in cosmic shear, against noise-free data). It is a linear tolerance around those fits, not the
+expected bias of either model. It depends on how errors at different scales and redshifts are assumed to be
+related, by \RanCs{} in cosmic shear and \RanTh{} in 3x2pt.
+Full refits confirm the linear shifts in cosmic shear but not in 3x2pt (Appendix~\ref{sec:checks}), where the budget is
+only indicative.
+All shifts in this memo are linear (Fisher) shifts unless stated.
 
 \section{Setup}
 \label{sec:setup}
 
 \paragraph{Truth.}
-FLAMINGO L1\_m8 intrinsic alignments at 13 snapshots from $z = 0$ to 4. GI is the direct cross
-spectrum of dark matter and galaxy shapes. II has E and B modes, using variant Cm of the previous
+FLAMINGO L1\_m8 intrinsic alignments at 13 snapshots from $z = 0$ to 4. GI ($\PdI$) is the direct cross
+spectrum of dark matter and galaxy shapes. II ($\PII$) has E and B modes, using variant Cm of the previous
 memo (\texttt{notes/ii\_truth\_choice}): same-host pairs counted directly, plus a smooth remainder, whose
 B part is tapered off below $0.2\hMpc$. The measured spectra are joined to their large-scale level
 at $k_{\rm s} = \ks\hMpc$. Here the compact pairs ($r < 2\Mpch$) are included in the data vector,
@@ -152,43 +177,62 @@ $E$ then moves $(\Om, S_8)$ by $\mu = M E$, in units of their errors, where $M$ 
 fit. Because $\mu$ is linear in $E$, the shifts of separate pieces of $E$ add up to the total. The
 reference is $0.3\sigma$ in either parameter.
 
-\section{How accurate the spectra must be}
+\section{How accurate the spectra must be before scale cuts}
 \label{sec:band}
 
-The gray bands in Figure~\ref{fig:band} show the errors that would keep the shifts at $0.3\sigma$.
-Following Miranda, Hu and Dvorkin (arXiv:1411.5956), a fractional error is written as
-$\delta(k) = \sum_i p_i B_i(k)$, the same at every redshift, where the $B_i$ are cubic splines in $\ln k$
-with three nodes per decade. The nodes $k = 0.2$, 0.43, 0.93 and $2.0\hMpc$ are free. Each
-$p_i$ is drawn independently, with a width proportional to the error that alone would shift
-$\Om$ or $S_8$ by $0.3\sigma$. All widths are then scaled together until the rms shift of the more
-affected parameter is $0.3\sigma$. At the four nodes the widths are \BandGI{} for GI, and
-\BandII{} for II.
+Every data point is used here: all $\xi_\pm$ in cosmic shear, and in 3x2pt also all $\gamma_t$ and $w$. The gray bands in
+Figure~\ref{fig:band} show the error of $\PdI$ and of $\PII$ for which the rms shift of the more affected
+parameter is $0.3\sigma$, when both spectra are wrong at every $k$ and $z$ at the same time.
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=4.2in]{plots/ks01_spline_band/ks01_spline_band.pdf}
-  \caption{Fractional error budget of the GI (top) and II (bottom) spectra for cosmic shear with no
-  scale cut. Bands: 68\% and 95\% of the errors whose rms shift is $0.3\sigma$. Dots: the
-  free spline nodes. Lines: model over truth minus 1 for NLA and TATT fitted with no cut, as the mean
-  (thick, with markers) and range (thin) over $0.2 \le z \le 2$. II is the E mode against the full truth,
-  compact pairs included. Errors beyond 30\% run off the panels.}
+  \includegraphics[width=\textwidth]{plots/tol_nocut/tol_nocut.pdf}
+  \caption{Fractional error budget of $\PdI$ (top) and $\PII$ (bottom) with no scale cut, for cosmic shear (left) and
+  3x2pt (right). Bands: 68\% (1 rms) and 95\% (1.96 rms) of errors whose rms shift is $0.3\sigma$ with both spectra wrong at once.
+  Lines: model over truth minus 1 for NLA and TATT fitted with no cut, as the mean over $z$ weighted by the
+  sensitivity of the data (thick, with markers) and the range over $0.6 \le z \le 3$ (thin). $\PII$ is the E mode with compact pairs
+  included. Errors beyond 40\% run off the panels.}
   \label{fig:band}
 \end{figure}
 
-The mean model errors lie well outside the bands. In GI, NLA is off by \GINtwo{} at
-$k = 0.2\hMpc$ and \GINone{} at $1\hMpc$, and TATT by \GITtwo{} and \GITone. In II the errors are
-\IINtwo{} and \IINone{} for NLA, and \IITtwo{} and \IITone{} for TATT.
+\paragraph{The assumed errors.}
+Drawing smooth random functions of $k$ and propagating them linearly follows Miranda, Hu and Dvorkin (arXiv:1411.5956).
+Here the smoothness is set by the errors that NLA and TATT actually make in the fits at $K_0 = 0.35$:
+\begin{itemize}
+  \item \emph{In $k$}, errors approach a constant amplitude below $k_{\rm nl} = \KNL\hMpc$, as linear alignment requires.
+  Above it they lose memory over \LuV{} decades, but for a share \aV{} of the variance that is common to all $k$.
+  \item \emph{Between the spectra}, the amplitude errors $\delta\PdI/\PdI$ and $\delta\PII/(2\PII)$ are the same at low $k$ and
+  have a correlation of \rhoV{} at high $k$.
+  \item \emph{In $z$}, errors are correlated over \LzV{} in $\ln(1+z)$, the spacing of the redshift nodes. The measured length, \LzM, is
+  shorter than the nodes resolve.
+\end{itemize}
+
+\paragraph{The shape of the band.}
+At each $k$, the band is proportional to the error that would shift the parameters by $0.3\sigma$ if it existed only near that $k$,
+smoothed over the measured coherence length. One common factor then brings the total rms shift to
+$0.3\sigma$. The NLA and TATT fits give separate bands, which are averaged in inverse variance. An error confined to one narrow range of $k$ may
+therefore be larger than the band.
+
+\paragraph{The result.}
+In cosmic shear the budget of $\PdI$ is \BcsGI{} from $k = 0.01$ to $3\hMpc$. That of $\PII$ is \BcsIIlow{} up to $0.3\hMpc$,
+\BcsIIone{} at 1 and \BcsIIthree{} at 3. It opens at high $k$ because II is much smaller than GI there, so the same
+fractional error changes the data less. In 3x2pt the budget is \BthGI{} for $\PdI$. For $\PII$ it is \BthIIlow{} up to $0.3\hMpc$,
+\BthIIone{} at 1 and \BthIIthree{} at 3.
+
+\paragraph{The models.}
+In cosmic shear, the mean error of $\PdI$ is \GINcst{} for NLA and \GITcst{} for TATT at $k = 0.32\hMpc$, and \GINcso{} and \GITcso{} at 1.
+For $\PII$ the errors are \IINcst{} and \IITcst{} at 0.32, and \IINcso{} and \IITcso{} at 1.
 
 Three points matter when reading the figure:
 \begin{itemize}
-  \item \emph{The II errors mostly reflect the compact pairs}, which neither model contains. Over
+  \item \emph{The $\PII$ errors mostly reflect the compact pairs}, which neither model contains. Over
   $0.2 \le z \le 2$ their E mode is \CPtwo{} times the rest of the II truth at $k = 0.2\hMpc$, \CPfive{} times
   at 0.5 and \CPone{} times at 1. A model that matched everything except the compact pairs would show errors
   of \Idealtwo{} at $0.2\hMpc$ and \Idealone{} at 1.
-  \item \emph{The bands close below $0.1$ and above $4\hMpc$ by construction}, because no node is free
-  there. This does not mean that those scales need perfect accuracy.
-  \item \emph{The lines cannot be turned into a bias by comparing them with the bands.} The model errors
-  change with redshift, in GI even in sign, while the band assumes the same error at every redshift.
+  \item \emph{A mean error inside the band does not make a model accurate.} The error of $\PdI$ changes sign with
+  redshift. In 3x2pt, NLA's mean stays near the band up to $1\hMpc$, while its error at single redshifts
+  is \GINthrange{} at $1\hMpc$.
+  \item \emph{Above about $5\hMpc$ the band depends on the smoothing}, and its width there is not a result.
 \end{itemize}
 
 \section{What cancels in the fits with scale cuts}
@@ -257,11 +301,20 @@ TATT at 0.4 ($\TotTATTthree\sigma$). The split does not change these totals.
   \item The maps $M$ reproduce the stored totals of the scale-cut runs for all 28 fits, and the pieces add
   up to the total within $\MaxRem\sigma$. The galaxy term is at most $\MaxGal\sigma$.
   \item The projected truth pieces add up to the truth used in the fits to a relative $10^{-14}$.
-  \item The no-cut parameters are of natural size and none is at a prior bound: \RefN{} for NLA; \RefT{} for
+  \item The no-cut parameters in cosmic shear are of natural size and none is at a prior bound: \RefN{} for NLA; \RefT{} for
   TATT, the same from all five starting points.
-  \item The no-cut fits fail as descriptions of the data. Their linear shifts of $(\Om, S_8)$ are
+  \item The no-cut fits fail as descriptions of the data. Their linear shifts of $(\Om, S_8)$ in cosmic shear are
   $\MuN\sigma$ for NLA and $\MuT\sigma$ for TATT, too large for a linear estimate to be reliable. TATT
-  has the lower $\chi^2$ but the larger shift. These shifts are not used elsewhere in this memo.
+  has the lower $\chi^2$ but the larger shift. In 3x2pt ($\chi^2 = \ChiNth$ and $\ChiTth$) the shifts are
+  $\MuNth\sigma$ and $\MuTth\sigma$. These shifts are not used elsewhere in this memo.
+  \item Of 4000 errors drawn from each band, \PassAll{} keep both parameters within $0.3\sigma$.
+  \item \emph{Full fits confirm the linear shifts in cosmic shear.} Drawn errors, three for each model, were added to the fit's own no-cut
+  model and every parameter was refitted, with the derivatives recomputed at each step. The refits converged,
+  within $\RefitCs\sigma$ of the linear shifts.
+  \item \emph{They do not confirm them in 3x2pt.} None of the four refits (two for each model) settled in six steps, and they ended up to $\RefitTh\sigma$ from
+  the linear shifts. The last steps moved $S_8$ by up to $0.1\sigma$ while $\chi^2$ changed by less than 0.05.
+  \item With half the derivative steps, the rms shift of the drawn errors changes by at most \HalfBand{} in the more affected parameter,
+  and a single shift by about $\HalfOne\sigma$.
 \end{itemize}
 
 \section{Where the code and results are}
@@ -278,7 +331,8 @@ Repository \texttt{JerreYjz/ia-mismodeling}, branch \texttt{cp-truth-rerun}. Pat
     truth & \texttt{build\_truth.py} \\
     pieces of the IA error & \texttt{cancel\_tables.py} \\
     linear maps, with cuts and without & \texttt{cancel\_maps.py}, \texttt{nocut\_maps.py} \\
-    Figure~\ref{fig:band} & \texttt{spline\_band.py} \\
+    Figure~\ref{fig:band} & \texttt{tol\_tables.py}, \texttt{tol\_nocut.py}, \texttt{tol\_nocut\_band.py} \\
+    full refits of the budget & \texttt{tol\_nocut\_refit.py} \\
     Figure~\ref{fig:cancel} & \texttt{cancel\_combine.py} \\
     Table~\ref{tab:split}, quoted numbers & \texttt{plots/make\_figure\_data.py} of this memo (\texttt{numbers.json}) \\
     \bottomrule
@@ -291,10 +345,10 @@ Repository \texttt{JerreYjz/ia-mismodeling}, branch \texttt{cp-truth-rerun}. Pat
 \begin{itemize}
   \item Figure~\ref{fig:cancel} draws the II pieces with the compact pairs inside the $k$ ranges. A version
   with the compact pairs as one separate piece has not been drawn.
-  \item The budget has been computed only with no cut and only with the NLA fit's map. It has not been computed
-  inside the scale cuts, where the compact pairs drop out.
-  \item The band depends on the spline basis. With two nodes per decade the widths at $k = 0.2\hMpc$ are 1.5\%
-  for GI and 1.9\% for II.
+  \item The budget is given only before scale cuts. Inside a cut it opens at high $k$, because the data that see those
+  scales are gone.
+  \item The band assumes linear galaxy bias at all scales in 3x2pt, in the data and in the model, so it isolates the IA error.
+  \item The 3x2pt refits without a cut have not converged, so the 3x2pt budget is unverified.
 \end{itemize}
 
 \end{document}
