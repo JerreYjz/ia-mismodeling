@@ -1,0 +1,300 @@
+% How accurate the IA spectra must be, and how much of the bias is hidden by cancellation, on the k_s = 0.1 truth.
+% A memo for Astra. Build with assets/build_note.sh of the summary-notes skill.
+\documentclass[11pt]{article}
+
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{xcolor}
+\usepackage[font=small,labelfont=bf,labelsep=period]{caption}
+\usepackage[hidelinks]{hyperref}
+
+% Symbols, one macro per object.
+\newcommand{\hMpc}{\,h\,{\rm Mpc}^{-1}}
+\newcommand{\Mpch}{\,{\rm Mpc}/h}
+\newcommand{\Om}{\Omega_{\rm m}}
+\newcommand{\PEE}{P_{EE}}
+
+% =====================================================================
+% Numbers
+% =====================================================================
+% Every number the text quotes is defined here, with the key of numbers.json it comes from.
+% numbers.json is written by plots/make_figure_data.py from analysis/cut_validation/ladder_camb/cancel.
+%
+% Statements of the text that rest on Part 1 (re-check after a refresh):
+%   - the compact pairs shift no fit by more than \CPsumMax and carry most of each large II piece.
+%   - without them the largest II piece of any fit is \RestMax (NLA, cosmic shear, K0 = 0.4).
+%   - cosmic shear: NLA above 0.3 from K0 = 0.4, TATT at no cut; 3x2pt: NLA from 0.3, TATT from 0.4.
+%   - the mean GI and II errors of both models are outside the 95% band at k = 0.2 and 1.
+%   - the no-cut fits are not acceptable fits.
+\newif\ifnumbersfinal
+\numbersfinaltrue
+\newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
+% Part 1: results.
+% totals: S8 shift at K0 = 0.4 (cs and 3x2pt), and 3x2pt NLA at 0.3
+\newcommand{\TotNLAcs}{\refresh{+0.51}}
+\newcommand{\TotTATTcs}{\refresh{+0.26}}
+\newcommand{\TotNLAthree}{\refresh{+0.64}}
+\newcommand{\TotTATTthree}{\refresh{+0.45}}
+\newcommand{\TotNLAthreeKthree}{\refresh{+0.31}}
+% totals: largest |shift| of TATT in cosmic shear over the seven cuts (Omega_m, K0 = 0.3 and 0.35)
+\newcommand{\MaxTATTcs}{\refresh{0.27}}
+% split, S8, cs K0 = 0.4: all / compact / rest, k < 0.06, 0.06 to 0.3, > 0.3, sum
+\newcommand{\NLa}{\refresh{$-0.48$}} \newcommand{\NLc}{\refresh{$-0.52$}} \newcommand{\NLr}{\refresh{$+0.04$}}
+\newcommand{\NMa}{\refresh{$+2.55$}} \newcommand{\NMc}{\refresh{$+1.77$}} \newcommand{\NMr}{\refresh{$+0.78$}}
+\newcommand{\NHa}{\refresh{$-1.40$}} \newcommand{\NHc}{\refresh{$-1.25$}} \newcommand{\NHr}{\refresh{$-0.15$}}
+\newcommand{\NSa}{\refresh{$+0.68$}} \newcommand{\NSc}{\refresh{$0.00$}} \newcommand{\NSr}{\refresh{$+0.67$}}
+\newcommand{\TLa}{\refresh{$-0.30$}} \newcommand{\TLc}{\refresh{$-0.47$}} \newcommand{\TLr}{\refresh{$+0.17$}}
+\newcommand{\TMa}{\refresh{$+0.97$}} \newcommand{\TMc}{\refresh{$+0.89$}} \newcommand{\TMr}{\refresh{$+0.08$}}
+\newcommand{\THa}{\refresh{$-0.36$}} \newcommand{\THc}{\refresh{$-0.42$}} \newcommand{\THr}{\refresh{$+0.05$}}
+\newcommand{\TSa}{\refresh{$+0.31$}} \newcommand{\TSc}{\refresh{$0.00$}} \newcommand{\TSr}{\refresh{$+0.31$}}
+% split: largest |II piece| over cuts and both parameters, all -> without compact pairs
+\newcommand{\MaxAllNcs}{\refresh{2.55}}   \newcommand{\RestMax}{\refresh{0.78}}
+\newcommand{\MaxAllTcs}{\refresh{0.97}}   \newcommand{\RestTcs}{\refresh{0.31}}
+\newcommand{\MaxAllNth}{\refresh{2.64}}   \newcommand{\RestNth}{\refresh{0.72}}
+\newcommand{\MaxAllTth}{\refresh{1.65}}   \newcommand{\RestTth}{\refresh{0.48}}
+% split.*.sum.compact: largest |shift| of all compact pairs; cp_chi2: largest chi2 inside a cut
+\newcommand{\CPsumMax}{\refresh{0.006}}
+\newcommand{\CPchiMax}{\refresh{0.001}}
+% cancel_pieces.json: largest |GI piece|, |galaxy term|, |remainder|
+\newcommand{\MaxGI}{\refresh{0.34}}
+\newcommand{\MaxGal}{\refresh{0.05}}
+\newcommand{\MaxRem}{\refresh{0.007}}
+% cp_ratio: compact pairs over the rest of the E mode, range over 0.2 <= z <= 2, k = 0.2, 0.5, 1
+\newcommand{\CPtwo}{\refresh{0.29 to 0.35}}
+\newcommand{\CPfive}{\refresh{1.3 to 1.5}}
+\newcommand{\CPone}{\refresh{3.8 to 4.7}}
+% 1/(1 + cp_ratio) - 1: the II error of a model equal to the E mode without compact pairs
+\newcommand{\Idealtwo}{\refresh{$-22$ to $-26$\%}}
+\newcommand{\Idealone}{\refresh{$-79$ to $-82$\%}}
+% band.n3: band_sigma_i at the nodes 0.2, 0.43, 0.93, 2.0
+\newcommand{\BandGI}{\refresh{1.9, 2.4, 5.0 and 2.3\%}}
+\newcommand{\BandII}{\refresh{2.0, 12, 4.9 and 19\%}}
+% band.errors, mean over z, k = 0.2 and 1
+\newcommand{\GINtwo}{\refresh{$+5.6$\%}}  \newcommand{\GINone}{\refresh{$+28$\%}}
+\newcommand{\GITtwo}{\refresh{$-8.7$\%}}  \newcommand{\GITone}{\refresh{$+23$\%}}
+\newcommand{\IINtwo}{\refresh{$-21$\%}}   \newcommand{\IINone}{\refresh{$-65$\%}}
+\newcommand{\IITtwo}{\refresh{$-22$\%}}   \newcommand{\IITone}{\refresh{$-53$\%}}
+% nocut: chi2 of the reference fits and the linear shifts (Omega_m, S8)
+\newcommand{\ChiN}{\refresh{1030}}
+\newcommand{\ChiT}{\refresh{803}}
+\newcommand{\MuN}{\refresh{(3.5, 0.6)}}
+\newcommand{\MuT}{\refresh{(8.5, 4.1)}}
+% nocut.ref: IA parameters
+\newcommand{\RefN}{\refresh{$A_1 = 3.82$, $\eta_1 = 0.50$}}
+\newcommand{\RefT}{\refresh{$A_1 = 3.97$, $\eta_1 = 0.46$, $A_2 = -1.27$, $\eta_2 = -1.27$, $b_{\rm TA} = 0.12$}}
+% Part 2: inputs.
+\newcommand{\ks}{0.1}
+
+\begin{document}
+
+\begin{center}
+  {\LARGE IA error budget and error cancellation\par}
+  \vspace{0.6em}
+  {\large NLA and TATT on the FLAMINGO truth stitched at $k_{\rm s} = \ks\hMpc$. A memo for Astra.\par}
+  \vspace{0.6em}
+  {\large December 2026\par}
+  \ifnumbersfinal\else
+    \vspace{0.6em}
+    {\color{red}Numbers in red are being refreshed.\par}
+  \fi
+\end{center}
+\vspace{1em}
+
+\section{Summary}
+\label{sec:summary}
+
+\paragraph{The questions.}
+How accurate must the GI and II power spectra be, scale by scale, to keep $\Om$ and $S_8$ within
+$0.3\sigma$? And when a fit does stay within $0.3\sigma$, is that because the IA model is accurate, or
+because errors from different scales cancel?
+
+\paragraph{The answers.}
+\begin{itemize}
+  \item \emph{Budget} (Figure~\ref{fig:band}). With no scale cut, the spectra must be known to about 2\%
+  near $k = 0.2\hMpc$, and GI to 5\% or better up to $2\hMpc$. At $k = 0.2$ and $1\hMpc$ the mean
+  errors of NLA and TATT are at least about three times larger than this in GI, and ten times in II.
+  \item \emph{Cancellation} (Figure~\ref{fig:cancel}). Split by $k$, the II error shows pieces of up to
+  $\MaxAllNcs\sigma$ in cosmic shear that largely cancel. Most of this is not a cancellation of model
+  errors. It comes from the compact pairs (galaxies closer than $2\Mpch$), which have almost no
+  effect inside the cuts as a whole, but give large canceling pieces once their spectrum is cut into $k$ ranges.
+  Without them the largest II piece is $\RestMax\sigma$ (Table~\ref{tab:split}).
+\end{itemize}
+
+\paragraph{Limits.}
+The budget describes cosmic shear with no cut, where neither model is an acceptable fit
+($\chi^2 = \ChiN$ for NLA and $\ChiT$ for TATT, against noise-free data). Its band is a local, linear
+tolerance around the NLA fit, not the expected bias of either model. All shifts in this memo are
+linear (Fisher) shifts.
+
+\section{Setup}
+\label{sec:setup}
+
+\paragraph{Truth.}
+FLAMINGO L1\_m8 intrinsic alignments at 13 snapshots from $z = 0$ to 4. GI is the direct cross
+spectrum of dark matter and galaxy shapes. II has E and B modes, using variant Cm of the previous
+memo (\texttt{notes/ii\_truth\_choice}): same-host pairs counted directly, plus a smooth remainder, whose
+B part is tapered off below $0.2\hMpc$. The measured spectra are joined to their large-scale level
+at $k_{\rm s} = \ks\hMpc$. Here the compact pairs ($r < 2\Mpch$) are included in the data vector,
+projected to $\ell = 10^6$.
+
+\paragraph{Data and fits.}
+Roman $\xi_\pm$, $\gamma_t$ and $w$ with 8 source and 8 lens bins, 15 angular bins from 2.5 to 250
+arcmin, a Gaussian covariance, a CMB prior, photo-$z$ shifts with a prior of 0.002 and the shear
+calibration fixed. The galaxy bias is linear. The cut on $\xi_\pm$ is set by $K_0$ (in $h\,{\rm Mpc}^{-1}$); in 3x2pt $\gamma_t$ and $w$ stay
+at $K_0 = 0.2$. NLA has $A_1$ and $\eta_1$; TATT adds $A_2$, $\eta_2$ and $b_{\rm TA}$.
+
+\paragraph{Shifts.}
+The IA parameters are first fitted at the true cosmology. The remaining data-minus-model vector
+$E$ then moves $(\Om, S_8)$ by $\mu = M E$, in units of their errors, where $M$ is the linear map of the
+fit. Because $\mu$ is linear in $E$, the shifts of separate pieces of $E$ add up to the total. The
+reference is $0.3\sigma$ in either parameter.
+
+\section{How accurate the spectra must be}
+\label{sec:band}
+
+The gray bands in Figure~\ref{fig:band} show the errors that would keep the shifts at $0.3\sigma$.
+Following Miranda, Hu and Dvorkin (arXiv:1411.5956), a fractional error is written as
+$\delta(k) = \sum_i p_i B_i(k)$, the same at every redshift, where the $B_i$ are cubic splines in $\ln k$
+with three nodes per decade. The nodes $k = 0.2$, 0.43, 0.93 and $2.0\hMpc$ are free. Each
+$p_i$ is drawn independently, with a width proportional to the error that alone would shift
+$\Om$ or $S_8$ by $0.3\sigma$. All widths are then scaled together until the rms shift of the more
+affected parameter is $0.3\sigma$. At the four nodes the widths are \BandGI{} for GI, and
+\BandII{} for II.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=4.2in]{plots/ks01_spline_band/ks01_spline_band.pdf}
+  \caption{Fractional error budget of the GI (top) and II (bottom) spectra for cosmic shear with no
+  scale cut. Bands: 68\% and 95\% of the errors whose rms shift is $0.3\sigma$. Dots: the
+  free spline nodes. Lines: model over truth minus 1 for NLA and TATT fitted with no cut, as the mean
+  (thick, with markers) and range (thin) over $0.2 \le z \le 2$. II is the E mode against the full truth,
+  compact pairs included. Errors beyond 30\% run off the panels.}
+  \label{fig:band}
+\end{figure}
+
+The mean model errors lie well outside the bands. In GI, NLA is off by \GINtwo{} at
+$k = 0.2\hMpc$ and \GINone{} at $1\hMpc$, and TATT by \GITtwo{} and \GITone. In II the errors are
+\IINtwo{} and \IINone{} for NLA, and \IITtwo{} and \IITone{} for TATT.
+
+Three points matter when reading the figure:
+\begin{itemize}
+  \item \emph{The II errors mostly reflect the compact pairs}, which neither model contains. Over
+  $0.2 \le z \le 2$ their E mode is \CPtwo{} times the rest of the II truth at $k = 0.2\hMpc$, \CPfive{} times
+  at 0.5 and \CPone{} times at 1. A model that matched everything except the compact pairs would show errors
+  of \Idealtwo{} at $0.2\hMpc$ and \Idealone{} at 1.
+  \item \emph{The bands close below $0.1$ and above $4\hMpc$ by construction}, because no node is free
+  there. This does not mean that those scales need perfect accuracy.
+  \item \emph{The lines cannot be turned into a bias by comparing them with the bands.} The model errors
+  change with redshift, in GI even in sign, while the band assumes the same error at every redshift.
+\end{itemize}
+
+\section{What cancels in the fits with scale cuts}
+\label{sec:cancel}
+
+Figure~\ref{fig:cancel} splits the shift of each fit by spectrum and by the $k$ range of the
+truth-minus-model error. The largest pieces are II at 0.06 to $0.3\hMpc$ (positive) and II above
+$0.3\hMpc$ (negative). In cosmic shear at $K_0 = 0.4$ they shift NLA's $S_8$ by \NMa$\sigma$ and
+\NHa$\sigma$, while the total is $\TotNLAcs\sigma$. No GI piece exceeds $\MaxGI\sigma$.
+
+\begin{figure}[tbp]
+  \centering
+  \includegraphics[width=\textwidth]{plots/ks01_cancel_signed/ks01_cancel_signed.pdf}
+  \caption{Shift of $\Om$ (top) and $S_8$ (bottom) against the cut $K_0$, for NLA and TATT in cosmic shear and
+  3x2pt. Black: the total. Colors: the shift from each piece of the truth-minus-model error alone, by
+  spectrum and $k$ range in $h\,{\rm Mpc}^{-1}$. The II pieces include the compact pairs. The galaxy term is the
+  difference between the galaxy and matter power in $\gamma_t$ and $w$, which is not IA. Dotted: $\pm 0.3$.}
+  \label{fig:cancel}
+\end{figure}
+
+\paragraph{Most of the II cancellation comes from the compact pairs.}
+Table~\ref{tab:split} separates them from the rest. Their signal sits at separations below $2\Mpch$, at angles that
+the cuts remove, so in full they contribute $\chi^2 < \CPchiMax$ and shift no fit by more than
+$\CPsumMax\sigma$. A sharp $k$ range of a signal confined to small separations, however, spreads
+to large separations. Each range alone therefore reaches the retained angles and gives a large
+shift, and only the sum of the ranges vanishes.
+
+\begin{table}[tbp]
+  \centering
+  \caption{Shift of $S_8$ in $\sigma$ from the II error in cosmic shear at $K_0 = 0.4$, by $k$ range, split into
+  the compact pairs and the rest. Entries are rounded separately.}
+  \label{tab:split}
+  \small
+  \begin{tabular}{lcccccc}
+    \toprule
+    & \multicolumn{3}{c}{NLA} & \multicolumn{3}{c}{TATT} \\
+    $k$ [$h\,{\rm Mpc}^{-1}$] & all II & compact & rest & all II & compact & rest \\
+    \midrule
+    below 0.06   & \NLa & \NLc & \NLr & \TLa & \TLc & \TLr \\
+    0.06 to 0.3  & \NMa & \NMc & \NMr & \TMa & \TMc & \TMr \\
+    above 0.3    & \NHa & \NHc & \NHr & \THa & \THc & \THr \\
+    \midrule
+    sum          & \NSa & \NSc & \NSr & \TSa & \TSc & \TSr \\
+    \bottomrule
+  \end{tabular}
+\end{table}
+
+\paragraph{What remains is much smaller.}
+Without the compact pairs, the largest II piece over all cuts and both parameters falls from
+$\MaxAllNcs$ to $\RestMax\sigma$ for NLA in cosmic shear, and from $\MaxAllTcs$ to $\RestTcs\sigma$ for
+TATT. In 3x2pt it falls from $\MaxAllNth$ to $\RestNth\sigma$ and from $\MaxAllTth$ to
+$\RestTth\sigma$. For NLA at $K_0 = 0.4$, the rest of the II error comes almost entirely from 0.06 to
+$0.3\hMpc$, and GI offsets part of it. TATT's II pieces are smaller in both probes.
+
+\paragraph{The totals.}
+In cosmic shear, NLA exceeds $0.3\sigma$ from $K_0 = 0.4$, while TATT stays below it at every
+cut (at most \MaxTATTcs). In 3x2pt, NLA crosses at $K_0 = 0.3$ ($\TotNLAthreeKthree\sigma$ in $S_8$) and
+TATT at 0.4 ($\TotTATTthree\sigma$). The split does not change these totals.
+
+\appendix
+
+\section{Checks}
+\label{sec:checks}
+
+\begin{itemize}
+  \item The maps $M$ reproduce the stored totals of the scale-cut runs for all 28 fits, and the pieces add
+  up to the total within $\MaxRem\sigma$. The galaxy term is at most $\MaxGal\sigma$.
+  \item The projected truth pieces add up to the truth used in the fits to a relative $10^{-14}$.
+  \item The no-cut parameters are of natural size and none is at a prior bound: \RefN{} for NLA; \RefT{} for
+  TATT, the same from all five starting points.
+  \item The no-cut fits fail as descriptions of the data. Their linear shifts of $(\Om, S_8)$ are
+  $\MuN\sigma$ for NLA and $\MuT\sigma$ for TATT, too large for a linear estimate to be reliable. TATT
+  has the lower $\chi^2$ but the larger shift. These shifts are not used elsewhere in this memo.
+\end{itemize}
+
+\section{Where the code and results are}
+\label{sec:where}
+
+Repository \texttt{JerreYjz/ia-mismodeling}, branch \texttt{cp-truth-rerun}. Paths are relative to\\
+\texttt{analysis/cut\_validation/ladder\_camb} unless noted.
+\begin{center}
+  \small
+  \begin{tabular}{ll}
+    \toprule
+    result & file \\
+    \midrule
+    truth & \texttt{build\_truth.py} \\
+    pieces of the IA error & \texttt{cancel\_tables.py} \\
+    linear maps, with cuts and without & \texttt{cancel\_maps.py}, \texttt{nocut\_maps.py} \\
+    Figure~\ref{fig:band} & \texttt{spline\_band.py} \\
+    Figure~\ref{fig:cancel} & \texttt{cancel\_combine.py} \\
+    Table~\ref{tab:split}, quoted numbers & \texttt{plots/make\_figure\_data.py} of this memo (\texttt{numbers.json}) \\
+    \bottomrule
+  \end{tabular}
+\end{center}
+
+\section{Open issues}
+\label{sec:open}
+
+\begin{itemize}
+  \item Figure~\ref{fig:cancel} draws the II pieces with the compact pairs inside the $k$ ranges. A version
+  with the compact pairs as one separate piece has not been drawn.
+  \item The budget has been computed only with no cut and only with the NLA fit's map. It has not been computed
+  inside the scale cuts, where the compact pairs drop out.
+  \item The band depends on the spline basis. With two nodes per decade the widths at $k = 0.2\hMpc$ are 1.5\%
+  for GI and 1.9\% for II.
+\end{itemize}
+
+\end{document}
