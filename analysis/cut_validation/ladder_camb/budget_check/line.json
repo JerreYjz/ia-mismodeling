@@ -1,0 +1,50 @@
+[
+  {
+    "scale": 1.0,
+    "actual_chi2": 19.00329380487021,
+    "linear_chi2": 19.007309980946008,
+    "difference_norm": 0.2420973209916654,
+    "predicted_change": 3.469471485983924,
+    "relative": 0.06977930845366433
+  },
+  {
+    "scale": -1.0,
+    "actual_chi2": 67.25988658436239,
+    "linear_chi2": 67.15623954916802,
+    "difference_norm": 0.29142582468148864,
+    "predicted_change": 3.469471485983924,
+    "relative": 0.08399718108616817
+  },
+  {
+    "scale": 0.5,
+    "actual_chi2": 22.02429924837519,
+    "linear_chi2": 22.016618078959993,
+    "difference_norm": 0.1396221967650425,
+    "predicted_change": 1.7347357429919326,
+    "relative": 0.080486147431443
+  },
+  {
+    "scale": -0.5,
+    "actual_chi2": 46.272675737161805,
+    "linear_chi2": 46.09108286307059,
+    "difference_norm": 0.13688997832177957,
+    "predicted_change": 1.7347357429919326,
+    "relative": 0.07891114186975981
+  },
+  {
+    "scale": 0.25,
+    "actual_chi2": 25.774702725208073,
+    "linear_chi2": 25.77825320147724,
+    "difference_norm": 0.17114483403318048,
+    "predicted_change": 0.8673678714959717,
+    "relative": 0.19731516425435794
+  },
+  {
+    "scale": -0.25,
+    "actual_chi2": 37.888198938634496,
+    "linear_chi2": 37.815485593532635,
+    "difference_norm": 0.21112808633868332,
+    "predicted_change": 0.8673678714959717,
+    "relative": 0.2434123896871408
+  }
+]

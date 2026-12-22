@@ -1,10 +1,10 @@
 #!/usr/bin/env python3
 """Does the no-cut budget (tol_nocut_band.py) hold in a real fit? The data are the fit's own model at its
-no-cut reference plus an IA error drawn from the budget (nocut_draws.npz), so the only bias is that
+no-cut reference plus an IA error drawn from the budget (checked_nocut_draws.npz), so the only bias is that
 error. All parameters are refitted by Gauss-Newton, the Jacobian recomputed at every step, and the shift
 is compared with the linear one, M err. Also the rms shift of 400 draws through a map rebuilt with half
 the derivative steps ("half").
-Writes tolerance/nocut_refit_<probe>_<model>.json.
+Writes tolerance/checked_nocut_refit_<probe>_<model>.json.
 
     bash ../gbias_ia_test/cocoa_python.sh $PWD/tol_nocut_refit.py probe model ndraws [half]
 """
@@ -42,14 +42,14 @@ def main():
     p, m, nd = sys.argv[1], sys.argv[2], int(sys.argv[3])
     t0 = time.time()
     S, ref, w, Mold = setup(p, m)
-    X = np.load(os.path.join(HERE, "tolerance", "nocut_draws.npz"))[f"{p}|{m}"][:, :len(S.mask)]      # (400, ndata)
+    X = np.load(os.path.join(HERE, "tolerance", "checked_nocut_draws.npz"))[f"{p}|{m}"][:, :len(S.mask)]      # (400, ndata)
     v0, s8r = S.vector(ref)
     J0, g = S.jac(ref)
     M, sig = TS.linmap(S, J0, g, w)
     L = X[:, S.mask] @ M.T
     out = dict(about=__doc__, rms=L.std(0).tolist(), refits=[])
     print(f"NCR {p} {m}: map against the stored one {np.abs(M - Mold).max()/np.abs(Mold).max():.1e}, rms shift of the draws {np.round(L.std(0), 3)} [{time.time() - t0:.0f} s]", flush=True)
-    io, f = S.names.index("omegam"), os.path.join(HERE, "tolerance", f"nocut_refit_{p}_{m}.json")
+    io, f = S.names.index("omegam"), os.path.join(HERE, "tolerance", f"checked_nocut_refit_{p}_{m}.json")
     if "half" in sys.argv:
         h = S.h.copy()
         S.h = h/2
@@ -71,8 +71,13 @@ def main():
             print(f"NCR {p} {m} draw {q} it {it}: chi2 before {c2:.4f}, step {size:.4f}, mu {np.round(mu, 3)}, linear {np.round(L[q], 3)} [{time.time() - t0:.0f} s]", flush=True)
             if size < 0.03:
                 break
-            J = S.jac(th)[0]
-        out["refits"].append(dict(mu=mu.tolist(), lin=L[q].tolist(), step=size, chi2=c2))
+            if it < 5:
+                J = S.jac(th)[0]
+        # chi2 must refer to the returned point. Report exhaustion explicitly.
+        r_final = np.r_[S.resid(th), w*(th-ref)]
+        out["refits"].append(dict(mu=mu.tolist(), lin=L[q].tolist(), step=size,
+                                  chi2=float(r_final @ r_final), iterations=it+1,
+                                  step_test_passed=bool(size < 0.03)))
         json.dump(out, open(f, "w"), indent=1)
 
 

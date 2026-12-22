@@ -10,12 +10,10 @@ data point is used. The method of tol_band.py (same error model and correlations
     (WU^2 + WS^2 = Lu^2). A window response goes through zero where the refit
     absorbs it (k = 0.07 and 0.5); the peak there is a property of the window, not a looser need.
     The common factor f is computed for the smoothed shape, so the total shift is exact.
-band  rms error of each spectrum when both are wrong at every k and z at once and the larger of the two
-      rms shifts is 0.3 sigma; NLA and TATT bands b combined as (mean b^-2)^-1/2. The 95 percent
-      range of the errors is 1.96 times this.
-Writes tolerance/nocut_band.json, tolerance/nocut_draws.npz (400 data errors drawn from the band, for
-tol_nocut_refit.py) and plots/tol_nocut/data.json; the model tables are cached in
-tolerance/nocut_models_<probe>.npz.
+The inverse-variance merge sets a shape only. Recalibrate its maximum marginal
+RMS over both models. The two free envelopes need not give II twice the GI
+fractional width at low k. See budget_check for a tied alternative.
+Outputs use a checked_ prefix to preserve the inputs to the original memo.
 
     bash ../gbias_ia_test/cocoa_python.sh $PWD/tol_nocut_band.py
 """
@@ -55,6 +53,24 @@ def models(KN, ZN, p):
     return dict(np.load(fc))
 
 
+def calibrate(kn, kf, candidate, responses, field):
+    """Scale a pair of fractional spectrum envelopes against *every* scored fit.
+
+    The response to the II amplitude already contains a factor two. Undo
+    it when converting the candidate spectrum widths to amplitude widths.
+    """
+    widths = np.array([np.interp(np.log(kn), np.log(kf), y)
+                       for y in candidate]) / np.array([[1.], [2.]])
+    rms = {m: np.sqrt(np.diag(field.var(a * widths[:, :, None, None])))
+           for m, a in responses.items()}
+    peak = max(np.max(v) for v in rms.values())
+    if not np.isfinite(peak) or peak <= 0:
+        raise ValueError("No finite nonzero response to the proposed band")
+    factor = LIM / peak
+    return candidate * factor, dict(scale=float(factor),
+        rms={m: (v * factor).tolist() for m, v in rms.items()})
+
+
 def main():
     KN, ZN, R = TA.cells()
     cp = np.zeros_like(R["ee"])
@@ -75,7 +91,9 @@ def main():
         w = (TB.tshape(A, TB.Field(KN, ZN, *par), KN, par[0], KF)**2).sum(1)
         if smooth:
             u = TB.uofk(KF, par[0])
-            W = np.exp(-(u[:, None] - u)**2/(2*(Lu**2 - TB.WU**2)))*np.gradient(u)
+            if par[1] <= TB.WU:
+                raise ValueError("Window width must be shorter than the scenario coherence length")
+            W = np.exp(-(u[:, None] - u)**2/(2*(par[1]**2 - TB.WU**2)))*np.gradient(u)
             w = w @ (W/W.sum(1)[:, None]).T
         return LIM/np.sqrt(w)
     res = dict(about=__doc__, k=KF.tolist(), fits={}, bands={}, **{"pass": {}})
@@ -98,6 +116,9 @@ def main():
             f = TB.scales(F.var(A[m]), np.zeros(2))[0]
             res["fits"][f"{p}|{m}"] = dict(mu=mu.tolist(), alone_raw=raw.tolist(), band=B["fiducial"][-1].tolist(), one_size=f)
         band = {q: np.mean([b**-2 for b in v], 0)**-0.5 for q, v in B.items()}
+        checks = res.setdefault("calibration", {}).setdefault(p, {})
+        for q, par in SCEN.items():
+            band[q], checks[q] = calibrate(KN, KF, band[q], A, TB.Field(KN, ZN, *par))
         res["bands"][p] = {q: v.tolist() for q, v in band.items()}
         b = band["fiducial"]
         i = [np.argmin(abs(KF - k)) for k in (0.01, 0.03, 0.1, 0.3, 1, 3, 10)]
@@ -120,10 +141,10 @@ def main():
             j = [np.argmin(abs(KN - k)) for k in (0.03, 0.1, 0.3, 1, 3)]
             print(f"      error [%] at k = 0.03, 0.1, 0.3, 1, 3: P_dI {np.round(100*np.array(o['errors'][m]['P_dI']['mean'])[j])}, P_II {np.round(100*np.array(o['errors'][m]['P_II']['mean'])[j])}")
         data["probes"][p] = o
-    json.dump(res, open(os.path.join(OUTD, "nocut_band.json"), "w"), indent=1)
+    json.dump(res, open(os.path.join(OUTD, "checked_nocut_band.json"), "w"), indent=1)
     if len(PROBES) == 2:
-        np.savez(os.path.join(OUTD, "nocut_draws.npz"), **draws)
-    d = os.path.join(TA.HERE, "..", "plots", "tol_nocut")
+        np.savez(os.path.join(OUTD, "checked_nocut_draws.npz"), **draws)
+    d = os.path.join(TA.HERE, "..", "plots", "checked_tol_nocut")
     os.makedirs(d, exist_ok=True)
     json.dump(data, open(os.path.join(d, "data.json"), "w"), indent=1)
 
