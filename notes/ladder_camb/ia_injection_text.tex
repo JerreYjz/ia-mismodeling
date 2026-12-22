@@ -1,7 +1,7 @@
 % How the FLAMINGO IA power spectra are measured and injected into cosmolike.
 % Drop-in text for a paper or note section. Macros used: \hMpc (h\,{\rm Mpc}^{-1}).
 % Every statement is checked against: flamingo/extraction (particle_shapes.py, galaxy_ds_field.py,
-% ia_power.py, matter_cross.py), analysis/pgi_direct/measure_pgi.py,
+% ia_power.py, matter_cross.py), analysis/pgi_direct/measure_pgi.py, analysis/shape_definition,
 % analysis/cut_validation/ladder_camb/build_truth.py and eb/pairs_hist.py, and cosmolike's sim_IA.c and cosmo2D.c.
 
 \subsection{Measuring the IA power spectra in FLAMINGO}
@@ -16,6 +16,20 @@ of sight, and define the ellipticity (distortion) as
 \begin{equation}
   e_1 = \frac{I_{xx} - I_{yy}}{I_{xx} + I_{yy}}, \qquad e_2 = \frac{2 I_{xy}}{I_{xx} + I_{yy}} .
 \end{equation}
+
+% numbers: analysis/shape_definition (shape_gi_sn{68,58,38}.txt at 0.02 <= k <= 0.2 h/Mpc, catalog_stats.txt)
+\paragraph{Dependence on the shape definition.} The amplitude of the IA signal depends on how the stars are weighted.
+The tensor above gives each star a weight $r^2$, so it is set by the outskirts: at $z = 1$ and 2, stars beyond twice the
+stellar half-mass radius $R_{1/2}$ carry nearly 90\% of its trace in the median galaxy. With this definition the
+large-scale NLA amplitude is $A_1 = 3.5$, 4.0 and 5.6 at $z = 0.5$, 1 and 2. With only the stars inside $2R_{1/2}$ it falls
+to 1 to 3\% of these values. We do not use that inner shape as an alternative, because it is not resolved: $2R_{1/2}$ is
+7.1 and 5.4 proper kpc in the median at $z = 1$ and 2, about two gravitational softening lengths (2.85 proper kpc).
+Giving the stars beyond $2R_{1/2}$ one tenth of their weight lowers $A_1$ to about 60\%, by the same factor within 2\%
+at the three redshifts and in the ranges $0.02 \le k \le 0.2$ and $0.2 \le k \le 0.6\hMpc$. For GI this
+reweighting thus acts as a rescaling of the amplitude; we have not tested II. In data, the alignment amplitude of
+LOWZ galaxies changes by about 40\% between shape measurement methods, with a stronger signal from the outer regions
+(arXiv:1510.06752). A survey measures light-weighted shapes, which our definition does not reproduce, so the IA
+amplitude we inject is specific to it and may be higher than the one a survey would measure.
 
 \paragraph{Fields and spectra.} The galaxy number density and the two ellipticity components, weighted per galaxy,
 are assigned to $1024^3$ meshes with nearest-grid-point (NGP) assignment. The dark-matter density comes from every

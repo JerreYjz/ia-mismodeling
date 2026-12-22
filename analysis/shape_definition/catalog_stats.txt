@@ -1,0 +1,23 @@
+{'IsCentral': (5657613,), 'Mass': (5657613,), 'NStars2re': (5657613,), 'NStarsUsed': (5657613,), 'Position': (5657613, 3), 'RHalf': (5657613,), 'SOAPIndex': (5657613,), 'Tensor': (5657613, 6), 'Tensor_2re': (5657613, 6), 'Tensor_all': (5657613, 6), 'Tensor_red': (5657613, 6), 'e1x': (5657613,), 'e1x_2re': (5657613,), 'e1x_all': (5657613,), 'e1x_red': (5657613,), 'e1y': (5657613,), 'e1y_2re': (5657613,), 'e1y_all': (5657613,), 'e1y_red': (5657613,), 'e1z': (5657613,), 'e1z_2re': (5657613,), 'e1z_all': (5657613,), 'e1z_red': (5657613,), 'e2x': (5657613,), 'e2x_2re': (5657613,), 'e2x_all': (5657613,), 'e2x_red': (5657613,), 'e2y': (5657613,), 'e2y_2re': (5657613,), 'e2y_all': (5657613,), 'e2y_red': (5657613,), 'e2z': (5657613,), 'e2z_2re': (5657613,), 'e2z_all': (5657613,), 'e2z_red': (5657613,)}
+
+sn58 z=1.0 N*: pct 10/50/90 [131. 317. 756.], n2 median 251.0
+ Rhalf proper kpc 10/50/90 [2.66 3.56 5.2 ]  comoving median 7.12
+_all rms per comp 0.3049
+_2re rms per comp 0.217
+_red rms per comp 0.1772
+ logM 10-10.3: n 1692482, N2re 116, Rh/pkpc 3.92, rms all/2re/red 0.309/0.212/0.171, <cos2dphi> all-2re 0.310 all-red 0.395
+ logM 10.3-10.6: n 1699346, N2re 226, Rh/pkpc 3.38, rms all/2re/red 0.303/0.212/0.174, <cos2dphi> all-2re 0.310 all-red 0.370
+ logM 10.6-11: n 2098020, N2re 445, Rh/pkpc 3.39, rms all/2re/red 0.304/0.223/0.183, <cos2dphi> all-2re 0.274 all-red 0.330
+ logM 11-12.5: n 167765, N2re 777, Rh/pkpc 4.33, rms all/2re/red 0.292/0.244/0.197, <cos2dphi> all-2re 0.268 all-red 0.338
+ share of all-star trace from outside 2Rhalf: 16/50/84 [0.77 0.89 0.96]
+
+sn38 z=2.0 N*: pct 10/50/90 [122. 265. 709.], n2 median 215.0
+ Rhalf proper kpc 10/50/90 [2.03 2.68 3.87]  comoving median 8.04
+_all rms per comp 0.3354
+_2re rms per comp 0.2444
+_red rms per comp 0.1993
+ logM 10-10.3: n 1322806, N2re 114, Rh/pkpc 2.88, rms all/2re/red 0.339/0.248/0.202, <cos2dphi> all-2re 0.364 all-red 0.441
+ logM 10.3-10.6: n 1153454, N2re 224, Rh/pkpc 2.53, rms all/2re/red 0.333/0.239/0.196, <cos2dphi> all-2re 0.310 all-red 0.371
+ logM 10.6-11: n 1038123, N2re 435, Rh/pkpc 2.56, rms all/2re/red 0.335/0.243/0.198, <cos2dphi> all-2re 0.233 all-red 0.297
+ logM 11-12.5: n 146740, N2re 859, Rh/pkpc 3.34, rms all/2re/red 0.320/0.269/0.212, <cos2dphi> all-2re 0.233 all-red 0.322
+ share of all-star trace from outside 2Rhalf: 16/50/84 [0.74 0.88 0.96]
