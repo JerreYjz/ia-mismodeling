@@ -26,22 +26,33 @@ modes with respect to the transverse wavevector $\boldsymbol{k}_\perp = (k_x, k_
   \tilde E = \tilde e_1 \cos 2\phi_k + \tilde e_2 \sin 2\phi_k, \qquad
   \tilde B = -\tilde e_1 \sin 2\phi_k + \tilde e_2 \cos 2\phi_k ,
 \end{equation}
-where $\phi_k$ is the angle of $\boldsymbol{k}_\perp$. We measure the monopoles of the dark-matter--E cross spectrum
-$P_{\rm dE}$ and of the E and B auto spectra $P_{EE}$ and $P_{BB}$ in logarithmic $k$ bins. Fold 1 gives
+where $\phi_k$ is the angle of $\boldsymbol{k}_\perp$. In logarithmic $k$ bins we measure the
+monopole $M_0^{\rm dE}$ of the dark-matter--E cross spectrum $P_{\rm dE}$ and three multipoles of the E and B auto spectra
+$P_{EE}$ and $P_{BB}$,
+\begin{equation}
+  M_\ell^{XX}(k) = \bigl\langle P_{XX}(\boldsymbol{k})\,\mathcal{L}_\ell(\mu) \bigr\rangle_{k\ {\rm bin}}, \qquad
+  \ell = 0, 2, 4, \quad X = E, B ,
+\end{equation}
+with $\mu = k_z/k$ and $\mathcal{L}_\ell$ the Legendre polynomials (the average carries no factor $2\ell + 1$). Fold 1 gives
 $k < 1.2\hMpc$, fold 4 gives $1.2 \le k < 9\hMpc$, and fold 16 the auto spectra above that, up to $17.7\hMpc$
 (the cross spectrum uses folds 1 and 4, up to $18\hMpc$). The errors are the scatter of the modes in each bin.
 The self pairs of the auto spectra are removed analytically by subtracting the white noise
-$(V/N)\langle e_1^2 + e_2^2\rangle/2$. This is the only noise subtraction we make; the B power left after it
+$(V/N)\langle e_1^2 + e_2^2\rangle/2$ from the monopoles $M_0^{EE}$ and $M_0^{BB}$. This is the only noise subtraction we make; the B power left after it
 comes from pairs of distinct galaxies that sit close together, not from noise.
 
 \paragraph{From the measurement to the shear spectra.} Three conversions turn the measured spectra into the spectra
 that enter the Limber integrals.
 (i) \emph{Shear.} A population with per-component rms ellipticity $e_{\rm rms}$ responds to a shear $\gamma$ as
 $\langle e\rangle = 2\mathcal{R}\gamma$, with $\mathcal{R} = 1 - e_{\rm rms}^2$. Each shape leg is divided by $2\mathcal{R}$,
-measured per snapshot ($\mathcal{R} = 0.80$ at $z = 0$ to 0.86 at $z = 3$).
+measured per snapshot ($\mathcal{R} = 0.94$ at $z = 0$ and 0.87 at $z = 3$).
 (ii) \emph{Transverse modes.} Limber uses only $k_\parallel = 0$. For a linear-alignment cross spectrum,
-$P_{\rm dE}(k,\mu) \propto 1 - \mu^2$, so the $\mu = 0$ value is $3/2$ times the monopole. We apply this factor to
-$P_{\rm dE}$ and use the E and B monopoles as measured.
+$P_{\rm dE}(k,\mu) \propto 1 - \mu^2$, so the $\mu = 0$ value is $3/2$ times the monopole. This factor applies to
+$P_{\rm dE}$ only. For the E and B auto spectra we rebuild the $\mu = 0$ value from the three multipoles,
+\begin{equation}
+  P_{XX}(k, \mu{=}0) = \sum_{\ell = 0, 2, 4} (2\ell + 1)\,\mathcal{L}_\ell(0)\,M_\ell^{XX}
+     = M_0^{XX} - \tfrac{5}{2}\,M_2^{XX} + \tfrac{27}{8}\,M_4^{XX} ,
+\end{equation}
+which is exact for the linear-alignment form $P_{EE} \propto (1 - \mu^2)^2$.
 (iii) \emph{Mesh and matter.} We divide by the angle-averaged NGP window $\langle W^2_{\rm NGP}\rangle(k)$. The
 dark-matter cross spectrum becomes a total-matter one through the large-scale ratio of the dark-matter to the
 total-matter spectrum, $b_{\rm LS} = P_{\rm cdm}/P_{\rm m}$, with $\sqrt{b_{\rm LS}} = 1.006$ to 1.007: this is
@@ -49,8 +60,8 @@ the neutrino offset of the dark-matter field.
 Together,
 \begin{equation}
   P_{\rm GI}(k,z) = \frac{3}{2}\,\frac{1}{2\mathcal{R}}\,
-      \frac{P_{\rm dE}(k,z)}{\langle W^2_{\rm NGP}\rangle(k)\,\sqrt{b_{\rm LS}(z)}}, \qquad
-  P_{EE,BB}^{\rm II}(k,z) = \frac{1}{(2\mathcal{R})^2}\,\frac{P_{EE,BB}(k,z)}{\langle W^2_{\rm NGP}\rangle(k)} .
+      \frac{M_0^{\rm dE}(k,z)}{\langle W^2_{\rm NGP}\rangle(k)\,\sqrt{b_{\rm LS}(z)}}, \qquad
+  P_{EE,BB}^{\rm II}(k,z) = \frac{1}{(2\mathcal{R})^2}\,\frac{P_{EE,BB}(k,\mu{=}0,z)}{\langle W^2_{\rm NGP}\rangle(k)} .
 \end{equation}
 In our sign convention, radial alignment toward overdensities gives $P_{\rm GI} < 0$.
 
@@ -72,10 +83,10 @@ alignment on large scales and the measured shape on small scales.
 cannot follow, so we count them directly. For a set of pairs $(i,j)$ with projected separation $R_{ij}$ and angle
 $\phi_{ij}$ in the $x$-$y$ plane, their exact transverse ($\mu = 0$) power is
 \begin{equation}
-  P^{\rm pairs}_{E,B}(k) = \frac{V}{N^2 (2\mathcal{R})^2} \sum_{i \ne j}
+  P^{\rm pairs}_{E,B}(k) = \frac{V}{N^2 (2\mathcal{R})^2} \sum_{i < j}
      \Bigl[ {\rm Re}(e_i e_j^*)\, J_0(k R_{ij}) \pm {\rm Re}\bigl(e_i e_j\, e^{-4{\rm i}\phi_{ij}}\bigr) J_4(k R_{ij}) \Bigr],
 \end{equation}
-where $e = e_1 + {\rm i}e_2$. We count two classes: same-host pairs at a 3D separation $r \ge 2\,h^{-1}{\rm Mpc}$
+where $e = e_1 + {\rm i}e_2$ and each pair enters once. We count two classes: same-host pairs at a 3D separation $r \ge 2\,h^{-1}{\rm Mpc}$
 ($P^{\rm SW}$), and compact pairs with $r < 2\,h^{-1}{\rm Mpc}$ in the same or different hosts ($P^{\rm CP}$). What
 remains of the measured spectra is smooth, and we stitch it as GI, the E part as a ratio to $P_{\rm NL}$ and the B
 part in absolute units:
