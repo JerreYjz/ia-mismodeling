@@ -1,0 +1,2 @@
+B_3x2_min	--nonlimber --data {CV}/ladder_camb_nonlimber/data/fid_dv_step2.npz --fix-m --flamb1 --cmb --out {OUT}/min/B_3x2.json --probe 3x2 --gt 0.2 --w 0.2 --w8 0.15 --extra-starts TATT 0.2 FLAMlinbEB
+B_2x2_min	--nonlimber --data {CV}/ladder_camb_nonlimber/data/fid_dv_step2.npz --fix-m --flamb1 --cmb --out {OUT}/min/B_2x2.json --probe 2x2 --w 0.2 --w8 0.15 --extra-starts TATT 0.25 FLAMlinbEB

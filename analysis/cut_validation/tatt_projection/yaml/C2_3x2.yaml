@@ -1,0 +1,456 @@
+timing: true
+debug: false
+stop_at_error: false
+likelihood:
+  roman_real.combo_3x2pt:
+    use_emulator: 2
+    path: ./projects/roman_real/data
+    data_file: proj_C2_3x2.dataset
+    print_datavector: false
+    accuracyboost: 1.0
+    integration_accuracy: 0
+    lmax: 100000
+    kmax_boltzmann: 5.0
+    non_linear_emul: 2
+    IA_model: 1
+    IA_code: 0
+    IA_redshift_evolution: 3
+    debug: false
+    use_baryon_pca: false
+    create_baryon_pca: false
+    external_baryon_suppression: false
+    ggl_exclude:
+    - - 6
+      - 0
+    - - 7
+      - 0
+    - - 7
+      - 1
+    adopt_limber_gs: 0
+    adopt_limber_gg: 0
+params:
+  As_1e9:
+    prior:
+      min: 0.5
+      max: 5
+    ref:
+      dist: norm
+      loc: 2.099
+      scale: 0.027360505651091743
+    proposal: 0.09120168550363915
+    latex: 10^9 A_\mathrm{s}
+    drop: false
+    renames: A
+  ns:
+    prior:
+      min: 0.87
+      max: 1.07
+    ref:
+      dist: norm
+      loc: 0.967
+      scale: 0.0012521939806305414
+    proposal: 0.004173979935435138
+    latex: n_\mathrm{s}
+  H0:
+    prior:
+      min: 55
+      max: 91
+    ref:
+      dist: norm
+      loc: 68.1
+      scale: 0.1572862231175827
+    proposal: 0.5242874103919424
+    latex: H_0
+  omegab:
+    prior:
+      min: 0.03
+      max: 0.07
+    ref:
+      dist: norm
+      loc: 0.0486
+      scale: 0.00024341827676375085
+    proposal: 0.0008113942558791695
+    latex: \Omega_\mathrm{b}
+    drop: false
+  omegam:
+    prior:
+      min: 0.1
+      max: 0.9
+    ref:
+      dist: norm
+      loc: 0.306
+      scale: 0.0019338622349839335
+    proposal: 0.006446207449946445
+    latex: \Omega_\mathrm{m}
+    drop: false
+  w:
+    value: -1.0
+    latex: w_0
+  wa:
+    value: 0.0
+    latex: w_a
+  mnu:
+    value: 0.06
+    latex: m_\nu
+  As:
+    value: 'lambda As_1e9: 1e-9 * As_1e9'
+    latex: A_\mathrm{s}
+  omegabh2:
+    value: 'lambda omegab, H0: omegab*(H0/100)**2'
+    latex: \Omega_\mathrm{b} h^2
+  omegach2:
+    value: 'lambda omegam, omegab, mnu, H0: (omegam-omegab)*(H0/100)**2-(mnu*(3.046/3)**0.75)/94.0708'
+    latex: \Omega_\mathrm{c} h^2
+  omegamh2:
+    derived: 'lambda omegam, H0: omegam*(H0/100)**2'
+    latex: \Omega_\mathrm{m} h^2
+  rdrag:
+    latex: r_\mathrm{drag}
+  sigma8:
+    latex: \sigma_8
+  S8:
+    latex: S_8
+  roman_DZ_S1:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 0.002
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.0005792500544771209
+    proposal: 0.0019308335149237363
+    latex: \Delta z^1
+  roman_DZ_S2:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 0.002
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.000578891711226488
+    proposal: 0.0019296390374216265
+    latex: \Delta z^2
+  roman_DZ_S3:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 0.002
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.0005722767759638716
+    proposal: 0.0019075892532129054
+    latex: \Delta z^3
+  roman_DZ_S4:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 0.002
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.0005752414508214359
+    proposal: 0.0019174715027381198
+    latex: \Delta z^4
+  roman_DZ_S5:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 0.002
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.0005800017178077829
+    proposal: 0.0019333390593592762
+    latex: \Delta z^5
+  roman_DZ_S6:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 0.002
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.0005829552581549022
+    proposal: 0.001943184193849674
+    latex: \Delta z^6
+  roman_DZ_S7:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 0.002
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.0005869801434172482
+    proposal: 0.001956600478057494
+    latex: \Delta z^7
+  roman_DZ_S8:
+    prior:
+      dist: norm
+      loc: 0
+      scale: 0.002
+    ref:
+      dist: norm
+      loc: 0.0
+      scale: 0.0005968184899739673
+    proposal: 0.001989394966579891
+    latex: \Delta z^8
+  roman_M1:
+    value: 0.0
+  roman_M2:
+    value: 0.0
+  roman_M3:
+    value: 0.0
+  roman_M4:
+    value: 0.0
+  roman_M5:
+    value: 0.0
+  roman_M6:
+    value: 0.0
+  roman_M7:
+    value: 0.0
+  roman_M8:
+    value: 0.0
+  roman_A1_1:
+    prior:
+      min: -5
+      max: 5
+    ref:
+      dist: norm
+      loc: 2.0
+      scale: 0.07097861858136054
+    proposal: 0.2365953952712018
+  roman_A1_2:
+    prior:
+      min: -5
+      max: 5
+    ref:
+      dist: norm
+      loc: 0.8
+      scale: 0.09012173112237835
+    proposal: 0.3004057704079279
+  roman_A2_1:
+    prior:
+      min: -5
+      max: 5
+    ref:
+      dist: norm
+      loc: 1.0
+      scale: 0.3504159486747283
+    proposal: 1.1680531622490944
+  roman_A2_2:
+    prior:
+      min: -5
+      max: 5
+    ref:
+      dist: norm
+      loc: 0.8
+      scale: 0.7196838919846524
+    proposal: 2.398946306615508
+  roman_BTA_1:
+    prior:
+      min: 0
+      max: 2
+    ref:
+      dist: norm
+      loc: 1.0
+      scale: 0.16708877149436116
+    proposal: 0.5569625716478706
+  roman_A1_3:
+    value: 0.0
+  roman_A1_4:
+    value: 0.0
+  roman_A1_5:
+    value: 0.0
+  roman_A1_6:
+    value: 0.0
+  roman_A1_7:
+    value: 0.0
+  roman_A1_8:
+    value: 0.0
+  roman_A2_3:
+    value: 0.0
+  roman_A2_4:
+    value: 0.0
+  roman_A2_5:
+    value: 0.0
+  roman_A2_6:
+    value: 0.0
+  roman_A2_7:
+    value: 0.0
+  roman_A2_8:
+    value: 0.0
+  roman_BTA_2:
+    value: 0.0
+  roman_BTA_3:
+    value: 0.0
+  roman_BTA_4:
+    value: 0.0
+  roman_BTA_5:
+    value: 0.0
+  roman_BTA_6:
+    value: 0.0
+  roman_BTA_7:
+    value: 0.0
+  roman_BTA_8:
+    value: 0.0
+  roman_B1_1:
+    prior:
+      min: 0.4
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 1.259
+      scale: 0.007813820698829485
+    proposal: 0.026046068996098282
+  roman_B1_2:
+    prior:
+      min: 0.4
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 1.345
+      scale: 0.00992888492777471
+    proposal: 0.03309628309258237
+  roman_B1_3:
+    prior:
+      min: 0.4
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 1.43
+      scale: 0.010101366616052284
+    proposal: 0.033671222053507616
+  roman_B1_4:
+    prior:
+      min: 0.4
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 1.532
+      scale: 0.010352531534543397
+    proposal: 0.03450843844847799
+  roman_B1_5:
+    prior:
+      min: 0.4
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 1.665
+      scale: 0.013722823277883057
+    proposal: 0.04574274425961019
+  roman_B1_6:
+    prior:
+      min: 0.4
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 1.844
+      scale: 0.013867221326466233
+    proposal: 0.046224071088220776
+  roman_B1_7:
+    prior:
+      min: 0.4
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 2.128
+      scale: 0.013265038522875569
+    proposal: 0.0442167950762519
+  roman_B1_8:
+    prior:
+      min: 0.4
+      max: 4.0
+    ref:
+      dist: norm
+      loc: 2.959
+      scale: 0.0159504311353288
+    proposal: 0.053168103784429335
+theory:
+  sigma8_from_pk:
+    python_path: '@REPO@/analysis/theories'
+    provides:
+    - sigma8
+    - S8
+  emulrdrag:
+    path: ./cobaya/cobaya/theories/
+    provides:
+    - rdrag
+    extra_args:
+      file:
+      - external_modules/data/emultrf/BAO_SN_RES/emul_lcdm_rdrag_GP.joblib
+      extra:
+      - external_modules/data/emultrf/BAO_SN_RES/extra_lcdm_rdrag.npy
+      ord:
+      - - omegabh2
+        - omegach2
+  emulbaosn:
+    path: ./cobaya/cobaya/theories/
+    stop_at_error: true
+    provides:
+    - comoving_radial_distance
+    - angular_diameter_distance
+    - Hubble
+    extra_args:
+      device: cpu
+      file:
+      - None
+      - external_modules/data/emultrf/BAO_SN_RES/w0wa/emul_w0wa_H.pt
+      extra:
+      - None
+      - external_modules/data/emultrf/BAO_SN_RES/w0wa/extra_w0wa_H.npy
+      ord:
+      - None
+      - - omegam
+        - H0
+        - w
+        - wa
+      extrapar:
+      - MLA: INT
+        ZMIN: 0.0001
+        ZMAX: 3
+        NZ: 600
+      - MLA: ResMLP
+        offset: 0.0
+        INTDIM: 4
+        NLAYER: 6
+        TMAT: external_modules/data/emultrf/BAO_SN_RES/w0wa/PCA_w0wa_H.npy
+        ZLIN: external_modules/data/emultrf/BAO_SN_RES/w0wa/z_lin_w0wa.npy
+  emulmps:
+    path: ./cobaya/cobaya/theories/
+    stop_at_error: true
+    extra_args:
+      model_file: external_modules/data/emultrf/emulmps/npce_emul/emulator_npce.keras
+      metadata_file: external_modules/data/emultrf/emulmps/npce_emul/metadata.joblib
+      nl_model_file: external_modules/data/emultrf/emulmps/w0wa_halofit_npce/emulator_halofit.keras
+      nl_metadata_file: external_modules/data/emultrf/emulmps/w0wa_halofit_npce/metadata.joblib
+      use_syren: false
+      param_order:
+      - As_1e9
+      - ns
+      - H0
+      - omegab
+      - omegam
+      - w
+      - wa
+sampler:
+  mcmc:
+    covmat: '@REPO@/analysis/cut_validation/tatt_projection/covmat/C2_3x2.covmat'
+    learn_proposal: true
+    learn_proposal_Rminus1_max: 30.0
+    Rminus1_stop: 0.01
+    Rminus1_cl_stop: 0.2
+    Rminus1_cl_level: 0.95
+    max_samples: 40000
+    measure_speeds: false
+    drag: false
+    burn_in: 0
+    max_tries: 10000
+output: '@OUT@/chains/C2_3x2/C2_3x2'
+prior:
+  cmb_planck_width: 'lambda ns, H0, omegab: -0.5*((ns - 0.967)/0.0042)**2 - 0.5*((H0
+    - 68.1)/0.54)**2 - 0.5*((omegab*(H0/100)**2 - 0.02253878)/0.00015)**2'
+resume: true
