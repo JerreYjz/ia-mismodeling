@@ -17,6 +17,11 @@ gamma_t 0.25 (the cuts of the step-1 chains in `../tatt_fid_test/chains`).
 | B_3x2, B_2x2 | the step-2 FLAMINGO data (`../ladder_camb_nonlimber/data/fid_dv_step2.npz`, CAMB) | default | projection on top of mismodeling: chain mean minus the emulator minimizer (`min.tsv`) |
 | C1_3x2 | as A2 | eta1, eta2 in (-10, 10) | prior volume of eta |
 | C2_3x2 | as A1 | b_TA in (0, 2) (the step-1 chains' prior) | prior volume of b_TA |
+| A2_cs, B_cs | the xi_+- part of the A2 and B 3x2pt data (192 points, K0 0.2) | default, no b1 | the same without galaxy bias; B_cs against `min_cs.py` |
+
+A2_cs and B_cs use the 3x2pt runs' Gaussian covariance (`cov3x2_gauss_d3a.txt`), so the three probes can be
+compared. The ladder's cosmic shear fits use `example1_cov`: at the ladder's reference point it gives
+sigma(Omega_m, S8) = (0.0114, 0.0095), the Gaussian one (0.0130, 0.0074).
 
 Default IA priors: A1, eta1, A2, eta2 in (-5, 5), b_TA in (-2, 2). Sampler: 8 MPI chains per run,
 stop at R-1 < 0.01 or 40000 accepted samples per chain, start at the truth (B: the ladder's
@@ -26,7 +31,8 @@ reference point) with 0.3 Fisher sigma scatter, proposal from the Fisher covaria
 
 - `make_runs.py`: writes `data/` (data vectors, masks, datasets), `covmat/`, `yaml/` (paths as
   `@REPO@`, `@COCOA@`, `@OUT@`), `runs.json` (truths, check points, chi2 there on the Mac) and
-  `min.tsv`; checks every yaml against fisher_minimize's Setup.
+  `min.tsv`; checks every yaml against fisher_minimize's Setup. With run names it writes only those runs.
+- `min_cs.py`: the B_cs minimizer, run on the Mac (`runs/v1/min/B_cs.json`).
 - `hpc/`: `config.sh` (paths; the only file to edit), `run_task.sh` (one run: fill the yaml, copy
   its data into Cocoa's `roman_real/data`, preflight, `mpirun cobaya-run`; or the two minimizers),
   `preflight.py`, `projection.slurm` (array 0-8: eight runs plus the minimizers, 16 cores each),
@@ -37,6 +43,7 @@ reference point) with 0.3 Fisher sigma scatter, proposal from the Fisher covaria
 ```bash
 bash hpc/submit.sh --test     # all preflights + a 100-sample A1_3x2 chain, 16 cores, 1 h
 bash hpc/submit.sh            # the array: 9 tasks x 16 cores, 72 h limit
+bash hpc/submit.sh --cs       # only A2_cs and B_cs (tasks 9 and 10)
 bash hpc/submit.sh --status   # accepted samples per chain, acceptance, last R-1; finished minimizers
 ```
 
@@ -63,5 +70,5 @@ finds `sigma8_from_pk` there).
 
 ## Results
 
-All eight chains and both minimizers are finished (2026-12-22): note `notes/tatt_projection`, checks in
-`check_chains.py` -> `checks.json`. The chains (`runs/v1/chains`, 1.8 GB) are not in the repository.
+All ten chains and the three minimizers are finished (2026-12-23): note `notes/tatt_projection`, checks in
+`check_chains.py` -> `checks.json`. The chains (`runs/v1`, 2.2 GB) are not in the repository.

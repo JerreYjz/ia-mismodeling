@@ -31,12 +31,13 @@ def check_yaml(run, path):
     info = yaml.safe_load(open(path))
     for k in ("sampler", "output", "resume"):
         info.pop(k, None)
+    lik, = info["likelihood"]          # cosmic_shear for the cs runs, combo_3x2pt for the others
     t = time.time()
     M = get_model(info)
     print(f"[{run}] model loaded in {time.time() - t:.1f} s; theories: {sorted(M.theory)}")
     pt = dict(zip(m["names"], m["check_point"]))
     t = time.time()
-    chi2 = -2*M.loglikes(pt, as_dict=True)[0]["roman_real.combo_3x2pt"]
+    chi2 = -2*M.loglikes(pt, as_dict=True)[0][lik]
     dt = time.time() - t
     pt2 = dict(pt, omegam=pt["omegam"] + 0.002)     # a step that moves the cosmology
     t = time.time()

@@ -27,11 +27,11 @@ META = json.load(open(os.path.join(PROJ, "runs.json")))["runs"]
 
 
 def load(run):
-    """Column names and the 8 burned-in chains, or None while the run is short of its sample cap."""
+    """Column names and the 8 burned-in chains, or None while the run has neither converged nor reached its cap."""
     f = os.path.join(V1, "chains", run, run)
     names = open(f + ".1.txt").readline().lstrip("#").split()
     ch = [np.loadtxt(f"{f}.{i}.txt") for i in range(1, NCH + 1)]
-    if min(len(c) for c in ch) < FULL:
+    if min(len(c) for c in ch) < FULL and "converged: true" not in open(f + ".checkpoint").read():
         return None
     return names, [c[int(BURN*len(c)):] for c in ch]
 

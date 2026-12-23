@@ -1,7 +1,7 @@
 #!/bin/bash
 # One task of the projection runs: a cobaya MCMC run (8 MPI chains) or the two B minimizers.
 #
-#   bash run_task.sh RUN          RUN one of A1_3x2 A1_2x2 A2_3x2 A2_2x2 B_3x2 B_2x2 C1_3x2 C2_3x2 min
+#   bash run_task.sh RUN          RUN one of A1_3x2 A1_2x2 A2_3x2 A2_2x2 B_3x2 B_2x2 C1_3x2 C2_3x2 A2_cs B_cs min
 #
 # Environment: NPROC (MPI chains, default 8), THREADS (OpenMP threads per chain, default
 # $SLURM_CPUS_PER_TASK / NPROC, else 2), MAX_SAMPLES (overrides the yaml's 40000: the test uses 100),
@@ -12,8 +12,8 @@ set -u
 HPC_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 source "$HPC_DIR/config.sh"
 RUN=$1
-# The job is ONE Slurm task with 16 cores and mpirun starts the chains inside it: a job of 8 tasks x 2
-# cores ran 20 to 45 times slow on Puma (test job, 2026-12-21), one task of 16 cores at normal speed.
+# The job is ONE Slurm task with 16 cores and mpirun starts the chains inside it. Node r2u31n2 ran one such
+# job 20 times slow (2026-12-22); the preflight's speed limit stops a run on a node like that.
 NPROC=${NPROC:-8}
 if [ -n "${SLURM_CPUS_PER_TASK:-}" ]; then THREADS=${THREADS:-$(( SLURM_CPUS_PER_TASK/NPROC ))}; fi
 THREADS=${THREADS:-2}

@@ -1,4 +1,4 @@
-% TATT projection effect: how far marginalization alone moves the posterior mean (Puma chains v1, 2026-12-21 and 22).
+% TATT projection effect: how far marginalization alone moves the posterior mean (Puma chains v1, 2026-12-21 to 23).
 % Build with assets/build_note.sh of the summary-notes skill.
 \documentclass[11pt]{article}
 
@@ -26,7 +26,7 @@
 % Statements that rest on them:
 %   - every single-parameter projection shift on TATT data is below 0.3 (Summary);
 %   - NLA shifts Omega_m as TATT does (Summary; section "NLA shows the same Omega_m shift");
-%   - on FLAMINGO data 3x2pt passes 0.3 with the mean and the best fit, 2x2pt only with the best fit.
+%   - on FLAMINGO data 3x2pt and cosmic shear pass 0.3 with the mean and the best fit, 2x2pt only with the best fit.
 \newif\ifnumbersfinal
 \numbersfinaltrue
 \newcommand{\refresh}[1]{\ifnumbersfinal#1\else\textcolor{red}{#1}\fi}
@@ -35,6 +35,26 @@
 \newcommand{\PthreeS}{\refresh{$-0.04$ to $-0.14$}}
 \newcommand{\PtwoOm}{\refresh{0.22 to 0.24}}
 \newcommand{\PtwoS}{\refresh{$-0.20$ to $-0.25$}}
+% cosmic shear (D: A2_cs.shift, err, dist2d; B_cs.*; K: additive.cs, from_truth_2d)
+\newcommand{\PcsOm}{\refresh{$-0.02 \pm 0.02$}}
+\newcommand{\PcsS}{\refresh{$-0.03 \pm 0.01$}}
+\newcommand{\PcsSval}{\refresh{$-0.03$}}
+\newcommand{\BcsProjS}{\refresh{$-0.12$}}
+\newcommand{\FlThreeOm}{\refresh{$+0.13$}} % A2_3x2
+\newcommand{\FlTwoOm}{\refresh{$+0.24$}} % A2_2x2
+\newcommand{\PcsMax}{\refresh{0.03}}
+\newcommand{\Dcs}{\refresh{0.03}}
+\newcommand{\BcsBest}{\refresh{$(-0.16, +0.09)$}}
+\newcommand{\BcsProj}{\refresh{$(-0.04, -0.12)$}}
+\newcommand{\BcsMean}{\refresh{$(-0.20, -0.04)$}}
+\newcommand{\BcsPred}{\refresh{$(-0.18, +0.07)$}}
+\newcommand{\BcsMeanMax}{\refresh{0.20}}
+\newcommand{\AddBadCs}{\refresh{0.10}}
+% cosmic shear IA (K: A2_cs sd_A2_low/high; best fit runs/v1/min/B_cs.json)
+\newcommand{\CSsdAlow}{\refresh{2.4}}
+\newcommand{\CSsdAhigh}{\refresh{0.2}}
+\newcommand{\CSbestA}{\refresh{$-0.9$}}
+\newcommand{\CSbestE}{\refresh{$-3.6$}}
 % 2D distances (D: dist2d), TATT data
 \newcommand{\DthreeRange}{\refresh{0.16 to 0.26}}
 \newcommand{\DtwoStep}{\refresh{0.29}}
@@ -47,10 +67,10 @@
 % TATT 3x2pt S8 shift (D: A1_3x2, A2_3x2)
 \newcommand{\SthreeStep}{\refresh{$-0.14 \pm 0.01$}}
 \newcommand{\SthreeFl}{\refresh{$-0.04 \pm 0.01$}}
-% cosmic shear chains, mean minus best fit in Omega_m (F: TATT_cs_k0p2, NLA_cs_k0p2 with the cs NLA 0.2 minimizer)
+% earlier cosmic shear chains (step-1 truth), mean minus best fit in Omega_m (F: TATT_cs_k0p2, NLA_cs_k0p2 with the cs NLA 0.2 minimizer)
 \newcommand{\CSTATT}{\refresh{$0.00 \pm 0.03$}}
 \newcommand{\CSNLA}{\refresh{$-0.05 \pm 0.04$}}
-% sigma8^8 weight (K: 1 - shift_s8w/shift for Omega_m, all eight runs; sig_lns8, times 8 for the tilt)
+% sigma8^8 weight (K: 1 - shift_s8w/shift for Omega_m, the eight runs with galaxy bias; sig_lns8, times 8 for the tilt)
 \newcommand{\RemOm}{\refresh{40 to 50\%}}
 \newcommand{\SigEightThree}{\refresh{1.1\%}}
 \newcommand{\SigEightTwo}{\refresh{2.1\%}}
@@ -82,7 +102,7 @@
 \newcommand{\sdAlow}{\refresh{1.6}}
 \newcommand{\sdAhigh}{\refresh{0.2}}
 % convergence (cobaya .progress; K: Rm1_1d, err_max)
-\newcommand{\RmoneCob}{\refresh{0.011 to 0.017}}
+\newcommand{\RmoneCob}{\refresh{0.011 to 0.020}}
 \newcommand{\RmoneOne}{\refresh{0.003}}
 \newcommand{\ErrMean}{\refresh{0.02}}
 \newcommand{\HalfMax}{\refresh{0.08}}
@@ -94,16 +114,18 @@
 % minimizers (runs/v1/min/B_*.json, chi2_min)
 \newcommand{\ChiThree}{\refresh{1.20}}
 \newcommand{\ChiTwo}{\refresh{0.12}}
+\newcommand{\ChiCs}{\refresh{0.33}}
 % emulator against CAMB (tatt_projection/README.md, checks on the Mac)
 \newcommand{\EmuOm}{\refresh{$+0.06$}}
 % Part 2, inputs.
 \newcommand{\NptThree}{389}
 \newcommand{\NptTwo}{215}
+\newcommand{\NptCs}{192}
 
 \begin{document}
 
 \begin{center}
-  {\LARGE The projection effect of TATT in Roman 3x2pt and 2x2pt\par}
+  {\LARGE The projection effect of TATT in Roman\\3x2pt, 2x2pt and cosmic shear\par}
   \vspace{0.6em}
   {\large How far marginalization alone moves the posterior mean\par}
   \vspace{0.6em}
@@ -123,8 +145,8 @@ When TATT is fit to data that TATT itself describes perfectly, how far does the 
 from the truth, only because the nuisance parameters are marginalized?
 
 \paragraph{The answer.}
-By up to 0.16$\sigma$ in 3x2pt and 0.25$\sigma$ in 2x2pt. $\Om$ moves up and $S_8$ moves down
-(Figure~\ref{fig:shifts}):
+By up to 0.16$\sigma$ in 3x2pt and 0.25$\sigma$ in 2x2pt, where $\Om$ moves up and $S_8$ moves down, and by at most
+\PcsMax$\sigma$ in cosmic shear (Figure~\ref{fig:shifts}):
 \begin{center}
   \begin{tabular}{lcc}
     \toprule
@@ -132,6 +154,7 @@ By up to 0.16$\sigma$ in 3x2pt and 0.25$\sigma$ in 2x2pt. $\Om$ moves up and $S_
     \midrule
     3x2pt & \PthreeOm & \PthreeS \\
     2x2pt & \PtwoOm & \PtwoS \\
+    cosmic shear & \PcsOm & \PcsS \\
     \bottomrule
   \end{tabular}
 \end{center}
@@ -140,17 +163,17 @@ By up to 0.16$\sigma$ in 3x2pt and 0.25$\sigma$ in 2x2pt. $\Om$ moves up and $S_
 NLA, with two IA parameters instead of five, shifts $\Om$ by the same amount within the errors. The $S_8$ shift in 3x2pt is
 larger for TATT at one of the two IA truths. Changing the priors of the poorly
 constrained TATT parameters moves the cosmology by at most \PriorMove$\sigma$. The volume of the eight free galaxy biases
-explains \RemOm\ of the $\Om$ shift. The rest is not identified.
+explains \RemOm\ of the $\Om$ shift. The rest is not identified. Cosmic shear, which has no galaxy bias, shows no $\Om$ shift.
 
 \paragraph{What it does to the FLAMINGO test.}
 On the FLAMINGO data the projection shift adds to the shift from mismodeling. In 3x2pt the two partly cancel, and
 the posterior mean stays within \BthreeMeanMax$\sigma$ of the true cosmology. In 2x2pt they add up in $\Om$: the best fit is
 \BtwoBestMax$\sigma$ from the truth and passes the 0.3$\sigma$ reference, while the posterior mean is \BtwoOm$\sigma$ away and
-fails it. Scale cuts set with Fisher fits or minimizers therefore measure mismodeling only. A posterior mean compared
+fails it. In cosmic shear the mean is \BcsMeanMax$\sigma$ from the truth, mostly from the best fit itself. Scale cuts set with Fisher fits or minimizers therefore measure mismodeling only. A posterior mean compared
 with the truth measures mismodeling plus projection.
 
 \paragraph{Limits.}
-One cut per probe, linear galaxy bias, noise-free data, and the emulator pipeline. The NLA control comes from shorter,
+One cut per probe, one IA truth in cosmic shear, linear galaxy bias, noise-free data, and the emulator pipeline. The NLA control comes from shorter,
 Limber chains.
 
 \begin{figure}[tbp]
@@ -166,10 +189,12 @@ Limber chains.
 \label{sec:setup}
 
 \paragraph{Model.} TATT with five parameters, $A_1$, $\eta_1$, $A_2$, $\eta_2$ and $\bTA$, where
-$A_i(z) = A_i\,[(1+z)/1.62]^{\eta_i}$. The galaxy bias is linear, with one free $b_1$ per lens bin.
+$A_i(z) = A_i\,[(1+z)/1.62]^{\eta_i}$. The galaxy bias is linear, with one free $b_1$ per lens bin; cosmic
+shear has none.
 
 \paragraph{Data.} Roman with 8 source and 8 lens bins, 15 angular bins from 2.5 to 250 arcmin, and the Gaussian
-covariance of the CAMB ladder (note \texttt{ladder\_camb}). All data vectors are noise-free, at $\Om = 0.306$ and
+covariance that the CAMB ladder uses for 3x2pt (note \texttt{ladder\_camb}). Cosmic shear takes the $\xi_\pm$ block of the same
+data and covariance, so that the three probes compare; the ladder's own cosmic shear fits use another covariance. All data vectors are noise-free, at $\Om = 0.306$ and
 $S_8 = 0.816$. Three IA signals are used:
 \begin{itemize}
   \item \emph{Step-1 truth}: TATT with $A_1 = 2$, $\eta_1 = 0.8$, $A_2 = 1$, $\eta_2 = 0.8$, $\bTA = 1$.
@@ -179,7 +204,7 @@ $S_8 = 0.816$. Three IA signals are used:
 \end{itemize}
 
 \paragraph{Cuts.} 3x2pt: $\xi_\pm$ and $\gamma_t$ at $K_0 = 0.2$, \NptThree\ points. 2x2pt: $\gamma_t$ at
-$K_0 = 0.25$, \NptTwo\ points. In both, $w$ is cut at 0.2, and at 0.15 for lens bin 8. $\gamma_t$ and $w$ do not use the
+$K_0 = 0.25$, \NptTwo\ points. Cosmic shear: $\xi_\pm$ at $K_0 = 0.2$, \NptCs\ points. In 3x2pt and 2x2pt, $w$ is cut at 0.2, and at 0.15 for lens bin 8. $\gamma_t$ and $w$ do not use the
 Limber approximation.
 
 \paragraph{Priors.} Flat: $A_1$, $\eta_1$, $A_2$, $\eta_2$ in $(-5, 5)$, $\bTA$ in $(-2, 2)$, $b_1$ in $(0.4, 4)$, $A_{\rm s}$
@@ -200,12 +225,12 @@ $\mathsf C$ their posterior covariance.
 \section{Marginalization alone moves the mean by up to 0.25\texorpdfstring{$\sigma$}{ sigma}}
 \label{sec:size}
 
-In every TATT run $\Om$ goes up and $S_8$ goes down (Figure~\ref{fig:shifts}). The two IA truths give a similar $\Om$
+In every 3x2pt and 2x2pt run with TATT, $\Om$ goes up and $S_8$ goes down (Figure~\ref{fig:shifts}). The two IA truths give a similar $\Om$
 shift, so it does not depend much on where in the TATT parameter space the data sit. The $S_8$ shift in 3x2pt does
-depend on it.
+depend on it. In cosmic shear, run at the FLAMINGO-like truth only, neither parameter moves by more than \PcsMax$\sigma$.
 
 No single-parameter shift on TATT data reaches 0.3$\sigma$. In two dimensions the margin is smaller: $d_{\rm 2D}$ is
-\DthreeRange\ in 3x2pt, and in 2x2pt \DtwoStep\ at the step-1 truth and \DtwoFl\ at the FLAMINGO-like one. A criterion of
+\DthreeRange\ in 3x2pt, and in 2x2pt \DtwoStep\ at the step-1 truth and \DtwoFl\ at the FLAMINGO-like one. In cosmic shear it is \Dcs. A criterion of
 $d_{\rm 2D} < 0.3$ on the posterior mean thus rejects one 2x2pt case in which the model is exactly right.
 
 \section{NLA shows the same \texorpdfstring{$\Om$}{Omega\_m} shift, and galaxy bias explains part of it}
@@ -224,12 +249,13 @@ $\sigma_{\ln\sigma_8}$, the factor moves the mean of $\sigma_8$ by $-8\,\sigma_{
 \SigEightThree\ in 3x2pt and \SigEightTwo\ in 2x2pt, that is $-$\TiltThree\ and $-$\TiltTwo. The weaker probe
 shifts more, as in the chains.
 
-Weighting the samples by $\sigma_8^8$ undoes this factor. It removes \RemOm\ of the $\Om$ shift in all eight runs, and
+Weighting the samples by $\sigma_8^8$ undoes this factor. It removes \RemOm\ of the $\Om$ shift in all eight of these runs, and
 part of the $S_8$ shift. The remaining half of the $\Om$ shift is not explained by this argument.
 
-\paragraph{Cosmic shear.} The earlier cosmic shear chains, which have no galaxy bias, show no upward $\Om$ shift:
-\CSTATT\ for TATT and \CSNLA\ for NLA. This agrees with an origin in the galaxy-bias sector, though these chains also differ in
-constraining power.
+\paragraph{Cosmic shear.} Without galaxy bias the $\Om$ shift is gone: \PcsOm\ at the FLAMINGO-like truth, where 3x2pt and 2x2pt
+give \FlThreeOm\ and \FlTwoOm. The earlier cosmic shear chains at the step-1 truth agree, with \CSTATT\ for TATT and \CSNLA\ for NLA. This
+supports an origin in the galaxy-bias sector. It is not a proof, because cosmic shear also has a different degeneracy between $\Om$
+and $S_8$, and twice the $\Om$ error of 3x2pt.
 
 \section{Three TATT parameters are weakly constrained, but their priors do not move the cosmology}
 \label{sec:ia}
@@ -256,6 +282,9 @@ This does not reach the cosmology. With $\eta_1$ and $\eta_2$ in $(-10, 10)$, th
 lower bound, and with $\bTA$ in $(0, 2)$ half of its range is removed. The $\Om$ and $S_8$ shifts change by at most \PriorMove$\sigma$,
 which is within the sampling error.
 
+In cosmic shear the same three parameters are constrained even less: the spread of $A_2$ is \CSsdAlow\ for $\eta_2 < -3$ and
+\CSsdAhigh\ for $\eta_2 > 3$. The cosmology still does not move, so this volume alone gives no shift there.
+
 \section{On FLAMINGO data, projection adds to mismodeling}
 \label{sec:flamingo}
 
@@ -263,22 +292,22 @@ Figure~\ref{fig:contours} compares TATT fit to its own data with TATT fit to the
 from the truth is the sum of two parts, the best fit minus the truth (mismodeling) and the mean minus the best fit
 (projection):
 \begin{center}
-  \begin{tabular}{lcc}
+  \begin{tabular}{lccc}
     \toprule
-    $(\Om, S_8)$ shift [$\sigma$] & 3x2pt & 2x2pt \\
+    $(\Om, S_8)$ shift [$\sigma$] & 3x2pt & 2x2pt & cosmic shear \\
     \midrule
-    best fit $-$ truth & \BthreeBest & \BtwoBest \\
-    mean $-$ best fit & \BthreeProj & \BtwoProj \\
+    best fit $-$ truth & \BthreeBest & \BtwoBest & \BcsBest \\
+    mean $-$ best fit & \BthreeProj & \BtwoProj & \BcsProj \\
     \midrule
-    mean $-$ truth & \BthreeMean & \BtwoMean \\
-    predicted from the TATT data & \BthreePred & \BtwoPred \\
+    mean $-$ truth & \BthreeMean & \BtwoMean & \BcsMean \\
+    predicted from the TATT data & \BthreePred & \BtwoPred & \BcsPred \\
     \bottomrule
   \end{tabular}
 \end{center}
 
 \begin{figure}[tbp]
   \centering
-  \includegraphics[width=6.0in]{plots/proj_contours/proj_contours.pdf}
+  \includegraphics[width=6.5in]{plots/proj_contours/proj_contours.pdf}
   \caption{TATT posteriors, 68 and 95\%. Filled, solid: fit to the FLAMINGO-like TATT data. Dashed: fit to the FLAMINGO data.
   Circle and square: their means. Star: best fit to the FLAMINGO data. Dotted cross: the true cosmology, also the best
   fit to the TATT data.}
@@ -290,9 +319,12 @@ from the truth is the sum of two parts, the best fit minus the truth (mismodelin
 \paragraph{2x2pt.} The mismodeling shift is small, but the projection shift carries the mean past 0.3$\sigma$ in $\Om$,
 and to the edge of it in $S_8$. Most of the $\Om$ shift, and all of the $S_8$ shift, comes from marginalization.
 
+\paragraph{Cosmic shear.} The mean is \BcsMeanMax$\sigma$ below the true $\Om$, nearly all of it from the best fit. In $S_8$ the two parts
+have opposite signs and nearly cancel.
+
 \paragraph{The projection can be calibrated.} The last row of the table is the best-fit shift plus the projection shift
 measured on the FLAMINGO-like TATT data, a run that contains no FLAMINGO signal. It reproduces the mean on the FLAMINGO data within
-\AddOk$\sigma$, except for $S_8$ in 2x2pt, where the difference is \AddBad$\sigma$. A chain on the model's own best-fit data
+\AddOk$\sigma$, except for $S_8$ in 2x2pt and in cosmic shear, where the differences are \AddBad\ and \AddBadCs$\sigma$. A chain on the model's own best-fit data
 therefore separates the two effects to that accuracy.
 
 \appendix
@@ -301,16 +333,18 @@ therefore separates the two effects to that accuracy.
 \label{app:checks}
 
 \begin{itemize}
-  \item \textbf{Convergence.} Every run has 8 chains of 40,000 accepted samples; the first 30\% are dropped. All eight runs
-  stopped at this cap, just above the target of $R - 1 < 0.01$, with $R - 1 = $ \RmoneCob\ in the worst direction. Cosmology, IA and
+  \item \textbf{Convergence.} Every run has 8 chains; the first 30\% are dropped. Nine of the ten runs
+  stopped at the cap of 40,000 accepted samples per chain, just above the target of $R - 1 < 0.01$, with a last $R - 1$ of \RmoneCob\ in
+  the worst direction. Cosmic shear on the TATT data reached the target before the cap. Cosmology, IA and
   bias parameters each have $R - 1 \le $ \RmoneOne, and their means have errors of at most \ErrMean$\sigma$. The
   cosmology means of the two halves of the chains differ by at most \HalfMax$\sigma$.
   \item \textbf{Earlier chains.} The step-1 TATT chains (Limber, 4 chains, $\bTA$ in $(0, 2)$) gave \OldThree\ in 3x2pt and
   \OldTwo\ in 2x2pt, against \NewThree\ and \NewTwo\ here.
-  \item \textbf{Best fit to the FLAMINGO data.} Three starts agree, at $\chi^2 = $ \ChiThree\ (3x2pt) and \ChiTwo\ (2x2pt). $\eta_2$
-  ends at its upper bound in both.
+  \item \textbf{Best fit to the FLAMINGO data.} Three starts agree, at $\chi^2 = $ \ChiThree\ (3x2pt), \ChiTwo\ (2x2pt) and \ChiCs\ (cosmic shear).
+  $\eta_2$ ends at its upper bound in 3x2pt and 2x2pt. In cosmic shear no parameter is at a bound, and the best fit has $A_2 = $ \CSbestA\ and
+  $\eta_2 = $ \CSbestE.
   \item \textbf{Emulator.} The FLAMINGO data vector was made with CAMB and is fit with the emulator. This offset is worth
-  about \EmuOm$\sigma$ in $\Om$. It enters the best fit and the mean equally, so the projection shifts are free of it. Without it
+  about \EmuOm$\sigma$ in $\Om$ for 3x2pt and 2x2pt, and was not measured for cosmic shear. It enters the best fit and the mean equally, so the projection shifts are free of it. Without it
   the 2x2pt mean stays above 0.3$\sigma$ in $\Om$.
 \end{itemize}
 
@@ -326,7 +360,8 @@ Paths are relative to \texttt{analysis/cut\_validation/}, except the last one.
     \midrule
     run definitions, data, yaml files & \texttt{tatt\_projection/make\_runs.py}, \texttt{runs.json} \\
     Puma jobs & \texttt{tatt\_projection/hpc/} \\
-    chains and minimizers (local, 1.8 GB) & \texttt{tatt\_projection/runs/v1/} \\
+    chains and minimizers (local, 2.2 GB) & \texttt{tatt\_projection/runs/v1/} \\
+    cosmic shear minimizer & \texttt{tatt\_projection/min\_cs.py} \\
     convergence, $\sigma_8^8$ weight, additivity & \texttt{tatt\_projection/check\_chains.py}, \texttt{checks.json} \\
     NLA control, earlier TATT chains & \texttt{tatt\_fid\_test/chains/chain\_summary.json} \\
     NLA best fits & \texttt{tatt\_fid\_test/results\_min.json} \\
@@ -343,6 +378,8 @@ Paths are relative to \texttt{analysis/cut\_validation/}, except the last one.
   $\sigma_8$, and the non-Gaussian shape of the posterior.
   \item The NLA control uses the Limber approximation and 4 chains of 10,000 samples ($R - 1$ about 0.07). It was not
   repeated in the setup of this note.
+  \item The $S_8$ projection in cosmic shear differs between the FLAMINGO data (\BcsProjS$\sigma$) and the FLAMINGO-like TATT data
+  (\PcsSval$\sigma$). Their best fits have different $A_2$ and $\eta_2$; whether this is the cause was not tested.
   \item Nonlinear galaxy bias was not tested. Its extra parameters add prior volume.
   \item The projection shift was measured at one cut per probe. Its dependence on the cut is unknown.
 \end{itemize}

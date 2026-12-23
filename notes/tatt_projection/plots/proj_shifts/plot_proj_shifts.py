@@ -40,7 +40,8 @@ ROWS = [('3x2pt', [('A1_3x2', 'TATT data, step-1 truth'), ('C2_3x2', r'   same, 
                    ('A2_3x2', 'TATT data, FLAMINGO-like'), ('C1_3x2', r'   same, $\eta_1, \eta_2$ in ($-$10, 10)'),
                    ('B_3x2', 'FLAMINGO data'), ('NLA_3x2', 'NLA control')]),
         ('2x2pt', [('A1_2x2', 'TATT data, step-1 truth'), ('A2_2x2', 'TATT data, FLAMINGO-like'),
-                   ('B_2x2', 'FLAMINGO data'), ('NLA_2x2', 'NLA control')])]
+                   ('B_2x2', 'FLAMINGO data'), ('NLA_2x2', 'NLA control')]),
+        ('cosmic\nshear', [('A2_cs', 'TATT data, FLAMINGO-like'), ('B_cs', 'FLAMINGO data')])]
 
 
 def main():
@@ -48,7 +49,7 @@ def main():
     runs, lim = data['runs'], data['threshold']
     rows = [(p, [(k, l) for k, l in rr if k in runs]) for p, rr in ROWS]
     n = [len(rr) for _, rr in rows]
-    fig, axes = plt.subplots(2, 2, figsize=(6.4, 0.27*sum(n) + 0.5), sharex=True, sharey='row',
+    fig, axes = plt.subplots(3, 2, figsize=(6.4, 0.27*sum(n) + 0.5), sharex=True, sharey='row',
                              gridspec_kw={'height_ratios': n, 'hspace': 0.08, 'wspace': 0.05})
     for (probe, rr), axr in zip(rows, axes):
         for i, ax in enumerate(axr):
@@ -68,8 +69,8 @@ def main():
         axr[0].set_yticks(range(len(rr)), [l for _, l in rr], fontsize=8.5)
         axr[1].yaxis.set_label_position('right')
         axr[1].set_ylabel(probe, fontsize=10)
-    axes[1, 0].set_xlabel(r'$\Omega_{\rm m}$ shift [$\sigma$]')
-    axes[1, 1].set_xlabel(r'$S_8$ shift [$\sigma$]')
+    axes[2, 0].set_xlabel(r'$\Omega_{\rm m}$ shift [$\sigma$]')
+    axes[2, 1].set_xlabel(r'$S_8$ shift [$\sigma$]')
     h = [Line2D([], [], color=BLUE, marker='o', ls='', ms=5), Line2D([], [], color=ORANGE, marker='s', ls='', ms=5),
          Line2D([], [], mfc='white', mec=BLACK, marker='D', ls='', ms=5)]
     fig.legend(h, ['TATT, mean $-$ best fit', 'NLA, mean $-$ best fit', 'TATT, mean $-$ true cosmology'], ncol=3, fontsize=8.5,

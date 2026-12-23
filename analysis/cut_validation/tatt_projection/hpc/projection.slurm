@@ -3,6 +3,7 @@
 #   tasks 0-7  one cobaya run each (A1_3x2 A1_2x2 A2_3x2 A2_2x2 B_3x2 B_2x2 C1_3x2 C2_3x2):
 #              8 MPI chains x 2 OpenMP threads, R-1 < 0.01 or 40000 samples per chain
 #   task 8     the two emulator minimizers of B (8 threads each)
+#   tasks 9-10 cosmic shear, A2_cs and B_cs (submit.sh --cs submits only these)
 # Submit with submit.sh (it makes the log folder first). Resubmitting resumes every chain from its
 # checkpoint and skips finished minimizers.
 #

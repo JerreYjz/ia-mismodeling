@@ -17,8 +17,8 @@ if [ -z "${RUN_ROOT:-}" ]; then          # chains, logs and minimizer results of
   else RUN_ROOT="$REPO/analysis/cut_validation/tatt_projection/runs/$RUN_TAG"; fi
 fi
 PROJ="$REPO/analysis/cut_validation/tatt_projection"
-# the array index -> run (index 8: the two emulator minimizers of B)
-RUN_NAMES=(A1_3x2 A1_2x2 A2_3x2 A2_2x2 B_3x2 B_2x2 C1_3x2 C2_3x2 min)
+# the array index -> run (index 8: the two emulator minimizers of B; 9 and 10: cosmic shear, submit.sh --cs)
+RUN_NAMES=(A1_3x2 A1_2x2 A2_3x2 A2_2x2 B_3x2 B_2x2 C1_3x2 C2_3x2 min A2_cs B_cs)
 
 activate_cocoa() {
   # conda's and Cocoa's activation scripts read unset variables: no "set -u" while they run
